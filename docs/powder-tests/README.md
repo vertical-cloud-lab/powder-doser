@@ -8,6 +8,11 @@ what the test measures. They are schematics: proportions follow the standards wh
 standards fix them (orifice sizes, cup volumes, sieve diameters) and are otherwise
 approximate, and every number on screen is illustrative, not a measurement.
 
+**On YouTube:** all eight in one public video, 4:28 with chapters, a card before each test and a closing card of
+approximate costs: [Eight standard powder tests, animated](https://www.youtube.com/watch?v=LfEAPJNBUk8), on the BYU
+Vertical Cloud Lab channel. [`youtube/`](youtube/) has the script that builds it, its cards and description, and
+where each clip starts in it.
+
 | Animation | Test | Standard | Property |
 |---|---|---|---|
 | [`hall_flow`](animations/hall_flow.gif) ([MP4](animations/hall_flow.mp4)) | Hall flowmeter, Carney funnel | ASTM B213, ASTM B964 | Flow rate, s/50 g |

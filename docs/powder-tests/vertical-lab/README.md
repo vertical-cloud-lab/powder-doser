@@ -104,8 +104,11 @@ diffraction, moisture, FT4 and ring shear.
 **For the highlight ([PR #390](https://github.com/vertical-cloud-lab/byu-vcl/pull/390))**, `manifest.json` gives
 one shot per clip (`highlight_shot`: in and out points and a still, in seconds of the clip). `band_top` is 640: each
 clip's own step caption box starts at y = 642 at 720p, so a band from there down covers it. `highlight.py` only cuts
-from YouTube streams, so it would need either a local-file source or the clips on the lab's channel first. Neither
-is done here.
+from YouTube streams, and the clips are now on the lab's channel: all eight, unchanged, in one public video,
+[LfEAPJNBUk8](https://www.youtube.com/watch?v=LfEAPJNBUk8) (4:28, a two-second card before each clip). Each clip's
+`youtube` entry in `manifest.json` gives where it starts in that video (`start_s`), its highlight shot in the
+video's seconds (`highlight_shot_s`) and a link to the shot, so `highlight.py` can cut it the way it cuts the
+long-form.
 
 ## What the clips claim and don't
 

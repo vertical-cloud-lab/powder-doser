@@ -12,6 +12,8 @@ It does this for this repo's v10 doser (PR #185). This script writes the same pi
     longform_preview.png  (with --byu-vcl) the card and each clip as the long-form would frame them, drawn by
                           longform.py's own card_image() and ext_png(); its caption_fits() checks every caption
 
+Once ../youtube/upload.json exists, manifest.json also says where each clip starts in the public YouTube cut.
+
     python3 build.py                              # after the MP4s are committed: reads git for the pinned commit
     python3 build.py --byu-vcl /path/to/byu-vcl   # also checks the captions and draws the preview
 
@@ -210,8 +212,20 @@ def steps_of(name: str) -> list[dict]:
     raise SystemExit(f"no timeline in {name}.py")
 
 
+def youtube() -> dict | None:
+    """The public YouTube cut of all eight clips (../youtube/), if it has been uploaded: where each clip starts in it."""
+    up, cut = HERE.parent / "youtube" / "upload.json", HERE.parent / "youtube" / "cut.json"
+    if not (up.exists() and cut.exists()):
+        return None
+    up, cut = json.loads(up.read_text()), json.loads(cut.read_text())
+    return dict(video_id=up["video_id"], url=up["url"], title=up["title"], seconds=cut["seconds"],
+                uploaded_utc=up["uploaded_utc"], privacy=up["privacy"], cut="docs/powder-tests/youtube/cut.json",
+                starts={c["name"]: c["start_s"] for c in cut["clips"]})
+
+
 def build(byu: Path | None) -> None:
     rows, credits, lines = [], {}, []
+    yt = youtube()
     for c in CLIPS:
         rel = f"docs/powder-tests/animations/{c['name']}.mp4"
         p = ROOT / rel
@@ -229,6 +243,11 @@ def build(byu: Path | None) -> None:
                                       badge=BADGE, caption=c["caption"]),
                          highlight_shot=dict(t0=t0, t1=t1, still=still, band_top=CAPTION_TOP - 2),
                          steps=steps_of(c["name"]), vertical_lab=c["vlab"]))
+        if yt:      # the same clip in the public cut: a time t in the clip is start_s + t there
+            s0, vid = yt["starts"][c["name"]], yt["video_id"]
+            rows[-1]["youtube"] = dict(video_id=vid, start_s=s0, url=f"https://youtu.be/{vid}?t={int(s0)}",
+                                       highlight_shot_s=[round(s0 + t0, 3), round(s0 + t1, 3)],
+                                       highlight_url=f"https://youtu.be/{vid}?t={int(s0 + t0)}")
         credits[f"{c['name']}.mp4"] = dict(
             source=f"{REPO} PR #{PR} @ {commit[:7]}, {rel}",
             what=f"{c['title']} ({', '.join(c['standards'])}): powder-doser's schematic walkthrough of the test, by "
@@ -258,6 +277,12 @@ def build(byu: Path | None) -> None:
         format="H.264 MP4, 1280 x 720, 30 fps, no audio (the long-form's own format, so its join repeats no frames)",
         chapter=dict(key=CHAPTER["key"], title=CHAPTER["title"], after="alloy4"),
         clips=rows)
+    if yt:
+        manifest["youtube"] = dict(
+            {k: v for k, v in yt.items() if k != "starts"},
+            note="All eight clips, unchanged, in one public video with a card before each. Each clip's youtube.start_s "
+                 "is where its first frame sits in that video, so highlight.py can cut highlight_shot_s from the "
+                 "video as YouTube serves it, without a local-file source.")
     (HERE / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
     (HERE / "credits.json").write_text(json.dumps(credits, indent=1, ensure_ascii=False) + "\n")
     (HERE / "narration.json").write_text(json.dumps(lines, indent=1, ensure_ascii=False) + "\n")

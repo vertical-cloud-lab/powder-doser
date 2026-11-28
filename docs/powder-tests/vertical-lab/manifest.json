@@ -96,6 +96,16 @@
     "model": "Not shown.",
     "plan": "Not planned. The plan's flow numbers come from the doser: V_g and I_stop, as in [`docs/flowability/`](https://github.com/vertical-cloud-lab/powder-doser/blob/0030e0d/docs/flowability/README.md) on this repo's branch at `0030e0d`.",
     "twin": "[`psd.flow()`](https://github.com/vertical-cloud-lab/byu-vcl/blob/938115f/vertical-lab/twin/instruments/psd.py#L408-L443) gives Hall and Carney times for 50 g, with no Hall flow below *ff*<sub>c</sub> 3.5 and no Carney flow below 2.2 (assumed there); round 6 calls it only from a test. The proposals' lab books powder QC at a station named \"Powder size and flow (sieve analysis, Hall funnel)\" ([`facility.py` L76](https://github.com/vertical-cloud-lab/byu-vcl/blob/938115f/vertical-lab/twin/facility.py#L76)); the vertical lab's `psd` station is the Mastersizer and XRF instead ([L133](https://github.com/vertical-cloud-lab/byu-vcl/blob/938115f/vertical-lab/twin/facility.py#L133))."
+   },
+   "youtube": {
+    "video_id": "LfEAPJNBUk8",
+    "start_s": 12.0,
+    "url": "https://youtu.be/LfEAPJNBUk8?t=12",
+    "highlight_shot_s": [
+     18.6,
+     29.0
+    ],
+    "highlight_url": "https://youtu.be/LfEAPJNBUk8?t=18"
    }
   },
   {
@@ -181,6 +191,16 @@
     "model": "Not shown.",
     "plan": "\"Doser flowability, Hausner ratio\", within a week of each run, 0.5–1 h ([DAL #256](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/256)); the Hausner ratio from a graduated cylinder ([runs plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/cad4e6d/atomizer-runs/plan-adv-mater/measurements.md#L97-L103)).",
     "twin": "`psd.flow()` returns an apparent density ([L425](https://github.com/vertical-cloud-lab/byu-vcl/blob/938115f/vertical-lab/twin/instruments/psd.py#L425)); no tapped density."
+   },
+   "youtube": {
+    "video_id": "LfEAPJNBUk8",
+    "start_s": 43.6,
+    "url": "https://youtu.be/LfEAPJNBUk8?t=43",
+    "highlight_shot_s": [
+     61.4,
+     72.0
+    ],
+    "highlight_url": "https://youtu.be/LfEAPJNBUk8?t=61"
    }
   },
   {
@@ -261,6 +281,16 @@
     "model": "Not shown (heaps in the lab model sit at an assumed angle).",
     "plan": "Not planned.",
     "twin": "None."
+   },
+   "youtube": {
+    "video_id": "LfEAPJNBUk8",
+    "start_s": 74.1,
+    "url": "https://youtu.be/LfEAPJNBUk8?t=74",
+    "highlight_shot_s": [
+     77.5,
+     88.3
+    ],
+    "highlight_url": "https://youtu.be/LfEAPJNBUk8?t=77"
    }
   },
   {
@@ -341,6 +371,16 @@
     "model": "Chapter 3 (\"sieve and print\"): the sieving cell, a Retsch AS 200 in a downdraft enclosure that splits the powder into jars ([`sieve_station.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/0425020/vertical-lab/sieve_station.py)).",
     "plan": "No. 60, 230 and 325 and the pan, by hand, 10–20 g at a time ([runs plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/cad4e6d/atomizer-runs/plan-adv-mater/measurements.md#L55-L65)), within 48 h of a run ([DAL #256](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/256)).",
     "twin": "The proposals' lab has a Retsch AS 200 and a `psd` station for \"sieve analysis, Hall funnel\" ([`facility.py` L75-L76](https://github.com/vertical-cloud-lab/byu-vcl/blob/938115f/vertical-lab/twin/facility.py#L75-L76)); the vertical lab has the sieve cell with its wash ([L132](https://github.com/vertical-cloud-lab/byu-vcl/blob/938115f/vertical-lab/twin/facility.py#L132))."
+   },
+   "youtube": {
+    "video_id": "LfEAPJNBUk8",
+    "start_s": 103.6,
+    "url": "https://youtu.be/LfEAPJNBUk8?t=103",
+    "highlight_shot_s": [
+     116.6,
+     129.2
+    ],
+    "highlight_url": "https://youtu.be/LfEAPJNBUk8?t=116"
    }
   },
   {
@@ -416,6 +456,16 @@
     "model": "Chapter 4 (\"the powder, checked\"): the Malvern Mastersizer 3000 with the Aero S dry disperser on tray E ([`alloy_powder.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/0425020/vertical-lab/alloy_powder.py)).",
     "plan": "A cross-check on one half \"if a laser-diffraction instrument can be used without an ME Order\" ([runs plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/cad4e6d/atomizer-runs/plan-adv-mater/measurements.md#L66-L67)). Utah's PSSC lab charges $5.10–$9.10 a sample, dry (this PR's costs).",
     "twin": "[`psd.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/938115f/vertical-lab/twin/instruments/psd.py) simulates the Mastersizer: optics, dispersion, sampling and the inversion."
+   },
+   "youtube": {
+    "video_id": "LfEAPJNBUk8",
+    "start_s": 137.0,
+    "url": "https://youtu.be/LfEAPJNBUk8?t=137",
+    "highlight_shot_s": [
+     149.8,
+     160.0
+    ],
+    "highlight_url": "https://youtu.be/LfEAPJNBUk8?t=149"
    }
   },
   {
@@ -500,6 +550,16 @@
     "model": "Not shown.",
     "plan": "Not planned (the plan records how many days each sample was stored, for oxygen pick-up).",
     "twin": "None."
+   },
+   "youtube": {
+    "video_id": "LfEAPJNBUk8",
+    "start_s": 166.6,
+    "url": "https://youtu.be/LfEAPJNBUk8?t=166",
+    "highlight_shot_s": [
+     182.2,
+     195.0
+    ],
+    "highlight_url": "https://youtu.be/LfEAPJNBUk8?t=182"
    }
   },
   {
@@ -579,6 +639,16 @@
     "model": "Not shown.",
     "plan": "Not planned; a send-out ($650 a sample at Micromeritics, this PR's costs).",
     "twin": "`psd.flow()` sets *ff*<sub>c</sub> = 3.7 Bo<sup>−0.27</sup> from a Bond number (Capece et al., \"as recalled; check\" there; [L424](https://github.com/vertical-cloud-lab/byu-vcl/blob/938115f/vertical-lab/twin/instruments/psd.py#L424)), and gates Hall and Carney flow on it."
+   },
+   "youtube": {
+    "video_id": "LfEAPJNBUk8",
+    "start_s": 197.1,
+    "url": "https://youtu.be/LfEAPJNBUk8?t=197",
+    "highlight_shot_s": [
+     215.1,
+     228.0
+    ],
+    "highlight_url": "https://youtu.be/LfEAPJNBUk8?t=215"
    }
   },
   {
@@ -648,7 +718,27 @@
     "model": "Not shown.",
     "plan": "Not planned; a send-out, as for the FT4.",
     "twin": "As for the FT4."
+   },
+   "youtube": {
+    "video_id": "LfEAPJNBUk8",
+    "start_s": 230.1,
+    "url": "https://youtu.be/LfEAPJNBUk8?t=230",
+    "highlight_shot_s": [
+     241.1,
+     254.6
+    ],
+    "highlight_url": "https://youtu.be/LfEAPJNBUk8?t=241"
    }
   }
- ]
+ ],
+ "youtube": {
+  "video_id": "LfEAPJNBUk8",
+  "url": "https://www.youtube.com/watch?v=LfEAPJNBUk8",
+  "title": "Eight standard powder tests, animated: flow, density, angle of repose, size, moisture and shear",
+  "seconds": 267.7,
+  "uploaded_utc": "2026-11-28T22:32:05+00:00",
+  "privacy": "public",
+  "cut": "docs/powder-tests/youtube/cut.json",
+  "note": "All eight clips, unchanged, in one public video with a card before each. Each clip's youtube.start_s is where its first frame sits in that video, so highlight.py can cut highlight_shot_s from the video as YouTube serves it, without a local-file source."
+ }
 }
