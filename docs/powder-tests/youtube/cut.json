@@ -1,0 +1,149 @@
+{
+ "what": "powder-doser PR #190's eight powder-test walkthroughs as one YouTube cut",
+ "fps": 30,
+ "size": [
+  1280,
+  720
+ ],
+ "frames": 8031,
+ "seconds": 267.7,
+ "intro_s": 10.0,
+ "section_card_s": 2.0,
+ "costs_s": 13.0,
+ "costs_frame": 7641,
+ "costs_start_s": 254.7,
+ "clips": [
+  {
+   "index": 1,
+   "name": "hall_flow",
+   "title": "Hall flowmeter and Carney funnel",
+   "standards": [
+    "ASTM B213",
+    "ASTM B964"
+   ],
+   "file": "docs/powder-tests/animations/hall_flow.mp4",
+   "sha256": "a8b4f774df9502a9274f920e1694c195e8ebb9bcd940ab25e7d2be269a211b9c",
+   "frames": 888,
+   "card_frame": 300,
+   "start_frame": 360,
+   "start_s": 12.0,
+   "end_s": 41.6
+  },
+  {
+   "index": 2,
+   "name": "density",
+   "title": "Apparent and tap density → Hausner ratio",
+   "standards": [
+    "ASTM B212",
+    "ASTM B527"
+   ],
+   "file": "docs/powder-tests/animations/density.mp4",
+   "sha256": "2b2628799bd27e1bfcc91cadfc1a53efd3c7d7e8e65dbbf246572b96e61abbd3",
+   "frames": 855,
+   "card_frame": 1248,
+   "start_frame": 1308,
+   "start_s": 43.6,
+   "end_s": 72.1
+  },
+  {
+   "index": 3,
+   "name": "angle_of_repose",
+   "title": "Angle of repose, fixed funnel",
+   "standards": [
+    "ISO 4324",
+    "USP <1174>"
+   ],
+   "file": "docs/powder-tests/animations/angle_of_repose.mp4",
+   "sha256": "c93780a5141cf52721b33d0a430f8aba51bfa4a21cf89ab0b8e1d0f9f535fe42",
+   "frames": 825,
+   "card_frame": 2163,
+   "start_frame": 2223,
+   "start_s": 74.1,
+   "end_s": 101.6
+  },
+  {
+   "index": 4,
+   "name": "sieve",
+   "title": "Sieve analysis",
+   "standards": [
+    "ASTM B214",
+    "ASTM E11 sieves"
+   ],
+   "file": "docs/powder-tests/animations/sieve.mp4",
+   "sha256": "d3e38c571be1d1353332395004f47e71a76d6ac0b8a5040c614070c73b903b22",
+   "frames": 942,
+   "card_frame": 3048,
+   "start_frame": 3108,
+   "start_s": 103.6,
+   "end_s": 135.0
+  },
+  {
+   "index": 5,
+   "name": "laser_diffraction",
+   "title": "Laser diffraction",
+   "standards": [
+    "ASTM B822",
+    "ISO 13320"
+   ],
+   "file": "docs/powder-tests/animations/laser_diffraction.mp4",
+   "sha256": "e9bb5a1c049979e665b0fcca994f099215691340720da9ca43af97c9009c0570",
+   "frames": 828,
+   "card_frame": 4050,
+   "start_frame": 4110,
+   "start_s": 137.0,
+   "end_s": 164.6
+  },
+  {
+   "index": 6,
+   "name": "moisture_lod",
+   "title": "Moisture by loss on drying",
+   "standards": [
+    "USP <731>",
+    "gravimetric"
+   ],
+   "file": "docs/powder-tests/animations/moisture_lod.mp4",
+   "sha256": "6756fb2153479b05fe3c9d5ae7bd0abca14929655e85bb51a89f59d53f2e97aa",
+   "frames": 855,
+   "card_frame": 4938,
+   "start_frame": 4998,
+   "start_s": 166.6,
+   "end_s": 195.1
+  },
+  {
+   "index": 7,
+   "name": "ft4_shear",
+   "title": "FT4 shear cell",
+   "standards": [
+    "ASTM D7891-24"
+   ],
+   "file": "docs/powder-tests/animations/ft4_shear.mp4",
+   "sha256": "df9b29c22ac32621780132e824957e67f7a70b049a7a9a527fa710abc75586cd",
+   "frames": 930,
+   "card_frame": 5853,
+   "start_frame": 5913,
+   "start_s": 197.1,
+   "end_s": 228.1
+  },
+  {
+   "index": 8,
+   "name": "ring_shear",
+   "title": "Schulze ring shear tester",
+   "standards": [
+    "ASTM D6773-22"
+   ],
+   "file": "docs/powder-tests/animations/ring_shear.mp4",
+   "sha256": "14eb0ba8b55d73f4a1ee859927eb2544892f0b168bc8997763609d7093e62aac",
+   "frames": 738,
+   "card_frame": 6843,
+   "start_frame": 6903,
+   "start_s": 230.1,
+   "end_s": 254.7
+  }
+ ],
+ "file": {
+  "bytes": 58901112,
+  "sha256": "422f3eaa6f14671dd91e1c78bbacc58c48fea0ad189940f81f2f692a47ff0a45",
+  "frames": 8031
+ },
+ "note": "start_s is where each clip's first frame sits in the cut; a time t in a clip is start_s + t in the video. card_frame is its numbered card, two seconds earlier."
+}
