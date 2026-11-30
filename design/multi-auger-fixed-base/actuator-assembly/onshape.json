@@ -1,0 +1,162 @@
+{
+ "api_calls_before_this_run": 41,
+ "document": {
+  "did": "1f033c26f75115eeb9473763",
+  "wid": "f0fa8221606a7f39e935b1b3",
+  "assembly_eid": "5ed1dab79c1b9c5a9089b3d0",
+  "url": "https://cad.onshape.com/documents/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/5ed1dab79c1b9c5a9089b3d0"
+ },
+ "actuator": {
+  "eid": "24c921a28500772499ee8c46",
+  "translation": "6b0df3562b0567d07b5ba842",
+  "parts": {
+   "P16-200 rod": "JFD",
+   "P16-200 housing": "JFH"
+  },
+  "mcs": {
+   "Rear pin": "F5FCmAxNeKlplra_89",
+   "Rod axis (housing)": "FzvLF8hGg1AWMAU_89",
+   "Rod axis (rod)": "FdaUyqTQfoVnuIW_89",
+   "Rod pin": "FZyzLC1IhXTt033_89"
+  }
+ },
+ "api_calls_total": 76,
+ "bracket": {
+  "eid": "481b1640d4ecfacf690c9c36",
+  "features": {
+   "Side sketch": "FFMlMSxEZxVPkz5_0",
+   "Bracket": "FDg8KT8GRQ6sqDZ_0",
+   "Gap sketch": "FUmq7EhO0Un19ts_1",
+   "Gap": "F4uwHLbzOUGa945_1",
+   "Pin hole sketch": "FjuK2YXBPY2UXlp_1",
+   "Pin holes": "F10860QXlYoNvyY_1",
+   "Base hole sketch": "Fi2P0AGKaogdmso_1",
+   "Base hole": "F95scUyNGxU3e2X_1",
+   "MC pin": "FKbb1UpshJMUpJb_1",
+   "MC base": "FstB2gEBTOxrO4P_1"
+  },
+  "errored": {},
+  "part_id": "JHD"
+ },
+ "hardware": {
+  "eid": "685664c98f96579c0c89539b",
+  "translation": "6b0df3bbfe5af6b57fef8964",
+  "parts": {
+   "M4 x 20 socket head screw": "JFD",
+   "M3 x 12 button head screw": "JFH",
+   "M3 hex nut": "JFL",
+   "M4 nyloc nut": "JFP",
+   "8-32 lock nut": "JFT"
+  },
+  "mcs": {
+   "M4 x 20 socket head screw (clevis pin)": "Fp7RDrXPZFzOuPQ_83",
+   "M4 nyloc nut (clevis pin)": "FbvDSNIZiPvggoo_83",
+   "8-32 lock nut (rear pin)": "FkzmNo75M1ocJ9Z_83",
+   "M3 x 12 button head screw (bracket screw)": "FXx7ShudPqPH8p4_83",
+   "M3 hex nut (bracket screw)": "FZZiynMwXlsBa91_83"
+  }
+ },
+ "hardware_8_32": {
+  "eid": "02cc5cab7ed65acbe45f234e",
+  "translation": "6b0df3f95e1e206796a13b7a",
+  "parts": {
+   "8-32 x 5-8 pan head screw": "JFD"
+  },
+  "mcs": {
+   "8-32 x 5-8 pan head screw (rear pin)": "F8bIYwFEvb6muyq_108"
+  }
+ },
+ "assembly": {
+  "mate_connectors": {
+   "clevis pin": "MkPWw67qCCSYFMDCW",
+   "bracket pocket": "Mwb1kj3sA1RGpSq8I"
+  },
+  "mc_defs_v2": true,
+  "mc_found": [
+   {
+    "clevis_origin": [
+     137.806,
+     -79.562,
+     20.996
+    ],
+    "clevis_expected": [
+     137.806,
+     -79.562,
+     20.996
+    ],
+    "clevis_z": [
+     -0.5,
+     -0.866,
+     -0.0
+    ],
+    "pocket_origin": [
+     223.868,
+     -129.25,
+     -245.1
+    ],
+    "pocket_expected": [
+     223.868,
+     -129.25,
+     -245.1
+    ],
+    "pocket_x": [
+     -0.5,
+     -0.866,
+     -0.0
+    ],
+    "pocket_z": [
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    "x_leg": [
+     -0.5,
+     -0.866,
+     -0.0
+    ]
+   }
+  ],
+  "clevis_flip": false,
+  "mc_checked": true,
+  "instances": {
+   "housing": "MSs1kQCbg49eMWBpe",
+   "rod": "MR7OQ+/6Kc67J4Tng",
+   "bracket": "MkZkGEUPn1WecvUVg",
+   "M4 x 20 socket head screw": "MRErtUL+R+qslKLss",
+   "M3 x 12 button head screw": "Mr6DShMdes7fYe/6x",
+   "M3 hex nut": "MPXxlUdsVpw3nvrCO",
+   "M4 nyloc nut": "MruCINP1EX4l194Sh",
+   "8-32 lock nut": "Msn3+DISZNu1DcW92",
+   "8-32 x 5-8 pan head screw": "MypR66BX9+LRaInMt"
+  },
+  "placed": {
+   "rear_pin": [
+    223.868,
+    -129.25,
+    -236.0
+   ],
+   "clevis_pin": [
+    137.806,
+    -79.562,
+    20.996
+   ],
+   "hole_to_hole": 275.541,
+   "rod_out": 28.141
+  },
+  "mates": {
+   "U-bracket in the pocket": {
+    "id": "MOj/xQfxey0Au7eor",
+    "type": "FASTENED",
+    "status": "ERROR"
+   },
+   "M4 x 20 socket head screw": {
+    "id": "M8+03laHwLkUa/KeB",
+    "type": "FASTENED",
+    "status": "ERROR"
+   }
+  },
+  "test_mcs": {
+   "screw shank": "MmSkjg4JwnjOCskGZ"
+  }
+ }
+}
