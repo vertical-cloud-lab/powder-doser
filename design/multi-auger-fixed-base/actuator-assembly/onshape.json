@@ -1,5 +1,5 @@
 {
- "api_calls_before_this_run": 191,
+ "api_calls_before_this_run": 195,
  "document": {
   "did": "1f033c26f75115eeb9473763",
   "wid": "f0fa8221606a7f39e935b1b3",
@@ -20,7 +20,7 @@
    "Rod pin": "FZyzLC1IhXTt033_89"
   }
  },
- "api_calls_total": 194,
+ "api_calls_total": 197,
  "bracket": {
   "eid": "481b1640d4ecfacf690c9c36",
   "features": {
@@ -435,7 +435,9 @@
       1.0
      ],
      "ok": true
-    }
+    },
+    "rot_deg": 30.0,
+    "note": "turned 30 deg so the nut's flats meet the trap's (it had 0.33 mm of corner in the trap's walls)"
    },
    "housing rod axis": {
     "id": "MVF2FA5WYgHbty3bB",
@@ -461,6 +463,7 @@
   "housing_pin_to_bracket_pin_mm": 0.0,
   "housing_x_dot_leg_x": 1.0,
   "bracket_z_up": 1.0,
-  "plate_rotation_from_ethans_pose_deg": 30.0
+  "plate_rotation_from_ethans_pose_deg": 30.0,
+  "features_not_ok_after_nut_fix": {}
  }
 }

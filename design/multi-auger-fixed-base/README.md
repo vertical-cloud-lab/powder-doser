@@ -2037,10 +2037,46 @@ pin and the clevis pin coincide (0.0 mm), and so do the rear lug and the bracket
   play each way along the pin; 12.1 × 8.1 leaves 0.3 mm.
 - The clevis block's pad is 24 mm long with the screws 10 mm ahead of the pin, so its hexagonal nut pockets come
   within 0.65 mm of the pad's front end; 26 mm leaves 2.65 mm.
+- The M3 nut under each U-bracket is turned 30° in its mate so its flats meet the nut trap's; at first its corners
+  ran 0.33 mm into the trap's walls.
+
+**One hardware check.** The rear pin's #8-32 × 5/8 in screw passes 4.4 mm beyond the bracket's 11.5 mm. A
+nylon-insert lock nut of that size is about 6.35 mm tall, so the screw would stop short of the nylon and the nut
+wouldn't lock. If the nut that ships with the P16 is that kind, use a 3/4 in screw, or an M4 × 20 with an M4
+nyloc, which passes 3.5 mm through. The clevis pin's M4 × 20 passes 0.5 mm through its nyloc.
+
+### Renders
+
+`render_actuators.py` draws the assembly as Onshape solved it (plates at 43.3°, rods 93.0 mm out) from Onshape's
+own STL exports of Ethan's 36 parts, placed by the assembly's transforms. It adds module 1's actuator set at its
+Onshape transforms and turns that set ±120° for modules 2 and 3, as the circular pattern will place it. It also
+draws the rest of the hardware the design calls for (72 pieces in all), from `actuator_hardware.py` and simple
+ISO/ASME models.
+
+![](renders/actuators_station.png)
+
+![](renders/actuators_station_hr250az.png)
+
+- **The balance** (`hr250az.py`) is A&D's HR-250AZ, the same body as the HR-100A, built from the dimensions
+  traced from A&D's drawing on 21 Nov, with its rounded base, display and keys, glass breeze break, sliding doors,
+  lid and rear column. Its pan is on the beaker axis, its display faces the front gap, and its feet stand on
+  Ethan's table top. With the shelf's underside 390 mm up, as Ethan's legs are set, the nearest the station gets
+  to it is **63 mm**: the tips of the M4 × 25 leg screws, above the lid's handle.
+- **The close-up** shows module 1's two joints:
+
+![](renders/actuators_closeup.png)
+
+**Drawn but estimated:**
+- **Hinge screws.** The drawings don't say how each M5 is held. I drew an M5 × 25 through each tower into its
+  knuckle, with no nut: a nut on the knuckle's inner end would sit about 1 mm into the auger.
+- **Leg screws.** Ethan's base has a 0.2 mm deep Ø9.4 counterbore at each leg hole, not the 90° countersink of
+  24 Nov. M4 flat heads won't seat in it and would stand about 2.3 mm proud, and the plate floor clears the shelf
+  by only 2 mm at 0°. The render draws them seated (0.8 mm into his base).
 
 **How it was built.** `onshape_actuators.py` does all of the above and records every element, feature, instance
 and mate in `actuator-assembly/onshape.json`. Getting the mates to solve took some trial and error, all recorded
 in the script's docstring. The two that mattered: mates made through the API that point at mate connectors
 inside a Part Studio come back in error, so every mate joins two assembly-level connectors instead (one on each
 part's own geometry, each checked against its target to 0.01 mm); and `primaryAxisAlignment: true` opposes the
-two connectors' Z axes. The run used 194 API calls on Ethan's key, about half of them on those dead ends.
+two connectors' Z axes. The run used 197 API calls on Ethan's key, about half of them on those dead ends, plus
+28 requests for the 14 STL exports the renders use.

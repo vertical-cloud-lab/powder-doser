@@ -599,12 +599,16 @@ def mc_targets(S):
     return t
 
 
+TURN = {"M3 hex nut": 30.0}      # deg about the screw: square to the leg tab's nut trap (30 Nov render check)
+
+
 def mc_feature_for(name, occ, fid, inference, c, z_inf, target, z_target, tz_sign=1.0, flip=None):
     if flip is None:
         flip = bool(z_inf @ z_target < 0)
     z_fin = -z_inf if flip else z_inf
     tz = tz_sign * float((target - c) @ z_fin)
-    return asm_mc(f"{name} (new part)", "ON_ENTITY", infq(occ, fid, inference), flip=flip, tz=round(tz, 4)), flip, tz
+    return asm_mc(f"{name} (new part)", "ON_ENTITY", infq(occ, fid, inference), flip=flip, tz=round(tz, 4),
+                  rot_deg=TURN.get(name, 0.0)), flip, tz
 
 
 def build_asm_mcs(S):
