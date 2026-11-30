@@ -81,7 +81,7 @@ def u_bracket():
 
 def parts():
     """(name, solid, colour, frame) for every hardware part; frame is the mate frame it is drawn in."""
-    steel, black, nylon, zinc = (0.72, 0.73, 0.75), (0.16, 0.16, 0.17), (0.93, 0.92, 0.86), (0.80, 0.80, 0.76)
+    steel, black, zinc = (0.72, 0.73, 0.75), (0.16, 0.16, 0.17), (0.80, 0.80, 0.76)
     c = OVER_LUGS / 2
     r = UB["outside"] / 2
     t = UB["sheet"]

@@ -1989,3 +1989,58 @@ bracket; the M3 button head sits 1.05 mm under the lug at 25° lean.
 - [`clevis-l4/`](clevis-l4/): `clevis_block_l4.step` (block frame: origin on the pad's top face above the
   pin), `clevis_block_l4_print.stl` (flipped to print), `leg_tab_joint.step` (the tab, Actuonix's bracket
   and the M3 screw and nut, in the leg frame).
+
+## The P16-200s in Ethan's Onshape assembly, and renders of the finished station (added 30 Nov)
+
+Ethan asked for the actuators and their mounting hardware in his assembly ([*Mounting plate-linear actuator*,
+tab *Assemby-Claude edits*](https://cad.onshape.com/documents/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/5ed1dab79c1b9c5a9089b3d0)),
+attached to the clevis block, from downloaded actuator CAD so the rods can slide, with the U-bracket built
+through the REST API if it can't be downloaded. Then two renders of the finished station: one without the scale
+and table top, one over a more realistic balance.
+
+### What was added in Onshape
+
+| Tab | What | Where it came from |
+|---|---|---|
+| *P16-200 actuator (Actuonix STEP)* | `P16-200 housing`, `P16-200 rod` | Actuonix's own STEP (`P16_STP.zip` on the [P16 page](https://www.actuonix.com/p16-p), `p16_200mm_in.stp`). Its 12 bodies regroup into what stays put (clamshell halves, extension tube, guide, grommet, five screws) and what runs out with the rod (shaft and rod end): `p16_actuonix.py` |
+| *P16 U-bracket* | `P16 U-bracket` | Actuonix publishes no CAD for it, so it is built natively: 10 features (sketch, extrude, gap, pin holes, base hole, 2 mate connectors). 11.5 outside, 9.1 inside, 7.5 wide, 1.2 sheet, pin 9.1 above its base, Ø4.25 holes |
+| *Actuator hardware* and *Actuator hardware - 8-32 screw* | M4 × 20 socket head + M4 nyloc (clevis pin), the #8-32 × 5/8 in pan head + lock nut that ship with the P16 (rear pin), M3 × 12 button head + M3 nut (bracket to the leg's tab) | `actuator_hardware.py` (ISO/ASME sizes). Onshape dropped the #8-32 screw from the first import, so it has its own tab |
+
+The P16-200 in Actuonix's STEP is **247.4 mm hole to hole closed**, 0.4 mm longer than the 247 mm the 24 Nov
+layout assumed, so every rod-out figure from then is 0.4 mm less (4.5 mm at 0°, 185.7 at 90°, 14.3 spare).
+
+**Mates (module 1).** All ten solve, and so does every one of Ethan's mates:
+
+| Mate | Type | Between |
+|---|---|---|
+| U-bracket in the pocket | fastened | the bracket's base, on the floor of the leg head's 15.1 × 8.1 pocket |
+| P16 rear pin | revolute | the housing's rear lug and the bracket's pin axis |
+| P16 rod slides 0-200 mm | cylindrical | the rod and the housing, on the rod axis |
+| P16 rod end on the clevis pin | revolute | the rod end and the clevis block's pin, midway between its lugs |
+| six hardware mates | fastened | each screw and nut on its pin, heads and nuts outside the lugs and the bracket |
+
+This closes the loop hinge → plate → clevis block → rod → housing → bracket → leg → base, so dragging a plate
+in Onshape slides its rod in or out (and dragging the rod tilts the plate). The solver settled the loop 30°
+further round than Ethan's pose: plates at about 43°, rod 93.0 mm out. Read back from the assembly, the rod-end
+pin and the clevis pin coincide (0.0 mm), and so do the rear lug and the bracket's pin.
+
+**Left to do by hand in Onshape:**
+1. **Modules 2 and 3.** The REST API refuses to edit an assembly pattern or make a new one (`400 Not yet
+   supported`), so the actuator set is on module 1 only. Edit *Circular pattern 2* and add the nine new
+   instances (P16-200 housing, P16-200 rod, P16 U-bracket and the six hardware parts) to its seeds; the copies
+   then follow module 1 the way the rest of modules 2 and 3 do.
+2. **Travel limits (optional).** The cylindrical mate has none. Through the API, Onshape stored the 200 mm
+   maximum as 0 and the solve failed, so I left them off. In the UI: edit the mate, *Limits*, Z from 0 to 200 mm.
+
+**Two things in the assembly differ from the 24 Nov drawings:**
+- The leg head's pocket is still 15.1 × 8.1 mm. With the bracket's 11.5 mm outside width that leaves 1.8 mm of
+  play each way along the pin; 12.1 × 8.1 leaves 0.3 mm.
+- The clevis block's pad is 24 mm long with the screws 10 mm ahead of the pin, so its hexagonal nut pockets come
+  within 0.65 mm of the pad's front end; 26 mm leaves 2.65 mm.
+
+**How it was built.** `onshape_actuators.py` does all of the above and records every element, feature, instance
+and mate in `actuator-assembly/onshape.json`. Getting the mates to solve took some trial and error, all recorded
+in the script's docstring. The two that mattered: mates made through the API that point at mate connectors
+inside a Part Studio come back in error, so every mate joins two assembly-level connectors instead (one on each
+part's own geometry, each checked against its target to 0.01 mm); and `primaryAxisAlignment: true` opposes the
+two connectors' Z axes. The run used 194 API calls on Ethan's key, about half of them on those dead ends.

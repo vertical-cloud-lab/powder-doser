@@ -8,12 +8,21 @@ clevis block, three leg units) in the assembly tab "Assemby-Claude edits".  This
      (origin on the rear pin, +X along the pins, +Z along the rod), so the rod can slide in the housing;
   2. builds the U-bracket that ships with the P16 as a native Part Studio (Actuonix publishes no CAD for it);
   3. imports the pins, nuts and the bracket screw (actuator_hardware.py) as a third Part Studio;
-  4. adds mate connectors to those three Part Studios, and two assembly mate connectors on Ethan's parts
-     (the clevis block's pin axis, midway between its lugs; the floor of the leg head's bracket pocket);
+  4. adds mate connectors to those Part Studios (handy for mating by hand in the UI), and, for the mates made
+     here, assembly-level connectors: two on Ethan's parts (the clevis block's pin axis, midway between its lugs;
+     the floor of the leg head's bracket pocket) and one on each new part, each checked against its target;
   5. inserts one set into module 1 and mates it: bracket fastened in the pocket, housing revolute on the
-     bracket's pin, rod slider in the housing (0-200 mm), rod end revolute on the clevis pin, every screw and
-     nut fastened on its pin;
-  6. adds the new instances to Ethan's "Circular pattern 2", so modules 2 and 3 get the same set.
+     bracket's pin, rod cylindrical in the housing, rod end revolute on the clevis pin, every screw and nut
+     fastened on its pin; then settles the closed loop (settle());
+  6. cannot copy the set to modules 2 and 3: the API refuses to edit or create an assembly pattern ("Not yet
+     supported"), so Ethan adds the nine new instances to "Circular pattern 2" in the UI.
+
+Lessons from 30 Nov, all handled below: mates that point at Part Studio connectors come back in error through the
+API, so every mate here joins two assembly-level connectors (and carries the full parameter list Onshape's own
+mates have, with the UI's enum names); primaryAxisAlignment = true opposes the two Z axes, as for faces in contact;
+feature ids with "/" must be URL-encoded; an assembly connector BETWEEN two coaxial holes landed 1 mm off
+centre, so the clevis connector sits on one lug's hole and moves 5.25 mm along the pin; connectors on a pattern
+instance need the pattern's node in their path.
 
 Every step records what it made in actuator-assembly/onshape.json, so a rerun resumes where it stopped.
 
@@ -332,12 +341,15 @@ def mate(name, mtype, q1, q2, limits=None, flip=False):
          boolean(bool(limits), "limitsEnabled")]
     for pid, expr in lim.items():
         unit = "deg" if "Axial" in pid or "Cone" in pid else "mm"
+        expr = expr or f"0 {unit}"
+        num = float(expr.split()[0])                # Onshape solves with "value" (SI), not the expression
+        val = num / 1000.0 if expr.endswith("mm") else math.radians(num)
         p.append({"btType": "BTMParameterNullableQuantity-807", "parameterId": pid, "isNull": False,
                   "nullValue": "No maximum" if pid.endswith("Max") else "No minimum",
-                  "expression": expr if expr else f"0 {unit}"})
+                  "expression": expr, "value": val})
     p += [boolean(False, "functionalconnection"),
           {"btType": "BTMParameterQueryWithOccurrenceList-67", "parameterId": "facestoconnect", "queries": []},
-          boolean(not flip, "primaryAxisAlignment"),
+          boolean(flip, "primaryAxisAlignment"),        # true opposes the two Z axes (faces in contact); false aligns them
           enum("Reorient secondary axis", "PLUS_X", "secondaryAxisAlignment")]
     return {"btType": "BTMMate-64", "featureType": "mate", "name": name, "parameters": p}
 
@@ -472,75 +484,255 @@ def build_assembly(S):
                            hole_to_hole=round(fr["hole_to_hole"], 3), rod_out=round(fr["rod_out"], 3))
         print("  placed:", A["placed"], flush=True)
         save_state(S)
-    # -- 5. mates
-    am, bm, hm = act["mcs"], br["features"], hw["mcs"]
-    hw_names = {name: label for label, name, _ in hardware_mcs()}
-    plan = [
-        ("U-bracket in the pocket", "FASTENED", fq(bm["MC base"], inst["bracket"]), fq(mcs["bracket pocket"]), None),
-        ("P16 rear pin", "REVOLUTE", fq(am["Rear pin"], inst["housing"]), fq(bm["MC pin"], inst["bracket"]), None),
-        ("P16 rod slides 0-200 mm", "SLIDER", fq(am["Rod axis (housing)"], inst["housing"]),
-         fq(am["Rod axis (rod)"], inst["rod"]), {"limitZMin": "0 mm", "limitZMax": f"{STROKE:g} mm"}),
-        ("P16 rod end on the clevis pin", "REVOLUTE", fq(am["Rod pin"], inst["rod"]), fq(mcs["clevis pin"]), None),
-    ]
-    hm = dict(hm, **S["hardware_8_32"]["mcs"])
-    for name in list(hw["parts"]) + list(S["hardware_8_32"]["parts"]):
-        label = hw_names[name]
-        if "clevis pin" in label:
-            other = fq(mcs["clevis pin"])
-        elif "rear pin" in label:
-            other = fq(bm["MC pin"], inst["bracket"])
-        else:
-            other = fq(bm["MC base"], inst["bracket"])
-        plan.append((f"{name}", "FASTENED", fq(hm[label], inst[name]), other, None))
-    mates = A.setdefault("mates", {})
-    for name, mtype, q1, q2, lim in plan:
-        if name in mates:
-            continue
-        fid, st = add_asm_feature(mate(name, mtype, q1, q2, lim))
-        mates[name] = dict(id=fid, type=mtype, status=st)
-        save_state(S)
-    # -- 6. pattern the new instances with module 1's other parts
-    if not A.get("patterned"):
-        feats = call("GET", f"{asm_path()}/features")["features"]
-        pat = next(f for f in feats if f.get("name") == PATTERN)
-        seeds = next(p for p in pat["parameters"] if p["parameterId"] == "seeds")
-        have = {tuple(q["path"]) for q in seeds["queries"]}
-        for key in inst:
-            if (inst[key],) not in have:
-                seeds["queries"].append({"btType": "BTMIndividualOccurrenceQuery-626", "path": [inst[key]]})
-        res = call("POST", f"{asm_path()}/features/featureid/{pat['featureId']}", {"feature": pat})
-        A["patterned"] = res.get("featureState", {}).get("featureStatus", "?")
-        A["pattern_id"] = pat["featureId"]
-        print("  pattern:", A["patterned"], flush=True)
-        save_state(S)
+    # -- 5./6. the mates are build_asm_mcs() + build_mates_v2() + settle(): mates that point at the Part Studio
+    #    connectors came back in error, and the API refuses to edit or create an assembly pattern ("Not yet supported").
 
 
 def readback(S):
     d = definition()
     (OUT / "assembly_definition.json").write_text(json.dumps(d, indent=1) + "\n")
+    A, inst = S["assembly"], S["assembly"]["instances"]
+    occ = {o["path"][-1]: M(o["transform"]) for o in d["rootAssembly"]["occurrences"]}
     fr = frames(d)
-    ra = d["rootAssembly"]
-    occ = {o["path"][0]: M(o["transform"]) for o in ra["occurrences"] if len(o["path"]) == 1}
-    inst = S["assembly"]["instances"]
-    Th, Tr = occ[inst["housing"]], occ[inst["rod"]]
-    rod_out = float((Tr[:3, 3] - Th[:3, 3]) @ Th[:3, 2]) * 1000.0
-    rear_h = Th[:3, 3] * 1000.0
-    rod_pin = world(Tr, (0.0, 0.0, CLOSED))
-    Tb = occ[inst["bracket"]]
+    Th, Tr, Tb = occ[inst["housing"]], occ[inst["rod"]], occ[inst["bracket"]]
+    o1, _, _ = mc_cs(d, A["mate_connectors"]["clevis pin"])
+    feats = call("GET", f"{asm_path()}/features")
     S["readback"] = dict(
         when_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        instances=len(ra["instances"]),
-        rod_out_mm=round(rod_out, 3),
-        housing_rear_pin_minus_bracket_pin_mm=round(float(np.linalg.norm(rear_h - world(Tb, (0, 0, 0)))), 4),
-        rod_pin_minus_clevis_pin_mm=round(float(np.linalg.norm(rod_pin - fr["clevis"])), 4),
-        housing_x_dot_leg_x=round(float(Th[:3, 0] @ fr["x_leg"]), 5),
-        bracket_x_dot_leg_x=round(float(Tb[:3, 0] @ fr["x_leg"]), 5),
-        mate_status={f["featureData"]["name"]: f.get("suppressed") for f in ra.get("features", [])
-                     if f.get("featureType") == "mate" and f["featureData"]["name"] in S["assembly"].get("mates", {})},
-    )
-    mv = call("GET", f"/documents/d/{DID}/w/{WID}/currentmicroversion")
-    S["readback"]["microversion"] = mv.get("microversion")
+        microversion=call("GET", f"/documents/d/{DID}/w/{WID}/currentmicroversion").get("microversion"),
+        features_not_ok={k: v["featureStatus"] for k, v in feats["featureStates"].items() if v["featureStatus"] != "OK"},
+        instances=len(d["rootAssembly"]["instances"]),
+        rod_out_mm=round(float((Tr[:3, 3] - Th[:3, 3]) @ Th[:3, 2]) * 1000, 3),
+        hole_to_hole_mm=round(fr["hole_to_hole"], 3),
+        rod_pin_to_clevis_pin_mm=round(float(np.linalg.norm(world(Tr, (0, 0, CLOSED)) - o1)), 4),
+        housing_pin_to_bracket_pin_mm=round(float(np.linalg.norm(Th[:3, 3] - Tb[:3, 3])) * 1000, 4),
+        housing_x_dot_leg_x=round(float(Th[:3, 0] @ fr["x_leg"]), 6), bracket_z_up=round(float(Tb[2, 2]), 6))
     print(json.dumps(S["readback"], indent=1), flush=True)
+    save_state(S)
+
+
+
+
+# --------------------------------------------------------------------------- #
+# assembly-level mate connectors on the new parts (30 Nov): mates that point at mate connectors inside a Part
+# Studio came back in error through the API, while mates between assembly-level connectors solve.  So each new
+# part gets an assembly connector on one of its own faces, moved to where the Part Studio connector was.
+# --------------------------------------------------------------------------- #
+def _faces(bd, part_id):
+    body = next(b for b in bd["bodies"] if b["id"] == part_id)
+    out = []
+    for f in body["faces"]:
+        s = f["surface"]
+        mn, mx = f["box"]["minCorner"], f["box"]["maxCorner"]
+        box = np.array([[mn[k] * 1000 for k in "xyz"], [mx[k] * 1000 for k in "xyz"]])
+        rec = dict(id=f["id"], type=s["type"], box=box, area=f["area"] * 1e6)
+        if s["type"] == "CYLINDER":
+            rec.update(r=s["radius"] * 1000, axis=np.array([s["axis"][k] for k in "xyz"]),
+                       origin=np.array([s["origin"][k] * 1000 for k in "xyz"]))
+        elif s["type"] == "PLANE":
+            n = np.array([s["normal"][k] for k in "xyz"])
+            rec.update(normal=n if f.get("orientation", True) else -n)
+        out.append(rec)
+    return out
+
+
+def pick_cyl(faces, r, axis, through, tol=0.05):
+    """The longest cylinder of radius r whose axis runs along `axis` (+-) through the point `through`."""
+    axis, through = np.array(axis, float), np.array(through, float)
+    best = None
+    for f in faces:
+        if f["type"] != "CYLINDER" or abs(f["r"] - r) > tol or abs(abs(f["axis"] @ axis) - 1) > 1e-6:
+            continue
+        d = f["origin"] - through
+        if np.linalg.norm(d - (d @ axis) * axis) > 0.05:
+            continue
+        span = float((f["box"][1] - f["box"][0]) @ np.abs(axis))
+        if best is None or span > best[0]:
+            best = (span, f)
+    if best is None:
+        raise KeyError(f"no cylinder r={r} along {axis} through {through}")
+    f = best[1]
+    mid = (f["box"][0] + f["box"][1]) / 2
+    mid = through + ((mid - through) @ axis) * axis          # the mid-point of its axis
+    return f["id"], mid, f["axis"]
+
+
+def pick_plane(faces, normal, centre, tol=0.05):
+    normal, centre = np.array(normal, float), np.array(centre, float)
+    for f in faces:
+        if f["type"] == "PLANE" and f["normal"] @ normal > 0.999:
+            c = (f["box"][0] + f["box"][1]) / 2
+            if np.linalg.norm(c - centre) < tol:
+                return f["id"], centre, f["normal"]
+    raise KeyError(f"no plane facing {normal} centred on {centre}")
+
+
+def mc_targets(S):
+    """(key, occurrence, face id, inference, inferred origin, inferred Z, target origin, target Z) in part coords."""
+    import actuator_hardware as AH
+    bds = {k: json.loads((OUT / f"_bd_{k}.json").read_text()) for k in ("actuator", "bracket", "hardware", "hardware_8_32")}
+    inst = S["assembly"]["instances"]
+    X, Z = np.array([1.0, 0, 0]), np.array([0, 0, 1.0])
+    t = []
+    fb = _faces(bds["bracket"], S["bracket"]["part_id"])
+    fid, c, n = pick_plane(fb, Z, (0, 0, -UB["pin_above_base"] + UB["sheet"]))
+    t.append(("bracket base", inst["bracket"], fid, "CENTROID", c, n, np.array([0, 0, -UB["pin_above_base"]]), Z))
+    fid, c, a = pick_cyl(fb, UB["hole"] / 2, X, (0, 0, 0))
+    t.append(("bracket pin", inst["bracket"], fid, "MID_AXIS_POINT", c, a, np.zeros(3), X))
+    fh = _faces(bds["actuator"], S["actuator"]["parts"]["P16-200 housing"])
+    fid, c, a = pick_cyl(fh, 2.125, X, (0, 0, 0))
+    t.append(("housing rear pin", inst["housing"], fid, "MID_AXIS_POINT", c, a, np.zeros(3), X))
+    fr = _faces(bds["actuator"], S["actuator"]["parts"]["P16-200 rod"])
+    fid, c, a = pick_cyl(fr, 2.125, X, (0, 0, CLOSED))
+    t.append(("rod pin", inst["rod"], fid, "MID_AXIS_POINT", c, a, np.array([0, 0, CLOSED]), X))
+    fid, c, a = pick_cyl(fr, 4.475, Z, (0, 0, 0))
+    t.append(("rod axis", inst["rod"], fid, "MID_AXIS_POINT", c, a, np.array([0, 0, 50.0]), Z))
+    # the housing's own connector on the rod axis: the rear pin hole, turned so its Z runs along the rod
+    for k, (name, w, _c, frame) in enumerate(AH.parts()):
+        key = "hardware_8_32" if name == SCREW_8_32 else "hardware"
+        fhw = _faces(bds[key], S[key]["parts"][name])
+        o = np.array([k * AH.SPACING, 0.0, 0.0])
+        r = {"M4 x 20 socket head screw": 2.0, "M4 nyloc nut": 1.7, "8-32 x 5-8 pan head screw": 4.166 / 2,
+             "8-32 lock nut": 4.166 * 0.85 / 2, "M3 x 12 button head screw": 1.5, "M3 hex nut": 1.275}[name]
+        fid, c, a = pick_cyl(fhw, r, Z, o)
+        t.append((name, inst[name], fid, "MID_AXIS_POINT", c, a, o, Z))
+    return t
+
+
+def mc_feature_for(name, occ, fid, inference, c, z_inf, target, z_target, tz_sign=1.0, flip=None):
+    if flip is None:
+        flip = bool(z_inf @ z_target < 0)
+    z_fin = -z_inf if flip else z_inf
+    tz = tz_sign * float((target - c) @ z_fin)
+    return asm_mc(f"{name} (new part)", "ON_ENTITY", infq(occ, fid, inference), flip=flip, tz=round(tz, 4)), flip, tz
+
+
+def build_asm_mcs(S):
+    """Assembly connectors on the new parts, checked against their targets in each part's own coordinates."""
+    A = S["assembly"]
+    for k in ("actuator", "bracket", "hardware", "hardware_8_32"):
+        p = OUT / f"_bd_{k}.json"
+        if not p.exists():
+            p.write_text(json.dumps(call("GET", f"/partstudios/d/{DID}/w/{WID}/e/{S[k]['eid']}/bodydetails")))
+    amc = A.setdefault("part_mcs", {})
+    targets = mc_targets(S)
+    for key, occ, fid, inf, c, z, tgt, zt in targets:
+        if key in amc:
+            continue
+        feat, flip, tz = mc_feature_for(key, occ, fid, inf, c, z, tgt, zt)
+        mcid = A.get("test_mcs", {}).pop("screw shank", None) if key == "M4 x 20 socket head screw" else None
+        if mcid:
+            update_asm_feature(mcid, feat)
+        else:
+            mcid, _ = add_asm_feature(feat)
+        amc[key] = dict(id=mcid, face=fid, flip=flip, tz=round(tz, 4), tz_sign=1.0)
+        save_state(S)
+    # check in part coordinates; if a connector landed on the wrong side, the move came before the flip: redo it
+    for attempt in range(2):
+        d = definition()
+        ra = d["rootAssembly"]
+        bad = []
+        for key, occ, fid, inf, c, z, tgt, zt in targets:
+            f = next(f for f in ra["features"] if f["id"] == amc[key]["id"])
+            cs = f["featureData"].get("mateConnectorCS")
+            if cs is None:
+                raise RuntimeError(f"{key}: connector did not solve")
+            o = np.array(cs["origin"]) * 1000
+            zz = np.array(cs["zAxis"])
+            ok_z = zz @ zt > 0.999
+            ok_o = np.linalg.norm((o - tgt) - ((o - tgt) @ zt) * zt) < 0.01 and (key == "rod axis" or abs((o - tgt) @ zt) < 0.01)
+            amc[key]["found"] = dict(origin=o.round(4).tolist(), z=zz.round(5).tolist(), ok=bool(ok_z and ok_o))
+            if not (ok_z and ok_o):
+                bad.append((key, occ, fid, inf, c, z, tgt, zt))
+        save_state(S)
+        if not bad:
+            break
+        for key, occ, fid, inf, c, z, tgt, zt in bad:
+            m = amc[key]
+            flip = m["flip"] if np.array(m["found"]["z"]) @ zt > 0.999 else (not m["flip"])
+            feat, flip, tz = mc_feature_for(key, occ, fid, inf, c, z, tgt, zt, tz_sign=-m["tz_sign"], flip=flip)
+            update_asm_feature(m["id"], feat)
+            m.update(flip=flip, tz=round(tz, 4), tz_sign=-m["tz_sign"])
+            save_state(S)
+    print("  part connectors:", {k: v["found"]["ok"] for k, v in amc.items()}, flush=True)
+
+
+HOUSING_ROD_FACE_R = 6.0                          # a dia 12 bore on the rod axis, 11.25-13.15 mm up the housing
+
+
+def build_mates_v2(S):
+    """The mates, every one between two assembly-level connectors."""
+    A = S["assembly"]
+    amc, mcs, inst = A["part_mcs"], A["mate_connectors"], A["instances"]
+    if "housing rod axis" not in amc:
+        bd = json.loads((OUT / "_bd_actuator.json").read_text())
+        fh = _faces(bd, S["actuator"]["parts"]["P16-200 housing"])
+        fid, c, a = pick_cyl(fh, HOUSING_ROD_FACE_R, (0, 0, 1), (0, 0, 0))
+        tgt, zt = np.array([0, 0, 50.0]), np.array([0, 0, 1.0])     # level with the rod's connector when retracted
+        feat, flip, tz = mc_feature_for("housing rod axis", inst["housing"], fid, "MID_AXIS_POINT", c, a, tgt, zt)
+        mcid, _ = add_asm_feature(feat)
+        amc["housing rod axis"] = dict(id=mcid, face=fid, flip=flip, tz=round(tz, 4), tz_sign=1.0)
+        save_state(S)
+    P = lambda k: fq(amc[k]["id"])                                  # noqa: E731
+    plan = [
+        ("U-bracket in the pocket", "FASTENED", P("bracket base"), fq(mcs["bracket pocket"]), None),
+        ("P16 rear pin", "REVOLUTE", P("housing rear pin"), P("bracket pin"), None),
+        ("P16 rod slides 0-200 mm", "CYLINDRICAL", P("rod axis"), P("housing rod axis"), None),   # no limits: see settle()
+        ("P16 rod end on the clevis pin", "REVOLUTE", P("rod pin"), fq(mcs["clevis pin"]), None),
+        ("M4 x 20 socket head screw", "FASTENED", P("M4 x 20 socket head screw"), fq(mcs["clevis pin"]), None),
+        ("M4 nyloc nut", "FASTENED", P("M4 nyloc nut"), fq(mcs["clevis pin"]), None),
+        ("8-32 x 5-8 pan head screw", "FASTENED", P("8-32 x 5-8 pan head screw"), P("bracket pin"), None),
+        ("8-32 lock nut", "FASTENED", P("8-32 lock nut"), P("bracket pin"), None),
+        ("M3 x 12 button head screw", "FASTENED", P("M3 x 12 button head screw"), P("bracket base"), None),
+        ("M3 hex nut", "FASTENED", P("M3 hex nut"), P("bracket base"), None),
+    ]
+    mates = A.setdefault("mates", {})
+    for name, mtype, q1, q2, lim in plan:
+        m = mates.get(name)
+        if m and m.get("v3") and m.get("status") == "OK":
+            continue
+        feat = mate(name, mtype, q1, q2, lim)
+        if m:
+            st = update_asm_feature(m["id"], feat)
+            m.update(type=mtype, status=st, v3=True)
+        else:
+            fid, st = add_asm_feature(feat)
+            mates[name] = dict(id=fid, type=mtype, status=st, v3=True)
+        save_state(S)
+
+
+ACTUATOR_MATES = ("P16 rear pin", "P16 rod slides 0-200 mm", "P16 rod end on the clevis pin")
+
+
+def settle(S):
+    """Start the closed loop (hinge, clevis, rod, housing, bracket) from a pose that already satisfies it.
+
+    Re-enabling a revolute or cylindrical mate snaps its free motion to zero, and the API's occurrence transforms
+    return HTTP 500 on a part inside a closed loop.  So: suppress the actuator's three mates, put the plate back
+    where Ethan left it, place the housing and rod by frames(), and re-enable the three mates in order.  The solver
+    then settles the loop at a tilt of its own choosing (30 Nov: 30 deg more tilt than Ethan's 13 deg pose,
+    rod 93 mm out).  Travel limits are left off: with limits, Onshape stored the 200 mm maximum with a value of 0
+    and once failed the whole assembly's solve."""
+    A, inst = S["assembly"], S["assembly"]["instances"]
+    P = lambda k: fq(A["part_mcs"][k]["id"])                        # noqa: E731
+    defs = {"P16 rear pin": mate("P16 rear pin", "REVOLUTE", P("housing rear pin"), P("bracket pin")),
+            "P16 rod slides 0-200 mm": mate("P16 rod slides 0-200 mm", "CYLINDRICAL", P("rod axis"), P("housing rod axis")),
+            "P16 rod end on the clevis pin": mate("P16 rod end on the clevis pin", "REVOLUTE", P("rod pin"),
+                                                  fq(A["mate_connectors"]["clevis pin"]))}
+    for name in ACTUATOR_MATES:
+        update_asm_feature(A["mates"][name]["id"], dict(defs[name], suppressed=True))
+    first = OUT / "ethan_pose_definition.json"                       # the assembly as Ethan left it, before any edit
+    if first.exists():
+        plate = "M6IgShcRPPqz/cz41"
+        T0 = next(M(o["transform"]) for o in json.loads(first.read_text())["rootAssembly"]["occurrences"]
+                  if o["path"][-1] == plate)
+        set_transform(plate, T0)
+    fr = frames(definition())
+    set_transform(inst["housing"], fr["H"])
+    set_transform(inst["rod"], fr["R"])
+    for name in ACTUATOR_MATES:
+        update_asm_feature(A["mates"][name]["id"], dict(defs[name], suppressed=False))
+    A["settled"] = True
     save_state(S)
 
 
@@ -564,6 +756,10 @@ def main():
                      hardware_mcs(only=(SCREW_8_32,)))
         print("assembly:", flush=True)
         build_assembly(S)
+        build_asm_mcs(S)
+        build_mates_v2(S)
+        if not S["assembly"].get("settled"):
+            settle(S)
     readback(S)
     print("API calls this run:", OC.CALLS["n"], "| total:", S["api_calls_total"])
 

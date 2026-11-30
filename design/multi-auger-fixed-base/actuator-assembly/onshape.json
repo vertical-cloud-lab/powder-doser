@@ -1,5 +1,5 @@
 {
- "api_calls_before_this_run": 41,
+ "api_calls_before_this_run": 191,
  "document": {
   "did": "1f033c26f75115eeb9473763",
   "wid": "f0fa8221606a7f39e935b1b3",
@@ -20,7 +20,7 @@
    "Rod pin": "FZyzLC1IhXTt033_89"
   }
  },
- "api_calls_total": 76,
+ "api_calls_total": 194,
  "bracket": {
   "eid": "481b1640d4ecfacf690c9c36",
   "features": {
@@ -147,16 +147,320 @@
    "U-bracket in the pocket": {
     "id": "MOj/xQfxey0Au7eor",
     "type": "FASTENED",
-    "status": "ERROR"
+    "status": "OK",
+    "v2": true,
+    "v3": true
    },
    "M4 x 20 socket head screw": {
     "id": "M8+03laHwLkUa/KeB",
     "type": "FASTENED",
-    "status": "ERROR"
+    "status": "OK",
+    "v2": true,
+    "v3": true
+   },
+   "P16 rear pin": {
+    "id": "MzIFDG8uBMRhD42Wz",
+    "type": "REVOLUTE",
+    "status": "OK",
+    "v2": true,
+    "v3": true
+   },
+   "P16 rod slides 0-200 mm": {
+    "id": "MqnzLm+tnx68DvgcG",
+    "type": "CYLINDRICAL",
+    "status": "OK",
+    "v2": true,
+    "v3": true
+   },
+   "P16 rod end on the clevis pin": {
+    "id": "MAhot9QIG82zEKYwS",
+    "type": "REVOLUTE",
+    "status": "OK",
+    "v2": true,
+    "v3": true
+   },
+   "M4 nyloc nut": {
+    "id": "MKZMHEGapHVXOA3ej",
+    "type": "FASTENED",
+    "status": "OK",
+    "v2": true,
+    "v3": true
+   },
+   "8-32 x 5-8 pan head screw": {
+    "id": "MzFRk1iMlJicblMmW",
+    "type": "FASTENED",
+    "status": "OK",
+    "v2": true,
+    "v3": true
+   },
+   "8-32 lock nut": {
+    "id": "MJhbYyMctUMPC+SGi",
+    "type": "FASTENED",
+    "status": "OK",
+    "v2": true,
+    "v3": true
+   },
+   "M3 x 12 button head screw": {
+    "id": "MoMoMS10p1mN3ZxwI",
+    "type": "FASTENED",
+    "status": "OK",
+    "v2": true,
+    "v3": true
+   },
+   "M3 hex nut": {
+    "id": "M+mB9z+qxoXpnrVjE",
+    "type": "FASTENED",
+    "status": "OK",
+    "v2": true,
+    "v3": true
    }
   },
-  "test_mcs": {
-   "screw shank": "MmSkjg4JwnjOCskGZ"
+  "test_mcs": {},
+  "part_mcs": {
+   "bracket base": {
+    "id": "MMlHzhLQIERgCNEdB",
+    "face": "JTK",
+    "flip": false,
+    "tz": -1.2,
+    "tz_sign": 1.0,
+    "found": {
+     "origin": [
+      -0.0,
+      -0.0,
+      -9.1
+     ],
+     "z": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "ok": true
+    }
+   },
+   "bracket pin": {
+    "id": "MSfLIVXLnl4Fv43s9",
+    "face": "JPS",
+    "flip": true,
+    "tz": 5.15,
+    "tz_sign": 1.0,
+    "found": {
+     "origin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "z": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "ok": true
+    }
+   },
+   "housing rear pin": {
+    "id": "MeMFpTTw3dEVkp7/J",
+    "face": "LFKCB",
+    "flip": true,
+    "tz": -1.05,
+    "tz_sign": 1.0,
+    "found": {
+     "origin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "z": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "ok": true
+    }
+   },
+   "rod pin": {
+    "id": "MPdqWYrmM0GQ3R2Cp",
+    "face": "KFGB",
+    "flip": true,
+    "tz": 0.0,
+    "tz_sign": 1.0,
+    "found": {
+     "origin": [
+      0.0,
+      0.0,
+      247.4
+     ],
+     "z": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "ok": true
+    }
+   },
+   "rod axis": {
+    "id": "MGuCUZCb5vwEX23bN",
+    "face": "JFm",
+    "flip": false,
+    "tz": -85.9,
+    "tz_sign": 1.0,
+    "found": {
+     "origin": [
+      0.0,
+      0.0,
+      50.0
+     ],
+     "z": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "ok": true
+    }
+   },
+   "M4 x 20 socket head screw": {
+    "id": "MmSkjg4JwnjOCskGZ",
+    "face": "JFS",
+    "flip": true,
+    "tz": -2.6,
+    "tz_sign": 1.0,
+    "found": {
+     "origin": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "z": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "ok": true
+    }
+   },
+   "M4 nyloc nut": {
+    "id": "Mo93IIG3hkLvM9XAr",
+    "face": "KFWF",
+    "flip": true,
+    "tz": -8.85,
+    "tz_sign": 1.0,
+    "found": {
+     "origin": [
+      25.0,
+      0.0,
+      0.0
+     ],
+     "z": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "ok": true
+    }
+   },
+   "8-32 x 5-8 pan head screw": {
+    "id": "MR3HWq5VY/h7sQ/ny",
+    "face": "JFS",
+    "flip": true,
+    "tz": -2.0375,
+    "tz_sign": 1.0,
+    "found": {
+     "origin": [
+      50.0,
+      0.0,
+      0.0
+     ],
+     "z": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "ok": true
+    }
+   },
+   "8-32 lock nut": {
+    "id": "MIGP5aoa/EgGtxzQk",
+    "face": "KFKH",
+    "flip": true,
+    "tz": -7.75,
+    "tz_sign": 1.0,
+    "found": {
+     "origin": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "z": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "ok": true
+    }
+   },
+   "M3 x 12 button head screw": {
+    "id": "MBPnIvddu7nuINj6O",
+    "face": "KFKB",
+    "flip": true,
+    "tz": 4.675,
+    "tz_sign": 1.0,
+    "found": {
+     "origin": [
+      100.0,
+      0.0,
+      0.0
+     ],
+     "z": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "ok": true
+    }
+   },
+   "M3 hex nut": {
+    "id": "MHSrXFTLauDcYh5w4",
+    "face": "KFKD",
+    "flip": true,
+    "tz": 5.6,
+    "tz_sign": 1.0,
+    "found": {
+     "origin": [
+      125.0,
+      0.0,
+      0.0
+     ],
+     "z": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "ok": true
+    }
+   },
+   "housing rod axis": {
+    "id": "MVF2FA5WYgHbty3bB",
+    "face": "KF+e",
+    "flip": false,
+    "tz": 30.1,
+    "tz_sign": 1.0
+   }
+  },
+  "limits_note": "travel limits left off: with limits the API stored the 200 mm maximum as 0 and the solve failed",
+  "pattern": {
+   "status": "not made: POST of an assembly pattern feature returns 400 'Not yet supported' (and so does editing Circular pattern 2)"
   }
+ },
+ "readback": {
+  "when_utc": "2026-11-30T22:25:14Z",
+  "microversion": "d14668c69aa2d3210ca02c06",
+  "features_not_ok": {},
+  "instances": 45,
+  "rod_out_mm": 93.017,
+  "hole_to_hole_mm": 340.417,
+  "rod_pin_to_clevis_pin_mm": 0.0,
+  "housing_pin_to_bracket_pin_mm": 0.0,
+  "housing_x_dot_leg_x": 1.0,
+  "bracket_z_up": 1.0,
+  "plate_rotation_from_ethans_pose_deg": 30.0
  }
 }

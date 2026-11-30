@@ -216,3 +216,4 @@ __marimo__/
 *.blg
 *.synctex.gz
 design/multi-auger-fixed-base/actuator-assembly/p16_200_actuonix.step
+design/multi-auger-fixed-base/actuator-assembly/_bd_*.json
