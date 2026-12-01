@@ -265,6 +265,7 @@ def _actor(p, flat=None):
         pr.SetSpecular(0.0)
     else:
         pr.SetColor(*p["color"])
+        pr.SetOpacity(float(p.get("opacity", 1.0)))       # glass (poster_balance_module.py); 1 for everything else
         metal = p.get("metal", p["key"] in ("rod", "tube", "plunger", "nut", "zinc", "ubracket", "clevis_nut",
                                             "rear_pin", "rear_nut", "height_pin", "wing_nut", "foot_nut", "cb_nut",
                                             "leg_nut", "ub_nut"))
@@ -286,6 +287,11 @@ def render(parts, cam, size, ids=None, ssao=False, supersample=2):
     W, H = size[0] * ss, size[1] * ss
     ren = vtk.vtkRenderer()
     ren.SetBackground(1.0, 1.0, 1.0)
+    glass = ids is None and any(p.get("opacity", 1.0) < 1.0 for p in parts)
+    if glass:                                          # see-through parts: sort them per pixel
+        ren.SetUseDepthPeeling(1)
+        ren.SetMaximumNumberOfPeels(100)
+        ren.SetOcclusionRatio(0.0)
     for k, p in enumerate(parts):
         ren.AddActor(_actor(p, None if ids is None else ids[k]))
     c = ren.GetActiveCamera()
@@ -313,6 +319,8 @@ def render(parts, cam, size, ids=None, ssao=False, supersample=2):
     win = vtk.vtkRenderWindow()
     win.SetOffScreenRendering(1)
     win.SetMultiSamples(0)
+    if glass:
+        win.SetAlphaBitPlanes(1)
     win.SetSize(W, H)
     win.AddRenderer(ren)
     win.Render()

@@ -1,0 +1,316 @@
+{
+ "model": {
+  "parts": 157,
+  "onshape_stl_exports": 0,
+  "http_requests": 0
+ },
+ "balance": {
+  "file": "tristar_labeled_balance.png",
+  "seconds": 62.2,
+  "size": [
+   3840,
+   2300
+  ],
+  "camera": "take four's (poster_figures.STATION_CAM fitted to the station alone)",
+  "labels": [
+   {
+    "key": "cap",
+    "name": "Auger cap",
+    "anchor": [
+     1284,
+     432
+    ],
+    "label_y": 359,
+    "side": "L"
+   },
+   {
+    "key": "pinion",
+    "name": "Drive pinion",
+    "anchor": [
+     1681,
+     470
+    ],
+    "label_y": 485,
+    "side": "L"
+   },
+   {
+    "key": "stepper",
+    "name": "Stepper motor",
+    "anchor": [
+     1591,
+     601
+    ],
+    "label_y": 611,
+    "side": "L"
+   },
+   {
+    "key": "clevis",
+    "name": "Clevis block",
+    "anchor": [
+     1470,
+     690
+    ],
+    "label_y": 737,
+    "side": "L"
+   },
+   {
+    "key": "leg",
+    "name": "Leg head",
+    "anchor": [
+     1123,
+     1154
+    ],
+    "label_y": 1154,
+    "side": "L"
+   },
+   {
+    "key": "height_pin",
+    "name": "Height pin",
+    "anchor": [
+     1042,
+     1485
+    ],
+    "label_y": 1485,
+    "side": "L"
+   },
+   {
+    "key": "ubracket",
+    "name": "U-bracket",
+    "anchor": [
+     1237,
+     1736
+    ],
+    "label_y": 1736,
+    "side": "L"
+   },
+   {
+    "key": "tube",
+    "name": "Telescoping leg",
+    "anchor": [
+     1130,
+     1998
+    ],
+    "label_y": 1998,
+    "side": "L"
+   },
+   {
+    "key": "foot",
+    "name": "Foot",
+    "anchor": [
+     1107,
+     2198
+    ],
+    "label_y": 2198,
+    "side": "L"
+   },
+   {
+    "key": "auger",
+    "name": "Auger",
+    "anchor": [
+     2420,
+     406
+    ],
+    "label_y": 330,
+    "side": "R"
+   },
+   {
+    "key": "bracket",
+    "name": "Rear bracket",
+    "anchor": [
+     2274,
+     575
+    ],
+    "label_y": 456,
+    "side": "R"
+   },
+   {
+    "key": "plate",
+    "name": "Mounting plate",
+    "anchor": [
+     2219,
+     648
+    ],
+    "label_y": 582,
+    "side": "R"
+   },
+   {
+    "key": "tap",
+    "name": "Tap bracket",
+    "anchor": [
+     2107,
+     689
+    ],
+    "label_y": 707,
+    "side": "R"
+   },
+   {
+    "key": "solenoid",
+    "name": "Solenoid",
+    "anchor": [
+     2012,
+     702
+    ],
+    "label_y": 833,
+    "side": "R"
+   },
+   {
+    "key": "base",
+    "name": "Tri-star base",
+    "anchor": [
+     2047,
+     847
+    ],
+    "label_y": 959,
+    "side": "R"
+   },
+   {
+    "key": "housing",
+    "name": "Linear actuator",
+    "anchor": [
+     2599,
+     1496
+    ],
+    "label_y": 1496,
+    "side": "R"
+   }
+  ],
+  "missing": [],
+  "beaker_rim_px": [
+   1838,
+   830
+  ],
+  "bench_z": -396.0,
+  "shelf_underside_above_bench": 390.0,
+  "table": {
+   "size_mm": [
+    846.9,
+    846.9,
+    6.0
+   ],
+   "moved_xy_mm": [
+    62.2,
+    35.9
+   ],
+   "note": "Ethan's table top, centred under the station"
+  },
+  "balance": {
+   "model": "A&D HR-250AZ (hr250az.py)",
+   "pan_on_beaker_axis": true,
+   "display": "toward -y, the front gap",
+   "lid": "lifted off",
+   "pan_top_above_bench": 86.5,
+   "rim_above_bench": 290.0
+  },
+  "beaker": {
+   "name": "250 mL low-form beaker (ISO 3819)",
+   "d": 70.0,
+   "h": 95.0,
+   "wall": 1.6,
+   "bead": 1.3,
+   "rim_z": -9.0,
+   "rim_below_base_mm": 3.0,
+   "rim_above_bench": 387.0,
+   "bottom_above_bench": 292.0
+  },
+  "column": {
+   "d": 50.0,
+   "wall": 1.6,
+   "seat_d": 74.0,
+   "seat_t": 3.0,
+   "foot_d": 80.0,
+   "foot_t": 3.0,
+   "height_from_pan_mm": 205.5,
+   "note": "a thin-walled printed tube: the balance's 252 g has to cover it, the beaker and the powder"
+  },
+  "clearance_mm": {
+   "beaker_and_column_to_station": 5.1,
+   "near_station_part": "base",
+   "balance_to_station": 67.8,
+   "balance_part": "balance: rear column",
+   "balance_near_station_part": "leg_screw"
+  }
+ },
+ "module": {
+  "file": "tristar_module_functions.png",
+  "seconds": 4.6,
+  "size": [
+   3980,
+   2300
+  ],
+  "module": 0,
+  "module_tilt_deg": 36.37,
+  "camera_dir_module_frame": [
+   0.75,
+   -0.45,
+   0.45
+  ],
+  "callouts": [
+   {
+    "num": "1",
+    "title": "Tilt: linear actuator",
+    "side": "R",
+    "anchors": [
+     [
+      2354,
+      1584
+     ]
+    ],
+    "text_top": 1382,
+    "lines": [
+     "The Actuonix P16-200 pushes on the clevis",
+     "block under the mounting plate. The plate",
+     "and its auger swing on the hinge, from flat",
+     "to 90\u00b0, tipping the outlet down over the",
+     "beaker. Its potentiometer reports the tilt."
+    ]
+   },
+   {
+    "num": "2",
+    "title": "Rotate: stepper motor and gears",
+    "side": "L",
+    "anchors": [
+     [
+      1770,
+      461
+     ],
+     [
+      1662,
+      561
+     ]
+    ],
+    "text_top": 288,
+    "lines": [
+     "The NEMA 11 stepper turns the 20-tooth",
+     "pinion, which drives the auger's 44-tooth gear.",
+     "The turning auger screws powder along the",
+     "tube and out of the outlet: the main dose."
+    ]
+   },
+   {
+    "num": "3",
+    "title": "Tap: solenoid",
+    "side": "L",
+    "anchors": [
+     [
+      1749,
+      837
+     ]
+    ],
+    "text_top": 719,
+    "lines": [
+     "A 12 V pulse drives the solenoid's plunger into",
+     "the tube, and its spring pulls it back. Each tap",
+     "shakes loose a few grains, for the last",
+     "milligrams of a dose."
+    ]
+   }
+  ],
+  "missing": [],
+  "arrows": {
+   "tilt": "arc about the hinge axis, 145 mm out, beside the plate",
+   "rotate": "ring round the auger, 60 mm across, near its raised end",
+   "tap": "along the plunger, toward the tube"
+  }
+ },
+ "seconds": 91.6
+}
