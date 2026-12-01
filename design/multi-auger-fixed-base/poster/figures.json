@@ -21,7 +21,7 @@
  },
  "labeled": {
   "file": "tristar_labeled.png",
-  "seconds": 14.6,
+  "seconds": 14.7,
   "labels": [
    {
     "key": "cap",
@@ -104,23 +104,23 @@
     "side": "L"
    },
    {
+    "key": "auger",
+    "name": "Auger",
+    "anchor": [
+     2434,
+     401
+    ],
+    "label_y": 218,
+    "side": "R"
+   },
+   {
     "key": "pinion",
     "name": "Drive pinion",
     "anchor": [
      1695,
      468
     ],
-    "label_y": 246,
-    "side": "R"
-   },
-   {
-    "key": "solenoid",
-    "name": "Solenoid",
-    "anchor": [
-     1951,
-     547
-    ],
-    "label_y": 379,
+    "label_y": 350,
     "side": "R"
    },
    {
@@ -130,17 +130,27 @@
      2284,
      571
     ],
-    "label_y": 511,
+    "label_y": 482,
     "side": "R"
    },
    {
-    "key": "auger",
-    "name": "Auger",
+    "key": "plate",
+    "name": "Mounting plate",
     "anchor": [
-     1829,
-     651
+     2230,
+     643
     ],
-    "label_y": 643,
+    "label_y": 614,
+    "side": "R"
+   },
+   {
+    "key": "solenoid",
+    "name": "Solenoid",
+    "anchor": [
+     2001,
+     672
+    ],
+    "label_y": 747,
     "side": "R"
    },
    {
@@ -150,17 +160,7 @@
      2079,
      705
     ],
-    "label_y": 776,
-    "side": "R"
-   },
-   {
-    "key": "plate",
-    "name": "Mounting plate",
-    "anchor": [
-     1640,
-     720
-    ],
-    "label_y": 908,
+    "label_y": 879,
     "side": "R"
    },
    {
@@ -170,7 +170,7 @@
      2059,
      841
     ],
-    "label_y": 1040,
+    "label_y": 1011,
     "side": "R"
    },
    {
@@ -197,7 +197,7 @@
      1916,
      233
     ],
-    "label_y": 127,
+    "label_y": 103,
     "side": "L"
    },
    {
@@ -207,7 +207,7 @@
      1878,
      518
     ],
-    "label_y": 246,
+    "label_y": 221,
     "side": "L"
    },
    {
@@ -217,7 +217,7 @@
      2026,
      597
     ],
-    "label_y": 364,
+    "label_y": 340,
     "side": "L"
    },
    {
@@ -227,7 +227,7 @@
      1974,
      609
     ],
-    "label_y": 483,
+    "label_y": 459,
     "side": "L"
    },
    {
@@ -237,7 +237,7 @@
      1787,
      612
     ],
-    "label_y": 602,
+    "label_y": 577,
     "side": "L"
    },
    {
@@ -247,7 +247,7 @@
      1917,
      708
     ],
-    "label_y": 720,
+    "label_y": 696,
     "side": "L"
    },
    {
@@ -257,7 +257,7 @@
      1974,
      813
     ],
-    "label_y": 839,
+    "label_y": 815,
     "side": "L"
    },
    {
@@ -267,7 +267,17 @@
      2028,
      857
     ],
-    "label_y": 958,
+    "label_y": 933,
+    "side": "L"
+   },
+   {
+    "key": "hinge_screw",
+    "name": "M5 x 25 hinge screws",
+    "anchor": [
+     1596,
+     909
+    ],
+    "label_y": 1052,
     "side": "L"
    },
    {
@@ -277,7 +287,7 @@
      1871,
      921
     ],
-    "label_y": 1077,
+    "label_y": 1171,
     "side": "L"
    },
    {
@@ -287,7 +297,7 @@
      1471,
      1114
     ],
-    "label_y": 1195,
+    "label_y": 1290,
     "side": "L"
    },
    {
@@ -297,17 +307,7 @@
      1993,
      1174
     ],
-    "label_y": 1314,
-    "side": "L"
-   },
-   {
-    "key": "hinge_screw",
-    "name": "M5 x 25 hinge screws",
-    "anchor": [
-     1863,
-     1202
-    ],
-    "label_y": 1433,
+    "label_y": 1408,
     "side": "L"
    },
    {

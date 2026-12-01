@@ -17,8 +17,8 @@ Where the model comes from:
     bracket is fitted (ICP) onto each tap bracket in Ethan's assembly and the solenoid goes where that puts it.
 
 render_actuators.ETHAN has two labels swapped: element 68af1a08... is #203's tap bracket (27 cm3, 37-67 mm behind
-the hinge) and 59890746... is the rear Flexible Bracket (11 cm3, at the back edge).  This script names them by
-volume and position, and so does render_actuators.py now.
+the hinge) and 59890746... is the rear Flexible Bracket (11 cm3, at the back edge), so the 30 Nov renders show the
+rear brackets in magenta.  This script names them by volume and position (ELEMENT below).
 
     python poster_figures.py                  # all three figures (about 3 min once the STL cache is warm)
     python poster_figures.py --cost-only      # just the cost chart and poster/cost.json (no CAD, no API)
@@ -373,10 +373,12 @@ def anchors(idimg, parts, keys, prefer=None):
             big = lab == (1 + int(np.argmax(sizes)))
             dt = ndimage.distance_transform_edt(big)
             y, x = np.unravel_index(int(np.argmax(dt)), dt.shape)
-            if best is None or n > best[2]:
-                best = (float(x), float(y), n, k, float(dt.max()))
+            cand = dict(x=float(x), y=float(y), pixels=n, part=k, depth=float(dt.max()))
+            best = best or []
+            best.append(cand)
         if best:
-            res[key] = dict(x=best[0], y=best[1], pixels=best[2], part=best[3], depth=best[4])
+            best.sort(key=lambda c: -c["pixels"])
+            res[key] = dict(best[0], candidates=best)
     return res
 
 
@@ -450,6 +452,9 @@ def callouts(img, anc, labels, margin, out, title=None, subtitle=None, sides=Non
         side_of[k] = "R" if big == "L" else "L"
     for key, name, sub in todo:
         a = anc[key]
+        cands = [c for c in a.get("candidates", [a]) if c["pixels"] >= 0.35 * a["pixels"] and c["depth"] >= 4]
+        if cands:
+            a = (min if side_of[key] == "L" else max)(cands, key=lambda c: c["x"])
         h = name_px * 1.05 + (sub_px * 1.15 if sub else 0)
         entries[side_of[key]].append(dict(key=key, name=name, sub=sub, ax=a["x"] + margin, ay=a["y"] + head, h=h))
     placed = []
@@ -479,8 +484,9 @@ def callouts(img, anc, labels, margin, out, title=None, subtitle=None, sides=Non
                 elbow = W + margin + 10
             ty = y - e["h"] / 2
             ly = ty + name_px * 0.55                       # leader meets the name's mid-height
-            d.line([(e["ax"], e["ay"]), (elbow, ly), (tx - 12 if side == "R" else tx + wn + 12, ly)], fill=line,
-                   width=4, joint="curve")
+            path = [(e["ax"], e["ay"]), (elbow, ly), (tx - 12 if side == "R" else tx + wn + 12, ly)]
+            d.line(path, fill="white", width=11, joint="curve")          # halo: keeps the leader visible on dark parts
+            d.line(path, fill=line, width=4, joint="curve")
             r = 9
             d.ellipse((e["ax"] - r, e["ay"] - r, e["ax"] + r, e["ay"] + r), fill=(40, 40, 40), outline="white", width=3)
             al = "la" if side == "R" else "ra"
@@ -497,7 +503,7 @@ def callouts(img, anc, labels, margin, out, title=None, subtitle=None, sides=Non
 # --------------------------------------------------------------------------- #
 # figure 1: the station, labelled
 # --------------------------------------------------------------------------- #
-STATION_CAM = dict(focal=(0.0, 0.0, -100.0), dir=(-0.21, -0.93, 0.42), dist=2700.0, angle=17.0)
+STATION_CAM = dict(focal=(0.0, 0.0, -100.0), dir=(-0.21, -0.93, 0.42), dist=2700.0, angle=17.0)   # el 24 deg
 
 
 def fig_labeled(parts, size=(2200, 2300)):

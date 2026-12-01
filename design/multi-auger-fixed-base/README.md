@@ -2080,3 +2080,97 @@ inside a Part Studio come back in error, so every mate joins two assembly-level 
 part's own geometry, each checked against its target to 0.01 mm); and `primaryAxisAlignment: true` opposes the
 two connectors' Z axes. The run used 197 API calls on Ethan's key, about half of them on those dead ends, plus
 28 requests for the 14 STL exports the renders use.
+
+## Poster figures: the station labelled, one module exploded, and what it costs (added 1 Dec)
+
+[Ethan asked](https://github.com/vertical-cloud-lab/powder-doser/issues/204) for poster figures like the ones on
+the last poster ([`docs/poster/powder-doser-poster.pdf`](../../docs/poster/powder-doser-poster.pdf)): the station
+without the scale, with each part labelled; an exploded view with all the parts; and a cost comparison of a
+commercial doser, today's doser and the three-auger model. [`poster_figures.py`](poster_figures.py) makes all
+three into [`poster/`](poster/).
+
+**The model** is Ethan's Onshape assembly as it was on 1 Dec, with the plates at 36.4° (they were at 43° on
+30 Nov). Its definition is saved in `poster/assembly_definition.json` (1 API call), and his parts are the same 14
+STL exports as on 30 Nov (28 requests). Added locally, as on 30 Nov: Actuonix's P16-200, its U-bracket and the 72
+pieces of hardware. New here: #203's solenoid, which isn't in Ethan's assembly.
+`tap-bracket/tap-bracket-pr170.step` holds #203's bracket with its solenoid, so its bracket is fitted (ICP) onto
+each tap bracket in the assembly, to a median of 0.57 mm, and the solenoid goes where that puts it. The colours
+follow the last poster's render: grey printed structure, gold augers, light-blue brackets, a purple tap bracket,
+a green pinion and black motors.
+
+**A labelling slip in the 30 Nov renders.** `render_actuators.ETHAN` swaps two names: element `68af1a08…`
+(27 cm³, 37–67 mm behind the hinge) is #203's tap bracket, and `59890746…` (11 cm³, at the plate's back edge) is
+the rear Flexible Bracket. So in `renders/actuators_*.png` the magenta parts are the rear brackets, not the tap
+brackets as their legend says. `poster_figures.py` names the parts by element, checked by volume and position.
+
+### 1. The station, labelled
+![](poster/tristar_labeled.png)
+
+- **Labels.** Each label points at a pixel where its part is visible. An ID render finds the spot deepest inside
+  the part's largest visible patch, on the module nearest the label's side.
+- **For laying out the poster yourself,** `poster/tristar_render.png` is the same render with no labels, on a
+  transparent background.
+
+### 2. One module, its leg and the base, exploded
+![](poster/tristar_exploded.png)
+
+- **What's shown.** One module is turned back to 0°: its P16-200 swings on its rear pin and its rod slides in to
+  4.5 mm out. Its parts, its leg and the base are pulled apart along the directions they go together. The other
+  two modules are the same; each label gives the number in the station.
+- **Hardware.** Screws and nuts back out along their own axes.
+- **Not drawn** (not in either model): the stepper's four M2.5 screws, the screws that hold the two brackets and
+  the solenoid, and the pinion's set screw.
+
+### 3. Cost
+![](poster/cost_comparison.png)
+
+| | Price | Source |
+|---|---|---|
+| Mettler Toledo Quantos | $75,000, balance included | the last poster |
+| Today's doser, 1 auger | $200 + $1,500 balance | the last poster |
+| **Tri-star, 3 augers** | **$861 + $1,500 balance** | the bill of materials below |
+
+**The tri-star's parts** (`poster/cost.json`). Electronics prices come from the repo's bill of materials (branch
+`copilot/vertical-cloud-labpowder-doser-114-bill-of-materia`, `BILL-OF-MATERIALS.md` §2 and §5), the same
+sources behind today's doser's $200. The actuator and its board were priced on 1 Dec.
+
+| Item | Qty | USD | Source |
+|---|---|---|---|
+| Actuonix P16-200-22-12-P linear actuator | 3 | 335.31 | [RobotShop](https://www.robotshop.com/products/actuonix-p16-linear-actuator-200mm-221-12v-w-potentiometer-feedback), $111.77 each (tariffs included); the U-bracket and #8-32 screw ship with it |
+| Actuonix LAC actuator control board | 3 | 150.00 | [DigiKey](https://www.digikey.com/en/products/detail/actuonix-motion-devices-inc/LAC/12317392), $50 each |
+| NEMA 11 stepper 11HS18-0674S | 3 | 42.00 | BOM: StepperOnline, $13–15 |
+| Pololu Tic T500 stepper controller | 3 | 98.85 | BOM |
+| Pololu #3776 shunt regulator | 3 | 44.85 | BOM: one per channel |
+| Adafruit 412 solenoid | 3 | 22.50 | BOM |
+| Adafruit DRV8871 solenoid driver | 3 | 22.50 | BOM |
+| Raspberry Pi Pico W | 1 | 6.00 | BOM |
+| Mean Well GST60A12-P1J 12 V supply, cord, pigtail | 1 | 26.10 | BOM |
+| Pololu D24V22F5 5 V regulator | 1 | 18.95 | BOM |
+| Waveshare Pico-2CH-RS232 (balance link) | 1 | 8.95 | BOM |
+| Breadboard, wires, capacitors | 1 | 10.00 | BOM |
+| 20 × 20 × 1.5 mm aluminium tube, 3 × 280 mm | 1 | 15.00 | estimate |
+| Screws, nuts, pins (about 90, M3–M5) | 1 | 15.00 | estimate |
+| PLA, 2.25 kg | | 45.06 | 3,028 cm³ of printed parts at 60 % of solid (as `stands.py`), $20/kg |
+| **Total** | | **861.07** | |
+
+By group: actuators and their boards $485, the augers' motors, drivers and solenoids $231, the controller and
+power $70, prints, tube and hardware $75.
+
+**Caveats**
+- **The commercial price.** $75,000 is the last poster's figure for the Quantos.
+  [`paper/background/01`](../../paper/background/01-powder-dispensing-commercial-landscape.md) estimates a
+  standalone Quantos at $30,000–50,000. At $30,000 the tri-star with its balance is still about 1/13 of the price.
+- **The balance.** $1,500 is the last poster's figure, kept so the three bars compare like for like. The HR-250AZ
+  that Ethan is fitting the tri-star over lists at $3,025 (about $2,270–2,400 on sale, and A&D has replaced it
+  with the FZ-254).
+- **A cheaper build.** Two swaps would cut about $210:
+  - read each actuator's potentiometer on one of the Pico's three ADC pins and drive it with a $7.50 DRV8871,
+    instead of an LAC board (about $128 less);
+  - use a TMC2209 instead of each Tic T500, as the production plan does (about $84 less).
+- **Power.** The 60 W supply is today's. If all three P16s and all three steppers run at once, they could draw close to
+  its 5 A, so either move one actuator at a time or use a larger supply.
+
+**Reproduce.** `xvfb-run -a python poster_figures.py` makes all three figures in about 1 minute once the STL
+cache in `/tmp/render_cache` is warm; with an empty cache it exports Ethan's 14 parts first (28 requests).
+`--fetch` reloads the assembly definition from Onshape. `--cost-only` redraws just the cost chart, with no CAD and
+no API calls. `poster/figures.json` records the label anchors, the explode offsets and the solenoid fits.
