@@ -179,7 +179,7 @@ def figure(photos, cost):
         w, h = (box_w, box_w / ar) if ar > box_w / box_h else (box_h * ar, box_h)
         x0, y0 = cx[i] - w / 2, IMG_TOP + (box_h - h) / 2
         ax.imshow(np.asarray(im), extent=(x0, x0 + w, y0 + h, y0), interpolation="lanczos", zorder=2)
-        tag = ["photo: Mettler Toledo", "photo: 30 Sep 2026, dosing Al 4047", "render"][i]
+        tag = ["photo: Mettler Toledo", "photo: 30 Sep 2026, loaded with Al 4047", "render"][i]
         text(cx[i] + box_w / 2 - 0.05, IMG_TOP + box_h + 0.16, tag, 9.5, color=INK3, ha="right", zorder=3)
 
     # names and what each one is
@@ -287,7 +287,7 @@ def figure(photos, cost):
             "Swaps and steps are counted, not timed: one powder head or auger fits at a time, so a 3-powder blend needs at "
             "least 2 swaps. Quantos extras cut this: a 30-vial sample changer, or a robot (CHRONECT, over $100k).\n"
             "* The balance weighs the total, so each powder's last milligrams go one at a time. Images: Mettler Toledo (as "
-            "on the last poster); today's dispenser dosing Al 4047, 30 Sep 2026; a render of the new model, 1 Dec 2026.")
+            "on the last poster); today's dispenser loaded with Al 4047, 30 Sep 2026; a render of the new model, 1 Dec 2026.")
     text(0.35, ys[5] + 0.32, foot, 9.2, color=INK3, va="top", linespacing=1.45)
 
     POSTER.mkdir(exist_ok=True)

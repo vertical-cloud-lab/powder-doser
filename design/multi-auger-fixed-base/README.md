@@ -2187,7 +2187,7 @@ augers swapped by hand between powders the way the 1-auger dispenser does.
 
 | | Mettler Toledo Quantos | Today's BYU VCL dispenser, 1 auger | New 3-auger model |
 |---|---|---|---|
-| Image | Mettler Toledo's photo, from the last poster | photo: dosing Al 4047 on 30 Sep 2026 | render (`poster/tristar_render.png`) |
+| Image | Mettler Toledo's photo, from the last poster | photo: loaded with Al 4047, 30 Sep 2026 | render (`poster/tristar_render.png`) |
 | Price | $75,000, balance included | $200 parts + $1,500 balance = $1,700 | $860 parts + $1,500 balance = $2,360 ($787 per powder loaded) |
 | Powders loaded at once | 1 dosing head | 1 auger | 3 augers |
 | Swaps by hand per 3-powder blend | 2 head swaps | 2 auger swaps | 0 |
