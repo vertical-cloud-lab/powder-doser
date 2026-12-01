@@ -97,8 +97,9 @@ Per trial, the notebook's tap yield is a median 5–23× (up to 37×) the tap-st
 printed `exp(theta1)` is 230–540× it. Where the notebook's feed factor is positive, it is a median
 1.7–4.2× below the corrected one, and from 9× above it to 44× below it in single trials.
 
-`theta1` is a mean over the tap stage. Most cycles move about 1 mg (the calcium lactate README gives a
-median of 1.0 mg per cycle), and a few larger ones carry the rest.
+`theta1` is the tap stage's mass ÷ its taps, so it is a mean. The median cycle moves 4.6 mg of salt,
+1.6 mg of AlSi10Mg, 0.9 mg of calcium lactate and 2.3 mg of xanthan gum. A few large cycles pull
+calcium lactate's mean up to 2.6 mg.
 
 ## Files
 
