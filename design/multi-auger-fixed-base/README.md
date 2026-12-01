@@ -2118,8 +2118,8 @@ brackets as their legend says. `poster_figures.py` names the parts by element, c
   4.5 mm out. Its parts, its leg and the base are pulled apart along the directions they go together. The other
   two modules are the same; each label gives the number in the station.
 - **Hardware.** Screws and nuts back out along their own axes.
-- **Not drawn** (not in either model): the stepper's four M2.5 screws, the screws that hold the two brackets and
-  the solenoid, and the pinion's set screw.
+- **Not drawn** (not in either model): the stepper's four M2.5 screws, the screws that hold the two brackets, and
+  the pinion's set screw. The solenoid's two screws were added on 1 Dec (take two, below).
 
 ### 3. Cost
 ![](poster/cost_comparison.png)
@@ -2174,3 +2174,89 @@ power $70, prints, tube and hardware $75.
 cache in `/tmp/render_cache` is warm; with an empty cache it exports Ethan's 14 parts first (28 requests).
 `--fetch` reloads the assembly definition from Onshape. `--cost-only` redraws just the cost chart, with no CAD and
 no API calls. `poster/figures.json` records the label anchors, the explode offsets and the solenoid fits.
+
+## Poster render, take two: the real solenoid, with its spring, and a better angle (added 1 Dec)
+
+[Ethan asked](https://github.com/vertical-cloud-lab/powder-doser/issues/204) for the labelled render again, with
+a solenoid that looks like the real one, spring included, and whether the angle is the best one for seeing
+everything.
+
+### The solenoid, from Adafruit's drawing
+[`solenoid412.py`](solenoid412.py) models the Adafruit 412 from Adafruit's own drawing
+(`hardware/vendor-files/adafruit-412-jf-0530b-solenoid/datasheets/412_C514-B_diagram.pdf`). That drawing is the
+maker's TAU0730TM-14 open-frame push solenoid: 12 V, 40 Ω, 4.9 mm stroke, red and black 24 AWG leads.
+
+| Piece | mm, from the drawing |
+|---|---|
+| Frame | a U of 1.5 mm steel, 17 across its two walls × 14 deep × 29.7 long; the spring-end plate between the walls |
+| Ears | on one wall, with slotted holes 18.2 apart across the frame and 16 apart along it (8 and 24 from the push end) |
+| Coil | red, 12 across, between two bobbin flanges; it shows through both open sides of the frame |
+| Plunger | 6.9 across, out of the spring end; an E-clip in a 5 mm groove; a 3 mm push rod out of the other end |
+| Return spring | 0.44 mm wire, 11.6 mm free; between the frame and the E-clip, 8.8 mm long at rest |
+| Tip | brass, 5 across × 10 long, screwed onto the push rod |
+| Leads | red and black, out of the coil and along its open side; drawn as 25 mm stubs |
+
+- **At rest.** The drawing shows the solenoid energised. The model is drawn at rest: the spring has pushed the
+  plunger 4.9 mm back, so the tip sits against the frame.
+- **On #203's bracket.** The eared wall lies flat on the bracket's side plate, with the ears' holes on the
+  bracket's holes. The push end's 0.5 mm boss rests on the bracket's front wall. Two M3 × 6 screws and nuts hold
+  the ears.
+  - **Tip to tube.** At rest the tip sits inside the bracket's bore, 2.0 mm from the tube. Energised, it would go
+    2.9 mm further than the tube, so it strikes the tube.
+- **The bracket's bore is 1.2 mm off the plunger.**
+  - **Where the plunger sits:** the frame is 17 mm across, so the plunger is 8.5 mm from the eared wall's outer
+    face.
+  - **Where the bore is:** #203's bore (Ø6.9) is centred 7.3 mm from the side plate, because the bracket was
+    drawn round a simplified solenoid 14 mm across.
+  - **The same in today's bracket:** measured on all three of Ethan's tap brackets (1 Dec), the bore is
+    1.18–1.19 mm off the plunger axis.
+  - **The effect:** the Ø5 tip would rub the bore by about 0.24 mm.
+  - **Fix:** move the bore 1.2 mm away from the side plate, or open it to Ø8. Before changing the bracket,
+    measure a real solenoid: plunger centre to the eared wall's outer face.
+- `poster_figures.solenoid_parts()` puts it on each tap bracket. As on 1 Dec, it fits #203's bracket
+  (`tap-bracket/tap-bracket-pr170.step`) onto each of Ethan's to a median of 0.57 mm. `bracket_check()` measures
+  the bore on each; the results are in `poster/figures.json`.
+
+### The angle
+`view_study()` compares 57 views of the station. It covers one 120° sector of azimuth, because the station is
+three-fold symmetric, at seven elevations from 15° to 65°, plus the 1 Dec view.
+- **How each view is scored.** An ID render counts the visible pixels of the best-shown copy of each labelled
+  part and of the springs. Each count is divided by that part's best in any view.
+  - **Two scores:** the doser heads (augers, caps, steppers, pinions, brackets, solenoids, springs, plates, clevis
+    blocks) and the stand (actuators, U-brackets, base, leg heads, tubes, height pins, feet), each a geometric mean.
+  - **Results:** in `poster/view_study.json`.
+
+| View (azimuth, elevation) | Doser heads | Stand | Overall rank (of 57) |
+|---|---|---|---|
+| 257°, 24° (1 Dec) | 0.71 | 0.65 | 9 |
+| **257°, 15° (now)** | **0.79 (+11%)** | **0.88 (+35%)** | **1** |
+| 272°, 24° | +6% | +3% | |
+| 272°, 40° | +4% | −15% | |
+| 272°, 56° | +13% | −39% | |
+| 272°, 65° | +25% | −65% | |
+
+- **The 1 Dec angle was close, but not the best.** Lowering it from 24° to 15° shows more of both groups.
+  - **Biggest gains:** the height pins (27% → 97% of their best), the plates (60% → 86%) and the leg tubes
+    (75% → 99%).
+  - **What drops:** the pinions (93% → 74%) and the base (73% → 66%), still visible.
+- **Higher views** show the doser heads better (up to +25% at 65°), but the leg heads then hide most of the
+  stand.
+- **No single view shows the springs well.** The best one shows a spring only 40–60 pixels across at the
+  study's 760 × 800, so the figure now has a close-up of one solenoid in the space between the front legs.
+- `poster/view_options.png` shows six of the views side by side.
+
+![](poster/view_options.png)
+
+### The figure
+![](poster/tristar_labeled.png)
+
+- **Labels:** each label now points at the visible copy of its part nearest its side of the figure. Before, a
+  label moved across to balance the sides kept its anchor, so its leader could cross the whole render.
+- **Detail:** `poster/solenoid_detail.png` is the close-up on its own.
+- **Exploded view:** `poster/tristar_exploded.png` was redrawn with the same solenoid and its two screws and nuts.
+  Nothing else changed.
+
+**Reproduce.** `xvfb-run -a python poster_figures.py --only labeled --views` redoes the study, the comparison
+sheet and the figure, in about 1.5 minutes once the STL cache is warm. Run `python p16_actuonix.py` first on a
+fresh checkout: it fetches Actuonix's P16-200 STEP, which isn't committed. `python solenoid412.py` prints the
+solenoid's pieces and sizes.

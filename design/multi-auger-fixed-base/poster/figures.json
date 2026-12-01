@@ -1,194 +1,307 @@
 {
  "model": {
-  "parts": 124,
+  "parts": 157,
   "plates_tilt_deg": 36.37,
   "onshape_stl_exports": 0,
   "http_requests": 0,
   "solenoid_fit": [
    {
     "median_mm": 0.569,
-    "p95_mm": 2.749
+    "p95_mm": 2.749,
+    "bore_centre_yz": [
+     90.88,
+     42.7
+    ],
+    "bore_d": 6.9,
+    "bore_off_axis_mm": 1.19,
+    "side_plate_inner_face_y": 98.16,
+    "solenoid_axis_yz": [
+     89.69,
+     42.7
+    ]
    },
    {
     "median_mm": 0.569,
-    "p95_mm": 2.769
+    "p95_mm": 2.769,
+    "bore_centre_yz": [
+     90.88,
+     42.69
+    ],
+    "bore_d": 6.9,
+    "bore_off_axis_mm": 1.19,
+    "side_plate_inner_face_y": 98.17,
+    "solenoid_axis_yz": [
+     89.69,
+     42.7
+    ]
    },
    {
     "median_mm": 0.575,
-    "p95_mm": 2.75
+    "p95_mm": 2.75,
+    "bore_centre_yz": [
+     90.87,
+     42.72
+    ],
+    "bore_d": 6.9,
+    "bore_off_axis_mm": 1.18,
+    "side_plate_inner_face_y": 98.17,
+    "solenoid_axis_yz": [
+     89.69,
+     42.7
+    ]
    }
   ]
  },
+ "views": {
+  "size": [
+   760,
+   800
+  ],
+  "seconds": 24.3,
+  "old_view": {
+   "az": 257.3,
+   "el": 23.8
+  },
+  "chosen": {
+   "az": 257.3,
+   "el": 15.0
+  },
+  "best_px": {
+   "auger": 9387,
+   "cap": 1908,
+   "stepper": 3063,
+   "pinion": 462,
+   "bracket": 1477,
+   "tap": 2400,
+   "solenoid": 945,
+   "plate": 4572,
+   "clevis": 589,
+   "housing": 6319,
+   "ubracket": 76,
+   "base": 19192,
+   "leg": 34870,
+   "tube": 2868,
+   "height_pin": 60,
+   "foot": 3017,
+   "spring": 60
+  },
+  "old_rank_of": [
+   9,
+   57
+  ],
+  "pareto_front": [
+   {
+    "az": 257.3,
+    "el": 15,
+    "heads": 0.787,
+    "stand": 0.879
+   },
+   {
+    "az": 272.3,
+    "el": 56,
+    "heads": 0.808,
+    "stand": 0.398
+   },
+   {
+    "az": 272.3,
+    "el": 65,
+    "heads": 0.888,
+    "stand": 0.231
+   }
+  ],
+  "sheet": "view_options.png"
+ },
  "labeled": {
   "file": "tristar_labeled.png",
-  "seconds": 14.7,
+  "seconds": 21.0,
+  "view": {
+   "az": 257.3,
+   "el": 15.0
+  },
   "labels": [
    {
     "key": "cap",
     "name": "Auger cap",
     "anchor": [
-     1302,
-     428
+     1267,
+     257
     ],
-    "label_y": 428,
+    "label_y": 147,
+    "side": "L"
+   },
+   {
+    "key": "pinion",
+    "name": "Drive pinion",
+    "anchor": [
+     1678,
+     434
+    ],
+    "label_y": 280,
     "side": "L"
    },
    {
     "key": "stepper",
     "name": "Stepper motor",
     "anchor": [
-     1608,
-     597
+     1584,
+     464
     ],
-    "label_y": 575,
+    "label_y": 412,
+    "side": "L"
+   },
+   {
+    "key": "solenoid",
+    "name": "Solenoid",
+    "anchor": [
+     1911,
+     525
+    ],
+    "label_y": 544,
     "side": "L"
    },
    {
     "key": "clevis",
     "name": "Clevis block",
     "anchor": [
-     1487,
-     685
+     1455,
+     561
     ],
-    "label_y": 707,
+    "label_y": 677,
+    "side": "L"
+   },
+   {
+    "key": "plate",
+    "name": "Mounting plate",
+    "anchor": [
+     1605,
+     628
+    ],
+    "label_y": 809,
     "side": "L"
    },
    {
     "key": "leg",
     "name": "Leg head",
     "anchor": [
-     1143,
-     1146
+     1081,
+     1034
     ],
-    "label_y": 1146,
+    "label_y": 1034,
     "side": "L"
    },
    {
     "key": "height_pin",
     "name": "Height pin",
     "anchor": [
-     1064,
-     1477
+     994,
+     1384
     ],
-    "label_y": 1477,
+    "label_y": 1384,
     "side": "L"
    },
    {
     "key": "ubracket",
     "name": "U-bracket",
     "anchor": [
-     1255,
-     1723
+     1199,
+     1694
     ],
-    "label_y": 1723,
-    "side": "L"
-   },
-   {
-    "key": "tube",
-    "name": "Telescoping leg",
-    "anchor": [
-     1150,
-     1992
-    ],
-    "label_y": 1992,
-    "side": "L"
-   },
-   {
-    "key": "foot",
-    "name": "Foot",
-    "anchor": [
-     1126,
-     2182
-    ],
-    "label_y": 2182,
+    "label_y": 1694,
     "side": "L"
    },
    {
     "key": "auger",
     "name": "Auger",
     "anchor": [
-     2434,
-     401
+     2459,
+     280
     ],
-    "label_y": 218,
-    "side": "R"
-   },
-   {
-    "key": "pinion",
-    "name": "Drive pinion",
-    "anchor": [
-     1695,
-     468
-    ],
-    "label_y": 350,
+    "label_y": 280,
     "side": "R"
    },
    {
     "key": "bracket",
     "name": "Rear bracket",
     "anchor": [
-     2284,
-     571
+     2297,
+     473
     ],
-    "label_y": 482,
-    "side": "R"
-   },
-   {
-    "key": "plate",
-    "name": "Mounting plate",
-    "anchor": [
-     2230,
-     643
-    ],
-    "label_y": 614,
-    "side": "R"
-   },
-   {
-    "key": "solenoid",
-    "name": "Solenoid",
-    "anchor": [
-     2001,
-     672
-    ],
-    "label_y": 747,
+    "label_y": 473,
     "side": "R"
    },
    {
     "key": "tap",
     "name": "Tap bracket",
     "anchor": [
-     2079,
-     705
+     2082,
+     627
     ],
-    "label_y": 879,
+    "label_y": 627,
     "side": "R"
    },
    {
     "key": "base",
     "name": "Tri-star base",
     "anchor": [
-     2059,
-     841
+     1990,
+     763
     ],
-    "label_y": 1011,
+    "label_y": 763,
     "side": "R"
    },
    {
     "key": "housing",
     "name": "Linear actuator",
     "anchor": [
-     2610,
-     1494
+     2653,
+     1489
     ],
-    "label_y": 1494,
+    "label_y": 1489,
+    "side": "R"
+   },
+   {
+    "key": "tube",
+    "name": "Telescoping leg",
+    "anchor": [
+     2783,
+     1836
+    ],
+    "label_y": 1836,
+    "side": "R"
+   },
+   {
+    "key": "foot",
+    "name": "Foot",
+    "anchor": [
+     2819,
+     2065
+    ],
+    "label_y": 2065,
     "side": "R"
    }
   ],
-  "missing": []
+  "missing": [],
+  "inset": {
+   "module": 1,
+   "labels": [
+    "armature",
+    "coil",
+    "eclip",
+    "frame",
+    "lead_red",
+    "spring"
+   ],
+   "missing": [],
+   "at": [
+    596,
+    1746
+   ],
+   "file": "solenoid_detail.png"
+  }
  },
  "exploded": {
   "file": "tristar_exploded.png",
-  "seconds": 10.1,
+  "seconds": 14.0,
   "labels": [
    {
     "key": "auger",
@@ -197,7 +310,7 @@
      1916,
      233
     ],
-    "label_y": 103,
+    "label_y": 150,
     "side": "L"
    },
    {
@@ -207,27 +320,27 @@
      1878,
      518
     ],
-    "label_y": 221,
+    "label_y": 269,
     "side": "L"
    },
    {
     "key": "cb_screw",
     "name": "M3 x 10 screws and nuts",
     "anchor": [
-     2026,
-     597
+     2001,
+     568
     ],
-    "label_y": 340,
+    "label_y": 388,
     "side": "L"
    },
    {
     "key": "solenoid",
     "name": "Solenoid, Adafruit 412",
     "anchor": [
-     1974,
-     609
+     1965,
+     610
     ],
-    "label_y": 459,
+    "label_y": 506,
     "side": "L"
    },
    {
@@ -237,7 +350,7 @@
      1787,
      612
     ],
-    "label_y": 577,
+    "label_y": 625,
     "side": "L"
    },
    {
@@ -247,7 +360,7 @@
      1917,
      708
     ],
-    "label_y": 696,
+    "label_y": 744,
     "side": "L"
    },
    {
@@ -257,17 +370,7 @@
      1974,
      813
     ],
-    "label_y": 815,
-    "side": "L"
-   },
-   {
-    "key": "clevis",
-    "name": "Clevis block",
-    "anchor": [
-     2028,
-     857
-    ],
-    "label_y": 933,
+    "label_y": 862,
     "side": "L"
    },
    {
@@ -277,7 +380,7 @@
      1596,
      909
     ],
-    "label_y": 1052,
+    "label_y": 981,
     "side": "L"
    },
    {
@@ -287,7 +390,7 @@
      1871,
      921
     ],
-    "label_y": 1171,
+    "label_y": 1100,
     "side": "L"
    },
    {
@@ -297,7 +400,7 @@
      1471,
      1114
     ],
-    "label_y": 1290,
+    "label_y": 1218,
     "side": "L"
    },
    {
@@ -307,7 +410,7 @@
      1993,
      1174
     ],
-    "label_y": 1408,
+    "label_y": 1337,
     "side": "L"
    },
    {
@@ -338,6 +441,16 @@
      527
     ],
     "label_y": 534,
+    "side": "R"
+   },
+   {
+    "key": "clevis",
+    "name": "Clevis block",
+    "anchor": [
+     2028,
+     857
+    ],
+    "label_y": 838,
     "side": "R"
    },
    {
@@ -588,11 +701,6 @@
     -300.0
    ],
    "solenoid": [
-    65.0,
-    0.0,
-    220.0
-   ],
-   "plunger": [
     65.0,
     0.0,
     220.0

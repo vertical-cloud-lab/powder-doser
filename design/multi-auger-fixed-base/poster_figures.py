@@ -13,14 +13,21 @@ Where the model comes from:
     (render_actuators.export_stl: 14 exports, 28 requests, cached in /tmp/render_cache);
   * the P16-200s, U-brackets, pins, screws and nuts: render_actuators.local_parts (Actuonix's STEP via
     p16_actuonix.py, and actuator_hardware.py), the same set the 30 Nov renders drew;
-  * the solenoids (Adafruit 412): tap-bracket/tap-bracket-pr170.step holds #203's bracket with its solenoid; its
-    bracket is fitted (ICP) onto each tap bracket in Ethan's assembly and the solenoid goes where that puts it.
+  * the solenoids (Adafruit 412): solenoid412.py, drawn from Adafruit's drawing (frame, coil, plunger, return
+    spring, E-clip, brass tip, leads, and the two M3 screws that hold its ears).  tap-bracket/tap-bracket-pr170.step
+    holds #203's bracket in PR #170's frame; that bracket is fitted (ICP) onto each tap bracket in Ethan's assembly,
+    and the solenoid goes where solenoid412.TO_PR170 puts it on that bracket.
+
+Second pass (1 Dec, later): the labelled render is viewed from 15 deg up instead of 24 (view_study() compared 57
+views; --views writes poster/view_study.json and poster/view_options.png), each label points at the visible copy of
+its part nearest its side, and a close-up of one solenoid (poster/solenoid_detail.png) sits between the front legs.
 
 render_actuators.ETHAN has two labels swapped: element 68af1a08... is #203's tap bracket (27 cm3, 37-67 mm behind
 the hinge) and 59890746... is the rear Flexible Bracket (11 cm3, at the back edge), so the 30 Nov renders show the
 rear brackets in magenta.  This script names them by volume and position (ELEMENT below).
 
     python poster_figures.py                  # all three figures (about 3 min once the STL cache is warm)
+    python poster_figures.py --only labeled --views   # the labelled render, with the camera-angle comparison
     python poster_figures.py --cost-only      # just the cost chart and poster/cost.json (no CAD, no API)
     python poster_figures.py --fetch          # refresh poster/assembly_definition.json from Onshape first (1 call)
 """
@@ -143,24 +150,54 @@ def definition(fetch=False):
 
 
 def solenoid_parts(taps):
-    """#203's solenoid on each tap bracket: fit tap-bracket-pr170.step's bracket onto the bracket in Ethan's assembly."""
+    """The Adafruit 412 on each tap bracket.  tap-bracket-pr170.step holds #203's bracket in PR #170's frame; that
+    bracket is fitted (ICP) onto each tap bracket in Ethan's assembly, and solenoid412's model (drawn from Adafruit's
+    drawing, at rest) goes where its TO_PR170 puts it on that bracket.  Also measures, on each of Ethan's brackets,
+    where its plunger bore and side plate are, against where the real solenoid's plunger sits."""
     import render_actuators as RA
+    import solenoid412 as S
     import tap_bracket as TB
     sol = dict(TB.read_named_solids(HERE / "tap-bracket" / "tap-bracket-pr170.step"))
     src = RA.tess(sol["tap_bracket"], 0.1, 0.2)
     rng = np.random.default_rng(204)
     src_pts = np.vstack([src.sample(5000, seed=rng), src.vertices])
-    meshes = {k: RA.tess(sol[k], 0.05, 0.2, "sol:" + k) for k in ("solenoid_coil", "solenoid_yoke", "solenoid_plunger")}
+    pieces = S.pieces()
     out, fits = [], []
     for p in taps:
         m = RA.world_mesh(p)
         dst = np.vstack([m.sample(5000, seed=rng), m.vertices])
         med, p95, T = TB.fit(src_pts, dst, iters=25)
-        fits.append(dict(median_mm=round(med, 3), p95_mm=round(p95, 3)))
-        for k, mesh in meshes.items():
-            key = "plunger" if k.endswith("plunger") else "solenoid"
-            out.append(dict(key=key, mesh=mesh, M=T, color=COL[key], module=p["module"]))
+        fits.append(dict(median_mm=round(med, 3), p95_mm=round(p95, 3), **bracket_check(m, T)))
+        for name, mesh, col, metal in pieces:
+            out.append(dict(key="solenoid", piece=name, mesh=mesh, M=T @ S.TO_PR170, color=col, metal=metal,
+                            module=p["module"]))
     return out, fits
+
+
+def bracket_check(m, T):
+    """Ethan's tap bracket (world mesh m), back in PR #170's frame (inverse of the fit T): the centre and size of
+    its plunger bore (in its front wall, x 12.75-24.75) and where its side plate's inner face is, against the real
+    solenoid's plunger axis (solenoid412.TO_PR170)."""
+    import solenoid412 as S
+    V = (np.c_[m.vertices, np.ones(len(m.vertices))] @ np.linalg.inv(T).T)[:, :3]
+    ax = S.TO_PR170[:3, 3]
+    sel = V[(V[:, 0] > 12.0) & (V[:, 0] < 25.5)]
+    r = np.hypot(sel[:, 1] - ax[1], sel[:, 2] - ax[2])
+    ring = sel[(r > 1.5) & (r < 6.0)]
+    res = {}
+    if len(ring) >= 6:
+        A = np.c_[2 * ring[:, 1], 2 * ring[:, 2], np.ones(len(ring))]
+        b = ring[:, 1] ** 2 + ring[:, 2] ** 2
+        cy, cz, c = np.linalg.lstsq(A, b, rcond=None)[0]
+        res["bore_centre_yz"] = [round(float(cy), 2), round(float(cz), 2)]
+        res["bore_d"] = round(2 * math.sqrt(c + cy ** 2 + cz ** 2), 2)
+        res["bore_off_axis_mm"] = round(float(math.hypot(cy - ax[1], cz - ax[2])), 2)
+    side = V[(V[:, 0] > 27.0) & (V[:, 0] < 52.0) & (V[:, 2] > 31.0) & (V[:, 2] < 54.0) & (V[:, 1] > 95.0)
+             & (V[:, 1] < 101.0)]
+    if len(side):
+        res["side_plate_inner_face_y"] = round(float(side[:, 1].min()), 2)
+    res["solenoid_axis_yz"] = [round(float(ax[1]), 2), round(float(ax[2]), 2)]
+    return res
 
 
 def station(defn):
@@ -218,8 +255,9 @@ def _actor(p, flat=None):
         pr.SetSpecular(0.0)
     else:
         pr.SetColor(*p["color"])
-        metal = p["key"] in ("rod", "tube", "plunger", "nut", "zinc", "ubracket", "clevis_nut", "rear_pin", "rear_nut",
-                             "height_pin", "wing_nut", "foot_nut", "cb_nut", "leg_nut", "ub_nut")
+        metal = p.get("metal", p["key"] in ("rod", "tube", "plunger", "nut", "zinc", "ubracket", "clevis_nut",
+                                            "rear_pin", "rear_nut", "height_pin", "wing_nut", "foot_nut", "cb_nut",
+                                            "leg_nut", "ub_nut"))
         pr.SetAmbient(0.22)
         pr.SetDiffuse(0.80)
         pr.SetSpecular(0.50 if metal else 0.12)
@@ -419,8 +457,9 @@ def _cross(p1, p2, p3, p4):
 
 
 def callouts(img, anc, labels, margin, out, title=None, subtitle=None, sides=None, name_px=56, sub_px=42,
-             transparent_mask=None):
-    """Put the render in the middle, labels in the side margins with leader lines to their anchors."""
+             transparent_mask=None, insets=(), dot=9, line_w=4, imbalance=2):
+    """Put the render in the middle, labels in the side margins with leader lines to their anchors.
+    insets: [(PIL image, (x, y) in the render's pixels)] pasted over the render before the leaders are drawn."""
     from PIL import Image, ImageDraw
     H, W = img.shape[:2]
     fb, fr = pil_font(name_px, True), pil_font(sub_px)
@@ -429,6 +468,8 @@ def callouts(img, anc, labels, margin, out, title=None, subtitle=None, sides=Non
         head = int(name_px * 2.6 + (sub_px * 1.6 if subtitle else 0))
     canvas = Image.new("RGB", (W + 2 * margin, H + head), "white")
     canvas.paste(Image.fromarray(img), (margin, head))
+    for im, (x, y) in insets:
+        canvas.paste(im, (margin + int(x), head + int(y)))
     d = ImageDraw.Draw(canvas)
     ink, grey, line = (25, 25, 25), (110, 110, 110), (128, 128, 128)
     if title:
@@ -437,24 +478,36 @@ def callouts(img, anc, labels, margin, out, title=None, subtitle=None, sides=Non
             d.text((40, 30 + int(name_px * 1.6)), subtitle, font=fr, fill=grey)
     entries = {"L": [], "R": []}
     todo = [(key, name, sub) for key, (name, sub) in labels if key in anc]
-    # sides: by where the anchor is, then balanced (the labels nearest the middle move across)
+
+    def good(key):
+        """The copies of a part worth pointing at: well visible, not a sliver."""
+        a = anc[key]
+        c = [c for c in a.get("candidates", [a]) if c["pixels"] >= max(0.25 * a["pixels"], 60) and c["depth"] >= 2.5]
+        return c or [a]
+
+    def toward(key, side):
+        """The good copy nearest that side's margin."""
+        return (min if side == "L" else max)(good(key), key=lambda c: c["x"])
+    # sides: by where the best copy is, then balanced to within `imbalance`; a label moves across only if it has a
+    # good copy on the other half, and the one whose copy is nearest the other margin moves first
     side_of = {k: (sides or {}).get(k) or ("L" if anc[k]["x"] < W / 2 else "R") for k, _, _ in todo}
     for _ in range(len(todo)):
         nl = sum(1 for v in side_of.values() if v == "L")
         nr = len(side_of) - nl
-        if abs(nl - nr) <= 1:
+        if abs(nl - nr) <= imbalance:
             break
         big = "L" if nl > nr else "R"
-        movable = [k for k, _, _ in todo if side_of[k] == big and k not in (sides or {})]
+        other = "R" if big == "L" else "L"
+        movable = [k for k, _, _ in todo if side_of[k] == big and k not in (sides or {})
+                   and ((toward(k, other)["x"] >= W / 2) if other == "R" else (toward(k, other)["x"] < W / 2))]
+        if not movable:
+            movable = [k for k, _, _ in todo if side_of[k] == big and k not in (sides or {})]
         if not movable:
             break
-        k = (max if big == "L" else min)(movable, key=lambda q: anc[q]["x"])
-        side_of[k] = "R" if big == "L" else "L"
+        k = (max if other == "R" else min)(movable, key=lambda q: toward(q, other)["x"])
+        side_of[k] = other
     for key, name, sub in todo:
-        a = anc[key]
-        cands = [c for c in a.get("candidates", [a]) if c["pixels"] >= 0.35 * a["pixels"] and c["depth"] >= 4]
-        if cands:
-            a = (min if side_of[key] == "L" else max)(cands, key=lambda c: c["x"])
+        a = toward(key, side_of[key])
         h = name_px * 1.05 + (sub_px * 1.15 if sub else 0)
         entries[side_of[key]].append(dict(key=key, name=name, sub=sub, ax=a["x"] + margin, ay=a["y"] + head, h=h))
     placed = []
@@ -485,10 +538,11 @@ def callouts(img, anc, labels, margin, out, title=None, subtitle=None, sides=Non
             ty = y - e["h"] / 2
             ly = ty + name_px * 0.55                       # leader meets the name's mid-height
             path = [(e["ax"], e["ay"]), (elbow, ly), (tx - 12 if side == "R" else tx + wn + 12, ly)]
-            d.line(path, fill="white", width=11, joint="curve")          # halo: keeps the leader visible on dark parts
-            d.line(path, fill=line, width=4, joint="curve")
-            r = 9
-            d.ellipse((e["ax"] - r, e["ay"] - r, e["ax"] + r, e["ay"] + r), fill=(40, 40, 40), outline="white", width=3)
+            d.line(path, fill="white", width=line_w + 7, joint="curve")   # halo: keeps the leader visible on dark parts
+            d.line(path, fill=line, width=line_w, joint="curve")
+            r = dot
+            d.ellipse((e["ax"] - r, e["ay"] - r, e["ax"] + r, e["ay"] + r), fill=(40, 40, 40), outline="white",
+                      width=max(2, r // 3))
             al = "la" if side == "R" else "ra"
             xx = tx if side == "R" else tx + wn
             d.text((xx, ty), e["name"], font=fb, fill=ink, anchor=al)
@@ -503,7 +557,140 @@ def callouts(img, anc, labels, margin, out, title=None, subtitle=None, sides=Non
 # --------------------------------------------------------------------------- #
 # figure 1: the station, labelled
 # --------------------------------------------------------------------------- #
-STATION_CAM = dict(focal=(0.0, 0.0, -100.0), dir=(-0.21, -0.93, 0.42), dist=2700.0, angle=17.0)   # el 24 deg
+def view_dir(az, el):
+    """Unit vector from the focal point toward the camera: azimuth from +x (degrees, counter-clockwise seen from
+    above) and elevation above the bench."""
+    a, e = math.radians(az), math.radians(el)
+    return (math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))
+
+
+# 1 Dec (first poster render): azimuth 257.3, elevation 23.8.  view_study() compared 57 views; from 15 deg, the
+# same azimuth shows more of both the doser heads and the stand (poster/view_study.json), so the render uses it.
+OLD_VIEW = (257.3, 23.8)
+VIEW = (257.3, 15.0)
+STATION_CAM = dict(focal=(0.0, 0.0, -100.0), dir=view_dir(*VIEW), dist=2700.0, angle=17.0)
+LABEL_KEYS = ["auger", "cap", "stepper", "pinion", "bracket", "tap", "solenoid", "plate", "clevis", "housing",
+              "ubracket", "base", "leg", "tube", "height_pin", "foot"]
+HEAD_KEYS = ["auger", "cap", "stepper", "pinion", "bracket", "tap", "solenoid", "plate", "clevis", "spring"]
+STAND_KEYS = ["housing", "ubracket", "base", "leg", "tube", "height_pin", "foot"]
+
+
+def visibility(parts, cam, size):
+    """For each labelled part (and the solenoids' springs): the visible pixels of its best-shown copy."""
+    ids = id_image(parts, cam, size)
+    cnt = np.bincount(ids[ids >= 0].ravel(), minlength=len(parts))
+    vis = {}
+    for key in LABEL_KEYS + ["spring"]:
+        if key == "solenoid":                      # one solenoid = all its pieces in one module
+            vis[key] = max(int(sum(cnt[i] for i, p in enumerate(parts) if p["key"] == key and p.get("module") == m))
+                           for m in range(3))
+        elif key == "spring":
+            vis[key] = max(int(cnt[i]) for i, p in enumerate(parts) if p.get("piece") == "spring")
+        else:
+            vis[key] = max([int(cnt[i]) for i, p in enumerate(parts) if p["key"] == key] or [0])
+    return vis, float((ids >= 0).mean())
+
+
+def view_study(parts, size=(760, 800)):
+    """Which camera angle shows the most of every labelled part?  ID renders over one 120 deg sector of azimuth
+    (the station is three-fold symmetric) and seven elevations, plus the 1 Dec view.  Each part's score is its
+    visible pixels over its best in any view; the doser heads (HEAD_KEYS) and the stand (STAND_KEYS) are scored
+    separately as geometric means."""
+    t0 = time.time()
+    pts = scene_points(parts)
+    views = [OLD_VIEW] + [((OLD_VIEW[0] + 15 * k) % 360, el) for el in (15, 24, 32, 40, 48, 56, 65) for k in range(8)]
+    rows = []
+    for az, el in views:
+        cam = fit_camera(parts, dict(STATION_CAM, dir=view_dir(az, el)), size, frac=0.96, pts=pts)
+        vis, fill = visibility(parts, cam, size)
+        rows.append(dict(az=round(az, 1), el=el, px=vis, fill=round(fill, 3)))
+    best = {k: max(r["px"][k] for r in rows) for k in rows[0]["px"]}
+
+    def geo(r, ks):
+        return math.exp(float(np.mean([math.log(max(r["px"][k] / best[k], 1e-3)) for k in ks])))
+    for r in rows:
+        r["rel"] = {k: round(r["px"][k] / best[k], 3) for k in best}
+        r["heads"], r["stand"] = round(geo(r, HEAD_KEYS), 3), round(geo(r, STAND_KEYS), 3)
+        r["all"] = round(geo(r, HEAD_KEYS + STAND_KEYS), 3)
+    old = rows[0]
+    front = [r for r in rows if not any(q["heads"] >= r["heads"] and q["stand"] >= r["stand"] and
+                                        (q["heads"] > r["heads"] or q["stand"] > r["stand"]) for q in rows)]
+    rank = sorted(rows, key=lambda r: -r["all"])
+    res = dict(size=list(size), seconds=round(time.time() - t0, 1), old_view=dict(az=OLD_VIEW[0], el=OLD_VIEW[1]),
+               chosen=dict(az=VIEW[0], el=VIEW[1]), best_px=best,
+               old_rank_of=[1 + rank.index(old), len(rows)],
+               pareto_front=[dict(az=r["az"], el=r["el"], heads=r["heads"], stand=r["stand"]) for r in front],
+               rows=rows)
+    (POSTER / "view_study.json").write_text(json.dumps(res, indent=1) + "\n")
+    return res
+
+
+def view_sheet(parts, study, size=(700, 740)):
+    """Six of the views side by side, each with its heads / stand scores against the 1 Dec view."""
+    from PIL import Image, ImageDraw
+    pts = scene_points(parts)
+    rows = {(r["az"], r["el"]): r for r in study["rows"]}
+    old = rows[(round(OLD_VIEW[0], 1), OLD_VIEW[1])]
+    pick = [(OLD_VIEW, "1 Dec poster"), (VIEW, "new"), ((272.3, 24), ""), ((317.3, 32), ""), ((272.3, 40), ""),
+            ((272.3, 56), "")]
+    tiles = []
+
+    def pct(v):
+        v = round(100 * v)
+        return f"{v:+d}%" if v else "0%"
+    for (az, el), tag in pick:
+        cam = fit_camera(parts, dict(STATION_CAM, dir=view_dir(az, el)), size, frac=0.94, pts=pts)
+        img, _ = render(parts, cam, size)
+        im = Image.new("RGB", (size[0], size[1] + 96), "white")
+        im.paste(Image.fromarray(img), (0, 96))
+        d = ImageDraw.Draw(im)
+        r = rows[(round(az, 1), el)]
+        head = f"azimuth {az:.0f}, elevation {el:.0f}" + (f"  ({tag})" if tag else "")
+        d.text((18, 12), head, font=pil_font(30, True), fill=(25, 25, 25))
+        txt = (f"doser heads {pct(r['heads'] / old['heads'] - 1)}   stand {pct(r['stand'] / old['stand'] - 1)}"
+               if r is not old else "doser heads 0%   stand 0%  (reference)")
+        d.text((18, 52), txt, font=pil_font(26), fill=(90, 90, 90))
+        if tag == "new":
+            d.rectangle((2, 2, im.width - 3, im.height - 3), outline=(106, 76, 226), width=5)
+        tiles.append(np.asarray(im))
+    sheet = np.vstack([np.hstack(tiles[:3]), np.hstack(tiles[3:])])
+    Image.fromarray(sheet).save(POSTER / "view_options.png", dpi=(300, 300))
+    return "view_options.png"
+
+
+SOLENOID_LABELS = [("spring", "Return spring", "resets it after a tap"), ("eclip", "E-clip", "holds the spring"),
+                   ("armature", "Plunger", "pulled in to tap"), ("coil", "Coil", "12 V, 40 ohm"),
+                   ("frame", "Frame", "on the bracket"), ("lead_red", "Leads", "to the driver")]
+
+
+def solenoid_inset(parts, module, size=(500, 470), margin=250, name_px=32, sub_px=26):
+    """A close-up of one module's solenoid (the station's other parts drawn round it), labelled; returns a PIL image."""
+    import render_actuators as RA
+    from PIL import Image, ImageDraw
+    sol = [p for p in parts if p["key"] == "solenoid" and p.get("module") == module]
+    M = sol[0]["M"]
+    d_local = np.array([-0.55, 0.70, 0.45])                   # from the open side, the spring end and off the bracket
+    cam = dict(focal=(0, 0, 0), dir=tuple(M[:3, :3] @ (d_local / np.linalg.norm(d_local))), dist=300.0, angle=18.0)
+    keep = [p for p in sol if p["piece"] not in ("ear_screw", "lead_black")]
+    cam = fit_camera(keep, cam, size, frac=0.80)
+    near = [p for p in parts if p.get("module") == module or p["key"] == "base"]
+    img, _ = render(near, cam, size, supersample=3)
+    mine = {id(p) for p in sol}
+    view = [dict(p, key=p["piece"]) if id(p) in mine else dict(p, key="ctx") for p in near]
+    ids = id_image(view, cam, size)
+    anc = anchors(ids, view, [k for k, _, _ in SOLENOID_LABELS])
+    tmp = Path("/tmp") / "solenoid_inset.png"
+    callouts(img, anc, [(k, (n, s)) for k, n, s in SOLENOID_LABELS], margin=margin, out=tmp, name_px=name_px,
+             sub_px=sub_px, dot=6, line_w=3)
+    im = Image.open(tmp).convert("RGB")
+    title_h = int(name_px * 1.9)
+    out = Image.new("RGB", (im.width, im.height + title_h), "white")
+    out.paste(im, (0, title_h))
+    d = ImageDraw.Draw(out)
+    d.text((24, 14), "The tap solenoid, close up (Adafruit 412, at rest)", font=pil_font(int(name_px * 1.05), True),
+           fill=(25, 25, 25))
+    d.rounded_rectangle((2, 2, out.width - 3, out.height - 3), radius=18, outline=(160, 160, 160), width=3)
+    return out, dict(module=module, labels=sorted(anc), missing=[k for k, _, _ in SOLENOID_LABELS if k not in anc])
 
 
 def fig_labeled(parts, size=(2200, 2300)):
@@ -511,21 +698,48 @@ def fig_labeled(parts, size=(2200, 2300)):
     cam = fit_camera(parts, STATION_CAM, size, frac=0.96)
     img, Mp = render(parts, cam, size)
     ids = id_image(parts, cam, size)
-    keys = ["auger", "cap", "stepper", "pinion", "bracket", "tap", "solenoid", "plate", "clevis", "housing",
-            "ubracket", "base", "leg", "tube", "height_pin", "foot"]
+    keys = LABEL_KEYS
     anc = anchors(ids, parts, keys)
     labels = [(k, NAMES[k]) for k in keys]
     out = POSTER / "tristar_labeled.png"
-    placed = callouts(img, anc, labels, margin=820, out=out)
-    # the same render on a transparent background, for laying out the poster
+    # the close-up of the solenoid the "Solenoid" label points at, in the empty space between the front legs
     from PIL import Image
+    sm = parts[anc["solenoid"]["part"]]["module"]
+    inset, info = solenoid_inset(parts, sm)
+    inset.save(POSTER / "solenoid_detail.png", dpi=(300, 300))
+    free = empty_box(ids, inset.size, pad=16)
+    placed = callouts(img, anc, labels, margin=820, out=out, insets=[(inset, free)] if free else [])
+    # the same render on a transparent background, for laying out the poster
     rgba = np.dstack([img, np.where(ids >= 0, 255, 0).astype(np.uint8)])
     from scipy import ndimage
     alpha = ndimage.binary_dilation(ids >= 0, iterations=2)
     rgba[..., 3] = np.where(alpha, 255, 0)
     Image.fromarray(rgba, "RGBA").save(POSTER / "tristar_render.png", dpi=(300, 300))
-    return dict(file=out.name, seconds=round(time.time() - t0, 1), labels=placed,
-                missing=[k for k in keys if k not in anc])
+    return dict(file=out.name, seconds=round(time.time() - t0, 1), view=dict(az=VIEW[0], el=VIEW[1]), labels=placed,
+                missing=[k for k in keys if k not in anc], inset=dict(info, at=free, file="solenoid_detail.png"))
+
+
+def empty_box(ids, wh, pad=30):
+    """Top-left corner of the lowest, most central w x h box of the render with nothing drawn in it (or None)."""
+    occ = (ids >= 0).astype(np.int32)
+    H, W = occ.shape
+    w, h = wh[0] + 2 * pad, wh[1] + 2 * pad
+    if w > W or h > H:
+        return None
+    S = np.pad(occ, ((1, 0), (1, 0))).cumsum(0).cumsum(1)
+    ys, xs = np.arange(0, H - h + 1, 10), np.arange(0, W - w + 1, 10)
+    best = None
+    for y in ys[::-1]:
+        tot = S[y + h, xs + w] - S[y, xs + w] - S[y + h, xs] + S[y, xs]
+        ok = xs[tot == 0]
+        if len(ok):
+            x = int(ok[np.argmin(np.abs(ok + w / 2 - W / 2))])
+            cand = (abs(x + w / 2 - W / 2), -y)
+            if best is None or cand < best[0]:
+                best = (cand, (x + pad, int(y) + pad))
+            if abs(x + w / 2 - W / 2) < 40:
+                break
+    return best[1] if best else None
 
 
 # --------------------------------------------------------------------------- #
@@ -839,6 +1053,8 @@ def main():
     ap.add_argument("--fetch", action="store_true", help="refresh poster/assembly_definition.json from Onshape")
     ap.add_argument("--cost-only", action="store_true")
     ap.add_argument("--only", choices=["labeled", "exploded", "cost"], help="make just one figure")
+    ap.add_argument("--views", action="store_true", help="also compare camera angles (poster/view_study.json, "
+                    "poster/view_options.png; about 1 min)")
     a = ap.parse_args()
     POSTER.mkdir(exist_ok=True)
     res = {}
@@ -849,6 +1065,9 @@ def main():
         res["model"] = dict(parts=len(parts), plates_tilt_deg=round(math.degrees(math.acos(float(plate["M"][2, 2]))), 2),
                             onshape_stl_exports=stats["exports"], http_requests=stats["http_requests"],
                             solenoid_fit=fits)
+        if a.views:
+            st = view_study(parts)
+            res["views"] = dict({k: v for k, v in st.items() if k != "rows"}, sheet=view_sheet(parts, st))
         if a.only in (None, "labeled"):
             res["labeled"] = fig_labeled(parts)
         if a.only in (None, "exploded"):
@@ -857,7 +1076,10 @@ def main():
             res["cost"] = fig_cost(parts)
     if a.cost_only or a.only == "cost":
         res["cost"] = fig_cost()
-    (POSTER / "figures.json").write_text(json.dumps(res, indent=1, default=str) + "\n")
+    fj = POSTER / "figures.json"
+    if (a.only or a.cost_only) and fj.exists():     # keep the other figures' records
+        res = dict(json.loads(fj.read_text()), **res)
+    fj.write_text(json.dumps(res, indent=1, default=str) + "\n")
     print(json.dumps({k: (v if k != "cost" else v.get("tristar", {}).get("total_usd")) for k, v in res.items()},
                      indent=1, default=str)[:3000])
 
