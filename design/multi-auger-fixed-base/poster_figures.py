@@ -22,8 +22,15 @@ Second pass (1 Dec, later): the labelled render is viewed from 15 deg up instead
 views; --views writes poster/view_study.json and poster/view_options.png), each label points at the visible copy of
 its part nearest its side, and a close-up of one solenoid (poster/solenoid_detail.png) sits between the front legs.
 
-Third pass (1 Dec, later still): the mounting hardware (MOUNTING_HARDWARE) is labelled by name only, every part's
-name is 1.5x bigger (NAME_PX), and poster/tristar_labeled_names_only.png drops every description on the station.
+Third pass (1 Dec, later still): the mounting hardware was labelled by name only, every part's name is 1.5x bigger
+(NAME_PX), and poster/tristar_labeled_names_only.png dropped every description on the station.
+
+Fourth pass (1 Dec, Ethan picked the first render as the one to update): the station is viewed from the first
+render's camera again (FIRST_DIR, 24 deg up), every part is labelled by its name only, with the third pass's bigger
+names, on the side it had in the first render (FIRST_SIDES; only the drive pinion moves, to the left), and the
+solenoid close-up is no longer on the figure (poster/solenoid_detail.png is still made, on its own).
+The solenoids stay the second pass's Adafruit 412 with its spring.  tristar_labeled_names_only.png is gone: the
+figure itself is names only now.
 
 render_actuators.ETHAN has two labels swapped: element 68af1a08... is #203's tap bracket (27 cm3, 37-67 mm behind
 the hinge) and 59890746... is the rear Flexible Bracket (11 cm3, at the back edge), so the 30 Nov renders show the
@@ -567,18 +574,23 @@ def view_dir(az, el):
     return (math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))
 
 
-# 1 Dec (first poster render): azimuth 257.3, elevation 23.8.  view_study() compared 57 views; from 15 deg, the
-# same azimuth shows more of both the doser heads and the stand (poster/view_study.json), so the render uses it.
+# 1 Dec (first poster render): azimuth 257.3, elevation 23.8.  view_study() compared 57 views; from 15 deg (VIEW),
+# the same azimuth shows more of both the doser heads and the stand (poster/view_study.json), and takes two and three
+# used it.  Take four (Ethan, 1 Dec): he picked the first render as the one to update, so the station is viewed from
+# exactly where that render looked from (FIRST_DIR; OLD_VIEW is its azimuth and elevation, rounded).
 OLD_VIEW = (257.3, 23.8)
 VIEW = (257.3, 15.0)
-STATION_CAM = dict(focal=(0.0, 0.0, -100.0), dir=view_dir(*VIEW), dist=2700.0, angle=17.0)
+FIRST_DIR = (-0.21, -0.93, 0.42)
+STATION_CAM = dict(focal=(0.0, 0.0, -100.0), dir=FIRST_DIR, dist=2700.0, angle=17.0)
 LABEL_KEYS = ["auger", "cap", "stepper", "pinion", "bracket", "tap", "solenoid", "plate", "clevis", "housing",
               "ubracket", "base", "leg", "tube", "height_pin", "foot"]
-# Third pass (Ethan, 1 Dec): the mounting hardware -- the two brackets that hold the tube, the mounting plate, the
-# clevis block, the U-bracket and the height pin -- is labelled by its name only, and every part's name is drawn
-# 1.5x bigger: 84 px, 20 pt at 300 dpi (it was 56 px, 13 pt).  The descriptions that stay keep their 42 px (10 pt).
-MOUNTING_HARDWARE = ["bracket", "tap", "plate", "clevis", "ubracket", "height_pin"]
-NAME_PX, SUB_PX = 84, 42
+# Take three (Ethan, 1 Dec) drew every part's name 1.5x bigger: 84 px, 20 pt at 300 dpi (it was 56 px, 13 pt).
+# Take four (Ethan, 1 Dec): every part by its name only, with no grey description under it, and each label on the
+# side it had in the first render, except the drive pinion: from the right, its leader ran through the auger's dot,
+# so it comes in from the left.
+NAME_PX = 84
+FIRST_SIDES = dict(cap="L", pinion="L", stepper="L", clevis="L", leg="L", height_pin="L", ubracket="L", tube="L",
+                   foot="L", auger="R", bracket="R", plate="R", tap="R", solenoid="R", base="R", housing="R")
 LABEL_MARGIN = 820            # px each side of the render for the labels
 HEAD_KEYS = ["auger", "cap", "stepper", "pinion", "bracket", "tap", "solenoid", "plate", "clevis", "spring"]
 STAND_KEYS = ["housing", "ubracket", "base", "leg", "tube", "height_pin", "foot"]
@@ -710,54 +722,25 @@ def fig_labeled(parts, size=(2200, 2300)):
     ids = id_image(parts, cam, size)
     keys = LABEL_KEYS
     anc = anchors(ids, parts, keys)
-    # the mounting hardware by its name only; the other parts keep the line that says what they do
-    labels = [(k, (NAMES[k][0], None if k in MOUNTING_HARDWARE else NAMES[k][1])) for k in keys]
+    # take four: every part by its name only, and no close-up on the figure
+    labels = [(k, (NAMES[k][0], None)) for k in keys]
     out = POSTER / "tristar_labeled.png"
-    # the close-up of the solenoid the "Solenoid" label points at, in the empty space between the front legs
+    placed = callouts(img, anc, labels, margin=LABEL_MARGIN, out=out, name_px=NAME_PX, sides=FIRST_SIDES)
+    # the close-up of one solenoid, as a figure of its own (takes two and three put it between the front legs)
     from PIL import Image
     sm = parts[anc["solenoid"]["part"]]["module"]
-    inset, info = solenoid_inset(parts, sm)
-    inset.save(POSTER / "solenoid_detail.png", dpi=(300, 300))
-    free = empty_box(ids, inset.size, pad=16)
-    ins = [(inset, free)] if free else []
-    placed = callouts(img, anc, labels, margin=LABEL_MARGIN, out=out, name_px=NAME_PX, sub_px=SUB_PX, insets=ins)
-    # the same figure with every part by its name only, like the last poster's render, in case that suits better
-    alt = POSTER / "tristar_labeled_names_only.png"
-    callouts(img, anc, [(k, (NAMES[k][0], None)) for k in keys], margin=LABEL_MARGIN, out=alt, name_px=NAME_PX,
-             sub_px=SUB_PX, insets=ins)
+    close, info = solenoid_inset(parts, sm)
+    close.save(POSTER / "solenoid_detail.png", dpi=(300, 300))
     # the same render on a transparent background, for laying out the poster
     rgba = np.dstack([img, np.where(ids >= 0, 255, 0).astype(np.uint8)])
     from scipy import ndimage
     alpha = ndimage.binary_dilation(ids >= 0, iterations=2)
     rgba[..., 3] = np.where(alpha, 255, 0)
     Image.fromarray(rgba, "RGBA").save(POSTER / "tristar_render.png", dpi=(300, 300))
-    return dict(file=out.name, seconds=round(time.time() - t0, 1), view=dict(az=VIEW[0], el=VIEW[1]), labels=placed,
-                missing=[k for k in keys if k not in anc], inset=dict(info, at=free, file="solenoid_detail.png"),
-                name_px=NAME_PX, sub_px=SUB_PX, margin_px=LABEL_MARGIN,
-                name_only=[NAMES[k][0] for k in keys if k in MOUNTING_HARDWARE], names_only_file=alt.name)
-
-
-def empty_box(ids, wh, pad=30):
-    """Top-left corner of the lowest, most central w x h box of the render with nothing drawn in it (or None)."""
-    occ = (ids >= 0).astype(np.int32)
-    H, W = occ.shape
-    w, h = wh[0] + 2 * pad, wh[1] + 2 * pad
-    if w > W or h > H:
-        return None
-    S = np.pad(occ, ((1, 0), (1, 0))).cumsum(0).cumsum(1)
-    ys, xs = np.arange(0, H - h + 1, 10), np.arange(0, W - w + 1, 10)
-    best = None
-    for y in ys[::-1]:
-        tot = S[y + h, xs + w] - S[y, xs + w] - S[y + h, xs] + S[y, xs]
-        ok = xs[tot == 0]
-        if len(ok):
-            x = int(ok[np.argmin(np.abs(ok + w / 2 - W / 2))])
-            cand = (abs(x + w / 2 - W / 2), -y)
-            if best is None or cand < best[0]:
-                best = (cand, (x + pad, int(y) + pad))
-            if abs(x + w / 2 - W / 2) < 40:
-                break
-    return best[1] if best else None
+    return dict(file=out.name, seconds=round(time.time() - t0, 1),
+                view=dict(az=OLD_VIEW[0], el=OLD_VIEW[1], dir=list(FIRST_DIR)), labels=placed,
+                missing=[k for k in keys if k not in anc], name_px=NAME_PX, descriptions=False,
+                margin_px=LABEL_MARGIN, close_up=dict(info, file="solenoid_detail.png", on_figure=False))
 
 
 # --------------------------------------------------------------------------- #

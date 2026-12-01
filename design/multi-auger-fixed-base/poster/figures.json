@@ -113,48 +113,43 @@
  },
  "labeled": {
   "file": "tristar_labeled.png",
-  "seconds": 19.4,
+  "seconds": 22.9,
   "view": {
    "az": 257.3,
-   "el": 15.0
+   "el": 23.8,
+   "dir": [
+    -0.21,
+    -0.93,
+    0.42
+   ]
   },
   "labels": [
    {
     "key": "cap",
     "name": "Auger cap",
     "anchor": [
-     1267,
-     257
+     1284,
+     432
     ],
-    "label_y": 88,
+    "label_y": 359,
     "side": "L"
    },
    {
     "key": "pinion",
     "name": "Drive pinion",
     "anchor": [
-     1678,
-     434
+     1681,
+     470
     ],
-    "label_y": 263,
+    "label_y": 485,
     "side": "L"
    },
    {
     "key": "stepper",
     "name": "Stepper motor",
     "anchor": [
-     1584,
-     464
-    ],
-    "label_y": 437,
-    "side": "L"
-   },
-   {
-    "key": "solenoid",
-    "name": "Solenoid",
-    "anchor": [
-     1911,
-     525
+     1591,
+     601
     ],
     "label_y": 611,
     "side": "L"
@@ -163,125 +158,138 @@
     "key": "clevis",
     "name": "Clevis block",
     "anchor": [
-     1455,
-     561
+     1470,
+     690
     ],
-    "label_y": 761,
-    "side": "L"
-   },
-   {
-    "key": "plate",
-    "name": "Mounting plate",
-    "anchor": [
-     1605,
-     628
-    ],
-    "label_y": 887,
+    "label_y": 737,
     "side": "L"
    },
    {
     "key": "leg",
     "name": "Leg head",
     "anchor": [
-     1081,
-     1034
+     1123,
+     1154
     ],
-    "label_y": 1064,
+    "label_y": 1154,
     "side": "L"
    },
    {
     "key": "height_pin",
     "name": "Height pin",
     "anchor": [
-     994,
-     1384
+     1042,
+     1485
     ],
-    "label_y": 1414,
+    "label_y": 1485,
     "side": "L"
    },
    {
     "key": "ubracket",
     "name": "U-bracket",
     "anchor": [
-     1199,
-     1694
+     1237,
+     1736
     ],
-    "label_y": 1724,
+    "label_y": 1736,
+    "side": "L"
+   },
+   {
+    "key": "tube",
+    "name": "Telescoping leg",
+    "anchor": [
+     1130,
+     1998
+    ],
+    "label_y": 1998,
+    "side": "L"
+   },
+   {
+    "key": "foot",
+    "name": "Foot",
+    "anchor": [
+     1107,
+     2198
+    ],
+    "label_y": 2198,
     "side": "L"
    },
    {
     "key": "auger",
     "name": "Auger",
     "anchor": [
-     2459,
-     280
+     2420,
+     406
     ],
-    "label_y": 280,
+    "label_y": 330,
     "side": "R"
    },
    {
     "key": "bracket",
     "name": "Rear bracket",
     "anchor": [
-     2297,
-     473
+     2274,
+     575
     ],
-    "label_y": 473,
+    "label_y": 456,
+    "side": "R"
+   },
+   {
+    "key": "plate",
+    "name": "Mounting plate",
+    "anchor": [
+     2219,
+     648
+    ],
+    "label_y": 582,
     "side": "R"
    },
    {
     "key": "tap",
     "name": "Tap bracket",
     "anchor": [
-     2082,
-     627
+     2107,
+     689
     ],
-    "label_y": 620,
+    "label_y": 707,
+    "side": "R"
+   },
+   {
+    "key": "solenoid",
+    "name": "Solenoid",
+    "anchor": [
+     2012,
+     702
+    ],
+    "label_y": 833,
     "side": "R"
    },
    {
     "key": "base",
     "name": "Tri-star base",
     "anchor": [
-     1990,
-     763
+     2046,
+     847
     ],
-    "label_y": 770,
+    "label_y": 959,
     "side": "R"
    },
    {
     "key": "housing",
     "name": "Linear actuator",
     "anchor": [
-     2653,
-     1489
+     2599,
+     1496
     ],
-    "label_y": 1489,
-    "side": "R"
-   },
-   {
-    "key": "tube",
-    "name": "Telescoping leg",
-    "anchor": [
-     2783,
-     1836
-    ],
-    "label_y": 1836,
-    "side": "R"
-   },
-   {
-    "key": "foot",
-    "name": "Foot",
-    "anchor": [
-     2819,
-     2065
-    ],
-    "label_y": 2065,
+    "label_y": 1496,
     "side": "R"
    }
   ],
   "missing": [],
-  "inset": {
+  "name_px": 84,
+  "descriptions": false,
+  "margin_px": 820,
+  "close_up": {
    "module": 1,
    "labels": [
     "armature",
@@ -292,24 +300,9 @@
     "spring"
    ],
    "missing": [],
-   "at": [
-    546,
-    1726
-   ],
-   "file": "solenoid_detail.png"
-  },
-  "name_px": 84,
-  "sub_px": 42,
-  "margin_px": 820,
-  "name_only": [
-   "Rear bracket",
-   "Tap bracket",
-   "Mounting plate",
-   "Clevis block",
-   "U-bracket",
-   "Height pin"
-  ],
-  "names_only_file": "tristar_labeled_names_only.png"
+   "file": "solenoid_detail.png",
+   "on_figure": false
+  }
  },
  "exploded": {
   "file": "tristar_exploded.png",

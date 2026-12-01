@@ -2343,7 +2343,8 @@ descriptions under the mounting hardware's labels, and with every part's name bi
 - **Unchanged:** the render itself is pixel for pixel take two's (same model, view and solenoid). So are the canvas
   (3840 × 2300 px) and the point each leader lands on.
 - **Names only, everywhere:** `poster/tristar_labeled_names_only.png` drops the description from every label on
-  the station, like the last poster's render. The close-up keeps its own.
+  the station, like the last poster's render. The close-up keeps its own. (Take four removed this file: the figure
+  itself is names only now.)
 - **To change it:** `MOUNTING_HARDWARE` in `poster_figures.py` lists the labels drawn by name only, and `NAME_PX`
   sets the names' size.
 
@@ -2442,6 +2443,36 @@ now draws that into the same `poster/doser_comparison.png` (14.6 × 6.4 in at 30
 - **Prices:** `poster/cost.json`. The "1/44", the "$660" and the price under each image follow from it.
 
 **Reproduce.** `python comparison_figure.py`, about 3 s. It needs `pymupdf`, `pillow` and `matplotlib`.
+
+## Poster render, take four: the first view, names only, no close-up (added 1 Dec)
+
+[Ethan picked](https://github.com/vertical-cloud-lab/powder-doser/issues/204) the first labelled render (`45db93c`,
+viewed from 24° up) as the one to update. He asked for it without the grey description under each part's name, and
+without the solenoid close-up.
+
+![](poster/tristar_labeled.png)
+
+- **View:** the first render's camera again, `FIRST_DIR` = (−0.21, −0.93, 0.42), which is azimuth 257.3° and
+  23.8° up. Takes two and three used 15° up, the view `view_study()` ranked first; that study and
+  `poster/view_options.png` are unchanged.
+- **Labels:** every part by its name only, at take three's 84 px (20 pt at 300 dpi).
+- **Sides:** each label is on the side it had in the first render (`FIRST_SIDES`), except the drive pinion.
+  - **Why it moved:** from the right, its leader ran through the auger's dot on the right module.
+  - **Now:** it comes in from the left, across the left auger, to the back module's pinion.
+  - **Every leader** lands on the same part as in the first render, most within a few pixels. The solenoid's and
+    the tap bracket's dots move 35–46 px, because the new solenoid covers a different patch of the bracket.
+- **No close-up on the figure.** `poster/solenoid_detail.png` is still made as a figure of its own, unchanged.
+- **Solenoids:** take two's Adafruit 412 model, red coil and spring. The first render drew #203's simpler one.
+- **Framing:** the same camera direction as the first render. The station comes out about 0.8% larger, because the
+  camera is fitted to a sample of the scene's vertices and the new solenoids change that sample.
+- **Also updated:** `poster/tristar_render.png`, the same render with no labels on a transparent background, is now
+  this 24° view too. The canvas is still 3840 × 2300 px.
+- **Removed:** `poster/tristar_labeled_names_only.png`, because the figure itself is names only now.
+
+**Reproduce.** `xvfb-run -a python poster_figures.py --only labeled` takes under a minute once the STL cache is
+warm. A cold cache costs 14 STL exports (28 requests) on the Onshape key; on a fresh checkout, run
+`python p16_actuonix.py` first. Before changing anything, this run reran take three's script: its four images came
+out pixel for pixel the same as the committed ones.
 
 ## Poster image: today's 1-auger doser, with no caption (added 1 Dec)
 
