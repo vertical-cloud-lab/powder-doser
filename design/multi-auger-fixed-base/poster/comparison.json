@@ -1,0 +1,73 @@
+{
+ "prices_usd": {
+  "Mettler Toledo Quantos": 75000,
+  "Today's BYU VCL dispenser, 1 auger": 1700,
+  "New 3-auger model": 2360.0
+ },
+ "per_powder_loaded_usd": {
+  "Mettler Toledo Quantos": 75000,
+  "Today's BYU VCL dispenser, 1 auger": 1700,
+  "New 3-auger model": 786.67
+ },
+ "ratio_quantos_to_new": 31.8,
+ "powders_loaded": {
+  "Mettler Toledo Quantos": 1,
+  "Today's BYU VCL dispenser, 1 auger": 1,
+  "New 3-auger model": 3
+ },
+ "swaps_per_three_powder_blend": {
+  "Mettler Toledo Quantos": 2,
+  "Today's BYU VCL dispenser, 1 auger": 2,
+  "New 3-auger model": 0
+ },
+ "hands_on_steps_for_blends": {
+  "blends": 10,
+  "steps": {
+   "Mettler Toledo Quantos": 30,
+   "Today's BYU VCL dispenser, 1 auger": 30,
+   "New 3-auger model": 10
+  },
+  "vessels": {
+   "Mettler Toledo Quantos": 10,
+   "Today's BYU VCL dispenser, 1 auger": 10,
+   "New 3-auger model": 10
+  },
+  "swaps": {
+   "Mettler Toledo Quantos": 20,
+   "Today's BYU VCL dispenser, 1 auger": 20,
+   "New 3-auger model": 0
+  }
+ },
+ "dosing_at_once": {
+  "Mettler Toledo Quantos": "1",
+  "Today's BYU VCL dispenser, 1 auger": "1",
+  "New 3-auger model": "up to 3 *"
+ },
+ "file": "doser_comparison.png",
+ "images": {
+  "quantos": {
+   "source": "docs/poster/powder-doser-poster.pdf",
+   "pdf_xref": 20,
+   "bbox_match_err_pt": 0.82,
+   "size_px": [
+    298,
+    600
+   ]
+  },
+  "today": {
+   "source": "docs/videos/2026-09-30-al4047-claude-dose/al4047_claude_dose_slide.mp4 at ed26df4, 17.0 s, crop (0, 390, 870, 1080)",
+   "file": "photo_today_1auger.jpg",
+   "size_px": [
+    870,
+    690
+   ]
+  },
+  "new": {
+   "source": "tristar_render.png",
+   "size_px": [
+    1883,
+    2251
+   ]
+  }
+ }
+}
