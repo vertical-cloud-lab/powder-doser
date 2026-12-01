@@ -1,0 +1,42 @@
+{
+ "document": "Mounting plate",
+ "element": "Part Studio 1",
+ "did": "53e9cce7f09a50f89c120028",
+ "wid": "d45f5e9d7335aff0b1f1e88d",
+ "eid": "224d71f16476d8c27dc6e3e0",
+ "microversion_before_anon": "02734c8f4dd1f49dc126f29b",
+ "started_utc": "2026-12-01T18:05:08Z",
+ "stl": [
+  {
+   "file": "mounting-plate-as-exported.stl",
+   "onshape_name": "%50%61%72%74%20%53%74%75%64%69%6F%20%31%2E%73%74%6C",
+   "bytes": 607884,
+   "sha256": "c315728514a97a2349359169cd104160b408d7116fa82e44a1bc78069adbeb06",
+   "triangles": 12156,
+   "watertight": true,
+   "volume_cm3": 91.489,
+   "extent_mm": [
+    108.2,
+    149.46,
+    54.72
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "utc": "2026-12-01T18:05:08Z",
+   "method": "GET",
+   "path": "/partstudios/d/{id}/w/{id}/e/{id}/stl",
+   "status": 307
+  },
+  {
+   "utc": "2026-12-01T18:05:09Z",
+   "method": "GET",
+   "path": "cad-usw2.onshape.com/modelexport",
+   "status": 200
+  }
+ ],
+ "counted_calls": 2,
+ "microversion_after_anon": "02734c8f4dd1f49dc126f29b",
+ "finished_utc": "2026-12-01T18:05:11Z"
+}
