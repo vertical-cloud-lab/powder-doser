@@ -2359,7 +2359,9 @@ each (the new model is a render), what each costs, and how efficient each is: th
 augers swapped by hand between powders the way the 1-auger dispenser does.
 [`comparison_figure.py`](comparison_figure.py) draws it into `poster/doser_comparison.png` (300 dpi).
 
-![](poster/doser_comparison.png)
+This first version ([at `88c2548`](https://github.com/vertical-cloud-lab/powder-doser/blob/88c2548/design/multi-auger-fixed-base/poster/doser_comparison.png))
+had a title, five rows of numbers and a three-line footnote. It has since been redrawn as a progression with arrows
+(next section). The numbers below are still the ones the new figure uses.
 
 | | Mettler Toledo Quantos | Today's BYU VCL dispenser, 1 auger | New 3-auger model |
 |---|---|---|---|
@@ -2399,3 +2401,44 @@ augers swapped by hand between powders the way the 1-auger dispenser does.
 
 **Reproduce.** `python comparison_figure.py` takes about 5 s and needs `pymupdf`, `pillow` and `matplotlib`. It
 writes the figure and `poster/comparison.json`.
+
+## Comparison figure, take two: one doser to the next, with arrows (added 1 Dec)
+
+[Ethan asked](https://github.com/vertical-cloud-lab/powder-doser/issues/204) for the comparison to be more
+concise: the images in a row with an arrow from one to the next, each one's cost near its photo, and how each one
+improves on the one before, whether that's cost or fewer manual steps. [`comparison_figure.py`](comparison_figure.py)
+now draws that into the same `poster/doser_comparison.png` (14.6 × 6.4 in at 300 dpi).
+
+![](poster/doser_comparison.png)
+
+**What's on it**
+- **Each doser:** its name above its image. Under the image: its price, what the price includes, and how many
+  powders it holds loaded.
+- **First arrow, the Quantos to today's dispenser: "1/44 the price"** ($75,000 to $1,700), and "open source,
+  3D printed" (the repo is MIT-licensed). Both hold one powder at a time, so the swaps don't change on this step.
+- **Second arrow, today's dispenser to the new model: "No auger swaps".** All three augers stay loaded.
+  - "⅓ the hands-on steps": for 10 three-powder blends, one at a time, that's 10 beakers on the balance instead of
+    10 beakers and 20 auger swaps. The figure's one footnote says so.
+  - "for $660 more": the price goes up on this step, from $1,700 to $2,360. Per powder loaded it drops from $1,700
+    to $787.
+- **Taken out:** the title and subtitle, the five rows of numbers, the price bars, the powder icons and two of
+  the three footnote lines.
+- **Unchanged:** every number. They're in the previous section's table, and `poster/comparison.json` records them
+  along with every string on the figure.
+- **The render** is now take two's `poster/tristar_render.png` (15° up, the real solenoid), not the first 1 Dec
+  one.
+
+**Layout**
+- **Images:** each fits a 3.75 × 3.3 in box, and their bottoms line up, so each price sits the same distance
+  under its image.
+- **Spacing:** the script measures the text before drawing. It spaces the images so the widest callout fits
+  between them: 2.56 in gaps for a 2.12 in callout.
+- **Check:** after drawing, it checks that no two pieces of text overlap, none runs off the page and none lies on
+  an image. `comparison.json` records the result (`layout_check`, all empty).
+
+**To change it**
+- **Wording:** `wording()`.
+- **Sizes:** the constants at the top (`IMG_H`, `NAME_PT`, `COST_PT` and so on).
+- **Prices:** `poster/cost.json`. The "1/44", the "$660" and the price under each image follow from it.
+
+**Reproduce.** `python comparison_figure.py`, about 3 s. It needs `pymupdf`, `pillow` and `matplotlib`.

@@ -48,7 +48,8 @@ FONT_DIR = Path("/tmp/fonts")
 CARLITO = "https://raw.githubusercontent.com/google/fonts/main/ofl/carlito/"   # OFL; metric clone of Calibri
 
 # the cost chart's colours (poster_figures.fig_cost), so the poster's figures read as one set
-INK, INK2, INK3 = "#191919", "#5c5c5c", "#8a8a8a"
+INK, INK2 = "#191919", "#5c5c5c"
+INK3 = "#767676"                                # the small grey text: 4.5:1 on white (the chart's #8a8a8a is 3.5:1)
 ACCENT, ACCENT_TINT = "#6a4ce2", "#e9e4fb"
 
 NAMES = ["Mettler Toledo Quantos", "Today's BYU VCL dispenser, 1 auger", "New 3-auger model"]
@@ -58,8 +59,8 @@ DPI = 300
 # layout, in inches (y measured down from the top) and points (text)
 IMG_H, IMG_MAXW = 3.3, 3.75                       # each image fits a box this size, centred on its column
 MARGIN, GAP_PAD, GAP_MIN = 0.35, 0.22, 1.9        # outer margin; callout text to the images; narrowest arrow gap
-NAME_PT, COST_PT, SUB_PT, LOADED_PT = 19, 34, 12.5, 15
-HEAD_PT, DETAIL_PT, TAG_PT, FOOT_PT = 23, 14, 9, 10
+NAME_PT, COST_PT, SUB_PT, LOADED_PT = 19, 34, 13.5, 16
+HEAD_PT, DETAIL_PT, TAG_PT, FOOT_PT = 23, 15.5, 9.5, 10.5
 
 
 def font_path(bold=False):
@@ -219,9 +220,9 @@ def figure(photos, cost):
     IMG_TOP = NAME_Y + 0.24
     IMG_BOT = IMG_TOP + IMG_H
     COST_Y = IMG_BOT + 0.68
-    SUB_Y = COST_Y + 0.33
-    LOADED_Y = SUB_Y + 0.44
-    FOOT_Y = LOADED_Y + 0.5
+    SUB_Y = COST_Y + 0.34
+    LOADED_Y = SUB_Y + 0.46
+    FOOT_Y = LOADED_Y + 0.52
     H = FOOT_Y + 0.28
     ARROW_Y = IMG_TOP + IMG_H / 2
 
@@ -268,7 +269,7 @@ def figure(photos, cost):
         xm = (xa + xb) / 2
         text(xm, y - 0.26, a["head"], HEAD_PT, bold=True, color=ACCENT)
         for j, s in enumerate(a["lines"]):
-            text(xm, y + 0.5 + 0.3 * j, s, DETAIL_PT, color=INK2)
+            text(xm, y + 0.52 + 0.32 * j, s, DETAIL_PT, color=INK2)
         arrow_geo.append(dict(from_in=round(xa, 3), to_in=round(xb, 3), y_in=round(y, 3)))
 
     text(MARGIN, FOOT_Y, foot, FOOT_PT, color=INK3, ha="left")

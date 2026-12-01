@@ -1,11 +1,11 @@
 {
  "size_in": [
-  14.56,
-  6.39
+  14.59,
+  6.44
  ],
  "size_px": [
-  4368,
-  1917
+  4378,
+  1932
  ],
  "prices_usd": {
   "Mettler Toledo Quantos": 75000,
@@ -43,7 +43,7 @@
     "open source, 3D printed"
    ],
    "from_in": 2.63,
-   "to_in": 4.84,
+   "to_in": 4.856,
    "y_in": 2.51
   },
   {
@@ -53,8 +53,8 @@
     "⅓ the hands-on steps*",
     "for $660 more"
    ],
-   "from_in": 8.92,
-   "to_in": 11.13,
+   "from_in": 8.936,
+   "to_in": 11.161,
    "y_in": 2.51
   }
  ],
@@ -69,8 +69,8 @@
   "text_overlaps": [],
   "text_off_page": [],
   "text_on_images": [],
-  "arrow_gap_in": 2.54,
-  "widest_callout_in": 2.1
+  "arrow_gap_in": 2.556,
+  "widest_callout_in": 2.116
  },
  "file": "doser_comparison.png",
  "images": {
