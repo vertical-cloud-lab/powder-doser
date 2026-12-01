@@ -1,15 +1,22 @@
 {
+ "size_in": [
+  14.56,
+  6.39
+ ],
+ "size_px": [
+  4368,
+  1917
+ ],
  "prices_usd": {
   "Mettler Toledo Quantos": 75000,
   "Today's BYU VCL dispenser, 1 auger": 1700,
-  "New 3-auger model": 2360.0
+  "New 3-auger model": 2360
  },
  "per_powder_loaded_usd": {
   "Mettler Toledo Quantos": 75000,
   "Today's BYU VCL dispenser, 1 auger": 1700,
   "New 3-auger model": 786.67
  },
- "ratio_quantos_to_new": 31.8,
  "powders_loaded": {
   "Mettler Toledo Quantos": 1,
   "Today's BYU VCL dispenser, 1 auger": 1,
@@ -26,22 +33,44 @@
    "Mettler Toledo Quantos": 30,
    "Today's BYU VCL dispenser, 1 auger": 30,
    "New 3-auger model": 10
-  },
-  "vessels": {
-   "Mettler Toledo Quantos": 10,
-   "Today's BYU VCL dispenser, 1 auger": 10,
-   "New 3-auger model": 10
-  },
-  "swaps": {
-   "Mettler Toledo Quantos": 20,
-   "Today's BYU VCL dispenser, 1 auger": 20,
-   "New 3-auger model": 0
   }
  },
- "dosing_at_once": {
-  "Mettler Toledo Quantos": "1",
-  "Today's BYU VCL dispenser, 1 auger": "1",
-  "New 3-auger model": "up to 3 *"
+ "arrows": [
+  {
+   "step": "Mettler Toledo Quantos -> Today's BYU VCL dispenser, 1 auger",
+   "says": [
+    "1/44 the price",
+    "open source, 3D printed"
+   ],
+   "from_in": 2.63,
+   "to_in": 4.84,
+   "y_in": 2.51
+  },
+  {
+   "step": "Today's BYU VCL dispenser, 1 auger -> New 3-auger model",
+   "says": [
+    "No auger swaps",
+    "⅓ the hands-on steps*",
+    "for $660 more"
+   ],
+   "from_in": 8.92,
+   "to_in": 11.13,
+   "y_in": 2.51
+  }
+ ],
+ "ratios": {
+  "quantos_to_today": 44.1,
+  "quantos_to_new": 31.8,
+  "steps_new_to_today": 0.333
+ },
+ "extra_usd_new_over_today": 660,
+ "footnote": "* 10 three-powder blends, one at a time: 10 beakers on the balance, instead of 10 beakers and 20 auger swaps (counted, not timed).",
+ "layout_check": {
+  "text_overlaps": [],
+  "text_off_page": [],
+  "text_on_images": [],
+  "arrow_gap_in": 2.54,
+  "widest_callout_in": 2.1
  },
  "file": "doser_comparison.png",
  "images": {
@@ -65,8 +94,8 @@
   "new": {
    "source": "tristar_render.png",
    "size_px": [
-    1883,
-    2251
+    2006,
+    2270
    ]
   }
  }
