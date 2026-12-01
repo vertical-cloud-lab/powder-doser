@@ -2174,3 +2174,52 @@ power $70, prints, tube and hardware $75.
 cache in `/tmp/render_cache` is warm; with an empty cache it exports Ethan's 14 parts first (28 requests).
 `--fetch` reloads the assembly definition from Onshape. `--cost-only` redraws just the cost chart, with no CAD and
 no API calls. `poster/figures.json` records the label anchors, the explode offsets and the solenoid fits.
+
+## Poster figure: the Quantos, today's 1-auger dispenser and the new 3-auger model (added 1 Dec)
+
+[Ethan asked](https://github.com/vertical-cloud-lab/powder-doser/issues/204) for one figure that compares a doser
+on the market (by name), "today's BYU VCL dispenser, 1 auger" and "the new 3 auger model". It shows an image of
+each (the new model is a render), what each costs, and how efficient each is: the new model doesn't need its
+augers swapped by hand between powders the way the 1-auger dispenser does.
+[`comparison_figure.py`](comparison_figure.py) draws it into `poster/doser_comparison.png` (300 dpi).
+
+![](poster/doser_comparison.png)
+
+| | Mettler Toledo Quantos | Today's BYU VCL dispenser, 1 auger | New 3-auger model |
+|---|---|---|---|
+| Image | Mettler Toledo's photo, from the last poster | photo: dosing Al 4047 on 30 Sep 2026 | render (`poster/tristar_render.png`) |
+| Price | $75,000, balance included | $200 parts + $1,500 balance = $1,700 | $860 parts + $1,500 balance = $2,360 ($787 per powder loaded) |
+| Powders loaded at once | 1 dosing head | 1 auger | 3 augers |
+| Swaps by hand per 3-powder blend | 2 head swaps | 2 auger swaps | 0 |
+| Hands-on steps for 10 three-powder blends | 30 (10 vials + 20 head swaps) | 30 (10 beakers + 20 auger swaps) | 10 (10 beakers) |
+| Powders dosing at once | 1 | 1 | up to 3 |
+
+**Where the numbers come from**
+- **Prices** are `poster/cost.json`, the same as `poster/cost_comparison.png`. The Quantos and today's dispenser
+  are the last poster's figures; the new model's parts are `poster_figures.py`'s bill of materials, rounded to
+  $860 as on the cost chart. The caveats under "3. Cost" above still apply. In particular,
+  [`paper/background/01`](../../paper/background/01-powder-dispensing-commercial-landscape.md) puts a standalone
+  Quantos at $30,000–50,000. Even at $30,000, the new model costs about 1/13 as much.
+- **Efficiency is counted, not timed.**
+  - The Quantos holds one powder dosing head at a time, and today's dispenser one auger, so a 3-powder blend needs
+    at least 2 swaps by hand. Changing the powder order every other blend (A-B-C, then C-B-A) keeps it at 2.
+  - The new model keeps all three augers loaded.
+  - Hands-on steps count each vessel put on the balance, plus the swaps.
+- **The Quantos has two ways round this, both extras.**
+  - A sample changer (up to 30 vials) lets it dose one powder into every vial before each head swap.
+  - The CHRONECT Quantos (over $100,000) has a robot arm that swaps the heads.
+  - The figure's footnote mentions both.
+- **Dosing at once.** The new model can run all three augers together, but the balance weighs only the total. So
+  each powder's last milligrams have to go one at a time, while the balance shows that powder alone.
+
+**The images**
+- **Quantos:** the script reads the photo out of `docs/poster/powder-doser-poster.pdf`. It isn't committed on its
+  own, because it's Mettler Toledo's photo. It is only 298 × 600 px, so it prints a little soft at this size.
+- **Today's dispenser:** a frame, 17 s into #174's slide video (`al4047_claude_dose_slide.mp4` at `ed26df4`),
+  from the phone camera on the bench. It shows the filled auger fitted over the A&D balance.
+  - The crop is committed as `poster/photo_today_1auger.jpg`, so the figure rebuilds without the video.
+  - `--photo-from-video` cuts it again; it needs `imageio-ffmpeg`.
+- **New model:** `poster/tristar_render.png`, the unlabelled render from `poster_figures.py`.
+
+**Reproduce.** `python comparison_figure.py` takes about 5 s and needs `pymupdf`, `pillow` and `matplotlib`. It
+writes the figure and `poster/comparison.json`.

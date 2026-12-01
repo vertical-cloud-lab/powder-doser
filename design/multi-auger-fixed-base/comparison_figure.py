@@ -283,13 +283,11 @@ def figure(photos, cost):
 
     # ---- footnote ----------------------------------------------------------------------------------------- #
     foot = (f"Prices: the Quantos ($75,000, balance included) and today's dispenser ($200 + $1,500 balance) are the last "
-            f"poster's figures; the new model's ${cost['tristar']['parts_usd']:,.0f} of parts is its bill of materials. Swaps and steps are counted, not "
-            "timed: one powder head or auger fits\n"
-            "at a time, so a 3-powder blend needs at least 2 swaps; a Quantos sample changer (up to 30 vials) can instead "
-            "dose one powder into every vial before each swap. * The balance weighs the total, so each powder's last "
-            "milligrams go one at a time.\n"
-            "Images: Mettler Toledo's photo (as on the last poster); today's dispenser dosing Al 4047 on 30 Sep 2026; "
-            "a render of the new model from its Onshape assembly (1 Dec 2026).")
+            f"poster's figures; the new model's ${cost['tristar']['parts_usd']:,.0f} of parts is its bill of materials.\n"
+            "Swaps and steps are counted, not timed: one powder head or auger fits at a time, so a 3-powder blend needs at "
+            "least 2 swaps. Quantos extras cut this: a 30-vial sample changer, or a robot (CHRONECT, over $100k).\n"
+            "* The balance weighs the total, so each powder's last milligrams go one at a time. Images: Mettler Toledo (as "
+            "on the last poster); today's dispenser dosing Al 4047, 30 Sep 2026; a render of the new model, 1 Dec 2026.")
     text(0.35, ys[5] + 0.32, foot, 9.2, color=INK3, va="top", linespacing=1.45)
 
     POSTER.mkdir(exist_ok=True)
