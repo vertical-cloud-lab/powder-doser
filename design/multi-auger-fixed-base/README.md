@@ -2081,6 +2081,70 @@ part's own geometry, each checked against its target to 0.01 mm); and `primaryAx
 two connectors' Z axes. The run used 197 API calls on Ethan's key, about half of them on those dead ends, plus
 28 requests for the 14 STL exports the renders use.
 
+## Animation: the tri-star dosing, tilt, rotate, tap (added 1 Dec)
+
+Ethan asked for an animation of the three-auger doser dosing powder, in the same three stages as the
+single-auger model (tilt, rotate, tap; PR #170's `doser_motion` and PR #175's bulk / trickle / tap replay), with
+the augers dosing one at a time and then all three together.
+
+![](renders/dosing_animation.gif)
+
+`renders/dosing_animation.mp4` is the same clip at 1280 × 720 and 20 fps, for slides or a poster's QR code;
+the GIF above is 960 px wide at 12.5 fps. `renders/dosing_storyboard.png` has one frame from each stage.
+
+**What it shows (34.6 s):**
+1. The station at rest, 2.4 s.
+2. A (back), then B (front left), then C (front right), each in turn:
+   - **tilt** to 40° in 1.2 s, the bulk tilt of PR #175's dose. The P16-200's rod runs from 4.5 to 85.7 mm out;
+   - **rotate** for 3.2 s: the auger and its cap turn, and the stepper's 20T pinion turns the other way, 2.2 times as fast. The powder runs out of the tube into the beaker;
+   - **tap** three times: the solenoid's plunger strikes the tube and a few more grains fall;
+   - **tilt back** to 0° in 1 s.
+3. All three together: tilt, rotate, tap and back, with the three streams landing in the same beaker.
+
+The panel on the right gives each module's tilt, how far its rod is out, the auger's turns and the taps.
+
+**How it is built.** `animate_dosing.py` takes the station exactly as `render_actuators.py` draws it on 30 Nov
+(Ethan's Onshape parts placed by his assembly definition, Actuonix's P16-200, the pins, nuts and screws) and
+only moves the parts:
+- **Tilt:** each module's plate and everything on it (both brackets, auger, cap, stepper, pinion, clevis block
+  and its screws, solenoid) turns about that module's hinge axis. The P16's housing pivots on its rear pin, and
+  its rod slides along it to stay on the clevis pin. So the rod travel is the real one: 4.5 mm out at 0°, 41.8 at
+  20°, 85.7 at 40°, 129.5 at 60° and 185.7 at 90° (`actuator-assembly/animation.json`).
+- **Rotate:** about the auger's own axis, found from the auger mesh's long axis.
+- **Tap:** the Adafruit 412 isn't in Ethan's assembly. I took it from #203's model
+  (`tap-bracket/tap-bracket-pr170.step`: coil, frame and plunger) and fitted that model's bracket onto Ethan's
+  tap bracket by ICP (0.63 mm RMS). The other two modules get the same fit turned ±120°, as his circular pattern
+  places them. The plunger rests 4 mm off the tube (#203 suggests 3–4 mm), and the strike is marked on top of
+  the tube where it lands. B's solenoid faces away from this camera, as one module's always does, so the mark
+  sits on the tube rather than on the solenoid.
+- **Beaker:** a 250 mL low-form beaker (Ø70 × 95 mm), its rim 10 mm above the shelf top, up through the window
+  between the towers (the 10 Nov clearance check allows up to 18 mm). It stands on a placeholder riser.
+
+**Not to scale:**
+- **Auger speed:** the augers turn at 13 rpm so the gears can be followed. The doses so far ran at up to 100 rpm.
+- **Powder:** the grains are drawn about 3 mm across and the pile is a picture, not a simulation. The grains
+  do fall at real speed.
+- **Colours:** the powders are red, blue and green only to tell them apart. When all three dose together the
+  pile is drawn as fine stripes of all three.
+
+**Found along the way: two parts swapped in the 30 Nov renders.** `render_actuators.py`'s `ETHAN` table names
+element `68af1a…` the rear Flexible Bracket and `598907…` #203's tap bracket. It's the other way round:
+- the part from `68af1a…` sits 52 mm behind the hinge, where #203's bracket goes (its holes are at 42 and 58 mm);
+- the part from `598907…` sits 124 mm behind the hinge, over the rear bracket's holes.
+
+So `actuators_station.png`, `actuators_station_hr250az.png` and `actuators_closeup.png` colour the tap brackets
+blue and the rear brackets magenta. `tap-bracket/registration.json` (10 Nov) also lists `68af1a…` as the tap
+bracket. The animation colours them correctly. `render_actuators.py` and the 30 Nov figures aren't changed here.
+
+**Rebuilding:**
+
+    python p16_actuonix.py            # once: Actuonix's STEP (not committed)
+    python animate_dosing.py          # about 5 min on 4 cores
+    python animate_dosing.py --only 110,290     # just those frames, as PNGs
+
+The first run exports Ethan's 14 parts from Onshape, as `render_actuators.py` does: 28 requests on his key,
+counting redirects. Later runs use the cache in `/tmp/render_cache`. Nothing was changed in Onshape.
+
 ## Poster figures: the station labelled, one module exploded, and what it costs (added 1 Dec)
 
 [Ethan asked](https://github.com/vertical-cloud-lab/powder-doser/issues/204) for poster figures like the ones on
