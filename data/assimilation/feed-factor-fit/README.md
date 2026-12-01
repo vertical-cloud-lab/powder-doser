@@ -14,6 +14,13 @@ mass[i] = mass[i-1] + theta0 * (rpm/60) * dt * sin(tilt) + theta1 * taps_in_step
 so `theta0` is grams per auger revolution (at `sin(tilt) = 1`) and `theta1` is grams per tap.
 It uses `scipy.optimize.minimize` on the 2-norm of the residual over every balance frame.
 
+![Why the notebook's fit is off: A, one calcium lactate trial split into auger and tap parts by each fit; B, the fit's two inputs during the bulk; C, grams per tap per trial; D, feed factor per trial](why_the_fit_is_off.png)
+
+*A: in calcium lactate trial 2, the notebook's fit makes each tap add 84 mg and the auger take powder
+out. The corrected fit puts the dose on the auger. B: the fit's two inputs rise together through the
+bulk, and the balance trails both by about 1.5 s. C and D: every trial in the medians, hollow for
+the notebook's fit, filled for the tap-stage measurement and the corrected fit.*
+
 ## Why the numbers are off
 
 1. **The printed numbers are `exp(theta)`.** Cell 4 prints `np.exp(soln.x)`, but the model uses
@@ -111,12 +118,15 @@ median of 1.0 mg per cycle), and a few larger ones carry the rest.
   - `fixed_theta0_g_per_rev`, `fixed_theta1_g_per_tap`, `fixed_tau_s`, `fixed_rms_g`: the corrected
     fit.
 - [`fits_per_powder.csv`](fits_per_powder.csv): the medians and ranges per powder.
+- [`plot_why.py`](plot_why.py) draws [`why_the_fit_is_off.png`](why_the_fit_is_off.png) from
+  `fits_per_trial.csv` (needs matplotlib).
 
 Re-run from anywhere in a checkout:
 
 ```bash
 git fetch origin claude/issue-130-20260721-1807
 python data/assimilation/feed-factor-fit/fit_feed_factor.py      # needs numpy, pandas
+python data/assimilation/feed-factor-fit/plot_why.py             # needs matplotlib too
 ```
 
 ## The same fix in the notebook

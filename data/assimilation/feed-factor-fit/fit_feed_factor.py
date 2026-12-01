@@ -107,6 +107,15 @@ def notebook_fit(df):
     exactly here; scipy.optimize.minimize from np.ones(2) or np.ones(3)
     lands on the same values (checked on every trial).
     """
+    X, Y = notebook_design(df)
+    theta, *_ = np.linalg.lstsq(X, Y, rcond=None)
+    rms = np.sqrt(np.mean((X @ theta - Y) ** 2))
+    corr = np.corrcoef(X[:, 0], X[:, 1])[0, 1] if X[:, 1].std() > 0 else np.nan
+    return theta, rms, corr
+
+
+def notebook_design(df):
+    """The notebook's model as X @ theta: column 0 is theta0's cumulative input, column 1 theta1's."""
     U = df[["tilt_deg", "taps_cum", "auger_rpm", "t_s"]].copy()
     U.loc[1:, "taps_cum"] = U["taps_cum"].to_numpy()[1:] - U["taps_cum"].to_numpy()[:-1]
     U.loc[1:, "t_s"] = U["t_s"].to_numpy()[1:] - U["t_s"].to_numpy()[:-1]
@@ -116,10 +125,7 @@ def notebook_fit(df):
     a = U[2] / 60 * U[3] * np.sin(U[0])          # theta0's input on step i-1 -> i
     b = U[1]                                     # theta1's input
     X = np.column_stack([np.r_[0, np.cumsum(a[:-1])], np.r_[0, np.cumsum(b[:-1])]])
-    theta, *_ = np.linalg.lstsq(X, Y, rcond=None)
-    rms = np.sqrt(np.mean((X @ theta - Y) ** 2))
-    corr = np.corrcoef(X[:, 0], X[:, 1])[0, 1] if X[:, 1].std() > 0 else np.nan
-    return theta, rms, corr
+    return X, Y
 
 
 # ---------------------------------------------------------------------------
