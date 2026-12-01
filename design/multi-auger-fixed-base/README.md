@@ -2442,3 +2442,29 @@ now draws that into the same `poster/doser_comparison.png` (14.6 × 6.4 in at 30
 - **Prices:** `poster/cost.json`. The "1/44", the "$660" and the price under each image follow from it.
 
 **Reproduce.** `python comparison_figure.py`, about 3 s. It needs `pymupdf`, `pillow` and `matplotlib`.
+
+## Poster image: today's 1-auger doser, with no caption (added 1 Dec)
+
+[Ethan asked](https://github.com/vertical-cloud-lab/powder-doser/issues/204) for an image of today's one-auger
+doser for the poster: no caption, just the image. [`today_photo.py`](today_photo.py) writes two files into
+`poster/`:
+
+| File | What it shows | Size |
+|---|---|---|
+| [`poster/today_1auger.jpg`](poster/today_1auger.jpg) | the doser on its platform, over the beaker on the A&D HR-100A, as posted | 3024 × 4032, portrait (10.1 × 13.4 in at 300 dpi) |
+| [`poster/today_1auger_closeup.jpg`](poster/today_1auger_closeup.jpg) | the doser on its platform, a 4:3 crop of the same photo | 2520 × 1890 (8.4 × 6.3 in at 300 dpi) |
+
+![](poster/today_1auger_closeup.jpg)
+
+- **Where it's from:** Sam Charles's photo of the doser as tested in round 2, posted on 11 Sep 2026 in
+  [#156](https://github.com/vertical-cloud-lab/powder-doser/issues/156#issuecomment-5635831808). It's the photo
+  behind the paper's Fig. 1a, without the labels.
+- **Why this one:** it's the sharpest photo of the whole doser in the repo or its threads. The image in the
+  comparison figure is a frame of the 30 Sep video, 870 × 690 px (`poster/photo_today_1auger.jpg`). The later
+  photos show single parts: a new tap collar (8 Oct) and #203's bracket (17 Nov).
+- **The file:** `today_1auger.jpg` is the original, byte for byte. Its only EXIF tags are its orientation, resolution
+  and pixel size: no location, date or camera.
+- **Not changed:** the comparison figure still uses the video frame.
+
+**Reproduce.** `python today_photo.py`, a few seconds. It needs Pillow. It downloads the original only if
+`poster/today_1auger.jpg` is missing or doesn't match its sha256, and a rerun gives identical files.
