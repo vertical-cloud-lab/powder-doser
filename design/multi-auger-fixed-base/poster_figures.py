@@ -22,6 +22,9 @@ Second pass (1 Dec, later): the labelled render is viewed from 15 deg up instead
 views; --views writes poster/view_study.json and poster/view_options.png), each label points at the visible copy of
 its part nearest its side, and a close-up of one solenoid (poster/solenoid_detail.png) sits between the front legs.
 
+Third pass (1 Dec, later still): the mounting hardware (MOUNTING_HARDWARE) is labelled by name only, every part's
+name is 1.5x bigger (NAME_PX), and poster/tristar_labeled_names_only.png drops every description on the station.
+
 render_actuators.ETHAN has two labels swapped: element 68af1a08... is #203's tap bracket (27 cm3, 37-67 mm behind
 the hinge) and 59890746... is the rear Flexible Bracket (11 cm3, at the back edge), so the 30 Nov renders show the
 rear brackets in magenta.  This script names them by volume and position (ELEMENT below).
@@ -571,6 +574,12 @@ VIEW = (257.3, 15.0)
 STATION_CAM = dict(focal=(0.0, 0.0, -100.0), dir=view_dir(*VIEW), dist=2700.0, angle=17.0)
 LABEL_KEYS = ["auger", "cap", "stepper", "pinion", "bracket", "tap", "solenoid", "plate", "clevis", "housing",
               "ubracket", "base", "leg", "tube", "height_pin", "foot"]
+# Third pass (Ethan, 1 Dec): the mounting hardware -- the two brackets that hold the tube, the mounting plate, the
+# clevis block, the U-bracket and the height pin -- is labelled by its name only, and every part's name is drawn
+# 1.5x bigger: 84 px, 20 pt at 300 dpi (it was 56 px, 13 pt).  The descriptions that stay keep their 42 px (10 pt).
+MOUNTING_HARDWARE = ["bracket", "tap", "plate", "clevis", "ubracket", "height_pin"]
+NAME_PX, SUB_PX = 84, 42
+LABEL_MARGIN = 820            # px each side of the render for the labels
 HEAD_KEYS = ["auger", "cap", "stepper", "pinion", "bracket", "tap", "solenoid", "plate", "clevis", "spring"]
 STAND_KEYS = ["housing", "ubracket", "base", "leg", "tube", "height_pin", "foot"]
 
@@ -663,8 +672,9 @@ SOLENOID_LABELS = [("spring", "Return spring", "resets it after a tap"), ("eclip
                    ("frame", "Frame", "on the bracket"), ("lead_red", "Leads", "to the driver")]
 
 
-def solenoid_inset(parts, module, size=(500, 470), margin=250, name_px=32, sub_px=26):
-    """A close-up of one module's solenoid (the station's other parts drawn round it), labelled; returns a PIL image."""
+def solenoid_inset(parts, module, size=(500, 470), margin=300, name_px=44, sub_px=26):
+    """A close-up of one module's solenoid (the station's other parts drawn round it), labelled; returns a PIL image.
+    Third pass: its part names are 44 px (was 32), in step with the station's bigger names; the margins widen to fit."""
     import render_actuators as RA
     from PIL import Image, ImageDraw
     sol = [p for p in parts if p["key"] == "solenoid" and p.get("module") == module]
@@ -687,7 +697,7 @@ def solenoid_inset(parts, module, size=(500, 470), margin=250, name_px=32, sub_p
     out = Image.new("RGB", (im.width, im.height + title_h), "white")
     out.paste(im, (0, title_h))
     d = ImageDraw.Draw(out)
-    d.text((24, 14), "The tap solenoid, close up (Adafruit 412, at rest)", font=pil_font(int(name_px * 1.05), True),
+    d.text((24, 14), "The tap solenoid, close up (Adafruit 412, at rest)", font=pil_font(int(name_px * 0.95), True),
            fill=(25, 25, 25))
     d.rounded_rectangle((2, 2, out.width - 3, out.height - 3), radius=18, outline=(160, 160, 160), width=3)
     return out, dict(module=module, labels=sorted(anc), missing=[k for k, _, _ in SOLENOID_LABELS if k not in anc])
@@ -700,7 +710,8 @@ def fig_labeled(parts, size=(2200, 2300)):
     ids = id_image(parts, cam, size)
     keys = LABEL_KEYS
     anc = anchors(ids, parts, keys)
-    labels = [(k, NAMES[k]) for k in keys]
+    # the mounting hardware by its name only; the other parts keep the line that says what they do
+    labels = [(k, (NAMES[k][0], None if k in MOUNTING_HARDWARE else NAMES[k][1])) for k in keys]
     out = POSTER / "tristar_labeled.png"
     # the close-up of the solenoid the "Solenoid" label points at, in the empty space between the front legs
     from PIL import Image
@@ -708,7 +719,12 @@ def fig_labeled(parts, size=(2200, 2300)):
     inset, info = solenoid_inset(parts, sm)
     inset.save(POSTER / "solenoid_detail.png", dpi=(300, 300))
     free = empty_box(ids, inset.size, pad=16)
-    placed = callouts(img, anc, labels, margin=820, out=out, insets=[(inset, free)] if free else [])
+    ins = [(inset, free)] if free else []
+    placed = callouts(img, anc, labels, margin=LABEL_MARGIN, out=out, name_px=NAME_PX, sub_px=SUB_PX, insets=ins)
+    # the same figure with every part by its name only, like the last poster's render, in case that suits better
+    alt = POSTER / "tristar_labeled_names_only.png"
+    callouts(img, anc, [(k, (NAMES[k][0], None)) for k in keys], margin=LABEL_MARGIN, out=alt, name_px=NAME_PX,
+             sub_px=SUB_PX, insets=ins)
     # the same render on a transparent background, for laying out the poster
     rgba = np.dstack([img, np.where(ids >= 0, 255, 0).astype(np.uint8)])
     from scipy import ndimage
@@ -716,7 +732,9 @@ def fig_labeled(parts, size=(2200, 2300)):
     rgba[..., 3] = np.where(alpha, 255, 0)
     Image.fromarray(rgba, "RGBA").save(POSTER / "tristar_render.png", dpi=(300, 300))
     return dict(file=out.name, seconds=round(time.time() - t0, 1), view=dict(az=VIEW[0], el=VIEW[1]), labels=placed,
-                missing=[k for k in keys if k not in anc], inset=dict(info, at=free, file="solenoid_detail.png"))
+                missing=[k for k in keys if k not in anc], inset=dict(info, at=free, file="solenoid_detail.png"),
+                name_px=NAME_PX, sub_px=SUB_PX, margin_px=LABEL_MARGIN,
+                name_only=[NAMES[k][0] for k in keys if k in MOUNTING_HARDWARE], names_only_file=alt.name)
 
 
 def empty_box(ids, wh, pad=30):

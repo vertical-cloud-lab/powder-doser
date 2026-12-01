@@ -2325,6 +2325,32 @@ sheet and the figure, in about 1.5 minutes once the STL cache is warm. Run `pyth
 fresh checkout: it fetches Actuonix's P16-200 STEP, which isn't committed. `python solenoid412.py` prints the
 solenoid's pieces and sizes.
 
+## Poster render, take three: the mounting hardware by name only, and bigger names (added 1 Dec)
+
+[Ethan asked](https://github.com/vertical-cloud-lab/powder-doser/issues/204) for the labelled render without the
+descriptions under the mounting hardware's labels, and with every part's name bigger.
+
+![](poster/tristar_labeled.png)
+
+- **Name only:** the mounting hardware. That is the rear bracket, the tap bracket, the mounting plate, the clevis
+  block, the U-bracket and the height pin.
+- **Descriptions kept:** the working parts (auger, auger cap, drive pinion, stepper motor, solenoid, linear
+  actuator) and the stand (base, leg head, telescoping leg, foot) keep their one line each.
+- **Bigger names:** every name is 84 px, 1.5 times the 56 px before: 20 pt at 300 dpi instead of 13 pt. The
+  descriptions that stay are the same size as before (42 px, 10 pt).
+- **The close-up:** the solenoid's part names grow from 32 to 44 px to keep pace. Its margins widen to fit, and it
+  still sits between the front legs.
+- **Unchanged:** the render itself is pixel for pixel take two's (same model, view and solenoid). So are the canvas
+  (3840 × 2300 px) and the point each leader lands on.
+- **Names only, everywhere:** `poster/tristar_labeled_names_only.png` drops the description from every label on
+  the station, like the last poster's render. The close-up keeps its own.
+- **To change it:** `MOUNTING_HARDWARE` in `poster_figures.py` lists the labels drawn by name only, and `NAME_PX`
+  sets the names' size.
+
+**Reproduce.** `xvfb-run -a python poster_figures.py --only labeled` makes both versions, the close-up and the
+unlabelled render in under a minute once the STL cache is warm. On a fresh checkout, run `python p16_actuonix.py`
+first.
+
 ## Poster figure: the Quantos, today's 1-auger dispenser and the new 3-auger model (added 1 Dec)
 
 [Ethan asked](https://github.com/vertical-cloud-lab/powder-doser/issues/204) for one figure that compares a doser

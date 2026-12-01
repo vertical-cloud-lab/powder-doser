@@ -113,7 +113,7 @@
  },
  "labeled": {
   "file": "tristar_labeled.png",
-  "seconds": 21.0,
+  "seconds": 19.4,
   "view": {
    "az": 257.3,
    "el": 15.0
@@ -126,7 +126,7 @@
      1267,
      257
     ],
-    "label_y": 147,
+    "label_y": 88,
     "side": "L"
    },
    {
@@ -136,7 +136,7 @@
      1678,
      434
     ],
-    "label_y": 280,
+    "label_y": 263,
     "side": "L"
    },
    {
@@ -146,7 +146,7 @@
      1584,
      464
     ],
-    "label_y": 412,
+    "label_y": 437,
     "side": "L"
    },
    {
@@ -156,7 +156,7 @@
      1911,
      525
     ],
-    "label_y": 544,
+    "label_y": 611,
     "side": "L"
    },
    {
@@ -166,7 +166,7 @@
      1455,
      561
     ],
-    "label_y": 677,
+    "label_y": 761,
     "side": "L"
    },
    {
@@ -176,7 +176,7 @@
      1605,
      628
     ],
-    "label_y": 809,
+    "label_y": 887,
     "side": "L"
    },
    {
@@ -186,7 +186,7 @@
      1081,
      1034
     ],
-    "label_y": 1034,
+    "label_y": 1064,
     "side": "L"
    },
    {
@@ -196,7 +196,7 @@
      994,
      1384
     ],
-    "label_y": 1384,
+    "label_y": 1414,
     "side": "L"
    },
    {
@@ -206,7 +206,7 @@
      1199,
      1694
     ],
-    "label_y": 1694,
+    "label_y": 1724,
     "side": "L"
    },
    {
@@ -236,7 +236,7 @@
      2082,
      627
     ],
-    "label_y": 627,
+    "label_y": 620,
     "side": "R"
    },
    {
@@ -246,7 +246,7 @@
      1990,
      763
     ],
-    "label_y": 763,
+    "label_y": 770,
     "side": "R"
    },
    {
@@ -293,11 +293,23 @@
    ],
    "missing": [],
    "at": [
-    596,
-    1746
+    546,
+    1726
    ],
    "file": "solenoid_detail.png"
-  }
+  },
+  "name_px": 84,
+  "sub_px": 42,
+  "margin_px": 820,
+  "name_only": [
+   "Rear bracket",
+   "Tap bracket",
+   "Mounting plate",
+   "Clevis block",
+   "U-bracket",
+   "Height pin"
+  ],
+  "names_only_file": "tristar_labeled_names_only.png"
  },
  "exploded": {
   "file": "tristar_exploded.png",
