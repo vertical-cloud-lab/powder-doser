@@ -1,0 +1,777 @@
+{
+ "model": {
+  "parts": 124,
+  "plates_tilt_deg": 36.37,
+  "onshape_stl_exports": 0,
+  "http_requests": 0,
+  "solenoid_fit": [
+   {
+    "median_mm": 0.569,
+    "p95_mm": 2.749
+   },
+   {
+    "median_mm": 0.569,
+    "p95_mm": 2.769
+   },
+   {
+    "median_mm": 0.575,
+    "p95_mm": 2.75
+   }
+  ]
+ },
+ "labeled": {
+  "file": "tristar_labeled.png",
+  "seconds": 14.6,
+  "labels": [
+   {
+    "key": "cap",
+    "name": "Auger cap",
+    "anchor": [
+     1302,
+     428
+    ],
+    "label_y": 428,
+    "side": "L"
+   },
+   {
+    "key": "stepper",
+    "name": "Stepper motor",
+    "anchor": [
+     1608,
+     597
+    ],
+    "label_y": 575,
+    "side": "L"
+   },
+   {
+    "key": "clevis",
+    "name": "Clevis block",
+    "anchor": [
+     1487,
+     685
+    ],
+    "label_y": 707,
+    "side": "L"
+   },
+   {
+    "key": "leg",
+    "name": "Leg head",
+    "anchor": [
+     1143,
+     1146
+    ],
+    "label_y": 1146,
+    "side": "L"
+   },
+   {
+    "key": "height_pin",
+    "name": "Height pin",
+    "anchor": [
+     1064,
+     1477
+    ],
+    "label_y": 1477,
+    "side": "L"
+   },
+   {
+    "key": "ubracket",
+    "name": "U-bracket",
+    "anchor": [
+     1255,
+     1723
+    ],
+    "label_y": 1723,
+    "side": "L"
+   },
+   {
+    "key": "tube",
+    "name": "Telescoping leg",
+    "anchor": [
+     1150,
+     1992
+    ],
+    "label_y": 1992,
+    "side": "L"
+   },
+   {
+    "key": "foot",
+    "name": "Foot",
+    "anchor": [
+     1126,
+     2182
+    ],
+    "label_y": 2182,
+    "side": "L"
+   },
+   {
+    "key": "pinion",
+    "name": "Drive pinion",
+    "anchor": [
+     1695,
+     468
+    ],
+    "label_y": 246,
+    "side": "R"
+   },
+   {
+    "key": "solenoid",
+    "name": "Solenoid",
+    "anchor": [
+     1951,
+     547
+    ],
+    "label_y": 379,
+    "side": "R"
+   },
+   {
+    "key": "bracket",
+    "name": "Rear bracket",
+    "anchor": [
+     2284,
+     571
+    ],
+    "label_y": 511,
+    "side": "R"
+   },
+   {
+    "key": "auger",
+    "name": "Auger",
+    "anchor": [
+     1829,
+     651
+    ],
+    "label_y": 643,
+    "side": "R"
+   },
+   {
+    "key": "tap",
+    "name": "Tap bracket",
+    "anchor": [
+     2079,
+     705
+    ],
+    "label_y": 776,
+    "side": "R"
+   },
+   {
+    "key": "plate",
+    "name": "Mounting plate",
+    "anchor": [
+     1640,
+     720
+    ],
+    "label_y": 908,
+    "side": "R"
+   },
+   {
+    "key": "base",
+    "name": "Tri-star base",
+    "anchor": [
+     2059,
+     841
+    ],
+    "label_y": 1040,
+    "side": "R"
+   },
+   {
+    "key": "housing",
+    "name": "Linear actuator",
+    "anchor": [
+     2610,
+     1494
+    ],
+    "label_y": 1494,
+    "side": "R"
+   }
+  ],
+  "missing": []
+ },
+ "exploded": {
+  "file": "tristar_exploded.png",
+  "seconds": 10.1,
+  "labels": [
+   {
+    "key": "auger",
+    "name": "Auger",
+    "anchor": [
+     1916,
+     233
+    ],
+    "label_y": 127,
+    "side": "L"
+   },
+   {
+    "key": "tap",
+    "name": "Tap bracket (#203)",
+    "anchor": [
+     1878,
+     518
+    ],
+    "label_y": 246,
+    "side": "L"
+   },
+   {
+    "key": "cb_screw",
+    "name": "M3 x 10 screws and nuts",
+    "anchor": [
+     2026,
+     597
+    ],
+    "label_y": 364,
+    "side": "L"
+   },
+   {
+    "key": "solenoid",
+    "name": "Solenoid, Adafruit 412",
+    "anchor": [
+     1974,
+     609
+    ],
+    "label_y": 483,
+    "side": "L"
+   },
+   {
+    "key": "pinion",
+    "name": "Drive pinion, 20T",
+    "anchor": [
+     1787,
+     612
+    ],
+    "label_y": 602,
+    "side": "L"
+   },
+   {
+    "key": "plate",
+    "name": "Mounting plate",
+    "anchor": [
+     1917,
+     708
+    ],
+    "label_y": 720,
+    "side": "L"
+   },
+   {
+    "key": "clevis_pin",
+    "name": "M4 x 20 screw and nyloc nut",
+    "anchor": [
+     1974,
+     813
+    ],
+    "label_y": 839,
+    "side": "L"
+   },
+   {
+    "key": "clevis",
+    "name": "Clevis block",
+    "anchor": [
+     2028,
+     857
+    ],
+    "label_y": 958,
+    "side": "L"
+   },
+   {
+    "key": "leg_screw",
+    "name": "M4 x 25 countersunk screws, nuts",
+    "anchor": [
+     1871,
+     921
+    ],
+    "label_y": 1077,
+    "side": "L"
+   },
+   {
+    "key": "base",
+    "name": "Tri-star base",
+    "anchor": [
+     1471,
+     1114
+    ],
+    "label_y": 1195,
+    "side": "L"
+   },
+   {
+    "key": "rod",
+    "name": "Actuator rod",
+    "anchor": [
+     1993,
+     1174
+    ],
+    "label_y": 1314,
+    "side": "L"
+   },
+   {
+    "key": "hinge_screw",
+    "name": "M5 x 25 hinge screws",
+    "anchor": [
+     1863,
+     1202
+    ],
+    "label_y": 1433,
+    "side": "L"
+   },
+   {
+    "key": "cap",
+    "name": "Auger cap",
+    "anchor": [
+     2522,
+     111
+    ],
+    "label_y": 92,
+    "side": "R"
+   },
+   {
+    "key": "bracket",
+    "name": "Rear bracket",
+    "anchor": [
+     2044,
+     462
+    ],
+    "label_y": 416,
+    "side": "R"
+   },
+   {
+    "key": "stepper",
+    "name": "Stepper motor, NEMA 11",
+    "anchor": [
+     2176,
+     527
+    ],
+    "label_y": 534,
+    "side": "R"
+   },
+   {
+    "key": "leg",
+    "name": "Leg head",
+    "anchor": [
+     2362,
+     1300
+    ],
+    "label_y": 1253,
+    "side": "R"
+   },
+   {
+    "key": "height_pin",
+    "name": "M5 x 40 bolt, wing nut",
+    "anchor": [
+     2176,
+     1588
+    ],
+    "label_y": 1372,
+    "side": "R"
+   },
+   {
+    "key": "housing",
+    "name": "Linear actuator, Actuonix P16-200",
+    "anchor": [
+     2249,
+     1598
+    ],
+    "label_y": 1490,
+    "side": "R"
+   },
+   {
+    "key": "rear_pin",
+    "name": "#8-32 screw and lock nut",
+    "anchor": [
+     2210,
+     1629
+    ],
+    "label_y": 1609,
+    "side": "R"
+   },
+   {
+    "key": "ub_screw",
+    "name": "M3 x 12 screw and nut",
+    "anchor": [
+     2279,
+     1639
+    ],
+    "label_y": 1728,
+    "side": "R"
+   },
+   {
+    "key": "ubracket",
+    "name": "U-bracket",
+    "anchor": [
+     2271,
+     1698
+    ],
+    "label_y": 1847,
+    "side": "R"
+   },
+   {
+    "key": "tube",
+    "name": "Leg tube, 20 x 20 aluminium",
+    "anchor": [
+     2368,
+     1948
+    ],
+    "label_y": 1965,
+    "side": "R"
+   },
+   {
+    "key": "foot",
+    "name": "Foot",
+    "anchor": [
+     2327,
+     2461
+    ],
+    "label_y": 2413,
+    "side": "R"
+   },
+   {
+    "key": "foot_screw",
+    "name": "M4 x 35 screw, nyloc nut",
+    "anchor": [
+     2421,
+     2523
+    ],
+    "label_y": 2532,
+    "side": "R"
+   }
+  ],
+  "missing": [],
+  "module": 0,
+  "untilt_deg": -36.37,
+  "hole_to_hole_at_0": 251.87,
+  "rod_out_at_0": 4.47,
+  "offsets_mm": {
+   "base": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "plate": [
+    0.0,
+    0.0,
+    150.0
+   ],
+   "tap": [
+    0.0,
+    0.0,
+    220.0
+   ],
+   "bracket": [
+    0.0,
+    0.0,
+    220.0
+   ],
+   "auger": [
+    0.0,
+    0.0,
+    300.0
+   ],
+   "cap": [
+    0.0,
+    75.0,
+    300.0
+   ],
+   "stepper": [
+    0.0,
+    75.0,
+    150.0
+   ],
+   "pinion": [
+    0.0,
+    -35.0,
+    150.0
+   ],
+   "clevis": [
+    0.0,
+    0.0,
+    88.0
+   ],
+   "leg": [
+    0.0,
+    0.0,
+    -105.0
+   ],
+   "tube": [
+    0.0,
+    0.0,
+    -225.0
+   ],
+   "foot": [
+    0.0,
+    0.0,
+    -300.0
+   ],
+   "housing": [
+    0.0,
+    -11.8,
+    -39.6
+   ],
+   "rod": [
+    0.0,
+    -33.0,
+    5.7
+   ],
+   "ubracket": [
+    0.0,
+    0.0,
+    -65.0
+   ],
+   "clevis_pin": [
+    -40.0,
+    -0.0,
+    88.0
+   ],
+   "ub_screw": [
+    0.0,
+    0.0,
+    -23.0
+   ],
+   "ub_nut": [
+    -0.0,
+    -0.0,
+    -135.0
+   ],
+   "clevis_nut": [
+    40.0,
+    0.0,
+    88.0
+   ],
+   "rear_nut": [
+    42.0,
+    0.0,
+    -65.0
+   ],
+   "rear_pin": [
+    -42.0,
+    -0.0,
+    -65.0
+   ],
+   "cb_screw": [
+    0.0,
+    -0.0,
+    188.0
+   ],
+   "cb_nut": [
+    -0.0,
+    0.0,
+    62.0
+   ],
+   "hinge_screw": [
+    -70.0,
+    -0.0,
+    0.0
+   ],
+   "leg_screw": [
+    0.0,
+    0.0,
+    62.0
+   ],
+   "leg_nut": [
+    -0.0,
+    -0.0,
+    -135.0
+   ],
+   "height_pin": [
+    0.0,
+    -70.0,
+    -105.0
+   ],
+   "wing_nut": [
+    -0.0,
+    55.0,
+    -105.0
+   ],
+   "foot_screw": [
+    45.0,
+    0.0,
+    -300.0
+   ],
+   "foot_nut": [
+    -40.0,
+    -0.0,
+    -300.0
+   ],
+   "solenoid": [
+    65.0,
+    0.0,
+    220.0
+   ],
+   "plunger": [
+    65.0,
+    0.0,
+    220.0
+   ]
+  }
+ },
+ "cost": {
+  "file": "cost_comparison.png",
+  "commercial": {
+   "name": "Mettler Toledo Quantos",
+   "usd": 75000,
+   "note": "the last poster's figure; paper/background/01 puts a standalone Quantos at $30k-50k, and an integrated CHRONECT above $100k"
+  },
+  "today": {
+   "parts_usd": 200,
+   "balance_usd": 1500,
+   "source": "the last poster"
+  },
+  "tristar": {
+   "parts_usd": 860.0,
+   "balance_usd": 1500,
+   "rows": [
+    {
+     "item": "Actuonix P16-200-22-12-P linear actuator",
+     "qty": 3,
+     "unit_usd": 111.77,
+     "usd": 335.31,
+     "source": "RobotShop, 1 Dec 2026 (tariffs included); U-bracket and #8-32 screw ship with it"
+    },
+    {
+     "item": "Actuonix LAC actuator control board",
+     "qty": 3,
+     "unit_usd": 50.0,
+     "usd": 150.0,
+     "source": "DigiKey, 1 Dec 2026"
+    },
+    {
+     "item": "NEMA 11 stepper 11HS18-0674S",
+     "qty": 3,
+     "unit_usd": 14.0,
+     "usd": 42.0,
+     "source": "BOM: StepperOnline, $13-15"
+    },
+    {
+     "item": "Pololu Tic T500 stepper controller",
+     "qty": 3,
+     "unit_usd": 32.95,
+     "usd": 98.85,
+     "source": "BOM: Pololu #3135"
+    },
+    {
+     "item": "Pololu #3776 shunt regulator",
+     "qty": 3,
+     "unit_usd": 14.95,
+     "usd": 44.85,
+     "source": "BOM: required per channel"
+    },
+    {
+     "item": "Adafruit 412 solenoid",
+     "qty": 3,
+     "unit_usd": 7.5,
+     "usd": 22.5,
+     "source": "BOM"
+    },
+    {
+     "item": "Adafruit DRV8871 solenoid driver",
+     "qty": 3,
+     "unit_usd": 7.5,
+     "usd": 22.5,
+     "source": "BOM: Adafruit #3190"
+    },
+    {
+     "item": "Raspberry Pi Pico W",
+     "qty": 1,
+     "unit_usd": 6.0,
+     "usd": 6.0,
+     "source": "BOM"
+    },
+    {
+     "item": "Mean Well GST60A12-P1J 12 V supply, cord and pigtail",
+     "qty": 1,
+     "unit_usd": 26.1,
+     "usd": 26.1,
+     "source": "BOM: $18.60 + $5 + $2.50"
+    },
+    {
+     "item": "Pololu D24V22F5 5 V regulator",
+     "qty": 1,
+     "unit_usd": 18.95,
+     "usd": 18.95,
+     "source": "BOM: Pololu #2858"
+    },
+    {
+     "item": "Waveshare Pico-2CH-RS232 (balance link)",
+     "qty": 1,
+     "unit_usd": 8.95,
+     "usd": 8.95,
+     "source": "BOM"
+    },
+    {
+     "item": "Breadboard, wires, capacitors",
+     "qty": 1,
+     "unit_usd": 10.0,
+     "usd": 10.0,
+     "source": "BOM: about $10"
+    },
+    {
+     "item": "20 x 20 x 1.5 mm aluminium tube, 3 x 280 mm",
+     "qty": 1,
+     "unit_usd": 15.0,
+     "usd": 15.0,
+     "source": "estimate"
+    },
+    {
+     "item": "Screws, nuts, pins",
+     "qty": 1,
+     "unit_usd": 15.0,
+     "usd": 15.0,
+     "source": "estimate: about 90 pieces, M3-M5"
+    },
+    {
+     "item": "PLA for the printed parts",
+     "qty": 2253,
+     "unit_usd": 0.02,
+     "usd": 45.06,
+     "source": "3028 cm3 solid x 60% x 1.24 g/cm3, $20/kg"
+    }
+   ],
+   "total_usd": 861.07,
+   "groups": {
+    "actuators and their boards": 485.31,
+    "augers' motors, drivers, solenoids": 230.7,
+    "controller, power, balance link": 70.0,
+    "printed parts, tube, hardware": 75.06
+   },
+   "printed_volume_cm3": {
+    "base": [
+     232.48,
+     1
+    ],
+    "leg": [
+     741.12,
+     3
+    ],
+    "foot": [
+     28.84,
+     3
+    ],
+    "plate": [
+     59.68,
+     3
+    ],
+    "auger": [
+     53.19,
+     3
+    ],
+    "cap": [
+     4.33,
+     3
+    ],
+    "bracket": [
+     10.77,
+     3
+    ],
+    "tap": [
+     26.93,
+     3
+    ],
+    "pinion": [
+     3.16,
+     3
+    ],
+    "clevis": [
+     3.85,
+     3
+    ]
+   },
+   "printed_grams": 2253
+  },
+  "ratio": 31.8
+ }
+}
