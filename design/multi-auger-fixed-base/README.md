@@ -2499,3 +2499,66 @@ doser for the poster: no caption, just the image. [`today_photo.py`](today_photo
 
 **Reproduce.** `python today_photo.py`, a few seconds. It needs Pillow. It downloads the original only if
 `poster/today_1auger.jpg` is missing or doesn't match its sha256, and a rerun gives identical files.
+
+## Poster renders, take five: the station over the HR-250AZ with a beaker on a column, and one module explained (added 1 Dec)
+
+[Ethan asked](https://github.com/vertical-cloud-lab/powder-doser/issues/204) for two more poster figures:
+take four's labelled render with the scale and the table under it, and a beaker on a column in the scale with its
+top just below the tri-star base, the labels kept as they are; and one third of the assembly, labelled to say how the
+actuator, the stepper and gears and the solenoid make the doser run (tilt, rotate, tap).
+[`poster_balance_module.py`](poster_balance_module.py) makes both.
+
+### 1. The labelled station over the balance: `poster/tristar_labeled_balance.png`
+
+![](poster/tristar_labeled_balance.png)
+
+- **The station and its labels are take four's.** Same camera (`STATION_CAM`, fitted to the station alone), same
+  16 names at 84 px, same sides. All 16 leaders land on exactly the same pixels as in `tristar_labeled.png`
+  (checked against `figures.json`). The canvas is still 3840 × 2300 px.
+- **Balance:** `hr250az.py`'s A&D HR-250AZ (the same body as the HR-100A), pan on the beaker axis and display
+  facing the front gap, as on 30 Nov. **Its lid is lifted off**, because the column comes up through the open top.
+- **Table:** the table top in Ethan's assembly is 847 × 847 × 6 mm, off-centre, its top 390 mm under the shelf's
+  underside. The render keeps its depth, thickness and height, centres it under the station and widens it to
+  1600 mm, so only its back edge shows. It fades into the white margins at the render's sides, and gets soft
+  contact shadows under the feet and the balance (worked out from a top-down map of the scene).
+- **Column:** a printed tube standing on the pan: an Ø80 × 3 mm foot, an Ø50 tube with 1.6 mm walls and an
+  Ø74 × 3 mm seat, 205.5 mm from the pan to the beaker's bottom. Grey, like the printed structure, so it shows through
+  the breeze break's glass.
+- **Beaker:** 250 mL low form (ISO 3819, Ø70 × 95), glass with white graduations, its rim **3 mm under the base's
+  underside** (387 mm above the table). Its inside (Ø66.8) catches all three outlets at any tilt: they sit on a
+  circle of Ø41 mm at 0° and Ø64 mm at 90°. Its bottom ends up 2 mm above the breeze break's rim.
+- **Clearances:** the beaker clears the base by 5.1 mm. The balance (lid off) clears the station by 67.8 mm, from
+  its rear column to the tips of the M4 screws under the leg heads.
+- **Tare:** as drawn, the column weighs about 94 g in solid PLA and the beaker about 87 g of glass. That leaves
+  about 71 g of the HR-250AZ's 252 g for powder. A lighter column (thinner walls, a vase-mode print) or a smaller
+  beaker leaves more.
+
+### 2. One module, what makes it run: `poster/tristar_module_functions.png`
+
+![](poster/tristar_module_functions.png)
+
+- **What's drawn:** module A (front right, the one in Ethan's assembly) at his 36.4°, with its leg, its P16-200,
+  the hardware, the Adafruit 412 with its spring, and the base's lobe (the base cut 60° either side of the module).
+- **View:** from the solenoid's side and the beaker's, 45° up (`MODULE_DIR` in the module frame). Of four views
+  compared, it shows the most of the solenoid, the stepper and gears and the actuator together.
+- **Callouts**, numbered in the order a dose runs:
+  1. **Tilt: linear actuator.** The P16-200 pushes on the clevis block under the mounting plate; the plate and auger
+     swing on the hinge from flat to 90°, tipping the outlet down over the beaker; its potentiometer reports the tilt.
+  2. **Rotate: stepper motor and gears.** The NEMA 11 turns the 20-tooth pinion, which drives the auger's 44-tooth
+     gear; the turning auger screws powder out of the outlet (the main dose). Leaders go to the stepper and the
+     pinion.
+  3. **Tap: solenoid.** A 12 V pulse drives the plunger into the tube and the spring pulls it back; each tap knocks
+     a few more grains out, for the last milligrams.
+- **Arrows on the model:** an arc about the hinge axis beside the plate (tilt), a ring round the auger near its
+  raised end (rotate), and an arrow beside the plunger, ending where its cap strikes the tube (tap).
+- **To change the wording:** `FUNCTIONS`. The text sizes are `TITLE_PX` and `BODY_PX` (17 and 11.5 pt at 300 dpi).
+  The canvas is 4210 × 2300 px.
+
+**Also changed:** `poster_figures.render()` now draws see-through parts (an `opacity` below 1 turns on depth
+peeling), and `_actor()` takes an `ambient` per part. Neither changes the earlier figures: `--only labeled`
+reproduces take four's three images pixel for pixel.
+
+**Reproduce.** `xvfb-run -a python poster_balance_module.py`, about 1.5 minutes once the STL cache is warm
+(`--only balance` or `--only module` for one figure). A cold cache costs 14 STL exports (28 requests) on the Onshape
+key, and on a fresh checkout `python p16_actuonix.py` has to run first. Two runs give identical images, and
+`poster/balance_module.json` (where everything sits, the clearances, the tare, the labels) differs only in its timings.

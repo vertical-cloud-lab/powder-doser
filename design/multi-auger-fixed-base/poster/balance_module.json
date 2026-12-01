@@ -6,7 +6,7 @@
  },
  "balance": {
   "file": "tristar_labeled_balance.png",
-  "seconds": 62.2,
+  "seconds": 63.1,
   "size": [
    3840,
    2300
@@ -157,7 +157,7 @@
     "key": "base",
     "name": "Tri-star base",
     "anchor": [
-     2047,
+     2046,
      847
     ],
     "label_y": 959,
@@ -182,16 +182,18 @@
   "bench_z": -396.0,
   "shelf_underside_above_bench": 390.0,
   "table": {
-   "size_mm": [
+   "ethan_table_mm": [
     846.9,
     846.9,
     6.0
    ],
-   "moved_xy_mm": [
-    62.2,
-    35.9
+   "drawn_mm": [
+    1600.0,
+    846.9,
+    6.0
    ],
-   "note": "Ethan's table top, centred under the station"
+   "top_z": -396.0,
+   "note": "Ethan's table top's depth, thickness and height, widened to 1600 mm and centred under the station; it fades out at the render's sides"
   },
   "balance": {
    "model": "A&D HR-250AZ (hr250az.py)",
@@ -222,6 +224,13 @@
    "height_from_pan_mm": 205.5,
    "note": "a thin-walled printed tube: the balance's 252 g has to cover it, the beaker and the powder"
   },
+  "tare": {
+   "column_g": 94,
+   "beaker_g": 87,
+   "capacity_g": 252.0,
+   "left_for_powder_g": 71,
+   "note": "estimated from the drawn volumes: the column's walls solid PLA, the beaker's borosilicate glass"
+  },
   "clearance_mm": {
    "beaker_and_column_to_station": 5.1,
    "near_station_part": "base",
@@ -232,17 +241,17 @@
  },
  "module": {
   "file": "tristar_module_functions.png",
-  "seconds": 4.6,
+  "seconds": 4.8,
   "size": [
-   3980,
+   4210,
    2300
   ],
   "module": 0,
   "module_tilt_deg": 36.37,
   "camera_dir_module_frame": [
    0.75,
-   -0.45,
-   0.45
+   -0.3,
+   0.8
   ],
   "callouts": [
    {
@@ -251,11 +260,12 @@
     "side": "R",
     "anchors": [
      [
-      2354,
-      1584
+      2610,
+      1605
      ]
     ],
-    "text_top": 1382,
+    "text_top": 1398,
+    "text_right": 4124,
     "lines": [
      "The Actuonix P16-200 pushes on the clevis",
      "block under the mounting plate. The plate",
@@ -270,20 +280,21 @@
     "side": "L",
     "anchors": [
      [
-      1770,
-      461
+      1838,
+      533
      ],
      [
-      1662,
-      561
+      1723,
+      617
      ]
     ],
-    "text_top": 288,
+    "text_top": 400,
+    "text_right": 1111,
     "lines": [
-     "The NEMA 11 stepper turns the 20-tooth",
-     "pinion, which drives the auger's 44-tooth gear.",
-     "The turning auger screws powder along the",
-     "tube and out of the outlet: the main dose."
+     "The NEMA 11 stepper turns the 20-tooth pinion,",
+     "which drives the auger's 44-tooth gear. The",
+     "turning auger screws powder along the tube and",
+     "out of the outlet: the main dose."
     ]
    },
    {
@@ -292,16 +303,16 @@
     "side": "L",
     "anchors": [
      [
-      1749,
-      837
+      1715,
+      1022
      ]
     ],
-    "text_top": 719,
+    "text_top": 879,
+    "text_right": 1138,
     "lines": [
-     "A 12 V pulse drives the solenoid's plunger into",
-     "the tube, and its spring pulls it back. Each tap",
-     "shakes loose a few grains, for the last",
-     "milligrams of a dose."
+     "A 12 V pulse drives the solenoid's plunger into the",
+     "tube, and its spring pulls it back. Each tap knocks",
+     "a few more grains out, for the last milligrams."
     ]
    }
   ],
@@ -309,8 +320,8 @@
   "arrows": {
    "tilt": "arc about the hinge axis, 145 mm out, beside the plate",
    "rotate": "ring round the auger, 60 mm across, near its raised end",
-   "tap": "along the plunger, toward the tube"
+   "tap": "parallel to the plunger, 52 px beside it, ending level with where the cap strikes the tube"
   }
  },
- "seconds": 91.6
+ "seconds": 92.8
 }

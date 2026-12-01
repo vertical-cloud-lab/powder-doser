@@ -50,11 +50,18 @@ RIM_GAP = 3.0                          # the beaker's rim under the base's under
 BEAKER = dict(name="250 mL low-form beaker (ISO 3819)", d=70.0, h=95.0, wall=1.6, bead=1.3)
 COLUMN = dict(d=50.0, wall=1.6, seat_d=74.0, seat_t=3.0, foot_d=80.0, foot_t=3.0)
 LID = ("lid frame", "lid handle, knob and latch", "lid glass")      # lifted off: the column comes up through the top
-TABLE_COL = (0.80, 0.78, 0.74)
-COLUMN_COL = (0.60, 0.74, 0.84)        # printed, in the brackets' light blue
-BEAKER_COL, BEAKER_OPACITY = (0.86, 0.93, 0.97), 0.35
+TABLE_W = 1600.0                       # the bench's width: Ethan's table top is 847 x 847; widened so its ends are
+                                       # outside the frame (only its back edge shows), the same depth, thickness, height
+TABLE_COL = (0.90, 0.88, 0.84)
+COLUMN_COL = (0.56, 0.59, 0.64)        # printed, the structure's grey: it shows through the breeze break's glass
+BEAKER_COL, BEAKER_OPACITY = (0.84, 0.92, 0.97), 0.40
+BEAD_COL, BEAD_OPACITY = (0.93, 0.96, 0.99), 0.80
+GRAD_COL = (0.98, 0.98, 0.98)          # white enamel graduations, facing the camera
+GRADUATIONS = [(20.0, 9.0), (34.0, 15.0), (48.0, 9.0), (62.0, 15.0), (76.0, 9.0)]   # (height, half-angle deg)
 FADE_PX = 320                          # the table fades to white over this many px at the render's sides
-SHADOW = dict(cell=2.0, contact_mm=25.0, contact_sigma=7.0, contact=0.42, ambient_sigma=40.0, ambient=0.16)
+SHADOW = dict(cell=2.0, contact_mm=25.0, contact_sigma=7.0, contact=0.40, ambient_sigma=40.0, ambient=0.10)
+CAPACITY_G = 252.0                     # HR-250AZ: 252 g x 0.1 mg
+PLA_G_CM3, GLASS_G_CM3 = 1.24, 2.23    # solid PLA; borosilicate glass
 
 
 def which(parts, point):
@@ -71,19 +78,38 @@ def which(parts, point):
     return name
 
 
+def min_distance(A, B, n=150000, seed=204):
+    """Closest approach between two sets of parts, from seeded surface samples (render_actuators.min_distance's
+    method, made repeatable)."""
+    import render_actuators as RA
+    import trimesh
+    from scipy.spatial import cKDTree
+    rng = np.random.default_rng(seed)
+    ma = trimesh.util.concatenate([RA.world_mesh(p) for p in A])
+    mb = trimesh.util.concatenate([RA.world_mesh(p) for p in B])
+    pa = np.vstack([ma.sample(n, seed=rng), ma.vertices])
+    pb = np.vstack([mb.sample(n, seed=rng), mb.vertices])
+    d, i = cKDTree(pb).query(pa)
+    j = int(np.argmin(d))
+    return float(d[j]), pa[j], pb[i[j]]
+
+
 def cq_mesh(shape, tol=0.08, ang=0.2):
     import render_actuators as RA
     return RA.tess(shape, tol, ang)
 
 
-def beaker_mesh():
-    """An open glass beaker, origin at the centre of its base, with a rolled rim."""
+def beaker_meshes(facing_deg):
+    """An open glass beaker, origin at the centre of its base: (glass, rolled rim, white graduations centred on the
+    bearing facing_deg, so they face the camera)."""
     import cadquery as cq
+    import hr250az as HZ
     b = BEAKER
     r = b["d"] / 2
     cup = cq.Workplane("XY").circle(r).extrude(b["h"] - b["bead"]).faces(">Z").shell(-b["wall"])
     bead = cq.Solid.makeTorus(r - b["wall"] / 2, b["bead"], pnt=cq.Vector(0, 0, b["h"] - b["bead"]))
-    return cq_mesh(cup.union(cq.Workplane("XY").add(bead)))
+    marks = [HZ._sector(r - 0.05, r + 0.35, facing_deg - a, facing_deg + a, z - 0.8, z + 0.8) for z, a in GRADUATIONS]
+    return cq_mesh(cup), cq_mesh(bead), cq_mesh(cq.Compound.makeCompound(marks))
 
 
 def balance_scene(parts, table):
@@ -94,9 +120,10 @@ def balance_scene(parts, table):
     tw = RA.world_mesh(table)
     lo, hi = tw.bounds
     bench_z = float(hi[2])
+    ext = (TABLE_W, float(hi[1] - lo[1]), float(hi[2] - lo[2]))
     shift = np.eye(4)
-    shift[:2, 3] = -(lo[:2] + hi[:2]) / 2                      # centred under the station
-    out = [dict(key="table", mesh=tw, M=shift, color=TABLE_COL, metal=False)]
+    shift[2, 3] = (lo[2] + hi[2]) / 2                           # centred under the station, at Ethan's height
+    out = [dict(key="table", mesh=trimesh.creation.box(extents=ext), M=shift, color=TABLE_COL, metal=False, ambient=0.40)]
     Mb = np.eye(4)
     Mb[2, 3] = bench_z
     for p in HZ.hr250az_parts():
@@ -121,22 +148,34 @@ def balance_scene(parts, table):
         out.append(dict(key="column", piece=name, mesh=m, M=M, color=COLUMN_COL, metal=False))
     Mk = np.eye(4)
     Mk[2, 3] = bottom
-    out.append(dict(key="beaker", mesh=beaker_mesh(), M=Mk, color=BEAKER_COL, opacity=BEAKER_OPACITY, metal=True))
+    facing = math.degrees(math.atan2(PF.FIRST_DIR[1], PF.FIRST_DIR[0]))
+    glass, bead, marks = beaker_meshes(facing)
+    out += [dict(key="beaker", piece="glass", mesh=glass, M=Mk, color=BEAKER_COL, opacity=BEAKER_OPACITY, metal=True),
+            dict(key="beaker", piece="rim", mesh=bead, M=Mk, color=BEAD_COL, opacity=BEAD_OPACITY, metal=True),
+            dict(key="beaker", piece="graduations", mesh=marks, M=Mk, color=GRAD_COL, metal=False)]
+    # what the pan carries before any powder: the column as drawn (solid PLA walls) and the beaker's glass
+    col_cm3 = sum(float(p["mesh"].volume) for p in out if p["key"] == "column") / 1000.0
+    glass_cm3 = sum(float(p["mesh"].volume) for p in out if p["key"] == "beaker" and p["piece"] != "graduations") / 1000.0
+    tare = dict(column_g=round(col_cm3 * PLA_G_CM3), beaker_g=round(glass_cm3 * GLASS_G_CM3), capacity_g=CAPACITY_G)
+    tare["left_for_powder_g"] = round(CAPACITY_G - tare["column_g"] - tare["beaker_g"])
+    tare["note"] = "estimated from the drawn volumes: the column's walls solid PLA, the beaker's borosilicate glass"
     # clearances: the beaker and column against the station (the moving parts and the base), and the balance
     station = [p for p in parts]
     bk = [p for p in out if p["key"] in ("beaker", "column")]
-    d_bk, pa, pb = RA.min_distance(bk, station, n=150000)
+    d_bk, pa, pb = min_distance(bk, station)
     bal = [p for p in out if p["key"] == "balance" and p.get("opacity", 1.0) >= 1.0]
-    d_bal, qa, qb = RA.min_distance(bal, station, n=150000)
+    d_bal, qa, qb = min_distance(bal, station)
     rec = dict(bench_z=round(bench_z, 2), shelf_underside_above_bench=round(SHELF_UNDERSIDE_Z - bench_z, 2),
-               table=dict(size_mm=[round(float(v), 1) for v in (hi - lo)], moved_xy_mm=[round(float(v), 1) for v in shift[:2, 3]],
-                          note="Ethan's table top, centred under the station"),
+               table=dict(ethan_table_mm=[round(float(v), 1) for v in (hi - lo)], drawn_mm=[round(v, 1) for v in ext],
+                          top_z=round(bench_z, 2), note="Ethan's table top's depth, thickness and height, widened to "
+                          f"{TABLE_W:.0f} mm and centred under the station; it fades out at the render's sides"),
                balance=dict(model="A&D HR-250AZ (hr250az.py)", pan_on_beaker_axis=True, display="toward -y, the front gap",
                             lid="lifted off", pan_top_above_bench=HZ.HR["pan_z"], rim_above_bench=HZ.HR["rim_top"]),
                beaker=dict(BEAKER, rim_z=rim, rim_below_base_mm=RIM_GAP, rim_above_bench=round(rim - bench_z, 1),
                            bottom_above_bench=round(bottom - bench_z, 1)),
                column=dict(COLUMN, height_from_pan_mm=round(bottom - pan_top, 1),
                            note="a thin-walled printed tube: the balance's 252 g has to cover it, the beaker and the powder"),
+               tare=tare,
                clearance_mm=dict(beaker_and_column_to_station=round(d_bk, 1), near_station_part=which(station, pb),
                                  balance_to_station=round(d_bal, 1), balance_part=which(bal, qa),
                                  balance_near_station_part=which(station, qb)))
@@ -156,9 +195,10 @@ def shadow_map(objs, bench_z, half=520.0):
     s = SHADOW
     n = int(2 * half / s["cell"])
     near, allc = np.zeros((n, n)), np.zeros((n, n))
+    rng = np.random.default_rng(204)
     for p in objs:
         m = RA.world_mesh(p)
-        pts = np.vstack([m.sample(min(60000, max(2000, int(m.area / 4)))), m.vertices])
+        pts = np.vstack([m.sample(min(60000, max(2000, int(m.area / 4))), seed=rng), m.vertices])
         ij = np.floor((pts[:, :2] + half) / s["cell"]).astype(int)
         ok = (ij >= 0).all(1) & (ij < n).all(1)
         np.add.at(allc, (ij[ok, 1], ij[ok, 0]), 1.0 if p.get("opacity", 1.0) >= 1 else 0.3)
@@ -221,7 +261,9 @@ def fig_balance(parts, table, size=(2200, 2300)):
 ACCENT = (106, 76, 226)                # the poster's purple (#6a4ce2, the cost and comparison charts)
 INK, INK2 = (25, 25, 25), (70, 70, 70)
 MODULE = 0                             # module A: front right, the one Ethan's assembly holds
-MODULE_DIR = (0.75, -0.45, 0.45)       # camera, in the module frame (X along the hinge, toward the solenoid; Y out; Z up)
+TITLE_PX, BODY_PX = 70, 48             # 17 and 11.5 pt at 300 dpi
+TAP_OFFSET, TAP_LEN = 52.0, 135.0      # the tap arrow (px): beside the plunger, ending level with where the cap strikes
+MODULE_DIR = (0.75, -0.30, 0.80)       # camera, in the module frame (X along the hinge, toward the solenoid; Y out; Z up)
 FUNCTIONS = [  # (number, title, body, [keys the leaders go to], side)
     ("1", "Tilt: linear actuator",
      "The Actuonix P16-200 pushes on the clevis block under the mounting plate. The plate and its auger swing on "
@@ -232,8 +274,8 @@ FUNCTIONS = [  # (number, title, body, [keys the leaders go to], side)
      "screws powder along the tube and out of the outlet: the main dose.",
      ["stepper", "pinion"], "L"),
     ("3", "Tap: solenoid",
-     "A 12 V pulse drives the solenoid's plunger into the tube, and its spring pulls it back. Each tap shakes "
-     "loose a few grains, for the last milligrams of a dose.",
+     "A 12 V pulse drives the solenoid's plunger into the tube, and its spring pulls it back. Each tap knocks a "
+     "few more grains out, for the last milligrams.",
      ["solenoid"], "L"),
 ]
 
@@ -300,7 +342,7 @@ def arrow(d, pts, color, width=9, head=34, halo=7, both=False):
         d.polygon(h, fill=color)
 
 
-def fig_module(parts, mods, size=(1900, 2300), margin=(1080, 1000)):
+def fig_module(parts, mods, size=(1900, 2300), margin=(1250, 1060)):
     """One module, with three callouts: tilt (actuator), rotate (stepper and gears), tap (solenoid), and an arrow
     on the model for each motion."""
     import render_actuators as RA
@@ -352,63 +394,75 @@ def fig_module(parts, mods, size=(1900, 2300), margin=(1080, 1000)):
     cen = c0 + ax * (float(s_.max()) - 45.0)
     ring = [cen + rad * (math.cos(t) * u1 + math.sin(t) * u2) for t in np.linspace(0.4, 0.4 + 1.55 * math.pi, 60)]
     rot_ring = [px(p) for p in ring]
-    # 3. tap: along the plunger, from behind the solenoid's cap end to the tube
+    # 3. tap: an arrow parallel to the plunger on the image, beside the solenoid (on whichever side shows more white),
+    #    ending level with the tube's surface, where the brass cap strikes
     sol = [p for p in sel if p["key"] == "solenoid"]
     Ms = sol[0]["M"]
-    zl = Ms[:3, 2] / np.linalg.norm(Ms[:3, 2])
-    yl = Ms[:3, 1] / np.linalg.norm(Ms[:3, 1])
-    tip = Ms[:3, 3] - 10.5 * zl                             # the brass cap's end, at rest
-    tap_line = [px(tip + 14.0 * yl + 14.0 * zl), px(tip + 14.0 * yl - 6.0 * zl)]
+    zl = Ms[:3, 2] / np.linalg.norm(Ms[:3, 2])              # toward the spring end; the cap strikes along -zl
+    tip = Ms[:3, 3] - 10.5 * zl                             # the brass cap's end, at rest (2 mm off the tube)
+    c = np.array(px(tip - 2.0 * zl))                         # where the cap meets the tube
+    dv = np.subtract(px(tip - 12.0 * zl), px(tip))
+    dv = dv / np.linalg.norm(dv)                             # the strike, on the image
+    nv = np.array([-dv[1], dv[0]])
+    best = None
+    for sgn in (1.0, -1.0):                                  # the side of the plunger with more white
+        seg = [c + sgn * TAP_OFFSET * nv - TAP_LEN * dv, c + sgn * TAP_OFFSET * nv]
+        q = np.array([seg[0] + t * (seg[1] - seg[0]) for t in np.linspace(0, 1, 25)]) - (ml, 0)
+        qi = np.clip(q.round().astype(int), 0, (W - 1, H - 1))
+        free = float(np.mean(ids[qi[:, 1], qi[:, 0]] < 0))
+        if best is None or free > best[0]:
+            best = (free, [tuple(seg[0]), tuple(seg[1])])
+    tap_line = best[1]
     arrow(d, tilt_arc, ACCENT, both=True)
     arrow(d, rot_ring, ACCENT)
-    arrow(d, tap_line, ACCENT, width=8, head=26)
-    # --- callouts ---
-    fb, fr, fn = PF.pil_font(70, True), PF.pil_font(48), PF.pil_font(58, True)
+    arrow(d, tap_line, ACCENT)
+    # --- callouts: a number badge, a bold title and the explanation, in the side margins; leaders to the parts ---
+    fb, fr, fn = PF.pil_font(TITLE_PX, True), PF.pil_font(BODY_PX), PF.pil_font(58, True)
+    r = 40                                                   # badge radius
     blocks = []
     for num, title, body, ks, side in FUNCTIONS:
-        width = (ml if side == "L" else mr) - 150
+        tx = 60 + 2 * r + 24 if side == "L" else ml + W + 40 + 2 * r + 24
+        width = (ml - tx - 110) if side == "L" else (ml + W + mr - tx - 50)
+        tl = wrap_px(d, title, fb, width)
         lines = wrap_px(d, body, fr, width)
-        h = 70 * 1.25 + len(lines) * 48 * 1.32
+        h = len(tl) * TITLE_PX * 1.18 + 14 + len(lines) * BODY_PX * 1.32
         a = [anc[k] for k in ks if k in anc]
         ay = float(np.mean([q["y"] for q in a])) if a else H / 2
-        blocks.append(dict(num=num, title=title, lines=lines, keys=ks, side=side, h=h, ay=ay, anchors=a, width=width))
+        blocks.append(dict(num=num, title=tl, lines=lines, keys=ks, side=side, h=h, ay=ay, anchors=a, tx=tx))
     for side in ("L", "R"):
         bs = sorted([b for b in blocks if b["side"] == side], key=lambda b: b["ay"])
-        ys = PF.layout_side([(b["ay"], b["h"]) for b in bs], 60, H - 60, gap=90)
+        ys = PF.layout_side([(b["ay"], b["h"]) for b in bs], 60, H - 60, gap=110)
         for b, y in zip(bs, ys):
             b["y"] = y
     placed = []
     for b in blocks:
         top = b["y"] - b["h"] / 2
-        x_text = 120 if b["side"] == "L" else ml + W + 30
-        # number badge
-        r = 40
-        bx, by = (x_text - 70 if b["side"] == "L" else x_text + 0), top + 42
-        tx = x_text if b["side"] == "L" else x_text + 2 * r + 24
-        if b["side"] == "R":
-            bx = x_text + r
-        else:
-            bx, tx = 60 + r, 60 + 2 * r + 24
+        tx = b["tx"]
+        bx, by = tx - 24 - r, top + TITLE_PX * 0.58
         d.ellipse((bx - r, by - r, bx + r, by + r), fill=ACCENT)
         d.text((bx, by + 2), b["num"], font=fn, fill="white", anchor="mm")
-        d.text((tx, top), b["title"], font=fb, fill=INK)
-        for i, line in enumerate(b["lines"]):
-            d.text((tx, top + 70 * 1.25 + i * 48 * 1.32), line, font=fr, fill=INK2)
-        tw = max([d.textlength(b["title"], font=fb)] + [d.textlength(s, font=fr) for s in b["lines"]])
-        ly = top + 70 * 0.55
+        yy = top
+        for t in b["title"]:
+            d.text((tx, yy), t, font=fb, fill=INK)
+            yy += TITLE_PX * 1.18
+        yy += 14
+        for line in b["lines"]:
+            d.text((tx, yy), line, font=fr, fill=INK2)
+            yy += BODY_PX * 1.32
+        tw = max([d.textlength(t, font=fb) for t in b["title"]] + [d.textlength(t, font=fr) for t in b["lines"]])
+        ly = by
         for a in b["anchors"]:
             ax_, ay_ = a["x"] + ml, a["y"]
             if b["side"] == "L":
-                x0 = tx + tw + 20
-                path = [(x0, ly), (ml - 20, ly), (ax_, ay_)]
+                path = [(tx + tw + 24, ly), (ml - 20, ly), (ax_, ay_)]
             else:
-                x0 = bx - r - 20
-                path = [(x0, ly), (ml + W + 10, ly), (ax_, ay_)]
+                path = [(bx - r - 16, ly), (ml + W + 10, ly), (ax_, ay_)]
             d.line(path, fill="white", width=11, joint="curve")
             d.line(path, fill=(128, 128, 128), width=4, joint="curve")
             d.ellipse((ax_ - 10, ay_ - 10, ax_ + 10, ay_ + 10), fill=(40, 40, 40), outline="white", width=3)
-        placed.append(dict(num=b["num"], title=b["title"], side=b["side"], anchors=[[round(a["x"] + ml), round(a["y"])] for a in b["anchors"]],
-                           text_top=round(top), lines=b["lines"]))
+        placed.append(dict(num=b["num"], title=" ".join(b["title"]), side=b["side"],
+                           anchors=[[round(a["x"] + ml), round(a["y"])] for a in b["anchors"]], text_top=round(top),
+                           text_right=round(tx + tw), lines=b["lines"]))
     out = POSTER / "tristar_module_functions.png"
     canvas.save(out, dpi=(300, 300))
     return dict(file=out.name, seconds=round(time.time() - t0, 1), size=list(canvas.size), module=MODULE,
@@ -416,7 +470,8 @@ def fig_module(parts, mods, size=(1900, 2300), margin=(1080, 1000)):
                 missing=[k for k in keys if k not in anc],
                 arrows=dict(tilt="arc about the hinge axis, %.0f mm out, beside the plate" % R,
                             rotate="ring round the auger, %.0f mm across, near its raised end" % (2 * rad),
-                            tap="along the plunger, toward the tube"))
+                            tap="parallel to the plunger, %.0f px beside it, ending level with where the cap strikes the "
+                                "tube" % TAP_OFFSET))
 
 
 # --------------------------------------------------------------------------- #

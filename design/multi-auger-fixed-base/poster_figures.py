@@ -269,7 +269,7 @@ def _actor(p, flat=None):
         metal = p.get("metal", p["key"] in ("rod", "tube", "plunger", "nut", "zinc", "ubracket", "clevis_nut",
                                             "rear_pin", "rear_nut", "height_pin", "wing_nut", "foot_nut", "cb_nut",
                                             "leg_nut", "ub_nut"))
-        pr.SetAmbient(0.22)
+        pr.SetAmbient(float(p.get("ambient", 0.22)))      # the bench top (poster_balance_module.py) is lit brighter
         pr.SetDiffuse(0.80)
         pr.SetSpecular(0.50 if metal else 0.12)
         pr.SetSpecularPower(40 if metal else 12)
