@@ -1,11 +1,62 @@
-# The powder-doser livestream has been down since 24 Nov 2026
+# The powder-doser livestream was down from 24 Nov to 2 Dec 2026
+
+## Update, 2 Dec 09:07 MST: it's back
+
+After the stream was reported fixed on #226, I checked again between 15:56 and 16:07 UTC
+(08:56–09:07 MST), read-only.
+
+- **The camera has been streaming again since 07:55 MST.** The camera Pi created
+  [`iSGP-Yget4o`](https://www.youtube.com/watch?v=iSGP-Yget4o)
+  (*powder doser stream picam-d1pr, 2026-12-02 UTC 14:54*) at 07:54:55 MST, and YouTube received
+  video 20 s later, at 07:55:15. It was still live at 09:07. 07:54 isn't one of the scheduled
+  boots (05:00, 13:00 and 21:00).
+- **Video keeps arriving.** YouTube refreshes a live broadcast's thumbnail every 5 minutes. The
+  overlay read 08:55:26, then 09:00:26, then 09:05:26 MST, each fetched 1–2 minutes later
+  ([08:55](back_live_thumbnail_iSGP-Yget4o_0855.jpg), [09:05](back_live_thumbnail_iSGP-Yget4o_0905.jpg)).
+  The view is different from 24 Nov's: it now takes in the balance's display.
+- **The bench network is healthy again.** On the doser Pi (same bench and Wi-Fi), read-only:
+
+  | | 07:26–07:50 MST | 08:57–08:59 MST |
+  |---|---|---|
+  | loss to its own gateway (20 pings) | 45 % | **0 %** (avg 4.9 ms) |
+  | loss to the internet (20 pings) | 40 % | **0 %** (avg 9.0 ms) |
+  | YouTube's home page over HTTPS | timed out at 15 s | 200 in 1.0 s |
+  | Tailscale pings from the runner | 1 of 15 | **10 of 10** |
+  | Wi-Fi signal | −66 dBm, channel 6 | −64 dBm, channel 6 |
+
+  Its `tailscaled` errors (connection resets, TLS and DNS timeouts, dropped relay connections)
+  had come in every hour since at least 18:45 MST yesterday, dozens an hour this morning. **The
+  last one was at 07:52:00 MST.** The doser Pi didn't reboot (still up since 21 Oct), and its Wi-Fi never dropped
+  and kept the same signal. So whatever changed was outside it: the access point, the network
+  behind it, or something near the bench.
+- **The network and the camera came back 3 minutes apart:** the errors stopped at 07:52 and the
+  broadcast went live at 07:55. Two readings fit, and what was done at the bench decides between
+  them:
+  1. The camera Pi was restarted by hand, for example to reseat the camera. If so, taking it off
+     the Wi-Fi may also be what cleared the network.
+  2. The network recovered first, and the camera Pi's own retry got through 3 minutes later (its
+     watchdog acts after 3 minutes without video). Then the network, not the camera, may have
+     caused the whole outage, although the camera Pi reached the Lambda 55 times after 24 Nov
+     without getting any video through. The doser Pi's journal only goes back to 1 Dec, so the
+     network on 24 Nov can't be checked from here.
+- **Still to watch:**
+  1. **Today's 13:00 MST scheduled reboot.** The outage began at a scheduled reboot, so the next
+     one is the real test. A new broadcast should go live by about 13:01. If it stays "upcoming",
+     the fault is back. `fetch_broadcasts.py` shows it.
+  2. **63 empty "upcoming" broadcasts** (55 from this outage and 8 from 4 Nov) are still on the
+     channel. Step 4 of [Next steps](#next-steps) still applies.
+
+[`broadcasts.csv`](broadcasts.csv) and [`timeline.png`](timeline.png) are refreshed to 16:05 UTC
+(09:05 MST). The rest of this file is the diagnosis as written at 07:50 MST, before the fix.
+
+## The diagnosis (07:50 MST)
 
 Issue #226 asked why the powder-doser livestream is offline, when it was last available,
 and whether the Raspberry Pi shows as online in the tailnet. Everything here was read on
 2 Dec 2026 between 14:26 and 14:50 UTC (07:26–07:50 MST), read-only. Nothing was changed on
 either Pi, on YouTube or in AWS. Times are lab time (MST, UTC−7) unless marked UTC.
 
-## Short answer
+### Short answer
 
 - **The stream was last available on Tue 24 Nov, until 13:00 MST.** The last broadcast
   with video is [`ItPIEfRKgPk`](https://www.youtube.com/watch?v=ItPIEfRKgPk)
@@ -29,7 +80,7 @@ either Pi, on YouTube or in AWS. Times are lab time (MST, UTC−7) unless marked
 
 ![every picam-d1pr broadcast since 1 Nov](timeline.png)
 
-## Is the Pi online in the tailnet?
+### Is the Pi online in the tailnet?
 
 | Pi | Tailnet | What I saw |
 |---|---|---|
@@ -72,7 +123,7 @@ On the doser Pi (read-only, over Tailscale SSH):
   | 13 | 18 | 1 | 3 | 3 |
   | 14 (to 14:45) | 18 | 3 | 6 | 6 |
 
-## What this points to
+### What this points to
 
 1. **24 Nov, 13:00: the camera stopped sending, but the camera Pi stayed online.** Every one of
    the 55 broadcasts afterwards needed a successful HTTPS call from the camera Pi to the Lambda,
@@ -91,7 +142,7 @@ On the doser Pi (read-only, over Tailscale SSH):
    (vertical-cloud-lab/streamingLambda#5). On 20 Oct the bench Wi-Fi dropped the stream for
    almost 6 hours (#186).
 
-## Next steps
+### Next steps
 
 1. **At the bench:** check that the camera Pi is powered. Shut it down, reseat the camera's
    ribbon cable at both ends, then power it back on. Within about a minute, a new *powder doser
@@ -116,6 +167,12 @@ On the doser Pi (read-only, over Tailscale SSH):
 - [`fetch_broadcasts.py`](fetch_broadcasts.py) writes [`broadcasts.csv`](broadcasts.csv): every
   `picam-d1pr` and `picam-ot2` broadcast created since 1 Nov, with YouTube's status and actual
   start and end times (YouTube Data API, public data only).
-- [`plot_timeline.py`](plot_timeline.py) draws [`timeline.png`](timeline.png) from the CSV.
+  Last run at 16:05 UTC on 2 Dec, after the fix.
+- [`plot_timeline.py`](plot_timeline.py) draws [`timeline.png`](timeline.png) from the CSV. Set
+  its `NOW` to the time the CSV was fetched.
 - [`last_live_thumbnail_ItPIEfRKgPk.jpg`](last_live_thumbnail_ItPIEfRKgPk.jpg) is YouTube's final
   thumbnail of the last broadcast with video. Its overlay reads 2026-11-24 12:56:40 MST.
+- [`back_live_thumbnail_iSGP-Yget4o_0855.jpg`](back_live_thumbnail_iSGP-Yget4o_0855.jpg) and
+  [`back_live_thumbnail_iSGP-Yget4o_0905.jpg`](back_live_thumbnail_iSGP-Yget4o_0905.jpg) are
+  YouTube's live thumbnails of the broadcast after the fix. Their overlays read
+  2026-12-02 08:55:26 and 09:05:26 MST.
