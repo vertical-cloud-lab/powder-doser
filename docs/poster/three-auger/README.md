@@ -21,7 +21,7 @@ changes the following.
 | Where | Draft 1 | Draft 2 | Why |
 |---|---|---|---|
 | Title | "…for Self-driving Labs", with "Labs" alone on line 2 | "Programmable Multi-Auger Powder Dispenser / for Self-Driving Labs" | The template asks for Title Case and line breaks that make the title fit nicely |
-| Section sentences | 27–45 words each, naming "Claude Fable AI" | 25–30 words each, naming Claude | The template asks for one short sentence per section. The #204 runs used Claude **Opus** (`--model opus` in their run logs), not Fable |
+| Section sentences | 25–42 words (Introduction 33, Method 42), naming "Claude Fable AI" | 23–27 words, naming Claude | The template asks for one short sentence per section. The #204 runs used Claude **Opus** (`--model opus` in their run logs), not Fable |
 | Figure 1 | Photo of today's doser, plus the sentence "The current design requires frequent manual auger-swapping…" | #204's comparison: Quantos → today's 1-auger dispenser → new 3-auger model, with prices and what each step improves | The template says "default to using visuals rather than words". It makes the swapping point and the cost point in one figure, and it uses the same photo |
 | Figure 2 | Unchanged images; caption 41 words | Caption 30 words | Shorter, same meaning |
 | Figure 3 | `tristar_labeled_balance.png` at 7.9 in | Same image, full column width | — |
