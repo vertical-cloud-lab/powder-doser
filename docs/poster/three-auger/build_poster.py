@@ -45,7 +45,7 @@ TEXT = {
     "fig2": ("Figure 2:", " Claude's first concept for the tripod stand (left), and the leg unit it then built in "
                           "Onshape through the REST API (right), with little human input beyond the prompts."),
     "fig3": ("Figure 3:", " The new model over an A&D HR-250AZ balance, each part labeled."),
-    "fig4": ("Figure 4:", " One module, and what each motor does in a dose."),
+    "fig4": ("Figure 4:", " One module and the three steps of a dose."),
     "future": [
         "Build and test the prototype",
         "Tune each powder's settings with Bayesian optimization, with an AI agent running the doser",

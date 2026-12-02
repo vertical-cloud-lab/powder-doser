@@ -46,7 +46,8 @@ changes the following.
    example).
 6. **Print size.** The template's notes say the columns are 13.33 in wide, so the 26.7 × 20 in slide prints at
    150 %, as 40 × 30 in. At that size the section text is 50 pt, the captions 32 pt, Figure 4's callouts 27 pt
-   (titles) and 18 pt (text), and Figure 1's small print about 15 pt.
+   (titles) and 18 pt (text), and Figure 1's small text 15 pt (its photo credits 11 pt). The QR code prints
+   8 cm wide, which #204's scan test puts at readable from about 1 m.
 7. **Open it in PowerPoint once.** The previews come from LibreOffice, with Liberation Serif standing in for Times
    New Roman. The two fonts have the same widths, so the line breaks should match, but check that no section
    sentence has grown by a line.
