@@ -1,0 +1,101 @@
+{
+ "size_in": [
+  13.21,
+  5.84
+ ],
+ "size_px": [
+  3963,
+  1752
+ ],
+ "prices_usd": {
+  "Mettler Toledo Quantos": 75000,
+  "Today's BYU VCL dispenser, 1 auger": 1700,
+  "New 3-auger model": 2360
+ },
+ "per_powder_loaded_usd": {
+  "Mettler Toledo Quantos": 75000,
+  "Today's BYU VCL dispenser, 1 auger": 1700,
+  "New 3-auger model": 786.67
+ },
+ "powders_loaded": {
+  "Mettler Toledo Quantos": 1,
+  "Today's BYU VCL dispenser, 1 auger": 1,
+  "New 3-auger model": 3
+ },
+ "swaps_per_three_powder_blend": {
+  "Mettler Toledo Quantos": 2,
+  "Today's BYU VCL dispenser, 1 auger": 2,
+  "New 3-auger model": 0
+ },
+ "hands_on_steps_for_blends": {
+  "blends": 10,
+  "steps": {
+   "Mettler Toledo Quantos": 30,
+   "Today's BYU VCL dispenser, 1 auger": 30,
+   "New 3-auger model": 10
+  }
+ },
+ "arrows": [
+  {
+   "step": "Mettler Toledo Quantos -> Today's BYU VCL dispenser, 1 auger",
+   "says": [
+    "1/44 the price",
+    "open source, 3D printed"
+   ],
+   "from_in": 2.527,
+   "to_in": 4.925,
+   "y_in": 2.21
+  },
+  {
+   "step": "Today's BYU VCL dispenser, 1 auger -> New 3-auger model",
+   "says": [
+    "No auger swaps",
+    "⅓ the hands-on steps*",
+    "for $660 more"
+   ],
+   "from_in": 7.995,
+   "to_in": 10.394,
+   "y_in": 2.21
+  }
+ ],
+ "ratios": {
+  "quantos_to_today": 44.1,
+  "quantos_to_new": 31.8,
+  "steps_new_to_today": 0.333
+ },
+ "extra_usd_new_over_today": 660,
+ "footnote": "",
+ "layout_check": {
+  "text_overlaps": [],
+  "text_off_page": [],
+  "text_on_images": [],
+  "arrow_gap_in": 2.668,
+  "widest_callout_in": 2.308
+ },
+ "file": "fig1_comparison.png",
+ "trimmed_to_px": [
+  3835,
+  1486
+ ],
+ "from_script": "design/multi-auger-fixed-base/comparison_figure.py at 8575d60",
+ "images": {
+  "quantos": {
+   "source": "docs/poster/powder-doser-poster.pdf",
+   "pdf_xref": 20,
+   "size_px": [
+    298,
+    600
+   ]
+  },
+  "today": {
+   "source": "today_1auger_closeup.jpg (Sam Charles, 11 Sep 2026, #156)",
+   "size_px": [
+    2520,
+    1890
+   ]
+  },
+  "new": {
+   "source": "tristar_render.png (take four, 24 deg)"
+  }
+ }
+}
