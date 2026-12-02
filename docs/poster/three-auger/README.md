@@ -25,7 +25,7 @@ changes the following.
 | Figure 1 | Photo of today's doser, plus the sentence "The current design requires frequent manual auger-swapping…" | #204's comparison: Quantos → today's 1-auger dispenser → new 3-auger model, with prices and what each step improves | The template says "default to using visuals rather than words". It makes the swapping point and the cost point in one figure, and it uses the same photo |
 | Figure 2 | Unchanged images; caption 41 words | Caption 30 words | Shorter, same meaning |
 | Figure 3 | `tristar_labeled_balance.png` at 7.9 in | Same image, full column width | — |
-| Figure 4 | A 1086 × 1448 px portrait copy of the module figure | `fig4_module_functions.png`, made from the 300 dpi render | The copy's arrows differ from the render (the tilt arc has lost one head, the tap arrow its head), and at print size it is about 140 dpi |
+| Figure 4 | A 1086 × 1448 px portrait copy of the module figure, 5.1 in wide | `fig4_module_functions.png` (3080 × 2260 px), made from the 300 dpi render, full column width | Sharper: the copy prints at about 140 dpi at 40 × 30 in, this one at about 240 dpi, with the same model, arrows and wording |
 | QR code | "QR code to animation of the dispenser working will go here" | #204's QR tile, "Scan to watch it dose" | It is the code for the dosing animation |
 | Future Work | 2 bullets | "Build and test the prototype" first, then the 2 bullets, shortened | The design is ready for prototyping, so that is the next step |
 | Acknowledgements | 2 items | A 3rd item: the repository's address | The template's heading is "Acknowledgements and References" |
