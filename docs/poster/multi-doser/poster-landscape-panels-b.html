@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Multi-doser poster, landscape, with the five static panels and the alternative billboard (54 x 36 in)</title>
+<link rel="stylesheet" href="betterposter.css">
+<link rel="stylesheet" href="multidoser.css">
+<style>@page { size: 54in 36in; margin: 0; }</style>
+<style>
+/* the five static panels (panels/): each is a whole card, or the whole key figure */
+.layout-billboard .billboard .key-figure.panel0 { background: none; padding: 0; border-radius: 0; }
+.key-figure.panel0 .media { display: flex; }
+.key-figure.panel0 img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.card.panel { padding: 0; overflow: hidden; }
+.card.panel > img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.qr-block .url { display: block; font-weight: 700; color: var(--ink); margin-top: 0.08in; }
+.layout-billboard .billboard .status { font-size: calc(60pt * var(--k)); font-weight: 700; color: #c9b8c7; line-height: 1.15;
+                                       margin: calc(-0.5in * var(--k)) 0 0; }
+</style>
+
+</head>
+<!--
+  Made by panels/make_poster.py from poster-landscape.html: the key figure and the four cards are the
+  static panels in panels/out/ (sources in panels/make_panels.py). Edit those, not this file.
+
+  Landscape draft of the multi-doser poster, built from the lab's first powder-doser #betterposter
+  (original/poster.html), Ethan Webster's HIYER drafts (../three-auger/) and Philip Lampkin's
+  comments. Other wordings for every sentence are in IDEAS.md.
+
+  Digital: open in a browser, and the two animation panels play. Print: python build.py poster-landscape.html
+  PowerPoint copy: python html_to_pptx.py poster-landscape.html
+-->
+<body class="layout-billboard size-54x36">
+<main class="poster-page">
+
+  <section class="billboard region">
+    <h2 class="main-finding">We designed a <strong class="nowrap">three-powder doser</strong> to <span class="twist"><strong>take the night shift</strong></span></h2>
+    <p class="status">Design only · not yet built or tested</p>
+    <figure class="key-figure panel0">
+      <div class="media"><img src="panels/out/p0_pictograph_b.svg" alt="Example schedule, not test data: a dose of A or B every hour. Two 24-hour strips from 8 AM to 8 AM. By hand: a chemist weighs a dose every hour until 6 PM, 10 doses, then goes home, and nothing is added until 8 AM. With the doser: the chemist loads it and goes home, and the doser keeps dosing through the night shift while the chemist sleeps, 24 doses. Keeping it going overnight is what the doser is designed for; it is not yet built or tested."></div>
+    </figure>
+  </section>
+
+  <section class="right">
+    <header class="head">
+      <p class="formal-title">Generative prototyping of a three-feed powder doser for self-driving chemistry labs</p>
+      <p class="authors"><span class="nowrap"><b>Ethan</b> Webster</span>, <span class="nowrap">Sam Charles</span>,
+        <span class="nowrap">William Mulberry</span>, <span class="nowrap">Brandon Munk</span>, <span class="nowrap">Sterling Baird</span>
+        <span class="affil">Dept. of Mechanical Engineering, Brigham Young University · chemistry advice from Philip Lampkin, University of Utah</span></p>
+    </header>
+
+    <div class="grid">
+      <article class="card region panel"><img src="panels/out/p1_bottleneck.svg" alt="01, Cost. Powder dispensing is a bottleneck in self-driving labs: robots cost $75k to $300k; our design: $2,360, balance included. Price receipts for a CHRONECT XPR workstation ($300,000), an MTI robotic dosing line ($100,000), a Mettler Toledo Quantos ($75,000), and our three-powder design (an estimate: $860 of parts and a $1,500 balance)."></article>
+
+      <article class="card region panel"><img src="panels/out/p2_chemistry.svg" alt="02, Chemistry. In a living polymerization, the order of the doses becomes the order along the chain. Philip Lampkin: dose once, then wait an hour, then dose the other. An example run, hour by hour: 3 g of A, 3 g of B, 2 g of C, 1 g each of A and B, 2 g of A, each linked to its block of a bead chain: A block, B block, C block, mixed block, A block."></article>
+
+      <article class="card region panel"><img src="panels/out/p4_how_we_built_it.svg" alt="03, Design process. With an AI agent, a chemist's need became a three-auger design in 24 days, one GitHub comment at a time. Ethan's first ask on issue 204, to combine 2-3 of the existing dispensing setups on a single base without someone having to switch the augers, and the agent's first design concept 45 minutes later. Below, the 29 asks over 24 days as dots, one of them the chemist's."></article>
+
+      <article class="card region panel"><img src="panels/out/p3_design.svg" alt="04, Hardware. Three augers share one beaker and one balance, so nobody swaps augers by hand. The CAD render with powders A, B and C on the three augers, and callouts: three augers, one per powder, each tilts, turns and taps out its own dose, into one beaker, on one balance that weighs every dose. Design render, not yet built."></article>
+
+    </div>
+
+    <footer class="foot">
+      <div class="qr-block">
+        <div class="qr-todo">YouTube playlist QR goes here</div>
+        <p><b>Watch</b> the animations: why dose on a schedule, and how AI agents designed the doser</p>
+      </div>
+      <div class="qr-block">
+        <div class="qr" data-qr="https://vertical-cloud-lab.github.io/powder-doser/"></div>
+        <p><b>Scan</b> for the project page, the CAD and the code <span class="url"><span class="nowrap">vertical-cloud-lab.github.io/</span><wbr><span class="nowrap">powder-doser</span></span></p>
+      </div>
+      <img class="logo-byu" src="figures/byu_logo.png" alt="BYU">
+    </footer>
+  </section>
+
+</main>
+<script src="preview.js"></script>
+</body>
+</html>

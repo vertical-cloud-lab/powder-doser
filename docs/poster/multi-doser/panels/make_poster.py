@@ -17,6 +17,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 POSTER_DIR = HERE.parent
 PAGES = "vertical-cloud-lab.github.io/powder-doser"
+# printed under the QR code; breaks only after the slash, never at a hyphen
+URL_HTML = ('<span class="url"><span class="nowrap">vertical-cloud-lab.github.io/</span><wbr>'
+            '<span class="nowrap">powder-doser</span></span>')
 
 # grid order follows the story: why (bottleneck), what for (chemistry), how (agents), what (design)
 CARDS = [
@@ -28,8 +31,8 @@ CARDS = [
                      "Philip Lampkin: dose once, then wait an hour, then dose the other. An example run, hour by hour: 3 g "
                      "of A, 3 g of B, 2 g of C, 1 g each of A and B, 2 g of A, each linked to its block of a bead chain: "
                      "A block, B block, C block, mixed block, A block."),
-    ("p4_how_we_built_it", "03, Design process. A chemist's need became a three-auger design in 24 days, one GitHub comment "
-                           "at a time. Ethan's first ask on issue 204, to combine 2-3 of the existing dispensing setups on "
+    ("p4_how_we_built_it", "03, Design process. With an AI agent, a chemist's need became a three-auger design in 24 days, "
+                           "one GitHub comment at a time. Ethan's first ask on issue 204, to combine 2-3 of the existing dispensing setups on "
                            "a single base without someone having to switch the augers, and the agent's first design "
                            "concept 45 minutes later. Below, the 29 asks over 24 days as dots, one of them the chemist's."),
     ("p3_design", "04, Hardware. Three augers share one beaker and one balance, so nobody swaps augers by hand. The CAD "
@@ -42,6 +45,16 @@ P0_ALT = ("Example schedule, not test data: a dose of A or B every hour. Two 24-
           "the doser: the chemist loads it and goes home, and the doser keeps dosing through the night shift while the "
           "chemist sleeps, 24 doses. We designed the doser to work the night shift; it is not yet built or tested.")
 
+# Edison rubber duck 2's billboard: a design claim, and its status where the claim is read (README, "The billboard")
+BILLBOARD_B = ('<h2 class="main-finding">We designed a <strong class="nowrap">three-powder doser</strong> to '
+               '<span class="twist"><strong>take the night shift</strong></span></h2>\n'
+               '    <p class="status">Design only · not yet built or tested</p>')
+P0_ALT_B = ("Example schedule, not test data: a dose of A or B every hour. Two 24-hour strips from 8 AM to 8 AM. By hand: "
+            "a chemist weighs a dose every hour until 6 PM, 10 doses, then goes home, and nothing is added until 8 AM. With "
+            "the doser: the chemist loads it and goes home, and the doser keeps dosing through the night shift while the "
+            "chemist sleeps, 24 doses. Keeping it going overnight is what the doser is designed for; it is not yet built "
+            "or tested.")
+
 EXTRA_CSS = """
 <style>
 /* the five static panels (panels/): each is a whole card, or the whole key figure */
@@ -51,25 +64,33 @@ EXTRA_CSS = """
 .card.panel { padding: 0; overflow: hidden; }
 .card.panel > img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .qr-block .url { display: block; font-weight: 700; color: var(--ink); margin-top: 0.08in; }
+.layout-billboard .billboard .status { font-size: calc(60pt * var(--k)); font-weight: 700; color: #c9b8c7; line-height: 1.15;
+                                       margin: calc(-0.5in * var(--k)) 0 0; }
 </style>
 """
 
 
-def poster() -> str:
+def poster(variant: str = "a") -> str:
+    """variant "a" keeps the earlier session's billboard; "b" uses BILLBOARD_B and the pictograph without its punchline."""
     src = (POSTER_DIR / "poster-landscape.html").read_text()
+    label = "with the five static panels" if variant == "a" else "with the five static panels and the alternative billboard"
     out = src.replace("<title>Multi-doser poster, landscape draft (54 x 36 in)</title>",
-                      "<title>Multi-doser poster, landscape, with the five static panels (54 x 36 in)</title>")
+                      f"<title>Multi-doser poster, landscape, {label} (54 x 36 in)</title>")
     out = out.replace('<style>@page { size: 54in 36in; margin: 0; }</style>',
                       '<style>@page { size: 54in 36in; margin: 0; }</style>' + EXTRA_CSS)
     out = out.replace("<!--\n  Landscape draft of the multi-doser poster,",
                       "<!--\n  Made by panels/make_poster.py from poster-landscape.html: the key figure and the four cards are the\n"
                       "  static panels in panels/out/ (sources in panels/make_panels.py). Edit those, not this file.\n\n"
                       "  Landscape draft of the multi-doser poster,", 1)
+    if variant == "b":
+        h2 = re.search(r'<h2 class="main-finding">.*?</h2>', out, re.S)
+        out = out[:h2.start()] + BILLBOARD_B + out[h2.end():]
     # the key figure
+    p0, alt = ("p0_pictograph", P0_ALT) if variant == "a" else ("p0_pictograph_b", P0_ALT_B)
     fig = re.search(r'<figure class="key-figure".*?</figure>', out, re.S)
     out = out[:fig.start()] + (
         '<figure class="key-figure panel0">\n'
-        '      <div class="media"><img src="panels/out/p0_pictograph.svg" alt="' + P0_ALT + '"></div>\n'
+        f'      <div class="media"><img src="panels/out/{p0}.svg" alt="{alt}"></div>\n'
         '    </figure>') + out[fig.end():]
     # the four cards
     grid = re.search(r'(<div class="grid">)(.*?)(\n    </div>\n\n    <footer)', out, re.S)
@@ -78,9 +99,100 @@ def poster() -> str:
     out = out[:grid.start(2)] + cards + out[grid.end(2):]
     # the project page, printed as well as scannable
     out = out.replace('<p><b>Scan</b> for the project page, the CAD and the code</p>',
-                      f'<p><b>Scan</b> for the project page, the CAD and the code <span class="url">{PAGES.replace("/", "/<wbr>")}</span></p>')
-    assert PAGES.replace("/", "/<wbr>") in out and "panels/out/p0_pictograph.svg" in out and out.count('class="card region panel"') == 4
+                      f'<p><b>Scan</b> for the project page, the CAD and the code {URL_HTML}</p>')
+    assert URL_HTML in out and f"panels/out/{p0}.svg" in out and out.count('class="card region panel"') == 4
     return out
+
+
+PORTRAIT_CSS = """
+<style>
+/* portrait (36 x 48 in) with the panels: the plum band holds the finding and the pictograph side by side, the
+   pictograph at full size; the four cards keep their landscape size, so no type drops under 28 pt */
+.layout-panels-portrait .poster-page { display: flex; flex-direction: column; width: 36in; height: 48in; }
+.layout-panels-portrait .billboard { background: var(--plum); color: #fff; display: grid; grid-template-columns: 1fr 17.76in;
+                                     gap: 0.8in; align-items: center; padding: 0.6in 0.9in 0.6in 1.0in; flex: none; }
+.layout-panels-portrait .billboard .finding { display: flex; flex-direction: column; gap: 0.9in; }
+.layout-panels-portrait .billboard .main-finding { font-size: 100pt; line-height: 1.13; margin: 0; }
+.layout-panels-portrait .billboard .status { font-size: 56pt; font-weight: 700; color: #c9b8c7; line-height: 1.15; margin: -0.55in 0 0; }
+.layout-panels-portrait .billboard .key-figure.panel0 { margin: 0; width: 17.76in; height: 15.59in; }
+.layout-panels-portrait .billboard .key-figure.panel0 img { width: 100%; height: 100%; display: block; }
+.layout-panels-portrait .billboard .qr-block p { color: #fff; max-width: 8in; }
+.layout-panels-portrait .billboard .qr-block p b { color: var(--gold); }
+.layout-panels-portrait .billboard .qr-todo { border-color: #c9b8c7; color: #c9b8c7; width: 3in; height: 3in; }
+.layout-panels-portrait .right { flex: 1 1 auto; display: flex; flex-direction: column; padding: 0.5in 1.0in 0.5in;
+                                 gap: 0.4in; min-height: 0; justify-content: space-between; }
+.layout-panels-portrait .toprow { display: flex; align-items: center; gap: 0.6in; }
+.layout-panels-portrait .toprow .head { flex: 1; }
+.layout-panels-portrait .toprow .formal-title { font-size: 54pt; }
+.layout-panels-portrait .toprow .authors { font-size: 36pt; }
+.layout-panels-portrait .toprow .qr-block .qr { --qr-size: 2.8in; }
+.layout-panels-portrait .toprow .qr-block p { max-width: 6in; }
+.layout-panels-portrait .toprow .logo-byu { height: 1.5in; }
+.layout-panels-portrait .grid { display: grid; grid-template-columns: 14.97in 14.97in; grid-template-rows: 12.59in 12.59in;
+                                gap: 0.7in 1.06in; justify-content: center; }
+</style>
+"""
+
+
+def poster_portrait(variant: str = "a") -> str:
+    """The same five panels on a 36 x 48 in portrait page."""
+    land = (POSTER_DIR / "poster-landscape.html").read_text()
+    head = re.search(r'<header class="head">.*?</header>', land, re.S).group(0)
+    head = head.replace(" · chemistry advice from", "<br>Chemistry advice from")      # two lines by design
+    finding = BILLBOARD_B if variant == "b" else re.search(r'<h2 class="main-finding">.*?</h2>', land, re.S).group(0)
+    p0, alt = ("p0_pictograph", P0_ALT) if variant == "a" else ("p0_pictograph_b", P0_ALT_B)
+    cards = "".join(f'\n      <article class="card region panel"><img src="panels/out/{stem}.svg" alt="{alt_}"></article>'
+                    for stem, alt_ in CARDS)
+    label = "" if variant == "a" else ", alternative billboard"
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Multi-doser poster, portrait, with the five static panels{label} (36 x 48 in)</title>
+<link rel="stylesheet" href="betterposter.css">
+<link rel="stylesheet" href="multidoser.css">
+<style>@page {{ size: 36in 48in; margin: 0; }}</style>{EXTRA_CSS}{PORTRAIT_CSS}
+</head>
+<!--
+  Made by panels/make_poster.py: the portrait layout of the five static panels in panels/out/ (sources in
+  panels/make_panels.py), with the title, authors and billboard of poster-landscape.html. Edit those, not this file.
+  Print: python build.py {"poster-portrait-panels" + ("-b" if variant == "b" else "")}.html
+-->
+<body class="layout-panels-portrait size-36x48">
+<main class="poster-page">
+
+  <section class="billboard region">
+    <div class="finding">
+    {finding}
+      <div class="qr-block">
+        <div class="qr-todo">YouTube playlist QR goes here</div>
+        <p><b>Watch</b> the animations: why dose on a schedule, and how AI agents designed the doser</p>
+      </div>
+    </div>
+    <figure class="key-figure panel0">
+      <div class="media"><img src="panels/out/{p0}.svg" alt="{alt}"></div>
+    </figure>
+  </section>
+
+  <section class="right">
+    <div class="toprow">
+    {head}
+      <div class="qr-block">
+        <div class="qr" data-qr="https://vertical-cloud-lab.github.io/powder-doser/"></div>
+        <p><b>Scan</b> for the project page, the CAD and the code {URL_HTML}</p>
+      </div>
+      <img class="logo-byu" src="figures/byu_logo.png" alt="BYU">
+    </div>
+
+    <div class="grid">{cards}
+    </div>
+  </section>
+
+</main>
+<script src="preview.js"></script>
+</body>
+</html>
+"""
 
 
 def grid_2x2() -> str:
@@ -110,9 +222,12 @@ html, body {{ margin: 0; padding: 0; background: #f4f4f4; }}
 
 
 def main() -> None:
-    (POSTER_DIR / "poster-landscape-panels.html").write_text(poster())
+    (POSTER_DIR / "poster-landscape-panels.html").write_text(poster("a"))
+    (POSTER_DIR / "poster-landscape-panels-b.html").write_text(poster("b"))
+    (POSTER_DIR / "poster-portrait-panels.html").write_text(poster_portrait("a"))
+    (POSTER_DIR / "poster-portrait-panels-b.html").write_text(poster_portrait("b"))
     (HERE / "grid_2x2.html").write_text(grid_2x2())
-    print("wrote ../poster-landscape-panels.html and grid_2x2.html")
+    print("wrote ../poster-{landscape,portrait}-panels{,-b}.html and grid_2x2.html")
 
 
 if __name__ == "__main__":

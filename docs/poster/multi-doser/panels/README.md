@@ -7,17 +7,27 @@ animations ([`../animations/`](../animations)), Philip Lampkin's own words (chec
 [`../README.md`](../README.md#what-philip-said)), and Edison literature searches ([`edison/`](edison)). No star
 or space imagery, as asked.
 
-[`../poster-landscape-panels.html`](../poster-landscape-panels.html) is the earlier session's landscape poster with
-its key figure and cards swapped for these panels ([PDF](../poster-landscape-panels.pdf),
-[PNG](../poster-landscape-panels.png), [PPTX](../poster-landscape-panels.pptx)); the GitHub Pages address,
-`vertical-cloud-lab.github.io/powder-doser`, is printed under its QR code.
+The panels are put together into four posters (each with its PDF, PNG and PPTX next to it). The GitHub Pages
+address, `vertical-cloud-lab.github.io/powder-doser`, is printed under the QR code on all four.
+
+| Poster | Billboard | Layout |
+|---|---|---|
+| [`../poster-landscape-panels.html`](../poster-landscape-panels.html) ([PNG](../poster-landscape-panels.png)) | the team's: "Our generatively prototyped multi-doser keeps adding three powders …" | 54 × 36 in, the earlier session's landscape poster with its key figure and cards swapped for the panels |
+| [`../poster-landscape-panels-b.html`](../poster-landscape-panels-b.html) ([PNG](../poster-landscape-panels-b.png)) | Edison's: "We designed a three-powder doser to take the night shift" + "Design only · not yet built or tested" | the same |
+| [`../poster-portrait-panels.html`](../poster-portrait-panels.html) ([PNG](../poster-portrait-panels.png)) | the team's | 36 × 48 in: a plum band with the billboard and P0 side by side, the title row with the QR code, then the 2 × 2 grid |
+| [`../poster-portrait-panels-b.html`](../poster-portrait-panels-b.html) ([PNG](../poster-portrait-panels-b.png)) | Edison's | the same |
+
+In the portrait posters every panel is at the same size as in the landscape ones, so no type drops under 28 pt; the
+cards leave a 2.4 in margin at each side of the 36 in page, and P0 sits beside the billboard instead of under it.
+The B posters use `p0_pictograph_b`, which drops P0's punchline (the billboard already says it) and gives the strips
+the room.
 
 | Panel | Size (in) | Message (the panel's heading) | What's drawn |
 |---|---|---|---|
 | [P0](out/p0_pictograph.png) pictograph, plum column | 17.76 × 15.59 | **We designed the doser to work the night shift.** | "Example schedule, not test data" across the top, then two 24-hour strips from 8 AM to 8 AM with one dose mark (a dot, A or B) in both. By hand: a chemist weighs a dose every hour, 10 doses, then "gone home: no doses until 8 AM". With the doser: load it, go home; "the night shift" keeps going while the chemist sleeps, 24 doses. |
 | [P1](out/p1_bottleneck.png) grid, top left · **01 Cost** | 14.97 × 12.59 | Powder dispensing is a bottleneck in self-driving labs: robots cost **$75k–$300k; our design: $2,360**, balance included | Bars drawn as torn till receipts, length = price, against a stub for our design (an estimate: $860 of parts and a $1,500 balance), striped with the three powders. The fine print says the robots do more than ours: price, not capability. |
 | [P2](out/p2_chemistry.png) grid, top right · **02 Chemistry** | 14.97 × 12.59 | In a living polymerization, **the order of the doses becomes the order along the chain** | Philip's words first ("dose once, then wait an hour, then dose the other"), then an example run as lollipops (grams at the hour they go in, each with its letter) and, under it, a left-to-right bead chain, each dose linked to its block by a guide: A block, B block, C block, mixed block, A block. |
-| [P4](out/p4_how_we_built_it.png) grid, bottom left · **03 Design process** | 14.97 × 12.59 | A chemist's need became **a three-auger design in 24 days,** one GitHub comment at a time | Ethan's first ask as a GitHub comment ("combine 2-3 of the existing dispensing setups on a single base … without someone having to switch the augers"), an arrow marked 45 min, and the agent's first design concept. Under them, the 29 asks over 24 days as dots, Philip's in black. |
+| [P4](out/p4_how_we_built_it.png) grid, bottom left · **03 Design process** | 14.97 × 12.59 | With an AI agent, a chemist's need became **a three-auger design in 24 days,** one GitHub comment at a time | Ethan's first ask as a GitHub comment ("combine 2-3 of the existing dispensing setups on a single base … without someone having to switch the augers"), an arrow marked 45 min, and the agent's first design concept. Under them, the 29 asks over 24 days as dots, Philip's in black. |
 | [P3](out/p3_design.png) grid, bottom right · **04 Hardware** | 14.97 × 12.59 | Three augers share **one beaker and one balance,** so nobody swaps augers by hand | The #204 render with its callout leaders painted out (`clean_render.py`), A/B/C on the augers, and a column that reads the way the powder goes: three augers, one per powder → into one beaker → on one balance that weighs every dose. "Design render · not yet built" in bold. |
 
 The grid reads why → what for → how → what, row by row, and each card now says so with a small number and topic
@@ -93,8 +103,9 @@ competed, and numbers could read as an order to use the feeds in).
 Edison's top finding was about the billboard, not the panels: "keeps adding" reads as a demonstrated result, and
 "go home at night" as a promise that unattended dosing is safe, for a doser that is designed but not built. Its
 suggestion: **"We designed a three-powder doser to take the night shift."** with **"Design only · not yet built or
-tested"** under it at billboard scale. The billboard is the team's sentence, so `poster-landscape-panels.html` keeps
-it; P0's punchline ("We designed the doser to work the night shift.") and fine print carry the status meanwhile.
+tested"** under it at billboard scale. The billboard is the team's sentence, so the A posters keep it, and P0's
+punchline ("We designed the doser to work the night shift.") and fine print carry the status. The B posters use
+Edison's sentence, with "generatively prototyped" left to the title and to P4, whose heading now names the AI agent.
 
 ## Sources
 
@@ -135,10 +146,11 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
 pip install playwright pillow fonttools brotli segno python-pptx   # system Chrome at /usr/bin/google-chrome
 python make_panels.py          # p0_*.html ... p4_*.html and panels_data.json, from the code and DATA in make_panels.py
 python build_panels.py         # out/<panel>.pdf, .png (150 dpi; --dpi 200 for the poster) and .svg, and out/check.txt
-python make_poster.py          # ../poster-landscape-panels.html and grid_2x2.html
+python make_poster.py          # ../poster-{landscape,portrait}-panels{,-b}.html and grid_2x2.html
 python build_panels.py grid_2x2.html --dpi 100
-cd .. && python build.py poster-landscape-panels.html && python html_to_pptx.py poster-landscape-panels.html
-cp build/poster-landscape-panels.{pdf,png,pptx} .
+cd .. && for f in poster-{landscape,portrait}-panels{,-b}; do
+  python build.py $f.html && python html_to_pptx.py $f.html && cp build/$f.{pdf,png,pptx} .
+done
 ```
 
 `out/*.svg` are standalone (fonts subset and embedded, pictures inlined), so they open in Inkscape or Illustrator
@@ -150,6 +162,6 @@ and work as `<img>` in the poster; PowerPoint gets each one's PNG twin (`html_to
 | `cartoon.py` | The flat cartoon pieces for P0: chemist, balance, flask, sleeper, house, sun, moon (and a glove, no longer used). |
 | `svgkit.py` | Text helpers: bold/grey runs, measured highlights, wrapping by measured width (Lato metrics via fontTools). |
 | `build_panels.py` | Renders with Chrome, checks the type, writes `out/`. |
-| `make_poster.py` | Swaps the panels into a copy of `../poster-landscape.html`, and lays out `grid_2x2.html`. |
+| `make_poster.py` | Swaps the panels into a copy of `../poster-landscape.html` (A and B billboards), lays out the portrait posters from the same pieces, and `grid_2x2.html`. |
 | `clean_render.py` | Paints the callout leaders out of `../../three-auger/figures/tristar_labeled_balance.png` (OpenCV inpainting) for P3. |
 | `edison_tasks.py` | Submits, waits for and fetches the Edison tasks under `edison/`. Big paper indexes are kept gzipped. |

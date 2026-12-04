@@ -4,6 +4,10 @@
 smallest text: 24.0 pt ("The hourly rhythm is Philip Lampkin's: “dose once, then wait")
 font families: PosterSans
 
+## p0_pictograph_b.html  (17.76 x 15.59 in, 26 text runs)
+smallest text: 24.0 pt ("The hourly rhythm is Philip Lampkin's: “dose once, then wait")
+font families: PosterSans
+
 ## p1_bottleneck.html  (14.97 x 12.59 in, 19 text runs)
 smallest text: 24.0 pt ("Bar length = price. Robots: vendor estimates, as on the lab'")
 font families: PosterSans

@@ -220,7 +220,7 @@ def p4_how_we_built_it() -> str:
     import datetime as dt
     CLAUDE = "#d9653b"
     body = [kicker(3, "Design process  ·  issue 204, Nov 7 – Dec 1, 2026"),
-            rich(PAD, PAD + 88, "A chemist's need became\n**a three-auger design in 24 days,**\none GitHub comment at a time",
+            rich(PAD, PAD + 88, "With an AI agent, a chemist's need became\n**a three-auger design in 24 days,**\none GitHub comment at a time",
                  cls="h", line_h=56)]
     # the hero (Edison rubber duck 2): the first ask, as a GitHub comment, and the agent's first concept 45 min later
     cx0, cy0, cw, ch = PAD, 282.0, 470.0, 322.0
@@ -269,7 +269,7 @@ def p4_how_we_built_it() -> str:
     body.append(f'<text x="{lx1 + 24:.1f}" y="{ly + 36:.1f}" class="lab g t28" text-anchor="end">Dec 1</text>')
     body.append(rich(PAD, H - PAD + 4, "One dot per @claude comment (black: Philip's). The agent ran 27 times, 12.5 h in all.",
                      cls="src"))
-    return page("A chemist's need became a three-auger design in 24 days", CARD_W_IN, CARD_H_IN, "\n".join(body))
+    return page("With an AI agent, a chemist's need became a three-auger design in 24 days", CARD_W_IN, CARD_H_IN, "\n".join(body))
 
 # ---------------------------------------------------------------- P2: the chemistry
 # An illustration of Philip Lampkin's description (#117, 20 Oct 2026): "dose once, then wait an hour, then dose
@@ -369,7 +369,9 @@ DATA["p0"] = {"start": "8 AM", "dose_every_h": 1, "by_hand_doses": 10, "doser_do
               "note": "the same scenario as animations/dosing_schedule.html: one dose an hour, A then B; an illustration, not data"}
 
 
-def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN) -> str:
+def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN, punchline: bool = True) -> str:
+    """punchline=False is for a billboard that already says "We designed ... to take the night shift" (Edison rubber
+    duck 2's suggestion): the sentence is not repeated, and the strips take the room."""
     import cartoon as ct
     W0, H0 = w_in * PT_PER_IN, h_in * PT_PER_IN
     xa, xb = 84.0, W0 - 84.0
@@ -406,7 +408,7 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN) -> str:
                 + f'<text x="{cx - 4:.1f}" y="{floor - 112:.1f}" class="lab w2">z</text>'
                 + f'<text x="{cx + 16:.1f}" y="{floor - 134:.1f}" class="lab w2">z</text>')
 
-    hs = 270.0
+    hs = 270.0 if punchline else 300.0
     # ---- row 1: by hand
     ys1 = 256.0
     body.append(row_label(ys1 - 22, "By hand", "10 doses"))
@@ -443,19 +445,25 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN) -> str:
         body.append(f'<circle cx="{X(h):.1f}" cy="{rail2:.1f}" r="12" fill="{dose_cols[h % 2]}"/>')
 
     # ---- the sentence, and the fine print
-    yt = ys2 + hs + 72
-    body.append(f'<text x="{X(0) - 34:.1f}" y="{yt:.1f}" class="h" style="fill:{WARM};font-weight:900">'
-                'We designed the doser to work the night shift.</text>')
-    body.append(rich(X(0) - 34, yt + 52, wrap(
+    if punchline:
+        yt = ys2 + hs + 72
+        body.append(f'<text x="{X(0) - 34:.1f}" y="{yt:.1f}" class="h" style="fill:{WARM};font-weight:900">'
+                    'We designed the doser to work the night shift.</text>')
+        yf = yt + 52
+    else:
+        yf = ys2 + hs + 64
+    body.append(rich(X(0) - 34, yf, wrap(
         "The hourly rhythm is Philip Lampkin's: “dose once, then wait an hour, then dose the other” (issue #117). "
         "Keeping it going overnight is what the doser is designed for; it is not yet built or tested.",
         24, X(24) - X(0) + 68), cls="src w2", line_h=30))
-    return page("By hand, the doses stop when the chemist goes home. We designed the doser to work the night shift.", w_in, h_in,
-                "\n".join(body), bg=PLUM)
+    title = ("By hand, the doses stop when the chemist goes home. We designed the doser to work the night shift." if punchline
+             else "By hand, the doses stop when the chemist goes home; the doser is designed to keep dosing through the night")
+    return page(title, w_in, h_in, "\n".join(body), bg=PLUM)
 
 
 PANELS = {
     "p0_pictograph.html": p0_pictograph,
+    "p0_pictograph_b.html": lambda: p0_pictograph(punchline=False),      # for the alternative billboard (make_poster.py)
     "p1_bottleneck.html": p1_bottleneck,
     "p2_chemistry.html": p2_chemistry,
     "p3_design.html": p3_design,
