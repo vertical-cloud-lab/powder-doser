@@ -38,6 +38,9 @@ PAPERS = {
     "elkassem_rwth_jddst_record": "https://publications.rwth-aachen.de/record/796125",
     "elkassem_rwth_liw_record": "https://publications.rwth-aachen.de/record/815672",
     "elkassem_rwth_search": "https://publications.rwth-aachen.de/search?p=El%20Kassem%20auger&ln=en",
+    "elkassem_rwth_rec772119": "https://publications.rwth-aachen.de/record/772119",
+    "elkassem_rwth_rec792092": "https://publications.rwth-aachen.de/record/792092",
+    "elkassem_rwth_rec814145": "https://publications.rwth-aachen.de/record/814145",
     "elkassem2020_jddst_multivariate": "10.1016/j.jddst.2020.101950",
     "elkassem2018_pamm_auger_dosing": "10.1002/pamm.201800261",
     "roessler2019_ambiguous_parameters": "10.1016/j.powtec.2018.11.034",
@@ -60,6 +63,7 @@ PAPERS = {
     "owen2010_screw_conveyor_experiments": "10.1504/pcfd.2010.035366",
     "cleary2007_screw_feeder_model": "10.1504/pcfd.2007.013005",
     "sementsov2024_sieve_dispenser": "10.1063/5.0255757",
+    "johnstone2010_thesis_edinburgh": "https://era.ed.ac.uk/handle/1842/4655",
 }
 BOT_CHECK = ("are you a robot", "just a moment", "verify you are human", "verifying you are human", "checking your browser",
              "fast-challenge")
@@ -98,6 +102,7 @@ def wait_out_bot_check(page, limit: float = 25.0) -> None:
 # PDF links, by publisher; the first one present and visible is clicked
 PDF_SELECTORS = [
     "a[href*='/files/'][href$='.pdf']",  # RWTH Publications (Invenio)
+    "a[href*='/bitstream/'][href*='.pdf']", "a[href*='/bitstreams/'][href*='/download']",  # DSpace (Edinburgh ERA)
     "a[aria-label^='View PDF']", "a.link-button-primary[href*='pdfft']", "a[href*='/pdfft?']",  # ScienceDirect
     "a[href*='/doi/pdfdirect/']", "a[href*='/doi/pdf/']", "a.pdf-download", "a[href*='/doi/epdf/']",  # Wiley, T&F
     "a[data-article-pdf='true']", "a.c-pdf-download__link", "a[href*='/content/pdf/']",  # Springer
