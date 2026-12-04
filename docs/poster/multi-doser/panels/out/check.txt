@@ -21,6 +21,6 @@ smallest text: 24.0 pt ('CAD, issue #204, Dec 2026')
 font families: PosterSans
 
 ## p4_how_we_built_it.html  (14.97 x 12.59 in, 24 text runs)
-smallest text: 24.0 pt ('One dot per comment; black: Philip’s. The agent ran 27 times')
+smallest text: 24.0 pt ('One dot per comment; black: Philip’s. 27 finished agent runs')
 font families: PosterSans
 

@@ -212,7 +212,9 @@ ASKS_UTC = {  # issue #204: @claude asks per UTC day (28 from Ethan, 1 from Phil
     "2026-11-07": 1, "2026-11-10": 2, "2026-11-12": 1, "2026-11-13": 2, "2026-11-17": 2, "2026-11-20": 2,
     "2026-11-21": 2, "2026-11-23": 2, "2026-11-24": 2, "2026-11-30": 1, "2026-12-01": 12,
 }
-DATA["issue204"] = {"asks": 29, "asks_ethan": 28, "asks_philip": 1, "runs": 27, "agent_minutes": 753,
+DATA["issue204"] = {"asks": 29, "asks_ethan": 28, "asks_philip": 1, "runs": 27, "runs_errored": 1, "agent_minutes": 753,
+                    "checked": "recounted from the GitHub API on 4 Dec 2026: 29 human comments mentioning @claude, 27 "
+                               "'Claude finished' replies summing to 753 min, first run 44 min 46 s",
                     "first_ask_utc": "2026-11-07T22:19:47Z", "last_run_utc": "2026-12-01T06:28:17Z",
                     "asks_per_utc_day": ASKS_UTC,
                     "source": "github.com/vertical-cloud-lab/powder-doser/issues/204 (comment times and 'Claude finished ... in' durations)"}
@@ -272,8 +274,9 @@ def p4_how_we_built_it() -> str:
     body.append(f'<text x="{xp - 30:.1f}" y="{ly - 50:.1f}" class="lab t28">chemist’s comment</text>')
     body.append(f'<text x="{lx0 - 8:.1f}" y="{ly + 36:.1f}" class="lab g t28">Nov 7</text>')
     body.append(f'<text x="{lx1 + 24:.1f}" y="{ly + 36:.1f}" class="lab g t28" text-anchor="end">Dec 1</text>')
-    body.append(rich(PAD, H - PAD + 4, "One dot per comment; black: Philip's. The agent ran 27 times, 12.5 h of "
-                     "computer time in all.", cls="src"))
+    # 27 runs finished (a 28th stopped on an error), 753 min in all: issue 204's "Claude finished ... in" lines
+    body.append(rich(PAD, H - PAD + 4, "One dot per comment; black: Philip's. 27 finished agent runs took 12 h 33 min in all.",
+                     cls="src"))
     return page("With an AI agent, a chemist's need became a three-auger design in 24 days", CARD_W_IN, CARD_H_IN, "\n".join(body))
 
 # ---------------------------------------------------------------- P2: the chemistry

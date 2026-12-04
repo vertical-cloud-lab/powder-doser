@@ -32,7 +32,9 @@
   "asks_ethan": 28,
   "asks_philip": 1,
   "runs": 27,
+  "runs_errored": 1,
   "agent_minutes": 753,
+  "checked": "recounted from the GitHub API on 4 Dec 2026: 29 human comments mentioning @claude, 27 'Claude finished' replies summing to 753 min, first run 44 min 46 s",
   "first_ask_utc": "2026-11-07T22:19:47Z",
   "last_run_utc": "2026-12-01T06:28:17Z",
   "asks_per_utc_day": {
