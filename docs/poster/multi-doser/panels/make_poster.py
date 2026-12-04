@@ -40,20 +40,22 @@ CARDS = [
                   "tilts, turns and taps out its own dose, into one beaker, on one balance that weighs every dose. "
                   "Design render, not yet built."),
 ]
-P0_ALT = ("Example schedule, not test data: a dose of A or B every hour. Two 24-hour strips from 8 AM to 8 AM. By hand: "
-          "a chemist weighs a dose every hour until 6 PM, 10 doses, then goes home, and nothing is added until 8 AM. With "
-          "the doser: the chemist loads it and goes home, and the doser keeps dosing through the night shift while the "
-          "chemist sleeps, 24 doses. We designed the doser to work the night shift; it is not yet built or tested.")
+P0_ALT = ("Example schedule, not test data: a dose of A or B every hour. Two 24-hour strips from 8 AM to 8 AM. By hand, "
+          "dosing stops after work: a chemist weighs a dose every hour until 6 PM, then goes home, and nothing is added "
+          "until 8 AM. With the doser, dosing continues overnight: the chemist loads the powders, and the doser keeps "
+          "dosing through the night shift while the chemist sleeps. We designed the doser to work the night shift; it is "
+          "not yet built or tested.")
 
-# Edison rubber duck 2's billboard: a design claim, and its status where the claim is read (README, "The billboard")
+# Edison's billboard: a design claim, and its status where the claim is read (README, "The billboard"). Rubber duck 2
+# suggested "to take the night shift"; rubber duck 3 the plainer "to run overnight", which needs no idiom.
 BILLBOARD_B = ('<h2 class="main-finding">We designed a <strong class="nowrap">three-powder doser</strong> to '
-               '<span class="twist"><strong>take the night shift</strong></span></h2>\n'
+               '<span class="twist"><strong>run overnight</strong></span></h2>\n'
                '    <p class="status">Design only · not yet built or tested</p>')
-P0_ALT_B = ("Example schedule, not test data: a dose of A or B every hour. Two 24-hour strips from 8 AM to 8 AM. By hand: "
-            "a chemist weighs a dose every hour until 6 PM, 10 doses, then goes home, and nothing is added until 8 AM. With "
-            "the doser: the chemist loads it and goes home, and the doser keeps dosing through the night shift while the "
-            "chemist sleeps, 24 doses. Keeping it going overnight is what the doser is designed for; it is not yet built "
-            "or tested.")
+P0_ALT_B = ("Example schedule, not test data: a dose of A or B every hour. Two 24-hour strips from 8 AM to 8 AM. By hand, "
+            "dosing stops after work: a chemist weighs a dose every hour until 6 PM, then goes home, and nothing is added "
+            "until 8 AM. With the doser, dosing continues overnight: the chemist loads the powders, and the doser keeps "
+            "dosing through the night shift while the chemist sleeps. Keeping it going overnight is what the doser is "
+            "designed for; it is not yet built or tested.")
 
 EXTRA_CSS = """
 <style>

@@ -8,7 +8,8 @@ PT_PER_IN = 72.0
 
 
 def esc(s: str) -> str:
-    return html.escape(s, quote=False)
+    """Escape text for SVG, with typographic apostrophes (Philip’s, not Philip's)."""
+    return html.escape(s.replace("'", "\u2019"), quote=False)
 
 
 def rich(x: float, y: float, s: str, cls: str = "lab", anchor: str = "start", extra: str = "",
@@ -97,8 +98,8 @@ def _font(weight: int = 400):
 
 
 def text_width(s: str, size: float, weight: int = 400) -> float:
-    """Width of s in pt at `size` pt."""
-    return _font(weight).getlength(s) * size / 1000.0
+    """Width of s in pt at `size` pt, as esc() will print it (typographic apostrophes)."""
+    return _font(weight).getlength(s.replace("'", "\u2019")) * size / 1000.0
 
 
 def runs(x: float, y: float, parts: list, size: float = 32, hl: str = "#fff1a8", pad: float = 4.0) -> str:

@@ -93,6 +93,7 @@
   "by_hand_doses": 10,
   "doser_doses": 24,
   "doser_doses_at_night": 14,
+  "drawn_not_counted": "the dots show these counts; the labels say 'stops after work' / 'continues overnight' instead",
   "lab_hours": "8 AM to 6 PM (last dose by hand at 5 PM)",
   "note": "the same scenario as animations/dosing_schedule.html: one dose an hour, A then B; an illustration, not data"
  }
