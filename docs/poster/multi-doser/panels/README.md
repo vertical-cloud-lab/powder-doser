@@ -13,12 +13,12 @@ address, `vertical-cloud-lab.github.io/powder-doser`, is printed under the QR co
 | Poster | Billboard | Layout |
 |---|---|---|
 | [`../poster-landscape-panels.html`](../poster-landscape-panels.html) ([PNG](../poster-landscape-panels.png)) | the team's: "Our generatively prototyped multi-doser keeps adding three powders …" | 54 × 36 in, the earlier session's landscape poster with its key figure and cards swapped for the panels |
-| [`../poster-landscape-panels-b.html`](../poster-landscape-panels-b.html) ([PNG](../poster-landscape-panels-b.png)) | Edison's: "We designed a three-powder doser to take the night shift" + "Design only · not yet built or tested" | the same |
+| [`../poster-landscape-panels-b.html`](../poster-landscape-panels-b.html) ([PNG](../poster-landscape-panels-b.png)) | Edison's: "We designed a three-powder doser to run overnight" + "Design only · not yet built or tested" | the same |
 | [`../poster-portrait-panels.html`](../poster-portrait-panels.html) ([PNG](../poster-portrait-panels.png)) | the team's | 36 × 48 in: a plum band with the billboard and P0 side by side, the title row with the QR code, then the 2 × 2 grid |
 | [`../poster-portrait-panels-b.html`](../poster-portrait-panels-b.html) ([PNG](../poster-portrait-panels-b.png)) | Edison's | the same |
 
 In the portrait posters every panel is at the same size as in the landscape ones, so no type drops under 28 pt; the
-cards leave a 2.4 in margin at each side of the 36 in page, and P0 sits beside the billboard instead of under it.
+cards leave a 2.5 in margin at each side of the 36 in page, and P0 sits beside the billboard instead of under it.
 The B posters use `p0_pictograph_b`, which drops P0's punchline (the billboard already says it) and gives the strips
 the room.
 
@@ -45,9 +45,10 @@ five panels; P4's "without someone having to switch the augers" comes back as P3
 
 **#betterposter v1 and v2.** The billboard sentence is the earlier session's; the panels are its evidence (but see
 [the billboard](#the-billboard) below). P0 is the "challenge mode" key image: readable in five seconds from two strips
-and two numbers (10 doses, 24 doses), with an emotion (the sleeping chemist) and a delight that *is* the finding.
-Detail that only some readers need (prices being estimates, references) is 24 pt fine print; what changes how the
-whole poster should be read (an example schedule, not test data; a design render, not yet built) is main copy.
+and their two labels (stops after work, continues overnight), with an emotion (the sleeping chemist) and a delight
+that *is* the finding. Detail that only some readers need (prices being estimates, references) is 24 pt fine print;
+what changes how the whole poster should be read (an example schedule, not test data; a design render, not yet
+built) is main copy.
 
 **The lab's poster rules ([byu-vcl#495](https://github.com/vertical-cloud-lab/byu-vcl/pull/495)).** Text 28 pt or
 more, source lines 24 pt, headings 46 pt, one font family (Lato, as PosterSans), all checked on every build by

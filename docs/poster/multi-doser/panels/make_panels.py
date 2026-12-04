@@ -139,7 +139,7 @@ def p1_bottleneck() -> str:
                 body.append(f'<text x="{x_bar + L - 22:.1f}" y="{by + 42:.1f}" class="num" text-anchor="end">{label}</text>')
             else:
                 body.append(f'<text x="{x_bar + L + 22:.1f}" y="{by + 42:.1f}" class="num">{label}</text>')
-    note = wrap("Robots: vendor estimates, as on the lab's first poster. Ours: parts priced 1 Dec 2026. Powder as a "
+    note = wrap("Robots: vendor estimates, as on the lab's first poster. Ours: parts priced Dec 1, 2026. Powder as a "
                 "bottleneck: Tom et al., Chem. Rev. 2024, doi:10.1021/acs.chemrev.4c00055", 24, W - 2 * PAD)
     body.append(rich(PAD, H - PAD + 4 - 29 * note.count("\n"), note, cls="src", line_h=29))
     return page("As scientists build self-driving labs, powder dispensing is a bottleneck", CARD_W_IN, CARD_H_IN, "\n".join(body))
@@ -223,7 +223,7 @@ DATA["issue204"] = {"asks": 29, "asks_ethan": 28, "asks_philip": 1, "runs": 27, 
 def p4_how_we_built_it() -> str:
     import datetime as dt
     CLAUDE = "#d9653b"
-    body = [kicker(3, "Design process  ·  issue 204, Nov 7 – Dec 1, 2026"),
+    body = [kicker(3, "Design process  ·  issue #204, Nov 7 – Dec 1, 2026"),
             rich(PAD, PAD + 88, "With an AI agent, a chemist's need became\n**a three-auger design in 24 days,**\none GitHub comment at a time",
                  cls="h", line_h=56)]
     # the hero (Edison rubber duck 2): the first ask, as a GitHub comment, and the agent's first concept 45 min later

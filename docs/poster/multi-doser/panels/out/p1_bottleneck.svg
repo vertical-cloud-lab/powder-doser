@@ -84,5 +84,5 @@ svg.art .hl   { fill: #fff3b0; }   /* highlighter behind quoted key words (slide
 <rect x="236.0" y="752.7" width="5.8" height="17.8" fill="#00b894"></rect>
 <text x="259.8" y="756.0" class="num">$2,360</text>
 <text x="401.8" y="755.0" class="lab g">$860 parts + $1,500 balance</text>
-<text x="44.0" y="837.5" class="src" text-anchor="start"><tspan x="44.0" dy="0.0">Robots: vendor estimates, as on the lab’s first poster. Ours: parts priced 1 Dec 2026. Powder</tspan><tspan x="44.0" dy="29.0">as a bottleneck: Tom et al., Chem. Rev. 2024, doi:10.1021/acs.chemrev.4c00055</tspan></text>
+<text x="44.0" y="837.5" class="src" text-anchor="start"><tspan x="44.0" dy="0.0">Robots: vendor estimates, as on the lab’s first poster. Ours: parts priced Dec 1, 2026. Powder</tspan><tspan x="44.0" dy="29.0">as a bottleneck: Tom et al., Chem. Rev. 2024, doi:10.1021/acs.chemrev.4c00055</tspan></text>
 </svg>

@@ -99,6 +99,10 @@ def poster(variant: str = "a") -> str:
     cards = "".join(f'\n      <article class="card region panel"><img src="panels/out/{stem}.svg" alt="{alt}"></article>\n'
                     for stem, alt in CARDS)
     out = out[:grid.start(2)] + cards + out[grid.end(2):]
+    # the title, broken where the meaning breaks instead of leaving "labs" alone on the second line
+    t_old = "Generative prototyping of a three-feed powder doser for self-driving chemistry labs</p>"
+    assert t_old in out
+    out = out.replace(t_old, "Generative prototyping of a three-feed powder doser<br>for self-driving chemistry labs</p>")
     # the project page, printed as well as scannable
     out = out.replace('<p><b>Scan</b> for the project page, the CAD and the code</p>',
                       f'<p><b>Scan</b> for the project page, the CAD and the code {URL_HTML}</p>')
