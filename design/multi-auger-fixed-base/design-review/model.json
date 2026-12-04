@@ -1,0 +1,156 @@
+{
+ "assembly": "assembly_definition_2026-12-04.json",
+ "parts": 157,
+ "counts": {
+  "base": 1,
+  "plate": 3,
+  "tap": 3,
+  "bracket": 3,
+  "auger": 3,
+  "cap": 3,
+  "stepper": 3,
+  "pinion": 3,
+  "clevis": 3,
+  "leg": 3,
+  "tube": 3,
+  "foot": 3,
+  "housing": 3,
+  "rod": 3,
+  "ubracket": 3,
+  "clevis_pin": 3,
+  "ub_screw": 3,
+  "ub_nut": 3,
+  "clevis_nut": 3,
+  "rear_nut": 3,
+  "rear_pin": 3,
+  "cb_screw": 6,
+  "cb_nut": 6,
+  "hinge_screw": 6,
+  "leg_screw": 12,
+  "leg_nut": 12,
+  "height_pin": 3,
+  "wing_nut": 3,
+  "foot_screw": 3,
+  "foot_nut": 3,
+  "solenoid": 42
+ },
+ "tilt_deg": [
+  19.1,
+  19.1,
+  19.1
+ ],
+ "rod_out_now_mm": [
+  39.96,
+  39.96,
+  39.96
+ ],
+ "onshape": {
+  "stl_exports": 0,
+  "http_requests": 0,
+  "note": "0 when /tmp/render_cache is warm; plus 1 call for the assembly definition"
+ },
+ "solenoid_fit_median_mm": [
+  0.569,
+  0.569,
+  0.575
+ ],
+ "printed_volumes": {
+  "base": {
+   "cm3_now": 232.48,
+   "cm3_1dec": 232.48,
+   "count": 1,
+   "count_1dec": 1
+  },
+  "leg": {
+   "cm3_now": 741.12,
+   "cm3_1dec": 741.12,
+   "count": 3,
+   "count_1dec": 3
+  },
+  "foot": {
+   "cm3_now": 28.84,
+   "cm3_1dec": 28.84,
+   "count": 3,
+   "count_1dec": 3
+  },
+  "plate": {
+   "cm3_now": 59.68,
+   "cm3_1dec": 59.68,
+   "count": 3,
+   "count_1dec": 3
+  },
+  "auger": {
+   "cm3_now": 53.19,
+   "cm3_1dec": 53.19,
+   "count": 3,
+   "count_1dec": 3
+  },
+  "cap": {
+   "cm3_now": 4.33,
+   "cm3_1dec": 4.33,
+   "count": 3,
+   "count_1dec": 3
+  },
+  "bracket": {
+   "cm3_now": 10.77,
+   "cm3_1dec": 10.77,
+   "count": 3,
+   "count_1dec": 3
+  },
+  "tap": {
+   "cm3_now": 26.93,
+   "cm3_1dec": 26.93,
+   "count": 3,
+   "count_1dec": 3
+  },
+  "pinion": {
+   "cm3_now": 3.16,
+   "cm3_1dec": 3.16,
+   "count": 3,
+   "count_1dec": 3
+  },
+  "clevis": {
+   "cm3_now": 3.85,
+   "cm3_1dec": 3.85,
+   "count": 3,
+   "count_1dec": 3
+  }
+ },
+ "modules": [
+  {
+   "k": 0,
+   "outward": 150.0
+  },
+  {
+   "k": 1,
+   "outward": 150.0
+  },
+  {
+   "k": 2,
+   "outward": 150.0
+  }
+ ],
+ "station_now": {
+  "file": "media/station_now.png",
+  "size": [
+   2400,
+   2200
+  ]
+ },
+ "exploded": {
+  "file": "media/exploded_station.png",
+  "labels": 24,
+  "missing": []
+ },
+ "exploded_status": {
+  "file": "media/exploded_status.png"
+ },
+ "animation": {
+  "file": "media/explode.mp4",
+  "gif": "media/explode.gif",
+  "frames": 504,
+  "fps": 24,
+  "seconds": 21.0,
+  "render_seconds": 662
+ }
+}
