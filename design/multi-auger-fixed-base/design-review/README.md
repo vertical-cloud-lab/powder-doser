@@ -29,11 +29,11 @@ as it was on 4 Dec 2026. Its history is [#204](https://github.com/vertical-cloud
 
 Read from Ethan's assembly on 4 Dec (1 API call, plus 28 requests for the 14 STL exports):
 - **All three P16-200s are in Onshape now.** On 30 Nov the API couldn't edit Onshape's circular pattern, so only
-  module 1 had them. Ethan has since added the nine new instances to *Circular pattern 2* by hand. The assembly
+  module 1 had them. Since then, the nine new instances have been added to *Circular pattern 2*. The assembly
   went from 45 to 63 instances.
 - **The plates sit at 19.1°** (36.4° on 1 Dec), with each rod 40.0 mm out.
-- **No printed part has changed.** Every printed part's volume matches 1 Dec to 0.01 cm³. I re-measured three of
-  the 30 Nov check items on the 4 Dec parts, and all three are still open (items 1–3 below).
+- **No printed part has changed.** Every printed part's volume matches 1 Dec to 0.01 cm³. Three of the 30 Nov
+  check items, re-measured on the 4 Dec parts by [`checks.py`](checks.py), are still open (items 1–3 below).
 
 ![The station in Onshape on 4 Dec](media/station_now.png)
 
@@ -54,8 +54,8 @@ on the base, or all three. For each decision, the meeting answers go, go with co
 
 ## Open items from the CAD history
 
-Found by the checks on #204. Items 1–3 were re-measured on Ethan's parts as exported on 4 Dec. The rest are as
-the last check on #204 left them.
+Found by the checks on #204. Items 1–3 were re-measured on Ethan's parts as exported on 4 Dec
+([`checks.py`](checks.py), [`checks.json`](checks.json)). The rest are as the last check on #204 left them.
 
 | # | Item | What the check found | Suggested fix | From |
 |---|---|---|---|---|
@@ -196,6 +196,7 @@ wanted wouldn't open: GitLab's handbook page on async work, and ASQ's page on FM
 | File | What it is |
 |---|---|
 | [`review_media.py`](review_media.py) | The exploded views, the explode animation and `model.json`, from Ethan's assembly of 4 Dec |
+| [`checks.py`](checks.py), [`checks.json`](checks.json) | Re-measures open items 1–3 (leg-screw holes, U-bracket pocket, clevis block) on the 4 Dec STL exports |
 | [`bom.py`](bom.py) | `BOM.md`, `bom.csv` and `media/bom_cost.png`, from `model.json` and the 1 Dec prices |
 | [`make_video.py`](make_video.py), [`video/`](video/) | The narrated video: its script (`video/script.json`), the slides, the narration (Kokoro, a local text-to-speech model) and the cut |
 | [`assembly_definition_2026-12-04.json`](assembly_definition_2026-12-04.json) | Ethan's assembly as the Onshape API returned it on 4 Dec |
