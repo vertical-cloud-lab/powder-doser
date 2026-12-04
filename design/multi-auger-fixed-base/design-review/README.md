@@ -11,8 +11,9 @@ as it was on 4 Dec 2026. Its history is [#204](https://github.com/vertical-cloud
 
 ## Before the meeting (about 20 minutes)
 
-1. **Watch the narrated video** (about 6 minutes; link in the PR description). It walks through the design, the parts,
-   a dose, the fit over the balance, the cost and the open questions below.
+1. **Watch the narrated video** on YouTube: [Tri-auger powder doser: design review pre-read](https://www.youtube.com/watch?v=wZFGuTRlxHA)
+   (7 min, with chapters; the file is [`video/tri_auger_design_review.mp4`](video/tri_auger_design_review.mp4)). It walks
+   through the design, the parts, a dose, the fit over the balance, the cost and the open questions below.
 2. **Look at the exploded views:**
    - [`media/exploded_station.png`](media/exploded_station.png): every part, labelled, with how many the station needs;
    - [`media/exploded_status.png`](media/exploded_status.png): the same view, coloured by new, modified, reused or bought;
