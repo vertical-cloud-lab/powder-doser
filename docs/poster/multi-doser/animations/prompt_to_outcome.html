@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prompt to outcome: the three-auger doser, issue #204 (Nov 7 – Dec 1, 2026)</title>
+<!--
+  A "prompt -> outcome" story in the style of the agent-run animations in sgbaird's MRS 2026 deck
+  (slides 139 on): the real comments, typed; the agent working against a real clock with its speed
+  shown; the results it posted; a timeline of the thread underneath.
+
+  Every quote, time and picture is from https://github.com/vertical-cloud-lab/powder-doser/issues/204
+  and the #204 branches (renders from commit 8575d60). Times are Mountain Standard Time.
+
+  Record:  python record.py prompt_to_outcome.html --gif --stills 6,15,30,36,52,64,76
+  Preview: open the file in Chrome; it plays in a loop (press space to pause, arrow keys to step).
+-->
+<style>
+@font-face { font-family: "PosterSans"; font-weight: 400; src: url("../fonts/PosterSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 400; font-style: italic; src: url("../fonts/PosterSans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 700; src: url("../fonts/PosterSans-Bold.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 900; src: url("../fonts/PosterSans-Black.woff2") format("woff2"); }
+:root { --ink: #1b1b1b; --muted: #6e6e6e; --faint: #b9b9b9; --rule: #e2e0da; --hl: #fff1a8; --mention-bg: #e3ecfb;
+        --mention: #1f56c2; --green: #23a06b; --orange: #c8532b; --orange-bg: #fde3d6; --blue-bg: #e2ecfb; --claude: #d9653b; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fff; color: var(--ink);
+         font-family: "Segoe UI", "PosterSans", "Lato", sans-serif; transform-origin: 0 0; }
+.abs { position: absolute; }
+header { left: 64px; top: 22px; font-size: 44px; color: var(--muted); white-space: nowrap; }
+header b { color: var(--ink); font-weight: 700; }
+.pill { right: 64px; top: 18px; border: 3px solid var(--green); border-radius: 40px; padding: 2px 26px 4px 20px; font-size: 44px;
+        font-weight: 900; letter-spacing: 0.06em; display: flex; align-items: center; gap: 14px; }
+.pill i { width: 22px; height: 22px; border-radius: 50%; background: var(--green); display: inline-block; }
+/* comment card */
+.card { background: #fff; border: 3px solid #e4e2dc; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.05); }
+.card .head { display: flex; align-items: center; gap: 18px; padding: 12px 26px; background: #fafaf7; border-bottom: 2px solid #ecebe6;
+              font-size: 40px; color: var(--faint); }
+.card .head .av { width: 62px; height: 62px; border-radius: 50%; background: #aab3c6; color: #fff; font-size: 28px; font-weight: 700;
+                  display: flex; align-items: center; justify-content: center; flex: none; }
+.card .head .who { color: #9a9a9a; font-weight: 700; }
+.card .head .role { color: var(--faint); }
+.card .head .when { margin-left: auto; }
+.card .body { padding: 22px 30px 26px; font-size: 44px; line-height: 1.42; }
+.card .body .m { background: var(--mention-bg); color: var(--mention); font-weight: 700; padding: 0 8px; border-radius: 8px; }
+.card .body .h { background: var(--hl); }
+.card .body .g { color: var(--faint); }
+.card .body .caret { display: inline-block; width: 3px; height: 1.05em; background: var(--ink); vertical-align: -0.15em; margin-left: 1px; }
+.card .btnrow { display: flex; justify-content: flex-end; padding: 0 26px 22px; }
+.card .btn { background: #2f7d45; color: #fff; font-weight: 700; font-size: 42px; border-radius: 10px; padding: 4px 28px 8px; }
+/* agent card */
+.agent .head .logo { width: 62px; height: 62px; border-radius: 50%; background: var(--claude); color: #fff; font-size: 44px;
+                     display: flex; align-items: center; justify-content: center; flex: none; font-weight: 700; }
+.agent .head .who { color: var(--ink); }
+.agent .head .role { color: var(--muted); }
+.agent .head .when { color: var(--muted); }
+.agent .body { font-size: 40px; line-height: 1.35; }
+.agent .line { display: flex; gap: 18px; align-items: flex-start; margin: 10px 0; }
+.agent .box { width: 40px; height: 40px; border: 3px solid #b6b6b6; border-radius: 8px; flex: none; margin-top: 6px; position: relative; }
+.agent .box.on { background: var(--green); border-color: var(--green); }
+.agent .box.on::after { content: ""; position: absolute; left: 11px; top: 3px; width: 11px; height: 21px; border: solid #fff;
+                        border-width: 0 5px 5px 0; transform: rotate(45deg); }
+.spin { width: 40px; height: 40px; border-radius: 50%; border: 5px solid #f2d6ca; border-top-color: var(--claude); flex: none; margin-top: 6px; }
+.agent .done { color: var(--green); font-weight: 700; }
+/* result shot */
+.shot { margin: 0; background: #fff; border-radius: 16px; box-shadow: 0 8px 34px rgba(0,0,0,0.16); overflow: hidden; }
+.shot img, .shot video { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.shot figcaption { position: absolute; left: 16px; bottom: 14px; background: rgba(255,255,255,0.94); border-radius: 10px;
+                   padding: 4px 16px 8px; font-size: 32px; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+.quote { border-left: 10px solid var(--orange); padding: 4px 0 4px 28px; font-size: 42px; line-height: 1.25; }
+.quote b { font-weight: 700; }
+.quote span { display: block; font-size: 32px; color: var(--muted); margin-top: 8px; }
+/* montage chips */
+#chips { left: 64px; top: 236px; width: 700px; display: flex; flex-direction: column; gap: 16px; }
+.chip { font-size: 31px; line-height: 1.28; padding: 12px 18px 14px; border-radius: 14px;
+        background: #fafaf7; border: 3px solid #e8e6e0; }
+.chip b { display: block; font-size: 27px; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+.chip .m { color: var(--mention); font-weight: 700; }
+.counter { font-size: 36px; color: var(--muted); }
+.counter b { color: var(--ink); font-size: 64px; font-weight: 900; display: block; line-height: 1.0; }
+/* clock + timeline */
+#clock { left: 64px; top: 932px; font-size: 46px; white-space: nowrap; }
+#clock b { font-weight: 700; }
+#clock span { color: var(--muted); margin-left: 22px; }
+#speed { right: 64px; top: 926px; font-size: 42px; font-weight: 700; padding: 4px 20px 8px 16px; border-radius: 10px;
+         display: flex; align-items: center; gap: 14px; }
+#speed .ic { width: 46px; height: 42px; border-radius: 8px; background: #3a7bdc; position: relative; }
+#speed .ic::before, #speed .ic::after { content: ""; position: absolute; top: 10px; border-left: 13px solid #fff; border-top: 11px solid transparent;
+                                        border-bottom: 11px solid transparent; }
+#speed .ic::before { left: 9px; } #speed .ic::after { left: 22px; }
+#track { left: 64px; right: 64px; top: 996px; height: 8px; background: var(--rule); border-radius: 4px; }
+#fill { left: 0; top: 0; height: 8px; background: var(--ink); border-radius: 4px; }
+.ms { top: 990px; width: 20px; height: 20px; border-radius: 50%; background: #c9c7c0; margin-left: -10px; }
+.msl { top: 1016px; font-size: 38px; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+/* end card */
+.big { font-size: 76px; line-height: 1.18; font-weight: 400; }
+.big b { font-weight: 900; }
+.stat { text-align: left; }
+.stat b { display: block; font-size: 96px; font-weight: 900; line-height: 1; }
+.stat span { font-size: 34px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <header class="abs"><b>powder-doser</b> · issue 204 · Nov 7 – Dec 1, 2026</header>
+  <div class="abs pill"><i></i>BUILD</div>
+
+  <!-- scene 1: Ethan's first ask -->
+  <div id="c1" class="abs card" style="left:330px; top:150px; width:1260px;">
+    <div class="head"><div class="av">EW</div><span class="who">ethanw-24</span><span class="role">student</span><span class="when">Nov 7, 3:19 PM</span></div>
+    <div class="body" id="c1t"></div>
+    <div class="btnrow"><div class="btn" id="c1b">Comment</div></div>
+  </div>
+
+  <!-- scene 2: the agent's first run -->
+  <div id="a1" class="abs card agent" style="left:500px; top:150px; width:920px;">
+    <div class="head"><div class="logo">✳</div><span class="who">claude</span><span class="role">agent</span><span class="when">3:20 PM</span></div>
+    <div class="body">
+      <div class="line" id="a1s"><div class="spin" id="a1spin"></div><div id="a1state">Claude is working…</div></div>
+      <div class="line"><div class="box" id="a1b1"></div><div>Measured today's module from its <b>STEP files</b></div></div>
+      <div class="line"><div class="box" id="a1b2"></div><div>Placed 2–3 copies, swept the tilt, kept <b>2 mm apart</b></div></div>
+      <div class="line"><div class="box" id="a1b3"></div><div>Four concepts, two of them for <b>three augers</b></div></div>
+    </div>
+  </div>
+  <figure id="r1" class="abs shot" style="left:210px; top:122px; width:1500px; height:588px;">
+    <img src="assets/i204_p0_problem.jpg" alt="Two of today's doser modules placed nose to nose: their baseplates and servos collide">
+    <figcaption>The problem it found · 38 min into the run</figcaption>
+  </figure>
+  <figure id="r2" class="abs shot" style="left:180px; top:122px; width:1000px; height:670px;">
+    <img src="assets/i204_b2_concept.jpg" alt="Idea B2: three gearless modules at 120 degrees on one base, each tilted by a linear actuator">
+    <figcaption>Idea B2, the tri-star · 38 min into the run</figcaption>
+  </figure>
+  <div id="q1" class="abs quote" style="left:1240px; top:220px; width:620px;">
+    “the only route to <b>three augers</b>: a <b>tri-star</b>”<span>the agent, 45 min after the ask</span>
+  </div>
+
+  <!-- scene 3: the chemist joins -->
+  <div id="c2" class="abs card" style="left:330px; top:150px; width:1260px;">
+    <div class="head"><div class="av" style="background:#8f9db8">SB</div><span class="who">sgbaird</span><span class="role">PI</span><span class="when">Nov 9, 6:18 PM</span></div>
+    <div class="body" id="c2t"></div>
+  </div>
+  <div id="c3" class="abs card" style="left:330px; top:150px; width:1260px;">
+    <div class="head"><div class="av" style="background:#7f9b8a">PL</div><span class="who">plampkin</span><span class="role">chemist</span><span class="when">Nov 9, 7:05 PM</span></div>
+    <div class="body" id="c3t"></div>
+    <div class="btnrow"><div class="btn" id="c3b">Comment</div></div>
+  </div>
+  <figure id="r3" class="abs shot" style="left:110px; top:122px; width:1700px; height:473px;">
+    <img src="assets/i204_b2_clearance.jpg" alt="Three side views of the tri-star over a beaker, an Erlenmeyer flask and a funnel, with the room under the shelf">
+    <figcaption>Room under the tri-star · 17 min into the run</figcaption>
+  </figure>
+  <div id="q3" class="abs quote" style="left:110px; top:650px; width:1500px;">
+    “a <b>stand</b> sets the clearance, not the hinge towers” … “an 80 mm powder <b>funnel</b> in the neck catches all three outlets”<span>the agent, answering Philip 21 min later</span>
+  </div>
+
+  <!-- scene 4: the next 26 asks -->
+  <div id="m0" class="abs" style="left:64px; top:118px; font-size:40px; width:760px; line-height:1.2;">Then <b>26 more asks</b> from Ethan, one design question at a time</div>
+  <div id="chips" class="abs"></div>
+  <div id="mimgs"></div>
+  <div id="cnt" class="abs" style="left:1500px; top:120px; display:flex; gap:48px;"></div>
+
+  <!-- scene 5: the outcome -->
+  <figure id="r5" class="abs shot" style="left:120px; top:122px; width:1120px; height:630px;">
+    <video id="vid" src="../../../static/videos/tristar_dosing.mp4" muted playsinline preload="auto"></video>
+    <figcaption>“create an animation of the three-auger doser dosing powder” · 34 min into the run</figcaption>
+  </figure>
+  <div id="s5" class="abs" style="left:1300px; top:130px; width:560px; display:flex; flex-direction:column; gap:34px;">
+    <div class="stat"><b>24 days</b><span>Nov 7 to Dec 1</span></div>
+    <div class="stat"><b>29 asks</b><span>28 from Ethan, 1 from Philip</span></div>
+    <div class="stat"><b>12.5 h</b><span>of agent time, 27 runs</span></div>
+    <div class="stat"><b>Next</b><span>build and test the prototype</span></div>
+  </div>
+
+  <!-- scene 6: end card -->
+  <div id="e1" class="abs" style="left:150px; top:190px; width:1620px;">
+    <div class="big">A chemist's need for <b>three powders at once</b> became a <b>three-auger doser design</b> in 24 days, one GitHub comment at a time.</div>
+    <div style="font-size:40px; color:#6e6e6e; margin-top:56px;">Ethan Webster (BYU) with Claude · Philip Lampkin (chemist) · Sterling Baird (PI)</div>
+    <div style="font-size:40px; color:#1f56c2; margin-top:22px;">github.com/vertical-cloud-lab/powder-doser/issues/204</div>
+  </div>
+
+  <!-- clock and timeline -->
+  <div id="clock" class="abs"><b id="clk"></b><span id="ela"></span></div>
+  <div id="speed" class="abs"><div class="ic"></div><span id="spd"></span></div>
+  <div id="track" class="abs"><div id="fill" class="abs"></div></div>
+  <div id="marks"></div>
+</div>
+
+<script>
+const DURATION = 80;
+const Z = s => Date.parse(s);
+const T0 = Z('2026-11-07T22:19:47Z');               // Ethan's first ask is posted
+
+// ---- the clock: [video seconds, real time]; between keys time runs linearly. label: speed tag text.
+const CLOCK = [
+  [0.0,  Z('2026-11-07T22:19:47Z'), ''],             // typing: the clock waits at the post time
+  [7.6,  Z('2026-11-07T22:19:47Z'), '300× speed'],
+  [16.64,Z('2026-11-07T23:05:00Z'), 'real time'],    // 45 min of run at 300x
+  [19.5, Z('2026-11-07T23:05:03Z'), '86,400× speed'],
+  [21.593,Z('2026-11-10T01:18:43Z'), 'real time'],   // sgbaird tags Philip
+  [23.5, Z('2026-11-10T01:18:45Z'), '1,800× speed'],
+  [25.066,Z('2026-11-10T02:05:41Z'), ''],            // Philip's comment: typing
+  [31.0, Z('2026-11-10T02:05:41Z'), '300× speed'],
+  [35.207,Z('2026-11-10T02:26:43Z'), 'real time'],
+  [39.0, Z('2026-11-10T02:26:47Z'), '86,400× speed'],
+  [60.2, Z('2026-12-01T06:49:47Z'), 'real time'],
+  [80.0, Z('2026-12-01T06:50:07Z'), 'real time'],
+];
+const MILESTONES = [[0.3, 'first ask'], [25.0, 'the chemist'], [49.8, 'Onshape parts'], [60.2, 'poster'], [72.5, 'outcome']];
+
+// ---- typed comments: [text, class] where class m = mention, h = highlight, g = gap, '' = plain
+const C1 = [['@claude', 'm'], [' … ', 'g'], ['combine ', ''], ['2-3 of the existing dispensing setups on a single base', 'h'],
+            [' … ', 'g'], ['the 2-3 different powders capable of dispensing ', ''], ['without someone having to switch the augers', 'h'],
+            [' … ', 'g'], ['Give us some potential concepts', '']];
+const C2 = [['@plampkin', 'm'], [' thoughts on above?', '']];
+const C3 = [['@sgbaird', 'm'], [' looks well-suited for dosing into a beaker or Erlenmeyer flask. Both reaction vessels are suitable for running ', ''],
+            ['long term polymerization to yield block copolymers', 'h'], ['.', ''], [' … ', 'g'], ['@claude', 'm'],
+            [' – ', ''], ['what clearance under the doser would be possible?', 'h']];
+
+// ---- montage: asks (chips) and results (images), keyed by real time
+const ASKS = [
+  ['2026-11-12T22:50:18Z', 'Nov 12', '“Break down the three-auger linear actuator model into its components … Do not create onshape models yet”'],
+  ['2026-11-13T23:44:41Z', 'Nov 13', '“Give me detailed dimensions for the base. Merge the hinge towers …”'],
+  ['2026-11-20T23:30:59Z', 'Nov 20', '“create the clevis for attaching the actuator in Onshape through REST API”'],
+  ['2026-11-20T23:42:10Z', 'Nov 20', '“Also explore options for stands for this model.”'],
+  ['2026-11-24T00:34:27Z', 'Nov 23', '“The scale … is an A&D HR-250AZ … create one of the tripod stand adjustable units … in Onshape”'],
+  ['2026-11-30T21:49:31Z', 'Nov 30', '“Here is the link to the current assembly … It needs the actuators … added”'],
+  ['2026-12-01T03:53:56Z', 'Nov 30', '“Getting ready to do a poster on this project.”'],
+];
+const RESULTS = [
+  ['2026-11-12T23:11:17Z', 'i204_parts_overview.jpg', 'Every part by where it comes from · 21 min'],
+  ['2026-11-20T23:43:34Z', 'i204_clevis_onshape.jpg', 'Clevis block, built in Onshape by the agent · 13 min'],
+  ['2026-11-21T00:19:32Z', 'i204_stands_overview.jpg', 'Four stand options · 37 min'],
+  ['2026-11-24T01:21:26Z', 'i204_leg_unit_station.jpg', 'Tripod leg units over the HR-250AZ balance · 47 min'],
+  ['2026-11-30T22:33:55Z', 'i204_onshape_assembly.jpg', 'Ethan\'s Onshape assembly with the actuators · 44 min'],
+  ['2026-12-01T06:46:38Z', 'i204_tristar_labeled_balance.jpg', 'The poster render · 19 min'],
+];
+
+// ---------------------------------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+function vis(el, t, a, b, fi = 0.45, fo = 0.45, dy = 24) {   // fade in over fi at a, out over fo at b
+  const o = Math.min(ease((t - a) / fi), 1 - ease((t - (b - fo)) / fo));
+  el.style.opacity = clamp(o);
+  el.style.transform = `translateY(${(1 - ease((t - a) / fi)) * dy}px)`;
+  el.style.visibility = o > 0.001 ? 'visible' : 'hidden';
+  return o;
+}
+function typed(segs, p) {                    // p in [0,1]: share of characters shown
+  const total = segs.reduce((n, s) => n + s[0].length, 0);
+  let left = Math.round(total * clamp(p)), html = '';
+  for (const [txt, cls] of segs) {
+    if (left <= 0) break;
+    const part = txt.slice(0, left); left -= part.length;
+    const esc = part.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    html += cls ? `<span class="${cls}">${esc}</span>` : esc;
+  }
+  return html + (p < 1 ? '<span class="caret"></span>' : '');
+}
+function realAt(t) {
+  for (let i = 0; i < CLOCK.length - 1; i++) {
+    const [t0, r0, lab] = CLOCK[i], [t1, r1] = CLOCK[i + 1];
+    if (t <= t1 || i === CLOCK.length - 2) return [r0 + (r1 - r0) * clamp((t - t0) / (t1 - t0)), lab];
+  }
+}
+const fmtDay = new Intl.DateTimeFormat('en-US', {timeZone: 'America/Denver', weekday: 'short', month: 'short', day: 'numeric'});
+const fmtTime = new Intl.DateTimeFormat('en-US', {timeZone: 'America/Denver', hour: 'numeric', minute: '2-digit', second: '2-digit'});
+function elapsed(ms) {
+  let s = Math.max(0, Math.round(ms / 1000));
+  const d = Math.floor(s / 86400); s -= d * 86400; const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60); s -= m * 60;
+  if (d) return `${d}d ${h}h`;
+  if (h) return `${h}h ${String(m).padStart(2, '0')}m`;
+  if (m) return `${m}m ${String(s).padStart(2, '0')}s`;
+  return `${s}s`;
+}
+
+// build montage DOM once
+function build() {
+  const chips = $('chips'), imgs = $('mimgs'), marks = $('marks');
+  ASKS.forEach((a, i) => {
+    const d = document.createElement('div'); d.className = 'chip'; d.id = 'k' + i;
+    d.innerHTML = `<b>${a[1]} · ethanw-24</b>${a[2]}`;
+    chips.appendChild(d);
+  });
+  RESULTS.forEach((r, i) => {
+    const f = document.createElement('figure'); f.className = 'abs shot'; f.id = 'm' + (i + 1);
+    f.style.cssText = 'left:820px; top:250px; width:1036px; height:640px;';
+    f.innerHTML = `<img src="assets/${r[1]}" alt=""><figcaption>${r[2]}</figcaption>`;
+    imgs.appendChild(f);
+  });
+  $('cnt').innerHTML = '<div class="counter"><b id="nAsk">3</b>asks</div><div class="counter"><b id="nHrs">1.4 h</b>agent time</div>';
+  for (const [mt, lab] of MILESTONES) {
+    const x = 64 + (1920 - 128) * mt / DURATION;
+    const dot = document.createElement('div'); dot.className = 'abs ms'; dot.style.left = x + 'px'; marks.appendChild(dot);
+    const l = document.createElement('div'); l.className = 'abs msl'; l.style.left = Math.min(Math.max(x, 190), 1730) + 'px'; l.textContent = lab; marks.appendChild(l);
+  }
+}
+
+// cumulative asks and agent time by real time, from the thread (finished runs only)
+const RUNLOG = [ // [ask time, run seconds] for every @claude ask in #204 (0 = no run, or it failed)
+  ['2026-11-07T22:19:47Z', 2686], ['2026-11-10T00:03:21Z', 1503], ['2026-11-10T02:05:41Z', 1221], ['2026-11-12T22:50:18Z', 1385],
+  ['2026-11-13T23:15:55Z', 896], ['2026-11-13T23:44:41Z', 1392], ['2026-11-17T04:34:23Z', 772], ['2026-11-17T05:08:19Z', 1004],
+  ['2026-11-20T23:30:59Z', 2110], ['2026-11-20T23:42:10Z', 2502], ['2026-11-21T06:43:53Z', 1764], ['2026-11-21T07:29:29Z', 3220],
+  ['2026-11-23T23:24:49Z', 3547], ['2026-11-23T23:59:04Z', 2076], ['2026-11-24T00:34:27Z', 2928], ['2026-11-24T05:05:11Z', 1754],
+  ['2026-11-30T21:49:31Z', 2676], ['2026-12-01T03:53:56Z', 1679], ['2026-12-01T04:05:46Z', 2062], ['2026-12-01T04:28:48Z', 1546],
+  ['2026-12-01T04:35:27Z', 818], ['2026-12-01T04:53:15Z', 0], ['2026-12-01T05:01:17Z', 0], ['2026-12-01T05:04:58Z', 741],
+  ['2026-12-01T05:17:14Z', 687], ['2026-12-01T05:24:05Z', 975], ['2026-12-01T05:29:02Z', 939], ['2026-12-01T05:35:16Z', 378],
+  ['2026-12-01T06:27:43Z', 1922],
+].map(([s, d]) => [Z(s), d]);
+
+let built = false;
+function renderAt(t) {
+  if (!built) { build(); built = true; }
+  const [real, lab] = realAt(t);
+  // clock
+  $('clk').textContent = `${fmtDay.format(real)} · ${fmtTime.format(real)} MST`;
+  $('ela').textContent = `elapsed ${elapsed(real - T0)}`;
+  const sp = $('speed');
+  if (lab) {
+    sp.style.visibility = 'visible'; $('spd').textContent = lab;
+    const rt = lab === 'real time';
+    sp.style.background = rt ? 'var(--blue-bg)' : 'var(--orange-bg)'; $('spd').style.color = rt ? '#2a5fae' : 'var(--orange)';
+  } else sp.style.visibility = 'hidden';
+  $('fill').style.width = (100 * clamp(t / DURATION)) + '%';
+
+  // scene 1: Ethan types and posts
+  vis($('c1'), t, 0.0, 8.4, 0.3, 0.5);
+  $('c1t').innerHTML = typed(C1, prog(t, 0.4, 6.4));
+  $('c1b').style.filter = (t > 6.9 && t < 7.3) ? 'brightness(0.75)' : 'none';
+  // scene 2: the agent's first run
+  vis($('a1'), t, 8.2, 12.8);
+  const pr = prog(t, 8.6, 12.0);
+  ['a1b1', 'a1b2', 'a1b3'].forEach((id, i) => $(id).classList.toggle('on', pr > (i + 1) / 3.4));
+  const fin = t > 11.9;
+  $('a1spin').style.display = fin ? 'none' : 'block';
+  $('a1spin').style.transform = `rotate(${t * 360}deg)`;
+  $('a1state').innerHTML = fin ? '<span class="done">✓ Claude finished · 44m 46s</span>' : 'Claude is working…';
+  vis($('r1'), t, 12.8, 15.9);
+  vis($('r2'), t, 15.9, 21.4);
+  vis($('q1'), t, 16.6, 21.4);
+  // scene 3: sgbaird tags Philip; Philip asks; the agent answers
+  vis($('c2'), t, 21.5, 25.2);
+  $('c2t').innerHTML = typed(C2, prog(t, 21.7, 22.7));
+  vis($('c3'), t, 25.0, 31.6);
+  $('c3t').innerHTML = typed(C3, prog(t, 25.2, 30.2));
+  $('c3b').style.filter = (t > 30.5 && t < 30.9) ? 'brightness(0.75)' : 'none';
+  vis($('r3'), t, 31.6, 38.9);
+  vis($('q3'), t, 33.0, 38.9);
+  // scene 4: montage, driven by the real clock
+  const inM = t > 38.8 && t < 60.4;
+  vis($('m0'), t, 38.9, 60.4);
+  vis($('cnt'), t, 38.9, 60.4);
+  const lastAsk = ASKS.findLastIndex(x => Z(x[0]) <= real);
+  ASKS.forEach((a, i) => {   // the latest four asks, newest at the bottom with an orange border
+    const on = inM && i <= lastAsk && i > lastAsk - 4;
+    const k = $('k' + i); k.style.display = on ? 'block' : 'none';
+    k.style.opacity = t > 59.9 ? clamp((60.4 - t) / 0.5) : 1;
+    k.style.borderColor = i === lastAsk ? '#c8532b' : '#e8e6e0';
+  });
+  let cur = -1; RESULTS.forEach((r, i) => { if (real >= Z(r[0])) cur = i; });
+  RESULTS.forEach((r, i) => {
+    const f = $('m' + (i + 1));
+    const o = inM && i === cur ? 1 : 0;
+    f.style.opacity = o * (t > 59.9 ? clamp((60.4 - t) / 0.5) : 1); f.style.visibility = o ? 'visible' : 'hidden';
+  });
+  let nAsk = 0, secs = 0;
+  for (const [at, d] of RUNLOG) if (at <= real) { nAsk++; secs += d; }
+  if ($('nAsk')) { $('nAsk').textContent = nAsk; $('nHrs').textContent = (secs / 3600).toFixed(1) + ' h'; }
+  // scene 5: the outcome
+  vis($('r5'), t, 60.4, 72.6);
+  vis($('s5'), t, 61.2, 72.6);
+  const v = $('vid');
+  const want = 22.3 + clamp(t - 60.4, 0, 12.2);
+  let p = Promise.resolve();
+  if (t > 60.2 && t < 72.8 && v.readyState >= 1 && Math.abs(v.currentTime - want) > 0.02) {
+    p = new Promise(res => { v.addEventListener('seeked', res, {once: true}); v.currentTime = want; setTimeout(res, 1500); });
+  }
+  // scene 6: end card
+  vis($('e1'), t, 72.8, 80.5);
+  return p;
+}
+window.DURATION = DURATION;
+window.renderAt = renderAt;
+window.ready = () => new Promise(res => { const v = $('vid'); if (v.readyState >= 2) res(); else { v.addEventListener('loadeddata', res, {once: true}); v.load(); setTimeout(res, 4000); } });
+
+// live preview when opened in a browser (not while recording)
+if (!window.__RECORDING__) {
+  const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `scale(${s})`; };
+  addEventListener('resize', fit); fit();
+  let t = 0, last = performance.now(), paused = false;
+  addEventListener('keydown', e => { if (e.key === ' ') paused = !paused; if (e.key === 'ArrowRight') t += 1; if (e.key === 'ArrowLeft') t = Math.max(0, t - 1); });
+  const loop = now => { if (!paused) t = (t + (now - last) / 1000) % DURATION; last = now; renderAt(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
