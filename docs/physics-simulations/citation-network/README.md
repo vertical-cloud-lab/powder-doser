@@ -11,6 +11,10 @@ This folder maps who it builds on and who cites it, reads it and its open-access
 whose traffic leaves through the doser Pi, keeps crops of the key figures, and asks Edison (q12, q13) what is
 left new for our paper.
 
+**Which of these works matter most (4 Dec 2026):** [`RELEVANCE.md`](RELEVANCE.md) scores all 76 cited and citing
+works. The full ranked list is [`relevance_table.md`](relevance_table.md). It also re-reads the group's 10-powder
+dataset, from the first author's open-access dissertation, against our battery ([`elkassem2021_data/`](elkassem2021_data/)).
+
 ![](citation_network.png)
 
 ## In short
@@ -26,7 +30,7 @@ left new for our paper.
   - "validation" re-checks the same responses it was fit to, not held-out tests;
   - no optimization of the doser itself, and no AM or metal powders.
 - **The network is small and mostly about calibration method.** 21 works cite it (OpenAlex; J-STAGE lists
-  13 unique). Five are by the same authors. None of the other 16 calibrates several powders from a doser's
+  13 unique). A 22nd appeared by 4 Dec 2026: Tănase et al., a bibliometric review in *Processes*. Five are by the same authors. None of the other 16 calibrates several powders from a doser's
   response with uncertainty and checks the result on tests held out of the fit. The nearest is Katagiri et al.
   (2021), who calibrate DEM from a vibration feeder's response by a genetic algorithm, for e-waste items rather
   than powders.
@@ -218,6 +222,10 @@ with full task records beside them.
 | [`pi_snapshots.py`](pi_snapshots.py) | Opens each paper's landing page in headed Chrome through the doser Pi (reusing [`../fulltext/fetch_fulltexts.py`](../fulltext/fetch_fulltexts.py)), screenshots it, and takes the PDF from the click |
 | [`manifest.json`](manifest.json) | URL, bytes, sha256 and time of every PDF read. The PDFs are not committed |
 | [`extract_figures.py`](extract_figures.py) | Crops the figures above from the two CC BY PDFs |
+| [`RELEVANCE.md`](RELEVANCE.md) | Which cited and citing works matter most, and why (4 Dec 2026) |
+| [`relevance.py`](relevance.py) | Scores all 76 works (1–5, topics, reason, how each was read). Writes [`relevance.json`](relevance.json) and [`relevance_table.md`](relevance_table.md) |
+| [`pi_fulltexts_ranked.py`](pi_fulltexts_ranked.py) | Reads the top-ranked works through the doser Pi. It does not hide automation and leaves any publisher bot check alone |
+| [`elkassem2021_data/`](elkassem2021_data/) | The 10-powder, 72-run tables from El Kassem's dissertation, analysed against our battery |
 | [`figures/`](figures/), [`snapshots/`](snapshots/) | The crops, and screenshots of the J-STAGE page |
 
 ## How it was read
@@ -244,4 +252,7 @@ python build_network.py /tmp/kona/api && python plot_network.py
 ../fulltext/pi_socks.sh && xvfb-run -a python pi_snapshots.py        # needs the tailnet and the Pi
 python extract_figures.py /tmp/kona/pdf
 cd .. && python edison/run_queries.py fetch q12_kona_citation_network q13_precedent_after_kona
+cd citation-network && python relevance.py
+../fulltext/pi_socks.sh && xvfb-run -a python pi_fulltexts_ranked.py            # needs the tailnet and the Pi
+cd .. && python edison/run_queries.py fetch q14_kona_neighbours_calibration q15_kona_neighbours_screw_mechanics
 ```
