@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Why stream powder: hourly additions by hand vs. the three-auger doser, day and night</title>
+<!--
+  Motivation animation for the multi-doser poster. A reaction that wants its powder fed slowly and
+  steadily for many hours gets it, today, as a scoop every hour while someone is in the lab and
+  nothing overnight. The three-auger doser feeds it continuously, around the clock, and can follow
+  a different schedule for each of three powders.
+
+  The chemistry and the quotes come from Philip Lampkin's comments (see CONFIG and the README).
+  The curves are an illustration, not measurements: a scoop every hour from 8 AM to 5 PM, the
+  doser at the same total rate all day and night, and a simple first-order uptake of what was added.
+
+  Record:  python record.py continuous_dosing.html --gif --stills 3,18,24,40,50,62
+-->
+<style>
+@font-face { font-family: "PosterSans"; font-weight: 400; src: url("../fonts/PosterSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 400; font-style: italic; src: url("../fonts/PosterSans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 700; src: url("../fonts/PosterSans-Bold.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 900; src: url("../fonts/PosterSans-Black.woff2") format("woff2"); }
+:root { --ink: #1b1b1b; --muted: #6e6e6e; --faint: #b9b9b9; --rule: #e2e0da; --accent: #89197e; --hand: #5b5b5b;
+        --night: #e9ecf5; --A: #d1453b; --B: #2f6fd0; --C: #2a9a5a; --orange: #c8532b; --orange-bg: #fde3d6; --blue-bg: #e2ecfb; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fff; color: var(--ink);
+         font-family: "Segoe UI", "PosterSans", "Lato", sans-serif; transform-origin: 0 0; }
+.abs { position: absolute; }
+header { left: 64px; top: 22px; font-size: 44px; color: var(--muted); white-space: nowrap; }
+header b { color: var(--ink); font-weight: 700; }
+.pill { right: 64px; top: 18px; border: 3px solid var(--accent); border-radius: 40px; padding: 2px 26px 4px 20px; font-size: 44px;
+        font-weight: 900; letter-spacing: 0.06em; display: flex; align-items: center; gap: 14px; }
+.pill i { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.title { left: 64px; top: 104px; font-size: 52px; line-height: 1.18; width: 1792px; }
+.title b { font-weight: 900; }
+.title .sub { color: var(--muted); font-size: 38px; display: block; margin-top: 6px; }
+svg text { font-family: "Segoe UI", "PosterSans", "Lato", sans-serif; }
+.quote { border-left: 10px solid var(--accent); padding: 4px 0 4px 28px; font-size: 44px; line-height: 1.28; }
+.quote b { font-weight: 700; }
+.quote span { display: block; font-size: 32px; color: var(--muted); margin-top: 10px; }
+.tag { font-size: 34px; font-weight: 700; padding: 6px 18px 8px; border-radius: 10px; display: inline-block; }
+#clock { left: 64px; top: 932px; font-size: 46px; white-space: nowrap; }
+#clock b { font-weight: 700; }
+#clock span { color: var(--muted); margin-left: 22px; }
+.counter { font-size: 32px; color: var(--muted); text-align: left; line-height: 1.1; }
+.counter b { display: block; font-size: 60px; font-weight: 900; color: var(--ink); }
+.reac { font-size: 36px; line-height: 1.3; }
+.reac li { margin-bottom: 14px; }
+.big { font-size: 74px; line-height: 1.16; }
+.big b { font-weight: 900; }
+.chips { display: flex; gap: 26px; }
+.chips div { font-size: 38px; padding: 14px 26px 18px; border-radius: 14px; background: #f6f1f6; border: 3px solid #e4d3e2; }
+.chips b { color: var(--accent); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <header class="abs"><b>powder-doser</b> · why a steady stream of powder</header>
+  <div class="abs pill"><i></i>WHY</div>
+
+  <!-- scene 0: the chemist's problem, in his words -->
+  <div id="s0" class="abs" style="left:64px; top:150px; width:1792px;">
+    <div class="big" id="s0h"></div>
+    <div id="s0q" class="quote" style="margin-top:60px; width:1500px;"></div>
+    <ul id="s0r" class="reac" style="margin-top:44px; padding-left:44px; width:1700px;"></ul>
+  </div>
+
+  <!-- scenes 1-3: lab scene (left) and the two plots (right) -->
+  <div id="lab" class="abs" style="left:0; top:0; width:1920px; height:1080px;">
+    <div id="phase" class="abs title"></div>
+    <svg id="scene" class="abs" style="left:40px; top:250px;" width="800" height="660" viewBox="0 0 800 660"></svg>
+    <div id="dosercam" class="abs" style="left:64px; top:262px; width:760px; height:428px; border-radius:14px; overflow:hidden; box-shadow:0 8px 30px rgba(0,0,0,0.16);">
+      <video id="vid" src="../../../static/videos/tristar_dosing.mp4" muted playsinline preload="auto" style="width:100%; height:100%; object-fit:cover; display:block;"></video>
+      <div class="abs" style="left:14px; bottom:12px; background:rgba(255,255,255,0.94); border-radius:10px; padding:4px 14px 8px; font-size:28px;">The three-auger doser (CAD animation, #204)</div>
+    </div>
+    <svg id="plots" class="abs" style="left:880px; top:250px;" width="1000" height="660" viewBox="0 0 1000 660"></svg>
+    <div id="clock" class="abs"><b id="clk"></b><span id="who"></span></div>
+    <div id="cnt" class="abs" style="right:64px; top:916px; display:flex; gap:56px;"></div>
+  </div>
+
+  <!-- scene 4: the end card -->
+  <div id="s4" class="abs" style="left:64px; top:150px; width:1792px;">
+    <div class="big">Accurate, steady streams of powder, <b>mass as a function of time</b>, <b>day and night</b>, for <b>three powders at once</b>.</div>
+    <div class="chips" style="margin-top:70px;">
+      <div><b>Less</b> manual work</div><div><b>Steadier</b> feed than hourly scoops</div><div><b>New</b> experiments: too slow or too long by hand</div>
+    </div>
+    <div style="font-size:38px; color:#6e6e6e; margin-top:70px;">Three-auger doser: designed with AI agents in <span style="color:#1f56c2">github.com/vertical-cloud-lab/powder-doser/issues/204</span></div>
+  </div>
+</div>
+
+<script>
+// ------------------------------------------------------------------------------------------------
+// CONFIG: the chemistry. Every quote is Philip Lampkin's own words, with its source in the README.
+// ------------------------------------------------------------------------------------------------
+const CONFIG = {
+  problem: 'Some reactions want their powder <b>added slowly and steadily, for hours</b>. Today a chemist adds it <b>by hand, about once an hour</b>.',
+  quote: '“looks well-suited for dosing into a beaker or Erlenmeyer flask. Both reaction vessels are suitable for running <b>long term polymerization to yield block copolymers</b>.”',
+  quoteBy: 'Philip Lampkin, chemist, on the three-auger design (powder-doser #204, Nov 9, 2026)',
+  reactions: [],
+  powders: [['A', 'monomer for block 1'], ['B', 'monomer for block 2'], ['C', 'a third powder, fed slowly throughout']],
+  massLabel: 'Powder added',
+  concLabel: 'Unreacted powder in the flask',
+};
+
+const DURATION = 66;
+// timing (video seconds)
+const S0 = [0, 7.5];          // the problem, in his words
+const S1 = [7.5, 29.5];       // by hand: 24 h
+const S2 = [29.5, 49.5];      // the doser: 24 h
+const S3 = [49.5, 59.5];      // three powders, three schedules
+const S4 = [59.5, 66];        // end card
+const DAY = 24;               // hours shown, from 8 AM to 8 AM
+const START_H = 8;            // the day starts at 8 AM
+const HOURS_IN = [0, 9];      // the chemist is in from 8 AM until 5 PM (scoops at 8, 9, ..., 5)
+
+// ---- the model: additions and uptake ----------------------------------------------------------
+const TOTAL = 24;                                   // arbitrary units: what the reaction should get in 24 h
+const RATE = TOTAL / DAY;                           // the steady feed it wants: 1 unit per hour
+const SCOOP = TOTAL / (HOURS_IN[1] - HOURS_IN[0] + 1);  // the same total, in 10 scoops while someone is in
+const K = 3.0;                                      // uptake, 1/h: what is added is used up in about 20 min
+const scoopTimes = []; for (let h = HOURS_IN[0]; h <= HOURS_IN[1]; h++) scoopTimes.push(h + 0.02);
+function addedByHand(h) { return scoopTimes.filter(s => s <= h).length * SCOOP; }
+function addedByDoser(h) { return RATE * h; }
+function concByHand(h) {        // sum of decaying pulses
+  let c = 0; for (const s of scoopTimes) if (s <= h) c += SCOOP * Math.exp(-K * (h - s)); return c;
+}
+function concByDoser(h) { return (RATE / K) * (1 - Math.exp(-K * h)); }
+
+// ---- helpers -----------------------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+function vis(el, t, a, b, fi = 0.45, fo = 0.45) {
+  const o = Math.min(ease((t - a) / fi), 1 - ease((t - (b - fo)) / fo));
+  el.style.opacity = clamp(o); el.style.visibility = o > 0.001 ? 'visible' : 'hidden'; return o;
+}
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function clockText(h) {
+  const tot = START_H + h; const day = Math.floor(tot / 24) + 1; const hh = Math.floor(tot % 24); const mm = Math.floor((tot * 60) % 60);
+  const ampm = hh < 12 ? 'AM' : 'PM'; const h12 = ((hh + 11) % 12) + 1;
+  return `Day ${day} · ${h12}:${String(mm).padStart(2, '0')} ${ampm}`;
+}
+
+// ---- plots -------------------------------------------------------------------------------------
+const PL = { x0: 40, x1: 980, a: [60, 300], b: [400, 600] };   // plot A and B vertical ranges in the SVG
+const hx = h => PL.x0 + (PL.x1 - PL.x0) * h / DAY;
+let P = {};
+function buildPlots() {
+  const s = $('plots');
+  // nobody in the lab: 5 PM - 8 AM
+  for (const [y0, y1] of [PL.a, PL.b]) {
+    el('rect', {x: hx(HOURS_IN[1] + 1), y: y0, width: hx(DAY) - hx(HOURS_IN[1] + 1), height: y1 - y0, fill: 'var(--night)'}, s);
+  }
+  el('text', {x: (hx(HOURS_IN[1] + 1) + hx(DAY)) / 2, y: PL.b[1] + 78, 'text-anchor': 'middle', 'font-size': 28, fill: '#7d86a6'}, s).textContent = '☾  nobody in the lab (shaded)';
+  // axes
+  for (const [y0, y1, lab] of [[...PL.a, CONFIG.massLabel], [...PL.b, CONFIG.concLabel]]) {
+    el('line', {x1: PL.x0, y1: y1, x2: PL.x1, y2: y1, stroke: '#999', 'stroke-width': 2}, s);
+    el('line', {x1: PL.x0, y1: y0, x2: PL.x0, y2: y1, stroke: '#999', 'stroke-width': 2}, s);
+    el('text', {x: PL.x0, y: y0 - 16, 'font-size': 32, 'font-weight': 700, fill: '#333'}, s).textContent = lab;
+  }
+  for (const h of [0, 4, 8, 12, 16, 20, 24]) {
+    const lab = clockText(h).split('· ')[1].replace(':00', '');
+    el('text', {x: Math.min(Math.max(hx(h), PL.x0 + 40), PL.x1 - 40), y: PL.b[1] + 38, 'text-anchor': 'middle', 'font-size': 28, fill: '#777'}, s).textContent = lab;
+    el('line', {x1: hx(h), y1: PL.b[1], x2: hx(h), y2: PL.b[1] + 8, stroke: '#999', 'stroke-width': 2}, s);
+  }
+  // target line and band
+  P.target = el('line', {x1: hx(0), y1: ya(0), x2: hx(DAY), y2: ya(TOTAL), stroke: 'var(--accent)', 'stroke-width': 3, 'stroke-dasharray': '10 10', opacity: 0.55}, s);
+  P.targetLab = el('text', {x: hx(13), y: ya(RATE * 13) + 40, 'text-anchor': 'start', 'font-size': 28, fill: 'var(--accent)'}, s);
+  P.targetLab.textContent = 'what the reaction wants';
+  const cs = RATE / K;
+  P.band = el('rect', {x: PL.x0, y: yb(cs * 1.25), width: PL.x1 - PL.x0, height: yb(cs * 0.75) - yb(cs * 1.25), fill: 'var(--accent)', opacity: 0.10}, s);
+  P.bandLab = el('text', {x: hx(10.3), y: yb(cs * 1.25) - 12, 'text-anchor': 'start', 'font-size': 28, fill: 'var(--accent)'}, s);
+  P.bandLab.textContent = 'steady, low level';
+  // curves
+  P.hand = el('path', {fill: 'none', stroke: 'var(--hand)', 'stroke-width': 5, 'stroke-linejoin': 'round'}, s);
+  P.handC = el('path', {fill: 'none', stroke: 'var(--hand)', 'stroke-width': 4}, s);
+  P.dos = el('path', {fill: 'none', stroke: 'var(--accent)', 'stroke-width': 7, 'stroke-linecap': 'round'}, s);
+  P.dosC = el('path', {fill: 'none', stroke: 'var(--accent)', 'stroke-width': 6}, s);
+  P.three = ['A', 'B', 'C'].map(k => el('path', {fill: 'none', stroke: `var(--${k})`, 'stroke-width': 7, 'stroke-linecap': 'round'}, s));
+  P.threeLab = ['A', 'B', 'C'].map(k => el('text', {'font-size': 30, 'font-weight': 700, fill: `var(--${k})`}, s));
+  P.now = el('line', {x1: 0, y1: PL.a[0], x2: 0, y2: PL.b[1], stroke: '#222', 'stroke-width': 2, 'stroke-dasharray': '4 6'}, s);
+  P.handLab = el('text', {'font-size': 30, fill: 'var(--hand)', 'font-weight': 700}, s);
+  P.spikeLab = el('text', {'font-size': 28, fill: 'var(--hand)'}, s);
+  P.dryLab = el('text', {'font-size': 28, fill: 'var(--hand)'}, s);
+  P.dosLab = el('text', {'font-size': 30, fill: 'var(--accent)', 'font-weight': 700}, s);
+}
+const ya = v => PL.a[1] - (PL.a[1] - PL.a[0] - 20) * v / (TOTAL * 1.08);
+const CMAX = SCOOP * 1.15;
+const yb = v => PL.b[1] - (PL.b[1] - PL.b[0] - 10) * clamp(v / CMAX, 0, 1.05);
+function pathOf(f, yfun, h1, step = 0.02) {
+  let d = ''; for (let h = 0; h <= h1 + 1e-9; h += step) d += (d ? 'L' : 'M') + hx(h).toFixed(1) + ',' + yfun(f(h)).toFixed(1);
+  return d;
+}
+function stairOf(h1) {
+  let d = `M${hx(0)},${ya(0)}`; let v = 0;
+  for (const s of scoopTimes) { if (s > h1) break; d += `L${hx(s).toFixed(1)},${ya(v).toFixed(1)}`; v += SCOOP; d += `L${hx(s).toFixed(1)},${ya(v).toFixed(1)}`; }
+  return d + `L${hx(h1).toFixed(1)},${ya(v).toFixed(1)}`;
+}
+
+// ---- the lab scene: flask, stir plate, chemist, scoop ------------------------------------------
+let S = {};
+function buildScene() {
+  const s = $('scene');
+  el('rect', {x: 0, y: 600, width: 800, height: 8, fill: '#c9c4b8'}, s);                       // bench
+  el('rect', {x: 360, y: 548, width: 300, height: 52, rx: 10, fill: '#d9d6cf'}, s);            // stir plate
+  el('circle', {cx: 400, cy: 574, r: 12, fill: '#999'}, s);
+  // Erlenmeyer flask
+  S.liquid = el('path', {d: 'M 434 430 L 586 430 L 640 540 Q 643 548 634 548 L 386 548 Q 377 548 380 540 Z', fill: '#d8e6f3'}, s);
+  el('path', {d: 'M 480 300 L 480 360 L 380 540 Q 376 548 386 548 L 634 548 Q 644 548 640 540 L 540 360 L 540 300',
+              fill: 'none', stroke: '#6b7a8c', 'stroke-width': 6, 'stroke-linejoin': 'round'}, s);
+  el('line', {x1: 470, y1: 300, x2: 550, y2: 300, stroke: '#6b7a8c', 'stroke-width': 6, 'stroke-linecap': 'round'}, s);
+  S.bar = el('rect', {x: 488, y: 536, width: 44, height: 8, rx: 4, fill: '#fff', stroke: '#888'}, s);   // stir bar
+  // falling grains
+  S.grains = []; for (let i = 0; i < 26; i++) S.grains.push(el('circle', {r: 5, fill: '#8a7a5c', opacity: 0}, s));
+  // the chemist (a plain stick figure; he leaves at 6 PM)
+  S.person = el('g', {}, s);
+  el('circle', {cx: 0, cy: -250, r: 34, fill: 'none', stroke: '#333', 'stroke-width': 7}, S.person);
+  el('line', {x1: 0, y1: -216, x2: 0, y2: -90, stroke: '#333', 'stroke-width': 7, 'stroke-linecap': 'round'}, S.person);
+  el('line', {x1: 0, y1: -90, x2: -38, y2: 0, stroke: '#333', 'stroke-width': 7, 'stroke-linecap': 'round'}, S.person);
+  el('line', {x1: 0, y1: -90, x2: 38, y2: 0, stroke: '#333', 'stroke-width': 7, 'stroke-linecap': 'round'}, S.person);
+  el('line', {x1: 0, y1: -190, x2: -40, y2: -120, stroke: '#333', 'stroke-width': 7, 'stroke-linecap': 'round'}, S.person);
+  S.arm = el('g', {}, S.person);
+  el('line', {x1: 0, y1: 0, x2: 120, y2: 0, stroke: '#333', 'stroke-width': 7, 'stroke-linecap': 'round'}, S.arm);
+  el('path', {d: 'M 112 -16 L 168 -16 L 160 12 L 120 12 Z', fill: '#b7a37a', stroke: '#6b5a35', 'stroke-width': 4}, S.arm); // scoop
+  // sun / moon
+  S.sky = el('text', {x: 760, y: 70, 'text-anchor': 'end', 'font-size': 56}, s);
+  S.home = el('text', {x: 120, y: 520, 'text-anchor': 'middle', 'font-size': 32, fill: '#7d86a6'}, s);
+  S.home.textContent = 'gone home';
+}
+function drawScene(t, h, mode) {
+  const c = mode === 'hand' ? concByHand(h) : concByDoser(h);
+  const sat = clamp(c / SCOOP);
+  S.liquid.setAttribute('fill', `rgb(${Math.round(216 - 70 * sat)}, ${Math.round(230 - 120 * sat)}, ${Math.round(243 - 160 * sat)})`);
+  S.bar.setAttribute('transform', `rotate(${(t * 900) % 360} 510 540)`);
+  const inLab = mode === 'hand' && h >= HOURS_IN[0] - 0.3 && h < HOURS_IN[1] + 0.6;
+  const walk = mode === 'hand' ? clamp((h - (HOURS_IN[1] + 0.3)) / 0.5) : 1;   // walks out after the last scoop
+  S.person.setAttribute('transform', `translate(${300 - 260 * walk}, 600)`);
+  S.person.setAttribute('opacity', mode === 'hand' ? (1 - walk) : 0);
+  // the scoop: lift and tip for 0.35 h around each scoop
+  let tip = 0, pour = -1;
+  if (mode === 'hand') for (const s0 of scoopTimes) { const d = h - (s0 - 0.25); if (d >= 0 && d < 0.5) { tip = Math.sin(Math.PI * d / 0.5); if (d > 0.2) pour = (d - 0.2) / 0.3; } }
+  S.arm.setAttribute('transform', `translate(0, ${-170 - 60 * tip}) rotate(${-15 + 45 * tip})`);
+  S.grains.forEach((g, i) => {
+    if (pour >= 0 && pour <= 1) {
+      const f = clamp(pour * 1.6 - i / 40);
+      g.setAttribute('cx', 470 + (i % 6) * 9 + 10 * Math.sin(i)); g.setAttribute('cy', 300 + f * 220);
+      g.setAttribute('opacity', f > 0 && f < 1 ? 1 : 0);
+    } else g.setAttribute('opacity', 0);
+  });
+  const night = (h > HOURS_IN[1] + 1) && (h < DAY);
+  S.sky.textContent = night ? '☾' : '☀';
+  S.sky.setAttribute('fill', night ? '#7d86a6' : '#f0b429');
+  S.home.setAttribute('opacity', mode === 'hand' && walk >= 1 ? 1 : 0);
+}
+
+// ---- counters ----------------------------------------------------------------------------------
+function counters(html) { $('cnt').innerHTML = html; }
+
+// ---- render ------------------------------------------------------------------------------------
+let built = false;
+function build() {
+  $('s0h').innerHTML = CONFIG.problem;
+  $('s0q').innerHTML = CONFIG.quote + `<span>${CONFIG.quoteBy}</span>`;
+  $('s0r').innerHTML = CONFIG.reactions.map(r => `<li>${r}</li>`).join('');
+  buildPlots(); buildScene();
+}
+function renderAt(t) {
+  if (!built) { build(); built = true; }
+  let p = Promise.resolve();
+  vis($('s0'), t, S0[0], S0[1] + 0.2, 0.3, 0.5);
+  vis($('lab'), t, S1[0] - 0.2, S4[0] + 0.3, 0.5, 0.5);
+  vis($('s4'), t, S4[0], DURATION + 1, 0.6, 0.1);
+  if (t < S1[0] - 0.3 || t > S4[0] + 0.4) return p;
+
+  // which phase, and the hour of the simulated day
+  const mode = t < S2[0] ? 'hand' : (t < S3[0] ? 'doser' : 'three');
+  const h = mode === 'hand' ? DAY * prog(t, S1[0] + 1.2, S1[1] - 1.2) : mode === 'doser' ? DAY * prog(t, S2[0] + 1.2, S2[1] - 1.2) : DAY;
+  $('phase').innerHTML = mode === 'hand'
+    ? 'By hand: <b>a scoop every hour</b> while someone is in the lab<span class="sub">The same total amount, in 10 scoops from 8 AM to 5 PM, and nothing overnight</span>'
+    : mode === 'doser' ? 'With the three-auger doser: <b>a steady stream, day and night</b><span class="sub">Each auger turns slowly under a balance: a programmed mass for every minute</span>'
+    : 'Three augers, <b>three powders, three schedules</b><span class="sub">' + CONFIG.powders.map(([k, d]) => `<b style="color:var(--${k})">${k}</b> ${d}`).join(' · ') + '</span>';
+  $('clk').textContent = clockText(h);
+  $('who').textContent = mode === 'hand' ? (h <= HOURS_IN[1] + 0.3 ? 'chemist in the lab' : 'chemist gone home') : 'nobody needed';
+
+  // scene: drawn lab by hand; the doser's CAD animation after
+  const camO = mode === 'hand' ? 0 : clamp((t - S2[0]) / 0.6);
+  $('dosercam').style.opacity = camO; $('dosercam').style.visibility = camO > 0 ? 'visible' : 'hidden';
+  $('scene').style.opacity = 1 - camO;
+  drawScene(t, h, mode === 'hand' ? 'hand' : 'doser');
+  if (camO > 0) {
+    const v = $('vid'); const want = 22.4 + ((t - S2[0]) * 0.8) % 11.8;      // the "all three at once" part, looped
+    if (v.readyState >= 1 && Math.abs(v.currentTime - want) > 0.02) p = new Promise(res => { v.addEventListener('seeked', res, {once: true}); v.currentTime = want; setTimeout(res, 1500); });
+  }
+
+  // plots
+  const hh = mode === 'hand' ? h : DAY;                     // the hand curve stays drawn once done
+  P.hand.setAttribute('d', stairOf(hh));
+  P.handC.setAttribute('d', pathOf(concByHand, yb, hh, 0.01));
+  P.hand.setAttribute('opacity', mode === 'three' ? 0.25 : 1); P.handC.setAttribute('opacity', mode === 'three' ? 0.25 : 1);
+  const hd = mode === 'doser' ? h : (mode === 'three' ? DAY : -1);
+  P.dos.setAttribute('d', hd >= 0 ? pathOf(addedByDoser, ya, hd, 0.1) : '');
+  P.dosC.setAttribute('d', hd >= 0 ? pathOf(concByDoser, yb, hd, 0.05) : '');
+  P.dos.setAttribute('opacity', mode === 'three' ? 0.0 : 1); P.dosC.setAttribute('opacity', mode === 'three' ? 0.35 : 1);
+  P.now.setAttribute('x1', hx(h)); P.now.setAttribute('x2', hx(h)); P.now.setAttribute('opacity', mode === 'three' ? 0 : 1);
+  P.handLab.textContent = mode === 'hand' ? 'by hand' : 'by hand';
+  P.handLab.setAttribute('x', hx(Math.min(hh, 9.2)) + 14); P.handLab.setAttribute('y', ya(addedByHand(Math.min(hh, 9.2))) + 34);
+  P.spikeLab.textContent = hh > 2 ? 'a spike after every scoop' : '';
+  P.spikeLab.setAttribute('x', hx(2.2)); P.spikeLab.setAttribute('y', yb(SCOOP * 1.02) + 4);
+  P.dryLab.textContent = hh > 12 ? 'runs dry overnight' : '';
+  P.dryLab.setAttribute('x', hx(17.5)); P.dryLab.setAttribute('y', PL.b[1] - 50);
+  P.dosLab.textContent = hd >= 0 && mode === 'doser' ? 'the doser' : '';
+  P.dosLab.setAttribute('x', hx(Math.max(hd, 1)) + 14); P.dosLab.setAttribute('y', ya(addedByDoser(Math.max(hd, 1))) + 34);
+  // three schedules: A in the day, B after it, C slowly throughout (illustration)
+  const sched = [h3 => 2 * clamp(h3 / 10) * 10 / 10 * 10 * 0.9, h3 => 2 * clamp((h3 - 10) / 10) * 10 * 0.9, h3 => 0.25 * h3];
+  const f3 = [h3 => 18 * clamp(h3 / 10), h3 => 18 * clamp((h3 - 10) / 10), h3 => 0.3 * h3];
+  const h3 = mode === 'three' ? DAY * prog(t, S3[0] + 0.3, S3[1] - 1.5) : -1;
+  P.three.forEach((path, i) => path.setAttribute('d', h3 >= 0 ? pathOf(f3[i], ya, h3, 0.05) : ''));
+  P.threeLab.forEach((tx, i) => {
+    tx.textContent = h3 >= 0 ? CONFIG.powders[i][0] : '';
+    const hh3 = Math.max(0.5, Math.min(h3, [9, 19, 23][i]));
+    tx.setAttribute('x', hx(hh3) + 12); tx.setAttribute('y', ya(f3[i](hh3)) - 12);
+  });
+  const showTarget = mode !== 'three';
+  [P.target, P.targetLab].forEach(e => e.setAttribute('opacity', showTarget ? 0.6 : 0));
+
+  // counters
+  const scoops = scoopTimes.filter(s => s <= (mode === 'hand' ? h : DAY)).length;
+  counters(mode === 'hand'
+    ? `<div class="counter"><b>${scoops}</b>scoops by hand</div><div class="counter"><b>${Math.min(scoops, 10)} h</b>tied to the bench</div><div class="counter"><b>${h > HOURS_IN[1] + 1 ? Math.round(h - HOURS_IN[1] - 1) : 0} h</b>unfed</div>`
+    : `<div class="counter"><b>0</b>scoops by hand</div><div class="counter"><b>0 h</b>tied to the bench</div><div class="counter"><b>0 h</b>unfed</div>`);
+  return p;
+}
+window.DURATION = DURATION;
+window.renderAt = renderAt;
+window.ready = () => new Promise(res => { const v = $('vid'); if (v.readyState >= 2) res(); else { v.addEventListener('loadeddata', res, {once: true}); v.load(); setTimeout(res, 4000); } });
+if (!window.__RECORDING__) {
+  const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `scale(${s})`; };
+  addEventListener('resize', fit); fit();
+  let t = 0, last = performance.now(), paused = false;
+  addEventListener('keydown', e => { if (e.key === ' ') paused = !paused; if (e.key === 'ArrowRight') t += 1; if (e.key === 'ArrowLeft') t = Math.max(0, t - 1); });
+  const loop = now => { if (!paused) t = (t + (now - last) / 1000) % DURATION; last = now; renderAt(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* multidoser.css: the multi-doser poster's two layouts, on top of betterposter.css (byu-vcl#495).
+ *
+ * layout-billboard (landscape, 54 x 36 in): the lab's first powder-doser poster turned into a template.
+ *   A plum billboard on the left holds the main finding and its key figure; the right holds the
+ *   formal title, four cards whose headings are sentences (context / point in bold / qualifier in
+ *   grey, as on the original), and the footer with authors and QR codes.
+ * layout-band (portrait, 36 x 48 in): the same pieces with the billboard as a band across the top,
+ *   like the portrait version of the first poster (docs/static/powder-doser-poster.pdf).
+ *
+ * Digital and print: an animation panel holds a <video> (shown on screen, plays in a loop) and an
+ * <img> still (shown in print and in build.py's PDF/PNG). Nothing else differs.
+ */
+
+:root {
+  --plum: #31092d;            /* the first poster's billboard colour */
+  --gold: #fbe2a3;            /* its yellow punchline */
+  --accent: #89197e;          /* its "VIDEO DEMO" purple: the one accent colour */
+  --grey: #7a7a7a;
+  --card-shadow: 0.09in 0.09in 0.8in rgba(0, 0, 0, 0.10);
+  --fs-card: calc(46pt * var(--k));
+  --fs-cap: calc(30pt * var(--k));
+}
+
+.screen-only { display: none; }
+@media screen {
+  .screen-only { display: block; }
+  .print-only { display: none !important; }
+}
+
+/* ---------- shared pieces ---------- */
+.main-finding .twist { color: var(--gold); }
+.main-finding .soft { color: #bfbfbf; }
+.formal-title { font-size: calc(60pt * var(--k)); font-weight: 700; line-height: 1.12; color: var(--ink); }
+.formal-title span { display: block; font-weight: 400; font-size: 0.62em; color: var(--grey); margin-top: 0.15em; }
+
+.card { background: #fff; box-shadow: var(--card-shadow); padding: calc(0.5in * var(--k)) calc(0.6in * var(--k));
+        display: flex; flex-direction: column; gap: calc(0.3in * var(--k)); min-height: 0; min-width: 0; }
+.card h3 { font-size: var(--fs-card); font-weight: 400; line-height: 1.24; margin: 0; }
+.card h3 b { font-weight: 900; }
+.card h3 .q { display: block; color: var(--grey); }
+.card figure { margin: 0; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.card figure > img, .card figure > video, .card figure > .media > img, .card figure > .media > video {
+  flex: 1 1 auto; min-height: 0; width: 100%; object-fit: contain; }
+.card .media { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.card figcaption { font-size: var(--fs-cap); color: var(--grey); line-height: 1.25; margin-top: 0.12in; }
+.card figcaption b { color: var(--ink); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: calc(0.5in * var(--k)); flex: 1 1 auto; min-height: 0; }
+.split > * { min-height: 0; }
+
+/* a quote from the chemist, in his words */
+.voice { border-left: 0.12in solid var(--accent); padding-left: 0.3in; font-size: calc(38pt * var(--k)); line-height: 1.28; }
+.voice cite { display: block; font-style: normal; font-size: calc(28pt * var(--k)); color: var(--grey); margin-top: 0.08in; }
+.reactions { list-style: none; margin: 0; padding: 0; font-size: calc(34pt * var(--k)); line-height: 1.25; }
+.reactions li { margin: 0 0 0.16in; padding-left: 0.55in; position: relative; }
+.reactions li::before { content: ""; position: absolute; left: 0; top: 0.2em; width: 0.3in; height: 0.3in; border-radius: 50%;
+                        background: var(--dot, var(--accent)); }
+
+.stats { display: flex; gap: calc(0.6in * var(--k)); }
+.stats div { font-size: calc(28pt * var(--k)); color: var(--grey); line-height: 1.15; }
+.stats b { display: block; font-size: calc(64pt * var(--k)); font-weight: 900; color: var(--ink); line-height: 1.0; }
+
+.qr-block { display: flex; align-items: center; gap: calc(0.35in * var(--k)); }
+.qr-block .qr { --qr-size: calc(3.6in * var(--k)); }
+.qr-block p { font-size: calc(32pt * var(--k)); line-height: 1.2; margin: 0; max-width: calc(5.6in * var(--k)); }
+.qr-block p b { font-weight: 900; color: var(--accent); }
+.qr-todo { width: calc(3.6in * var(--k)); height: calc(3.6in * var(--k)); flex: none; border: 0.06in dashed var(--accent);
+           display: flex; align-items: center; justify-content: center; text-align: center; color: var(--accent);
+           font-size: calc(24pt * var(--k)); line-height: 1.2; padding: 0.2in; }
+.authors { font-size: calc(40pt * var(--k)); line-height: 1.22; }
+.authors b { font-weight: 900; }
+.authors .affil { display: block; font-size: 0.75em; color: var(--grey); }
+.logo-byu { height: calc(1.9in * var(--k)); width: auto; }
+
+/* ======================================================================================
+   LANDSCAPE: billboard left | title, four cards, footer
+   ====================================================================================== */
+.layout-billboard .poster-page { display: grid; grid-template-columns: 37.7% 1fr; }   /* 20.4 in of 54, as on the first poster */
+.layout-billboard .billboard { background: var(--plum); color: #fff; display: flex; flex-direction: column;
+                               padding: calc(2.2in * var(--k)) calc(1.3in * var(--k)) calc(1.1in * var(--k)); gap: calc(0.9in * var(--k)); }
+.layout-billboard .billboard .main-finding { font-size: calc(112pt * var(--k)); line-height: 1.13; }
+.layout-billboard .billboard .key-figure { flex: 1 1 auto; min-height: 0; margin: 0; background: #fff; border-radius: 0.2in;
+                                           padding: 0.35in; display: flex; flex-direction: column; }
+.layout-billboard .billboard .key-figure .media { flex: 1 1 auto; min-height: 0; display: flex; }
+.layout-billboard .billboard .key-figure img, .layout-billboard .billboard .key-figure video { width: 100%; height: 100%; object-fit: contain; }
+.layout-billboard .billboard .key-figure figcaption { font-size: calc(30pt * var(--k)); color: #444; margin-top: 0.15in; line-height: 1.25; }
+.layout-billboard .right { display: flex; flex-direction: column; padding: calc(1.0in * var(--k)) calc(1.5in * var(--k)) calc(0.7in * var(--k));
+                           gap: calc(0.7in * var(--k)); min-height: 0; }
+.layout-billboard .grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+                          gap: calc(0.7in * var(--k)); }
+.layout-billboard .foot { display: flex; align-items: center; gap: calc(0.7in * var(--k)); }
+.layout-billboard .foot .authors { flex: 1; }
+
+/* ======================================================================================
+   PORTRAIT: billboard band / title / cards / footer
+   ====================================================================================== */
+.layout-band .poster-page { display: flex; flex-direction: column; }
+.layout-band .billboard { background: var(--plum); color: #fff; display: grid; grid-template-columns: 1fr 12.5in; gap: 1in; align-items: center;
+                          padding: calc(1.3in * var(--k)) calc(1.5in * var(--k)); }
+.layout-band .billboard .main-finding { font-size: calc(96pt * var(--k)); line-height: 1.13; }
+.layout-band .billboard .key-figure { margin: 0; background: #fff; border-radius: 0.2in; padding: 0.3in; height: 100%; display: flex; flex-direction: column; }
+.layout-band .billboard .key-figure .media { flex: 1 1 auto; min-height: 0; display: flex; }
+.layout-band .billboard .key-figure img, .layout-band .billboard .key-figure video { width: 100%; height: 100%; object-fit: contain; }
+.layout-band .billboard .key-figure figcaption { font-size: calc(26pt * var(--k)); color: #444; margin-top: 0.12in; line-height: 1.25; }
+.layout-band .right { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0;
+                      padding: calc(0.9in * var(--k)) calc(1.5in * var(--k)) calc(0.8in * var(--k)); gap: calc(0.6in * var(--k)); }
+.layout-band .grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr 1fr;
+                     gap: calc(0.6in * var(--k)); }
+.layout-band .grid .wide { grid-column: 1 / span 2; }
+.layout-band .foot { display: flex; align-items: center; gap: calc(0.6in * var(--k)); }
+.layout-band .foot .authors { flex: 1; }

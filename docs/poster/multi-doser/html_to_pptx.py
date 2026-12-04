@@ -44,7 +44,9 @@ COLLECT_JS = r"""
   const out = [];
   const TEXT_SKIP = 'script, style, svg, img, video, .qr, .qr-todo-skip';
 
+  // Collects paragraphs of runs. Returns the paragraph still open at the end; callers push it.
   function runsOf(el, paras, cur) {
+    const close = p => { if (p.runs.length && !paras.includes(p)) paras.push(p); };
     for (const n of el.childNodes) {
       if (n.nodeType === 3) {
         const t = n.textContent.replace(/\s+/g, ' ');
@@ -55,18 +57,17 @@ COLLECT_JS = r"""
       } else if (n.nodeType === 1) {
         if (n.matches(TEXT_SKIP) || !visible(n)) continue;
         if (n.tagName === 'BR') { cur.runs.push({br: true}); continue; }
-        if (isBlock(n) && !n.matches('b, strong, i, em, span:not(.q):not(.affil):not(.sub), cite:not(.blockcite)')) {
-          if (cur.runs.length) { paras.push(cur); }
-          const np = {align: getComputedStyle(n).textAlign, runs: [], spaceBefore: parseFloat(getComputedStyle(n).marginTop) * 0.75};
-          runsOf(n, paras, np);
-          if (np.runs.length) paras.push(np);
+        if (isBlock(n)) {
+          close(cur);
+          const np = runsOf(n, paras, {align: getComputedStyle(n).textAlign, runs: [], spaceBefore: parseFloat(getComputedStyle(n).marginTop) * 0.75});
+          close(np);
           cur = {align: cur.align, runs: [], spaceBefore: 0};
           continue;
         }
-        runsOf(n, paras, cur);
+        cur = runsOf(n, paras, cur);
       }
     }
-    if (cur.runs.length && !paras.includes(cur)) paras.push(cur);
+    return cur;
   }
 
   function walk(el, inText) {
@@ -97,7 +98,8 @@ COLLECT_JS = r"""
     const own = [...el.childNodes].some(n => (n.nodeType === 3 && n.textContent.trim()) ||
                  (n.nodeType === 1 && !isBlock(n) && n.tagName !== 'BR' && !n.matches(TEXT_SKIP) && n.textContent.trim()));
     if (own && !inText) {
-      const paras = []; runsOf(el, paras, {align: cs.textAlign, runs: [], spaceBefore: 0});
+      const paras = []; const last = runsOf(el, paras, {align: cs.textAlign, runs: [], spaceBefore: 0});
+      if (last.runs.length && !paras.includes(last)) paras.push(last);
       const range = document.createRange(); range.selectNodeContents(el);
       const tr = rect(range.getBoundingClientRect());
       out.push({kind: 'text', x: tr.x, y: tr.y, w: Math.max(tr.w, 4), h: tr.h, lineHeight: parseFloat(cs.lineHeight) / parseFloat(cs.fontSize) || 1.2, paras});
@@ -241,8 +243,8 @@ def main():
             path = local_path(it["src"], src.parent)
             if path.lower().endswith(".svg"):
                 continue
-            if k == "video" and not a.no_video and it.get("video"):
-                vpath = local_path(it["video"], src.parent)
+            vpath = local_path(it["video"], src.parent) if it.get("video") else None
+            if k == "video" and not a.no_video and vpath and os.path.exists(vpath):
                 slide.shapes.add_movie(vpath, x, y, w, h, poster_frame_image=path, mime_type="video/mp4")
             else:
                 slide.shapes.add_picture(path, x, y, w, h)
