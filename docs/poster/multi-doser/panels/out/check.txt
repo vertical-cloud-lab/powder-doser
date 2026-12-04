@@ -1,0 +1,20 @@
+## p0_pictograph.html  (17.76 x 15.59 in, 27 text runs)
+smallest text: 24.0 pt ('An illustration, not data: one dose an hour, A then B, as in')
+font families: PosterSans
+
+## p1_bottleneck.html  (14.97 x 12.59 in, 15 text runs)
+smallest text: 24.0 pt ('Bar length = price. Approximate list prices; vendor quotes v')
+font families: PosterSans
+
+## p2_chemistry.html  (14.97 x 12.59 in, 28 text runs)
+smallest text: 28.0 pt ('0')
+font families: PosterSans
+
+## p3_design.html  (14.97 x 12.59 in, 32 text runs)
+smallest text: 24.0 pt ('CAD render, Dec 2026 (issue #204). The prototype is being bu')
+font families: PosterSans
+
+## p4_how_we_built_it.html  (14.97 x 12.59 in, 26 text runs)
+smallest text: 28.0 pt ('powder-doser')
+font families: PosterSans
+

@@ -246,7 +246,11 @@ def main():
         elif k in ("img", "video"):
             path = local_path(it["src"], src.parent)
             if path.lower().endswith(".svg"):
-                continue
+                # PowerPoint gets the PNG that sits next to an SVG (panels/out/ has both); skip it otherwise
+                png = path[:-4] + ".png"
+                if not os.path.exists(png):
+                    continue
+                path = png
             vpath = local_path(it["video"], src.parent) if it.get("video") else None
             if k == "video" and not a.no_video and vpath and os.path.exists(vpath):
                 slide.shapes.add_movie(vpath, x, y, w, h, poster_frame_image=path, mime_type="video/mp4")

@@ -1,0 +1,165 @@
+{
+ "source": "design/multi-auger-fixed-base/poster/balance_module.json on claude/issue-204-20261201-0628",
+ "labels": [
+  {
+   "key": "cap",
+   "name": "Auger cap",
+   "anchor": [
+    1284,
+    432
+   ],
+   "label_y": 359,
+   "side": "L"
+  },
+  {
+   "key": "pinion",
+   "name": "Drive pinion",
+   "anchor": [
+    1681,
+    470
+   ],
+   "label_y": 485,
+   "side": "L"
+  },
+  {
+   "key": "stepper",
+   "name": "Stepper motor",
+   "anchor": [
+    1591,
+    601
+   ],
+   "label_y": 611,
+   "side": "L"
+  },
+  {
+   "key": "clevis",
+   "name": "Clevis block",
+   "anchor": [
+    1470,
+    690
+   ],
+   "label_y": 737,
+   "side": "L"
+  },
+  {
+   "key": "leg",
+   "name": "Leg head",
+   "anchor": [
+    1123,
+    1154
+   ],
+   "label_y": 1154,
+   "side": "L"
+  },
+  {
+   "key": "height_pin",
+   "name": "Height pin",
+   "anchor": [
+    1042,
+    1485
+   ],
+   "label_y": 1485,
+   "side": "L"
+  },
+  {
+   "key": "ubracket",
+   "name": "U-bracket",
+   "anchor": [
+    1237,
+    1736
+   ],
+   "label_y": 1736,
+   "side": "L"
+  },
+  {
+   "key": "tube",
+   "name": "Telescoping leg",
+   "anchor": [
+    1130,
+    1998
+   ],
+   "label_y": 1998,
+   "side": "L"
+  },
+  {
+   "key": "foot",
+   "name": "Foot",
+   "anchor": [
+    1107,
+    2198
+   ],
+   "label_y": 2198,
+   "side": "L"
+  },
+  {
+   "key": "auger",
+   "name": "Auger",
+   "anchor": [
+    2420,
+    406
+   ],
+   "label_y": 330,
+   "side": "R"
+  },
+  {
+   "key": "bracket",
+   "name": "Rear bracket",
+   "anchor": [
+    2274,
+    575
+   ],
+   "label_y": 456,
+   "side": "R"
+  },
+  {
+   "key": "plate",
+   "name": "Mounting plate",
+   "anchor": [
+    2219,
+    648
+   ],
+   "label_y": 582,
+   "side": "R"
+  },
+  {
+   "key": "tap",
+   "name": "Tap bracket",
+   "anchor": [
+    2107,
+    689
+   ],
+   "label_y": 707,
+   "side": "R"
+  },
+  {
+   "key": "solenoid",
+   "name": "Solenoid",
+   "anchor": [
+    2012,
+    702
+   ],
+   "label_y": 833,
+   "side": "R"
+  },
+  {
+   "key": "base",
+   "name": "Tri-star base",
+   "anchor": [
+    2046,
+    847
+   ],
+   "label_y": 959,
+   "side": "R"
+  },
+  {
+   "key": "housing",
+   "name": "Linear actuator",
+   "anchor": [
+    2599,
+    1496
+   ],
+   "label_y": 1496,
+   "side": "R"
+  }
+ ]
+}

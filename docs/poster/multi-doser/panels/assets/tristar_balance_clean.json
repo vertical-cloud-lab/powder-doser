@@ -1,0 +1,81 @@
+{
+ "source": "docs/poster/three-auger/figures/tristar_labeled_balance.png (#204, 1 Dec 2026)",
+ "crop_x": [
+  826,
+  3014
+ ],
+ "size": [
+  2188,
+  2300
+ ],
+ "anchors_in_crop": {
+  "cap": [
+   458,
+   432
+  ],
+  "pinion": [
+   855,
+   470
+  ],
+  "stepper": [
+   765,
+   601
+  ],
+  "clevis": [
+   644,
+   690
+  ],
+  "leg": [
+   297,
+   1154
+  ],
+  "height_pin": [
+   216,
+   1485
+  ],
+  "ubracket": [
+   411,
+   1736
+  ],
+  "tube": [
+   304,
+   1998
+  ],
+  "foot": [
+   281,
+   2198
+  ],
+  "auger": [
+   1594,
+   406
+  ],
+  "bracket": [
+   1448,
+   575
+  ],
+  "plate": [
+   1393,
+   648
+  ],
+  "tap": [
+   1281,
+   689
+  ],
+  "solenoid": [
+   1186,
+   702
+  ],
+  "base": [
+   1220,
+   847
+  ],
+  "housing": [
+   1773,
+   1496
+  ]
+ },
+ "beaker_rim_in_crop": [
+  1012,
+  830
+ ]
+}
