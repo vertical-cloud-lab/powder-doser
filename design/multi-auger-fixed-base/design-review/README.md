@@ -1,8 +1,8 @@
 # Tri-auger design review: the pre-read (issue #228)
 
 **Review:** next Tuesday, 8 Dec 2026, about 60 minutes.
-**People:** Sterling (PI), Ethan (designer), and maybe Philip (chemistry; he asked on
-[#204](https://github.com/vertical-cloud-lab/powder-doser/issues/204) how much room there is under the doser).
+**People:** Sterling (PI), Ethan (designer), and maybe Philip (chemistry), who asked on
+[#204](https://github.com/vertical-cloud-lab/powder-doser/issues/204) how much room there is under the doser.
 **What's being reviewed:** the fixed-base, three-auger doser, called the tri-star or tri-auger. Ethan's Onshape assembly
 is [*Mounting plate-linear actuator → Assemby-Claude edits*](https://cad.onshape.com/documents/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/5ed1dab79c1b9c5a9089b3d0),
 as it was on 4 Dec 2026. Its history is [#204](https://github.com/vertical-cloud-lab/powder-doser/issues/204) and
@@ -78,7 +78,7 @@ From the research below, cut down for three or four people:
 |---|---|---|
 | 0–5 | What we're deciding today (the gate and D1–D7), and the ground rules: find problems now, fix them after | Moderator |
 | 5–15 | Silent reading: this page, the BOM and the open items. Check that everyone has seen the video | Everyone |
-| 15–20 | Ethan: what changed since the pre-read, and the three things he's least sure of | Ethan |
+| 15–20 | Ethan: what changed since the pre-read, and the three things Ethan is least sure of | Ethan |
 | 20–38 | The checklist below, with a time limit per section. Log each point as a defect, a question or an idea, with its severity | Moderator, scribe |
 | 38–48 | Pre-mortem: "It's June and the tri-auger failed. Why?" Two minutes of silent writing, then each person reads theirs out in turn | Moderator |
 | 48–55 | Decisions D1–D7: go, go with conditions, or not yet, written down with the reason | Sterling |
@@ -159,7 +159,7 @@ renders, BOM and cost. Ethan steered and refined it in Onshape. So:
 | Concepts A1, A2, B1, B2 and the spacing sweeps | Claude, on PR #170's STEP files | python-fcl mesh clearance at 0–90° ([`../concepts.py`](../concepts.py)) |
 | The assembly: base, plate trim, leg heads, feet, the pattern | Ethan, in Onshape | Onshape's mates; the renders read it back |
 | Tap bracket | #203's bracket, linked into the assembly | fitted to PR #170's frame by ICP (0.57 mm median) |
-| Clevis block, leg unit L4, U-bracket | Claude drafted them through the Onshape REST API. The clevis block, leg head, tube and foot in the assembly are Ethan's parts in his own document | read back from Onshape against the scripts |
+| Clevis block, leg unit L4, U-bracket | Claude drafted them through the Onshape REST API. The clevis block, leg head, tube and foot in the assembly are Ethan's parts, in Ethan's own document | read back from Onshape against the scripts |
 | P16-200 geometry | Actuonix's own STEP | regrouped into a housing and a rod; 247.4 mm hole to hole, closed, as the STEP has it |
 | Adafruit 412 solenoid | Claude, from Adafruit's drawing | against the drawing |
 | HR-250AZ balance | Claude, from A&D's drawing | not measured on the real balance |

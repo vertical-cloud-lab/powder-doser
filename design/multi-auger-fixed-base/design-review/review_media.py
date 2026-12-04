@@ -13,7 +13,7 @@ design review, plus a narrated video everyone can watch beforehand.  This script
                                    API calls, and the printed parts' volumes against those of 1 Dec
 
 Where the model comes from: poster_figures.station(), unchanged, on Ethan's Onshape assembly as it is on 4 Dec
-(assembly_definition_2026-12-04.json, 1 API call).  His 14 parts are exported as STL by
+(assembly_definition_2026-12-04.json, 1 API call).  Ethan's 14 parts are exported as STL by
 render_actuators.export_stl (28 requests, cached in /tmp/render_cache).  Actuonix's P16-200 comes from
 p16_actuonix.py (run it once; its STEP isn't committed).  The pieces pulled apart, and how far, are
 poster_figures.exploded_parts()'s, done for all three modules here, with each module also moved outward.
