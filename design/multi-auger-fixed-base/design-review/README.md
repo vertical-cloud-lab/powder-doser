@@ -11,7 +11,7 @@ as it was on 4 Dec 2026. Its history is [#204](https://github.com/vertical-cloud
 
 ## Before the meeting (about 20 minutes)
 
-1. **Watch the narrated video** on YouTube: [Tri-auger powder doser: design review pre-read](https://www.youtube.com/watch?v=wZFGuTRlxHA)
+1. **Watch the narrated video** on YouTube: [Tri-auger powder doser: design review pre-read](https://www.youtube.com/watch?v=9ysUNEglHQ8)
    (7 min, with chapters; the file is [`video/tri_auger_design_review.mp4`](video/tri_auger_design_review.mp4)). It walks
    through the design, the parts, a dose, the fit over the balance, the cost and the open questions below.
 2. **Look at the exploded views:**
