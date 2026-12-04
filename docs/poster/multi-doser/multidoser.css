@@ -108,3 +108,30 @@
 .layout-band .grid .wide { grid-column: 1 / span 2; }
 .layout-band .foot { display: flex; align-items: center; gap: calc(0.6in * var(--k)); }
 .layout-band .foot .authors { flex: 1; }
+
+/* the chemist's card: a block-copolymer sketch built from boxes (so the PPTX copy keeps it) */
+.chain { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: calc(0.25in * var(--k)); }
+.chain .blk { display: flex; flex-direction: column; gap: calc(0.12in * var(--k)); }
+.chain i { display: flex; height: calc(0.55in * var(--k)); border-radius: 0.08in; overflow: hidden; }
+.chain i.a { background: #d1453b; }
+.chain i.b { background: #2f6fd0; }
+.chain i.mix s { flex: 1; background: #d1453b; }
+.chain i.mix s:nth-child(even) { background: #2f6fd0; }
+.chain span { font-size: calc(30pt * var(--k)); line-height: 1.2; color: var(--grey); }
+.chain span b { color: var(--ink); }
+.facts { font-size: calc(32pt * var(--k)); line-height: 1.28; margin: 0; }
+.facts b { color: var(--accent); }
+
+/* title block: formal title, then the author line under it (the footer keeps the QR codes and logo) */
+.head { display: flex; flex-direction: column; gap: calc(0.2in * var(--k)); }
+.head .authors { font-size: calc(36pt * var(--k)); margin: 0; }
+.foot { justify-content: space-between; }
+.foot .qr-block p { max-width: calc(7in * var(--k)); }
+
+/* the key figure takes the height it needs; the billboard centres finding and figure */
+.layout-billboard .billboard { justify-content: center; }
+.layout-billboard .billboard .key-figure { flex: 0 1 auto; }
+.layout-billboard .billboard .key-figure img { height: auto; }
+/* portrait: the band keeps its natural height; the middle row (chemist, doser) gets more room */
+.layout-band .billboard { flex: none; }
+.layout-band .grid { grid-template-rows: 0.9fr 1.25fr 1fr; }
