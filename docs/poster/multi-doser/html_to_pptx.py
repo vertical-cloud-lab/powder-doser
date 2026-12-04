@@ -78,10 +78,14 @@ COLLECT_JS = r"""
     if (el.matches('.qr')) { out.push({kind: 'qr', ...r, data: el.dataset.qr || ''}); return; }
     if (el.matches('.qr-todo')) {
       out.push({kind: 'box', ...r, fill: 'rgba(0,0,0,0)', line: cs.borderTopColor, lineW: parseFloat(cs.borderTopWidth), dash: true, radius: 0});
-    } else if (el !== page && cs.backgroundColor && !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor) && !el.matches('span, b, strong, i, em')) {
+    } else if (el !== page && cs.backgroundColor && !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor) && !(el.matches('span, b, strong, i, em, s') && cs.display === 'inline')) {
       out.push({kind: 'box', ...r, fill: cs.backgroundColor, radius: parseFloat(cs.borderTopLeftRadius) || 0,
                 shadow: cs.boxShadow && cs.boxShadow !== 'none'});
     }
+    // a left rule (the quote's accent bar) becomes a thin box of its own
+    const bl = parseFloat(cs.borderLeftWidth) || 0;
+    if (bl >= 2 && cs.borderLeftStyle !== 'none' && !el.matches('.qr-todo'))
+      out.push({kind: 'box', x: r.x, y: r.y, w: bl, h: r.h, fill: cs.borderLeftColor, radius: 0});
     if (el.tagName === 'IMG') {
       const fit = cs.objectFit; let x = r.x, y = r.y, w = r.w, h = r.h;
       if ((fit === 'contain' || fit === 'scale-down') && el.naturalWidth) {
