@@ -22,8 +22,8 @@
   "url": null,
   "score": 5,
   "topics": "calib, cohesion, ident",
-  "why": "Cohesive calibration on the pull-up AoR test, read from how the column bends and collapses, with simplified JKR: sliding, rolling friction and cohesion energy chosen together",
-  "access": "Edison q14 (publisher blocked the browser)"
+  "why": "Cohesive calibration on the pull-up AoR test. The final cohesive angle was too variable to use (40-84° for wet sand), so they fit how the column bends and when it first collapses, with SJKR: sliding, rolling friction and cohesion energy chosen together; no uncertainty",
+  "access": "Edison q14 read the full text"
  },
  {
   "role": "cited",
@@ -35,8 +35,8 @@
   "url": null,
   "score": 5,
   "topics": "ident, calib",
-  "why": "Why one test admits many parameter sets, and how a second test picks one; the same identifiability problem as the tilt sweep (run 29)",
-  "access": "Edison q14 (publisher blocked the browser)"
+  "why": "Why one test admits many parameter sets (an isoline of sliding and rolling friction), and how a second test picks one; the same identifiability problem as the tilt sweep (run 29)",
+  "access": "Edison q14, from citing works (original not reachable)"
  },
  {
   "role": "citing",
@@ -61,7 +61,7 @@
   "score": 4,
   "topics": "doser",
   "why": "The group's first auger-dosing DEM paper, on several pharmaceutical powders; its content is carried into the dissertation and the KONA paper",
-  "access": "Wiley blocked the browser; Edison q14"
+  "access": "not read: Wiley blocked the browser and Edison q14 could not open it; covered by the dissertation"
  },
  {
   "role": "cited",
@@ -74,7 +74,7 @@
   "score": 4,
   "topics": "calib, ident",
   "why": "The standard calibration review: direct measurement against bulk calibration, non-unique parameter sets; frames the inference section",
-  "access": "Edison q14 (publisher blocked the browser)"
+  "access": "not read: Elsevier blocked the browser and Edison q14 could not open it (used Coetzee & Scheffler 2023 instead)"
  },
  {
   "role": "cited",
@@ -86,8 +86,8 @@
   "url": null,
   "score": 4,
   "topics": "speedup",
-  "why": "How far particle stiffness can be lowered before bulk responses change; our twin lowers E to 2×10⁵ Pa",
-  "access": "Edison q15 (publisher blocked the browser)"
+  "why": "How far particle stiffness can be lowered before bulk responses change. Citing works put the safe floor near 10⁷ Pa; our twin uses E = 2×10⁵ Pa, so a stiffness convergence check is owed",
+  "access": "Edison q15, from citing works (original not reachable)"
  },
  {
   "role": "cited",
@@ -112,8 +112,8 @@
   "url": null,
   "score": 4,
   "topics": "screw, doser",
-  "why": "How screw design (pitch, shaft, flights) sets hopper drawdown and feed in a horizontal screw feeder; relevant to auger redesign (#204) and to why fill level matters",
-  "access": "Edison q15 (publisher blocked the browser)"
+  "why": "How screw design (pitch, shaft, flights) sets hopper drawdown and feed; screw-face friction moves flow by up to 30 %; relevant to auger redesign (#204) and to why fill level matters",
+  "access": "Edison q15 read the 2009 conference version (the 2011 paper was not reachable)"
  },
  {
   "role": "cited",
@@ -164,8 +164,8 @@
   "url": null,
   "score": 4,
   "topics": "screw",
-  "why": "DEM of a screw conveyor: throughput and efficiency against speed, inclination and fill; how our tilt and speed trends should behave in a full screw",
-  "access": "Edison q15 (publisher blocked the browser)"
+  "why": "DEM of a screw conveyor (38 mm, 600-1400 rpm, 30-70 % fill, 0-90° upward): flow falls about linearly with upward tilt to 60°, scales with fill, no single speed power law; DEM 16-24 % low at 30-60°",
+  "access": "Edison q15 read the full text"
  },
  {
   "role": "cited",
@@ -177,8 +177,8 @@
   "url": null,
   "score": 4,
   "topics": "screw",
-  "why": "Closed-form volumetric efficiency of enclosed screws ('vortex' motion); the screw model run 24 left out, and a candidate prior mean",
-  "access": "Edison q15 (publisher blocked the browser)"
+  "why": "Closed-form volumetric efficiency of enclosed screws ('vortex' motion): mass flow = bulk density × efficiency × area × pitch × speed; the screw model run 24 left out, and a candidate prior mean (with a clearance-leakage term added)",
+  "access": "Edison q15, equations from later reproductions (original not reachable)"
  },
  {
   "role": "citing",
@@ -203,6 +203,18 @@
   "topics": "doser, calib",
   "why": "Calibrates DEM from a vibration feeder's own response by a genetic algorithm, with run time as a second objective; e-waste items, not powders",
   "access": "full text (Pi, 23 Nov)"
+ },
+ {
+  "role": "citing",
+  "n": null,
+  "year": 2020,
+  "first_author": "Westbrink F.",
+  "title": "Optimization of DEM parameters using multi-objective reinforcement learning",
+  "doi": "10.1016/j.powtec.2020.10.067",
+  "score": 4,
+  "topics": "calib, ml",
+  "why": "Multi-objective reinforcement learning on static and dynamic AoR, pretrained on 10,648 proxy simulations, then 7-13 DEM runs per new material; a draw-down test held out of the fit transferred well. Amortised calibration across materials, as our emulator aims to do, but a point estimate without uncertainty",
+  "access": "Edison q14 read the author's thesis (2023), chapter 5"
  },
  {
   "role": "cited",
@@ -293,7 +305,7 @@
   "score": 3,
   "topics": "screw",
   "why": "DEM against laboratory screw-conveyor experiments",
-  "access": "abstract only (no subscription found)"
+  "access": "abstract only (no PDF; Edison q15 could not open it)"
  },
  {
   "role": "cited",
@@ -318,8 +330,8 @@
   "url": null,
   "score": 3,
   "topics": "screw",
-  "why": "Early DEM model of a screw feeder",
-  "access": "abstract only (no subscription found)"
+  "why": "Early DEM model of a screw feeder; drawdown depends on particle shape",
+  "access": "abstract only (no PDF; Edison q15 could not open it)"
  },
  {
   "role": "cited",
@@ -358,7 +370,7 @@
   "score": 3,
   "topics": "test, rolling",
   "why": "Angle of repose of spheres against sliding and rolling friction, size and container width; a check on run 32's DEM AoR path",
-  "access": "Edison q15 (publisher blocked the browser)"
+  "access": "Edison q15, qualitative only (original not reachable)"
  },
  {
   "role": "cited",
@@ -370,8 +382,8 @@
   "url": null,
   "score": 3,
   "topics": "screw",
-  "why": "3D DEM of horizontal and vertical screw conveyors against empirical throughput",
-  "access": "ASCE blocked the browser; Edison q15"
+  "why": "First 3D DEM of horizontal and vertical screw conveyors; flags the screw-casing clearance as important",
+  "access": "ASCE blocked the browser; Edison q15 from citing works"
  },
  {
   "role": "citing",
@@ -383,7 +395,7 @@
   "score": 3,
   "topics": "calib",
   "why": "Polyhedral pharmaceutical granules, multi-response optimisation with validation",
-  "access": "Edison q14 (publisher blocked the browser)"
+  "access": "abstract only (Elsevier blocked the browser; Edison q14 could not open it)"
  },
  {
   "role": "citing",
@@ -408,18 +420,6 @@
   "topics": "calib, ml, speedup",
   "why": "A neural network maps dynamic AoR and void fraction to friction for coarse-grained complex shapes, checked on a static AoR left out of training",
   "access": "abstract only"
- },
- {
-  "role": "citing",
-  "n": null,
-  "year": 2020,
-  "first_author": "Westbrink F.",
-  "title": "Optimization of DEM parameters using multi-objective reinforcement learning",
-  "doi": "10.1016/j.powtec.2020.10.067",
-  "score": 3,
-  "topics": "calib, ml",
-  "why": "Multi-objective reinforcement learning picks DEM parameters from two tests for three materials; an alternative to emulator + MCMC, without a posterior",
-  "access": "Edison q14 (publisher blocked the browser)"
  },
  {
   "role": "cited",

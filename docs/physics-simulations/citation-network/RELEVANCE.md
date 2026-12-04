@@ -19,7 +19,7 @@ inference of properties, multi-task BO, validation on held-out tests):
 
 | score | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
-| works | 4 | 12 | 17 | 25 | 18 |
+| works | 4 | 13 | 16 | 25 | 18 |
 
 ## In short
 
@@ -37,11 +37,12 @@ inference of properties, multi-task BO, validation on held-out tests):
   - Roessler & Katterfeld 2019: cohesive calibration on a simple angle-of-repose test, with simplified JKR cohesion.
   - The group's CPM paper (2021, online 2020): the same DoE-and-regression method on a free-flowing and a cohesive lactose, with
     SJKR cohesion. It is the group's only cohesive calibration.
-- **Twelve more score 4.** They group into:
+- **Thirteen more score 4.** They group into:
   - screw mechanics: Owen & Cleary 2009, Roberts 1999, Fernandez et al. 2011;
-  - simulation shortcuts: Lommen et al. 2014 on lowering stiffness;
-  - calibration and flow tests: Coetzee 2017, Johnstone 2010, Krantz et al. 2009, Lumay et al. 2012,
-    Wensrich & Katterfeld 2012;
+  - simulation shortcuts: Lommen et al. 2014 on lowering stiffness. Edison's reading of it is a warning: our
+    DEM's stiffness is about 50 times below the range that work calls safe;
+  - calibration and flow tests: Coetzee 2017, Johnstone 2010, Westbrink et al. 2020, Krantz et al. 2009,
+    Lumay et al. 2012, Wensrich & Katterfeld 2012;
   - feeders: the group's PAMM 2018 and 2021 loss-in-weight papers, and Katagiri et al. 2021.
 - **Re-analysing the dissertation's data shows why our doser is a different instrument.** Their vertical, stirred
   augers run with the flights full. Mass per revolution is close to bulk density × swept volume for all 10 powders,
@@ -86,11 +87,19 @@ Ranked within each score. *Read* says how the ranking was informed; full details
    with one test leaves many parameter sets that fit equally well. A second test, chosen because it responds
    differently, picks one. KONA compares its 20 DEM runs with this paper's 384. This is the reference for our
    identifiability checks (runs 28 and 29, Edison q10) and for why the tilt sweep is worth more than one tilt.
-   *Read:* Edison q14 (below). Elsevier blocked the browser.
+   *Read:* not opened. Elsevier blocked the browser, and Edison q14 summarised it from citing works: a single
+   angle of repose leaves an isoline of sliding and rolling friction, and a draw-down or shear test, each with
+   several outputs, cuts across it.
 3. **Roessler & Katterfeld 2019, *Particuology* 45:105–115** (KONA ref. 40). Cohesive calibration on a pull-up
-   angle-of-repose test with simplified JKR cohesion. Sliding friction, rolling friction and cohesion energy have
-   to be chosen together. It is the closest published method to fitting our cohesive powders' contact parameters.
-   *Read:* Edison q14.
+   angle-of-repose test with SJKR cohesion. It is the closest published method to fitting our cohesive powders'
+   contact parameters.
+   - The final angle of a cohesive heap was too variable to fit (40° to 84° for wet sand).
+   - They fit how the column bends, as its diameter at four heights, and the height at which it first collapses.
+   - Sliding friction, rolling friction and cohesion energy were swept together. The best fit was 0.5, 0.9 and
+     520 kJ/m³, at 4.4 % deviation, with no uncertainty.
+
+   For us, transient parts of the fingerprint (afterflow, no-flow increments, tap release) may separate cohesion
+   from friction better than steady mass per revolution. *Read:* Edison q14 read the full text.
 4. **El Kassem, Salloum, Brinz, Heider, Markert 2021, *Comp. Part. Mech.* 8:87–111** (KONA ref. 12). Uses the same
    DoE-and-regression calibration, on a funnel angle-of-repose test plus porosity. It covers SpheroLac 100
    (free-flowing) and InhaLac 251 (cohesive, SJKR cohesion C<sub>pp</sub> = 50 kJ/m³). It is the only place the
@@ -99,23 +108,51 @@ Ranked within each score. *Read* says how the ranking was informed; full details
 
 ### Score 4
 
-- **Screw mechanics**, for auger redesign (#204), for a prior mean, and for why fill level matters. *Read:* Edison
-  q15; Elsevier blocked the browser.
-  - Owen & Cleary 2009 (ref. 34): DEM of a screw conveyor, with throughput and efficiency against speed,
-    inclination and fill.
-  - Roberts 1999 (ref. 39): closed-form volumetric efficiency of enclosed screws, with "vortex" motion.
-    Run 24's analytic model left this out.
-  - Fernandez, Cleary, McBride 2011 (ref. 14): how pitch, shaft and flights set hopper drawdown in a screw feeder.
+- **Screw mechanics**, for auger redesign (#204), for a prior mean, and for why fill level matters. Elsevier
+  blocked the browser; Edison q15 read what it could.
+  - Owen & Cleary 2009 (ref. 34), read in full by Edison. A 38 mm screw with about a 1 mm flight gap, at
+    600–1400 rpm, 30–70 % fill and 0–90° upward tilt. Findings:
+    - flow falls about linearly with upward tilt to 60°, then levels off;
+    - flow scales with fill;
+    - no single power law in speed;
+    - DEM ran 16 % and 24 % low against experiment at 30° and 60°.
+
+    Our tilt runs the other way (outlet lowered, so gravity helps), and their grains were too big to pass the gap.
+  - Roberts 1999 (ref. 39): mass flow = bulk density × volumetric efficiency × area × pitch × speed, with
+    efficiency = vortex term × fullness term. The original was not reachable, so the equations come from later
+    reproductions. This is the screw model run 24 left out. Edison suggests it as a prior mean, with an added
+    leakage term for our 1.07 mm annulus (about 2.7 salt grains wide), which it thinks may drive afterflow.
+  - Fernandez, Cleary, McBride 2011 (ref. 14): how pitch, shaft and flights set hopper drawdown. A standard screw
+    draws only from the back of the hopper. In the 2009 conference version Edison read, screw-face friction moved
+    flow by up to 30 %.
 - **Lommen, Schott, Lodewijks 2014** (ref. 25): how far particle stiffness can be lowered before bulk responses
-  change. Our twin uses E = 2×10⁵ Pa. *Read:* Edison q15.
+  change. The works that cite it report:
+  - little change over 10⁷ to 10¹¹ Pa;
+  - shear modulus of at least about 10⁸ Pa and overlaps under about 0.3 % as a rule of thumb.
+
+  Our twin uses E = 2×10⁵ Pa. Matching salt's 105 mg/rev is necessary but not enough. Edison asks for a
+  stiffness convergence check: raise E towards 10⁷–10⁸ Pa while watching overlap, packing, mass per revolution,
+  torque and clearance leakage. No such run exists in `runs/` yet. *Read:* Edison q15, from citing works.
 - **Coetzee 2017** (ref. 8): the standard calibration review, covering direct measurement against bulk
-  calibration and non-unique sets. It frames the inference section. *Read:* Edison q14.
+  calibration and non-unique sets. It frames the inference section. *Read:* not opened; Edison q14 drew instead
+  on Coetzee & Scheffler 2023 (below) and a 2019 calibration white paper. Their advice:
+  - use at least as many independent bulk responses as unknown parameters;
+  - calibrate a dry material first, then add cohesion;
+  - report correlated parameters, not unique constants.
 - **Johnstone 2010, Edinburgh PhD thesis** (ref. 20):
   - calibration from a rotating drum and confined compression, by DoE, regression and a desirability search;
   - then validated on a footing-penetration test kept out of the fit, to within 10 %;
   - an early held-out check like ours, though on beans, not powders.
 
   *Read:* full text through the Pi (open access).
+- **Westbrink, Elbel, Schwung, Ding 2020/21** (cites KONA): multi-objective reinforcement learning on static and
+  dynamic angle of repose, fitting friction, rolling friction, restitution and SJKR cohesion.
+  - Pretrained on 10,648 proxy simulations, it then needed 7 to 13 DEM runs per new material.
+  - A draw-down test held out of the fit transferred well, e.g. a shear angle of 29.4° against 30° for plastic
+    granulate.
+
+  It is amortised calibration across materials, as our emulator aims for, and it has a held-out check. It returns
+  one parameter set, not a posterior. *Read:* Edison q14 read the first author's thesis (2023, chapter 5).
 - **Krantz, Zhang, Zhu 2009** (ref. 22): static and dynamic flow tests on the same powders disagree in rank. This
   is the reference for expecting only partial agreement between properties inferred by the doser and #205's
   held-out tests. *Read:* not read; Elsevier blocked the browser.
@@ -142,17 +179,18 @@ Ranked within each score. *Read* says how the ranking was informed; full details
 
 These are worth a sentence where the topic comes up:
 
-- angle-of-repose method and physics: Al-Hashemi & Al-Amoudi 2018; Zhou et al. 2002 (Edison q15);
+- angle-of-repose method and physics: Al-Hashemi & Al-Amoudi 2018; Zhou et al. 2002 (Edison q15 found only
+  qualitative trends);
 - rolling-resistance models: Ai et al. 2011;
 - coarse-graining: Bierwisch et al. 2009. Needed before fine AM powders are simulated with enlarged grains; run 32
   found that risky at our 2.5-grain exit;
-- other screw DEM: Shimizu & Cundall 2001; Moysey & Thompson 2005; Cleary 2007; Owen & Cleary 2010;
+- other screw DEM: Shimizu & Cundall 2001 (flags the screw–casing clearance as important); Moysey & Thompson
+  2005; Cleary 2007; Owen & Cleary 2010;
 - a cautionary calibration-to-validation transfer: Marigo & Stitt 2015, read in full. A sand-pile calibration
   carried to rotating drums was "not wholly successful" quantitatively;
 - statistical sensitivity of DEM outputs: Yan et al. 2015; Wilkinson et al. 2017 (FT4);
 - LIGGGHTS: Kloss et al. 2012;
-- calibration methods: Westbrink et al. 2020 (multi-objective reinforcement learning), Nasato et al. 2021 (neural
-  network on coarse-grained shapes), García Montagut et al. 2025 (four tests and a GA, read in full), and Díaz
+- calibration methods: Nasato et al. 2021 (neural network on coarse-grained shapes), García Montagut et al. 2025 (four tests and a GA, read in full), and Díaz
   Muñoz et al. 2026 (polyhedral pharmaceutical granules, Edison q14).
 
 ## What the dissertation's data say about our doser
@@ -201,8 +239,12 @@ median over augers for El Kassem and protocol D for ours. Code: [`elkassem2021_d
     (PAMM 2018), ASCE (Shimizu & Cundall 2001) and AIP (Sementsov et al. 2024) also showed bot checks.
   - *No PDF found:* Inderscience (Cleary 2007, Owen & Cleary 2010), ORBi (Lumay et al. 2012 preprint), and
     Guo et al. 2025.
-- **Edison** (literature search with full-text access): q14 asked about the Elsevier calibration papers and q15
-  about the screw-mechanics ones. Their answers are summarised below.
+- **Edison** (literature search with its own full-text access) for the papers the browser could not open.
+  - q14 covered the calibration papers. It read Roessler & Katterfeld 2019 and Westbrink's thesis in full, but
+    not the JDDST, PAMM, Roessler Part I, Díaz Muñoz or Coetzee 2017 papers.
+  - q15 covered screw mechanics. It read Owen & Cleary 2009 and the 2009 Fernandez paper in full; the other five
+    it reconstructed from citing works.
+  - So for the JDDST study, our route through the dissertation got further than Edison's.
 - **Abstracts** from OpenAlex and Semantic Scholar for everything else.
 - **Nothing paywalled is committed:** no PDFs, text or figures, only notes. The dissertation is "All rights
   reserved", so only its numbers are transcribed, with the source given in every file.
@@ -210,7 +252,25 @@ median over augers for El Kassem and protocol D for ours. Code: [`elkassem2021_d
 
 ## What Edison adds
 
-*(q14 and q15 pending; filled in when they return.)*
+Both tasks succeeded (sent about 23:09 UTC, done by 23:31): [q14 answer](../edison/q14_kona_neighbours_calibration.answer.md)
+and [q15 answer](../edison/q15_kona_neighbours_screw_mechanics.answer.md), with full task records next to them.
+What changed in the ranking:
+
+- **Westbrink et al. moved from 3 to 4.** The thesis behind the paper holds a draw-down test out of the fit and
+  amortises calibration across materials. Both are things our plan claims, so the paper should cite it as the
+  nearest non-Bayesian version.
+- **Roessler & Katterfeld 2019 stays at 5, for a new reason.** The final angle of a cohesive heap was too
+  variable to fit, so they fit the transient instead. This argues for putting afterflow, no-flow and tap release
+  in the likelihood, not only mass per revolution.
+- **A to-do for the DEM, not for the paper's citations.** q15 reads the stiffness literature as saying E = 2×10⁵
+  Pa is below where bulk responses are known to be safe. A stiffness convergence check on the auger outlet
+  (overlap, packing, mg/rev, torque, leakage) should come before the DEM is used to infer powder properties.
+- **A prior mean for the BO and the emulator.** Use a Roberts-type throughput, bulk density × efficiency × swept
+  volume × speed. Add a tilt factor and a leakage term through the annulus, and let the discrepancy term absorb
+  the rest. It fits El Kassem's full augers (fill near 1) but not ours (fill 0.01 to 20 %), which is why the
+  leakage term matters.
+- **Edison could not verify the JDDST paper** and said not to lean on second-hand descriptions of it. The
+  dissertation closes that gap: its tables are in [`elkassem2021_data/`](elkassem2021_data/).
 
 ## Also worth reading (outside the network)
 

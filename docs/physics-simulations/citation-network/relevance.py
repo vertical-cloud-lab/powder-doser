@@ -19,7 +19,6 @@ net = json.loads((HERE / "network.json").read_text())
 FT_PI_DEC = "full text (Pi, 4 Dec)"
 FT_PI_NOV = "full text (Pi, 23 Nov)"
 FT_DISS = "full text of the same study (dissertation, Pi, 4 Dec)"
-ED14, ED15 = "Edison q14 (publisher blocked the browser)", "Edison q15 (publisher blocked the browser)"
 ABS = "abstract only"
 
 # references, in the order of the KONA reference list: (score, topics, why, access)
@@ -30,14 +29,14 @@ REFS = {
     4: (2, "speedup", "Thesis behind ref. 3", "–"),
     5: (1, "other", "High-shear granulator impeller design", "–"),
     6: (1, "other", "Cone penetration in crushable sand", ABS),
-    7: (3, "screw", "Early DEM model of a screw feeder", "abstract only (no subscription found)"),
-    8: (4, "calib, ident", "The standard calibration review: direct measurement against bulk calibration, non-unique parameter sets; frames the inference section", ED14),
+    7: (3, "screw", "Early DEM model of a screw feeder; drawdown depends on particle shape", "abstract only (no PDF; Edison q15 could not open it)"),
+    8: (4, "calib, ident", "The standard calibration review: direct measurement against bulk calibration, non-unique parameter sets; frames the inference section", "not read: Elsevier blocked the browser and Edison q14 could not open it (used Coetzee & Scheffler 2023 instead)"),
     9: (2, "contact", "Origin of DEM. The KONA reference list gives it a wrong DOI (a 1969 psychiatry paper)", "–"),
     10: (2, "calib", "Quartz sand calibrated on angle of repose and shear: a two-test calibration of a cohesionless material", ABS),
-    11: (4, "doser", "The group's first auger-dosing DEM paper, on several pharmaceutical powders; its content is carried into the dissertation and the KONA paper", "Wiley blocked the browser; Edison q14"),
+    11: (4, "doser", "The group's first auger-dosing DEM paper, on several pharmaceutical powders; its content is carried into the dissertation and the KONA paper", "not read: Wiley blocked the browser and Edison q14 could not open it; covered by the dissertation"),
     12: (5, "calib, cohesion", "Same DoE-and-regression calibration on a funnel AoR test for a free-flowing and a cohesive lactose, with SJKR cohesion (50 kJ/m³ for InhaLac 251): the group's only cohesive calibration", FT_PI_NOV),
     13: (1, "stats", "Design-of-experiments textbook", "–"),
-    14: (4, "screw, doser", "How screw design (pitch, shaft, flights) sets hopper drawdown and feed in a horizontal screw feeder; relevant to auger redesign (#204) and to why fill level matters", ED15),
+    14: (4, "screw, doser", "How screw design (pitch, shaft, flights) sets hopper drawdown and feed; screw-face friction moves flow by up to 30 %; relevant to auger redesign (#204) and to why fill level matters", "Edison q15 read the 2009 conference version (the 2011 paper was not reachable)"),
     15: (1, "other", "Mesh generator", "–"),
     16: (2, "speedup", "GPU DEM (Blaze-DEM); matters only if the twin moves to a GPU for fine powders", "–"),
     17: (1, "other", "Hydraulic fracturing (self-citation)", ABS),
@@ -48,7 +47,7 @@ REFS = {
     22: (4, "test", "Static and dynamic flow tests on the same powders; the reference for expecting only partial agreement between doser-inferred properties and held-out tests", "not read (Elsevier blocked the browser)"),
     23: (3, "test, rolling", "DEM against experiment for sandpiles of spheres; rolling friction is what reproduces the heap", "–"),
     24: (2, "test", "Shape factors of FCC catalyst powders", "–"),
-    25: (4, "speedup", "How far particle stiffness can be lowered before bulk responses change; our twin lowers E to 2×10⁵ Pa", ED15),
+    25: (4, "speedup", "How far particle stiffness can be lowered before bulk responses change. Citing works put the safe floor near 10⁷ Pa; our twin uses E = 2×10⁵ Pa, so a stiffness convergence check is owed", "Edison q15, from citing works (original not reachable)"),
     26: (4, "test", "Automated low-stress heap, drum, tapping and shear tests (GranuHeap, GranuDrum, GranuPack); the commercial analogues of #205's in-house tests", "not read (repository copy not reachable)"),
     27: (1, "other", "Material data (steel)", "–"),
     28: (1, "other", "Material data (glass)", "–"),
@@ -57,15 +56,15 @@ REFS = {
     31: (2, "contact", "Mindlin tangential contact", "–"),
     32: (3, "screw", "DEM of solids inflow and conveying in single-screw extruders, against throughput", "–"),
     33: (1, "other", "Poroelasticity solver (self-citation)", "–"),
-    34: (4, "screw", "DEM of a screw conveyor: throughput and efficiency against speed, inclination and fill; how our tilt and speed trends should behave in a full screw", ED15),
-    35: (3, "screw", "DEM against laboratory screw-conveyor experiments", "abstract only (no subscription found)"),
+    34: (4, "screw", "DEM of a screw conveyor (38 mm, 600-1400 rpm, 30-70 % fill, 0-90° upward): flow falls about linearly with upward tilt to 60°, scales with fill, no single speed power law; DEM 16-24 % low at 30-60°", "Edison q15 read the full text"),
+    35: (3, "screw", "DEM against laboratory screw-conveyor experiments", "abstract only (no PDF; Edison q15 could not open it)"),
     36: (2, "screw", "Screw conveyor-mixers", "–"),
     37: (1, "other", "Brittle fracture (self-citation)", ABS),
     38: (2, "calib", "Soil angle of repose by the lifting-cylinder method", ABS),
-    39: (4, "screw", "Closed-form volumetric efficiency of enclosed screws ('vortex' motion); the screw model run 24 left out, and a candidate prior mean", ED15),
-    40: (5, "calib, cohesion, ident", "Cohesive calibration on the pull-up AoR test, read from how the column bends and collapses, with simplified JKR: sliding, rolling friction and cohesion energy chosen together", ED14),
-    41: (5, "ident, calib", "Why one test admits many parameter sets, and how a second test picks one; the same identifiability problem as the tilt sweep (run 29)", ED14),
-    42: (3, "screw", "3D DEM of horizontal and vertical screw conveyors against empirical throughput", "ASCE blocked the browser; Edison q15"),
+    39: (4, "screw", "Closed-form volumetric efficiency of enclosed screws ('vortex' motion): mass flow = bulk density × efficiency × area × pitch × speed; the screw model run 24 left out, and a candidate prior mean (with a clearance-leakage term added)", "Edison q15, equations from later reproductions (original not reachable)"),
+    40: (5, "calib, cohesion, ident", "Cohesive calibration on the pull-up AoR test. The final cohesive angle was too variable to use (40-84° for wet sand), so they fit how the column bends and when it first collapses, with SJKR: sliding, rolling friction and cohesion energy chosen together; no uncertainty", "Edison q14 read the full text"),
+    41: (5, "ident, calib", "Why one test admits many parameter sets (an isoline of sliding and rolling friction), and how a second test picks one; the same identifiability problem as the tilt sweep (run 29)", "Edison q14, from citing works (original not reachable)"),
+    42: (3, "screw", "First 3D DEM of horizontal and vertical screw conveyors; flags the screw-casing clearance as important", "ASCE blocked the browser; Edison q15 from citing works"),
     43: (2, "rolling", "Particle shape in a high-shear mixer", "–"),
     44: (2, "stats", "Multivariate (PLS) design space for roller compaction: the toolbox the 2020 JDDST study used", "–"),
     45: (1, "stats", "Design-of-experiments web primer", "–"),
@@ -75,14 +74,14 @@ REFS = {
     49: (3, "test, calib", "DEM of the FT4 rheometer: static and rolling friction set the flow energy, cohesion matters too; for an FT4 held-out check", ABS),
     50: (3, "calib, stats", "Statistical sensitivity of bulk outputs to DEM inputs", "Elsevier blocked the browser"),
     51: (2, "test", "Overview of pharmaceutical powder flow properties. The KONA reference list gives it a wrong DOI (a urology paper)", "–"),
-    52: (3, "test, rolling", "Angle of repose of spheres against sliding and rolling friction, size and container width; a check on run 32's DEM AoR path", ED15),
+    52: (3, "test, rolling", "Angle of repose of spheres against sliding and rolling friction, size and container width; a check on run 32's DEM AoR path", "Edison q15, qualitative only (original not reachable)"),
     53: (2, "other", "Review of DEM theory", ABS),
     54: (2, "other", "Review of DEM applications", "–"),
 }
 
 CITING = {
     "10.1016/j.jddst.2020.101950": (5, "doser, stats", "10 powders, 30 attributes measured on the same lots, 72 dosing runs, PCA and regression; the closest precedent for runs 32-34. Predicting a new powder from its attributes 'did not work well' with 10 powders", FT_DISS),
-    "10.1016/j.powtec.2020.10.067": (3, "calib, ml", "Multi-objective reinforcement learning picks DEM parameters from two tests for three materials; an alternative to emulator + MCMC, without a posterior", ED14),
+    "10.1016/j.powtec.2020.10.067": (4, "calib, ml", "Multi-objective reinforcement learning on static and dynamic AoR, pretrained on 10,648 proxy simulations, then 7-13 DEM runs per new material; a draw-down test held out of the fit transferred well. Amortised calibration across materials, as our emulator aims to do, but a point estimate without uncertainty", "Edison q14 read the author's thesis (2023), chapter 5"),
     "10.1002/nag.3196": (1, "other", "Neural-network poromechanics (cites the group's DEM)", ABS),
     "10.1080/10837450.2021.1901915": (4, "doser", "Vertical loss-in-weight auger feeder for cohesive powders; 5 powders incl. magnesium stearate and micronised paracetamol; feed rate falls as the bed empties; future work: closed-loop speed control, container exchange", FT_PI_DEC),
     "10.2320/matertrans.m-m2021806": (4, "doser, calib", "Calibrates DEM from a vibration feeder's own response by a genetic algorithm, with run time as a second objective; e-waste items, not powders", FT_PI_NOV),
@@ -101,7 +100,7 @@ CITING = {
     "10.3390/polym17202748": (3, "calib", "LDPE pellets calibrated on four tests with a genetic algorithm and speed-ups", FT_PI_NOV),
     "10.54097/wvbec931": (2, "screw", "DEM of a vertical fine screw for TiO2, lime and fertiliser; recommends 60-120 rpm for small screws", "abstract (no PDF link on the page)"),
     "10.1016/j.apt.2025.105162": (1, "other", "Vacuum rotary kiln geometry", "–"),
-    "10.1016/j.partic.2026.07.019": (3, "calib", "Polyhedral pharmaceutical granules, multi-response optimisation with validation", ED14),
+    "10.1016/j.partic.2026.07.019": (3, "calib", "Polyhedral pharmaceutical granules, multi-response optimisation with validation", "abstract only (Elsevier blocked the browser; Edison q14 could not open it)"),
     "10.3390/pr14233910": (2, "calib", "Bibliometric review of DEM parameters for agricultural materials; notes ML-assisted calibration is growing (cites KONA; new since 23 Nov)", ABS),
 }
 NEW_CITING = {"10.3390/pr14233910": dict(year=2026, title="Discrete Element Method for Agricultural Particulate Systems: A Bibliometric and Critical Review of Modelling Parameters",
