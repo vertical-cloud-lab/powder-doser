@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -43,7 +44,7 @@ def submit(slug: str, job: str, files: list[str]) -> None:
         print("uploaded", Path(f).name, "->", uri, flush=True)
     req = {"name": JOBS[job], "query": query}
     if uris:
-        req["runtime_config"] = {"data_storage_uris": uris}
+        req["runtime_config"] = {"environment_config": {"data_storage_uris": uris}}
     task_id = c.create_task(req)
     (d / "_task_id.json").write_text(json.dumps(
         {"task_id": str(task_id), "job": str(JOBS[job].value), "files": [Path(f).name for f in files],
@@ -82,10 +83,17 @@ def fetch(slug: str) -> None:
     (d / "task.json").write_text(json.dumps(data, indent=2, default=str) + "\n")
     env = data.get("environment_frame") or {}
     answer = None
-    try:
-        answer = env["state"]["state"]["response"]["answer"]["formatted_answer"]
-    except Exception:
-        pass
+    for path in (("state", "state", "response", "answer", "formatted_answer"),   # literature tasks
+                 ("state", "state", "answer")):                                  # analysis tasks
+        node = env
+        try:
+            for k in path:
+                node = node[k]
+        except Exception:  # noqa: BLE001
+            continue
+        if isinstance(node, str) and node.strip():
+            answer = node
+            break
     if not answer:
         for k in ("formatted_answer", "answer"):
             if data.get(k):
@@ -124,18 +132,27 @@ def fetch(slug: str) -> None:
         size = ((ds.get("metadata") or {}).get("size") or 0)
         if not eid:
             continue
-        if size > 50_000_000:
-            # paper-qa's pickled paper index (about 120 MB): over GitHub's 100 MB file limit, so it stays on
-            # Edison; its id and size are in files.json
-            print("skipped", name, f"({size / 1e6:.0f} MB)")
-            continue
         try:
             content = c.fetch_data_from_storage(eid)
         except Exception as ex:  # noqa: BLE001
             print("could not fetch", name, type(ex).__name__)
             continue
-        safe = "artifact-%02d-%s" % (n, Path(str(name)).name.replace("/", "_"))
+        # file names that work on Windows too (paper-qa names its index "pqa:docs:<id>")
+        safe = "artifact-%02d-%s" % (n, re.sub(r'[<>:"/\\|?*]', "_", Path(str(name)).name))
         p = d / safe
+        if size > 50_000_000:
+            # paper-qa's pickled paper index can pass GitHub's 50 MB warning (and its 100 MB limit): keep it
+            # gzipped if that brings it under 50 MB, else leave it on Edison (its id and size are in files.json)
+            import gzip
+            raw = content if isinstance(content, (bytes, bytearray)) else Path(content).read_bytes()
+            gz = gzip.compress(bytes(raw), compresslevel=9)
+            if len(gz) < 50_000_000:
+                p.with_name(p.name + ".gz").write_bytes(gz)
+                n += 1
+                print("gzipped", name, f"{size / 1e6:.0f} MB -> {len(gz) / 1e6:.0f} MB")
+            else:
+                print("skipped", name, f"({size / 1e6:.0f} MB, {len(gz) / 1e6:.0f} MB gzipped)")
+            continue
         if isinstance(content, (bytes, bytearray)):
             p.write_bytes(content)
         elif isinstance(content, (str,)):

@@ -126,3 +126,18 @@ def runs(x: float, y: float, parts: list, size: float = 32, hl: str = "#fff1a8",
                       f'style="fill:{fill};white-space:pre">{esc(text)}</text>')
         cx += w
     return "".join(out_bg + out_fg)
+
+
+def wrap(s: str, size: float, width: float, weight: int = 400) -> str:
+    """Break s into lines no wider than `width` pt at `size` pt (for fine print; headings are broken by hand)."""
+    lines, cur = [], ""
+    for word in s.split(" "):
+        trial = (cur + " " + word).strip()
+        if cur and text_width(trial, size, weight) > width:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = trial
+    if cur:
+        lines.append(cur)
+    return "\n".join(lines)

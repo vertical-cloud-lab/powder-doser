@@ -5,7 +5,7 @@ foot, on the bench or floor, unless the docstring says otherwise.
 """
 from __future__ import annotations
 
-SKIN = "#f2c4a0"
+SKIN = "#d39a6e"
 HAIR = "#3a2433"
 COAT = "#ffffff"
 COAT_LINE = "#d9cdd8"

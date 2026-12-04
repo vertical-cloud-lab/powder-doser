@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from svgkit import PT_PER_IN, esc, page, rich, runs, text_width, zigzag_right
+from svgkit import PT_PER_IN, esc, page, rich, runs, text_width, wrap, zigzag_right
 
 HERE = Path(__file__).resolve().parent
 
@@ -33,7 +33,7 @@ DATA = {
          "source": "the lab's 2026 powder-doser poster"},
         {"key": "quantos", "name": "Mettler Toledo Quantos", "usd": 75_000,
          "source": "the lab's 2026 poster; paper/background/01 estimates $30k-50k standalone"},
-        {"key": "ours", "name": "Our three-powder doser", "usd": 2_360, "parts": 860, "balance": 1_500,
+        {"key": "ours", "name": "Our three-powder design (estimate)", "usd": 2_360, "parts": 860, "balance": 1_500,
          "source": "docs/poster/three-auger/figures/cost.json (parts priced 1 Dec 2026, A&D balance)"},
     ],
 }
@@ -107,18 +107,18 @@ ICONS = {"chronect": icon_chronect, "mti": icon_mti, "quantos": icon_quantos, "o
 
 # ---------------------------------------------------------------- P1: the bottleneck
 def p1_bottleneck() -> str:
-    body = []
-    body.append(rich(PAD, PAD + 38,
-                     "As scientists build self-driving labs,\n**powder dispensing is a bottleneck:**\nthe robots that do it cost **$75k–$300k**",
-                     cls="h", line_h=56))
+    # the heading leads with our estimate against the robots' prices (Edison rubber duck 2)
+    body = [kicker(1, "Cost"),
+            rich(PAD, PAD + 88, "Powder dispensing is a bottleneck in\nself-driving labs: robots cost **$75k–$300k;**\n"
+                 "**our design: $2,360**, balance included", cls="h", line_h=56)]
     rows = DATA["prices"]
-    top, row_h = 252.0, 140.0
+    top, row_h = 280.0, 118.0
     x_bar, max_len = 236.0, 740.0
     usd_max = max(r["usd"] for r in rows)
     for i, r in enumerate(rows):
         y0 = top + i * row_h
         ours = r["key"] == "ours"
-        body.append(ICONS[r["key"]](PAD - 6, y0 + 8, 1.0))
+        body.append(ICONS[r["key"]](PAD + 2, y0 + 14, 0.9))
         name_cls = "labb" if ours else "lab"
         body.append(f'<text x="{x_bar:.1f}" y="{y0 + 34:.1f}" class="{name_cls}">{esc(r["name"])}</text>')
         L = max_len * r["usd"] / usd_max
@@ -137,9 +137,10 @@ def p1_bottleneck() -> str:
                 body.append(f'<text x="{x_bar + L - 22:.1f}" y="{by + 42:.1f}" class="num" text-anchor="end">{label}</text>')
             else:
                 body.append(f'<text x="{x_bar + L + 22:.1f}" y="{by + 42:.1f}" class="num">{label}</text>')
-    body.append(rich(PAD, H - PAD - 24,
-                     "Bar length = price. Approximate list prices; vendor quotes vary.\nOurs: parts priced 1 Dec 2026 and itemized on GitHub.",
-                     cls="src", line_h=30))
+    note = wrap("Bar length = price. Robots: vendor estimates, as on the lab's first poster; they do more than ours, so "
+                "compare price, not capability. Ours: parts priced 1 Dec 2026. Powder as a bottleneck: "
+                "Tom et al., Chem. Rev. 2024, doi:10.1021/acs.chemrev.4c00055", 24, W - 2 * PAD)
+    body.append(rich(PAD, H - PAD + 4 - 29 * note.count("\n"), note, cls="src", line_h=29))
     return page("As scientists build self-driving labs, powder dispensing is a bottleneck", CARD_W_IN, CARD_H_IN, "\n".join(body))
 
 # ---------------------------------------------------------------- P3: the design
@@ -151,15 +152,25 @@ def badge(cx, cy, text, fill, r=25.0, ink="#ffffff", size=32, ring="#ffffff"):
             f'style="fill:{ink}">{esc(text)}</text>')
 
 
+def leader(x1, y1, x2, y2, ink=INK, w=3.0) -> str:
+    """A callout line from a label (x1, y1) to a part of the render (x2, y2), haloed in white so it reads on
+    top of the render, with a dot on the part."""
+    return (f'<path d="M{x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f}" stroke="#ffffff" stroke-width="{w + 6:.1f}" stroke-linecap="round"/>'
+            f'<path d="M{x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f}" stroke="{ink}" stroke-width="{w:.1f}" stroke-linecap="round"/>'
+            f'<circle cx="{x2:.1f}" cy="{y2:.1f}" r="9" fill="{ink}" stroke="#ffffff" stroke-width="3"/>')
+
+
 def p3_design() -> str:
     meta = json.loads((HERE / "assets" / "tristar_balance_clean.json").read_text())
     iw, ih = meta["size"]
-    img_h = 622.0
+    x0, y0 = 8.0, 266.0
+    img_h = H - PAD + 8 - y0                                # down to the bottom margin
     s = img_h / ih
     img_w = iw * s
-    x0, y0 = 14.0, 220.0
     P = lambda px, py: (x0 + px * s, y0 + py * s)          # render pixels -> pt
-    body = [rich(PAD, PAD + 38, "Three augers share **one beaker**\n**and one balance**, so nobody\nswaps augers by hand", cls="h", line_h=56)]
+    body = [kicker(4, "Hardware"),
+            rich(PAD, PAD + 88, "Three augers share **one beaker**\n**and one balance**, so nobody\nswaps augers by hand",
+                 cls="h", line_h=56)]
     body.append('<defs><linearGradient id="fadeR" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
                 '<stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>'
                 '<linearGradient id="fadeL" x1="1" x2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
@@ -168,32 +179,29 @@ def p3_design() -> str:
     # soften where the bench is cut off at the render's sides
     body.append(f'<rect x="{x0 + img_w - 70:.1f}" y="{y0:.1f}" width="72" height="{img_h:.1f}" fill="url(#fadeR)"/>')
     body.append(f'<rect x="{x0 - 2:.1f}" y="{y0:.1f}" width="40" height="{img_h:.1f}" fill="url(#fadeL)"/>')
-    # A, B, C on the three auger caps (A: back module, B: front left, C: front right, as in the dosing animation)
+    # A, B, C on the three auger caps (A: back module, B: front left, C: front right, as in the dosing animation);
+    # dark letters on white discs ringed in the powder's colour (white on the green was 2.5:1, Edison rubber duck 2)
     caps = {"A": (885, 80), "B": (420, 440), "C": (1689, 333)}
-    off = {"A": (50, 4), "B": (-26, -42), "C": (40, -40)}
-    for k, col in zip("ABC", (A, B, C)):
+    off = {"A": (46, 2), "B": (-24, -40), "C": (38, -38)}
+    for k in "ABC":
         cx, cy = P(*caps[k])
         dx, dy = off[k]
-        body.append(badge(cx + dx, cy + dy, k, col))
-    # the three steps, on the parts that do them (one module's set; the other two are the same)
-    steps = {"1": (448, 1517), "2": (765, 601), "3": (1186, 702)}
-    soff = {"1": (-40, 0), "2": (-40, -6), "3": (32, -4)}
-    for k, (px, py) in steps.items():
-        cx, cy = P(px, py)
-        dx, dy = soff[k]
-        body.append(badge(cx + dx, cy + dy, k, INK, r=23, size=30))
-    # the key, in one column to the right of the render
-    xk, yk = 676.0, 300.0
-    for i, (k, col) in enumerate(zip("ABC", (A, B, C))):
-        body.append(badge(xk + 24 + i * 62, yk, k, col, r=22, size=28))
-    body.append(rich(xk, yk + 70, "**Three augers,**\none per powder", cls="lab", line_h=40))
-    body.append(rich(xk, yk + 184, "**One beaker** and\n**one balance** weigh\nevery dose", cls="lab", line_h=40))
-    body.append(rich(xk, yk + 338, "Three steps a dose:", cls="lab"))
-    for i, (num, verb, part) in enumerate((("1", "Tilt", "actuator"), ("2", "Rotate", "stepper"), ("3", "Tap", "solenoid"))):
-        yy = yk + 400 + i * 48
-        body.append(badge(xk + 20, yy - 11, num, INK, r=19, size=28))
-        body.append(rich(xk + 52, yy, f"**{verb}**  {{{part}}}", cls="lab"))
-    body.append(rich(PAD, H - PAD + 2, "CAD render, Dec 2026 (issue #204). The prototype is being built.", cls="src"))
+        body.append(letter_badge(cx + dx, cy + dy, k, r=24, size=32, ring_w=8))
+    # the right-hand column reads top to bottom the way the powder goes: three augers -> one beaker -> one balance
+    xr = x0 + img_w + 34
+    body.append(rich(xr, 330, "**Three augers,**\none per powder", cls="lab", line_h=40))
+    body.append(rich(xr, 418, "{each tilts, turns and taps}\n{out its own dose}", cls="lab t28", line_h=36))
+    bx, by = P(1010, 990)                                  # the 250 mL beaker, on its column under the hub
+    yb = by + 11
+    body.append(rich(xr, yb, "into **one beaker**", cls="lab"))
+    body.append(leader(xr - 14, yb - 11, bx + 4, by))
+    lx, ly = P(1330, 1790)                                 # the balance (A&D HR-250AZ), its top right corner
+    yl = ly + 11
+    body.append(rich(xr, yl, "on **one balance**\nthat weighs every dose", cls="lab", line_h=40))
+    body.append(leader(xr - 14, yl - 11, lx, ly))
+    # what this is: a design, not a device (Edison rubber duck 2: main copy, not a source note)
+    body.append(f'<text x="{W - PAD:.1f}" y="{H - PAD - 26:.1f}" class="labb" text-anchor="end">Design render · not yet built</text>')
+    body.append(f'<text x="{W - PAD:.1f}" y="{H - PAD + 6:.1f}" class="src" text-anchor="end">CAD, issue #204, Dec 2026</text>')
     return page("Three augers share one beaker and one balance", CARD_W_IN, CARD_H_IN, "\n".join(body))
 
 
@@ -210,150 +218,145 @@ DATA["issue204"] = {"asks": 29, "asks_ethan": 28, "asks_philip": 1, "runs": 27, 
 
 def p4_how_we_built_it() -> str:
     import datetime as dt
-    GREEN, CLAUDE = "#23a06b", "#d9653b"
-    body = []
-    # kicker + status pill, as in animations/prompt_to_outcome.html and the MRS deck's slides 139 on
-    body.append(runs(PAD, PAD + 22, [("powder-doser", "b g"), (" · issue 204 · Nov 7 – Dec 1, 2026", "g")], size=28))
-    px0 = W - PAD - 150
-    body.append(f'<rect x="{px0:.1f}" y="{PAD - 8:.1f}" width="150" height="42" rx="21" fill="none" stroke="{GREEN}" stroke-width="3"/>'
-                f'<circle cx="{px0 + 24:.1f}" cy="{PAD + 13:.1f}" r="8" fill="{GREEN}"/>'
-                f'<text x="{px0 + 42:.1f}" y="{PAD + 23:.1f}" font-size="28" font-weight="900" letter-spacing="2">BUILD</text>')
-    body.append(rich(PAD, PAD + 104, "A chemist's need became\n**a three-auger design in 24 days,**\none GitHub comment at a time", cls="h", line_h=56))
-    # the first ask, as a comment card
-    cx0, cy0, cw, ch = PAD, 304.0, 512.0, 236.0
+    CLAUDE = "#d9653b"
+    body = [kicker(3, "Design process  ·  issue 204, Nov 7 – Dec 1, 2026"),
+            rich(PAD, PAD + 88, "A chemist's need became\n**a three-auger design in 24 days,**\none GitHub comment at a time",
+                 cls="h", line_h=56)]
+    # the hero (Edison rubber duck 2): the first ask, as a GitHub comment, and the agent's first concept 45 min later
+    cx0, cy0, cw, ch = PAD, 282.0, 470.0, 322.0
     body.append(f'<rect x="{cx0:.1f}" y="{cy0:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="14" fill="#ffffff" stroke="#e4e2dc" stroke-width="3"/>'
                 f'<rect x="{cx0 + 1.5:.1f}" y="{cy0 + 1.5:.1f}" width="{cw - 3:.1f}" height="56" rx="13" fill="#fafaf7"/>'
                 f'<path d="M{cx0 + 1.5:.1f},{cy0 + 58:.1f} H{cx0 + cw - 1.5:.1f}" stroke="#ecebe6" stroke-width="2"/>'
                 f'<circle cx="{cx0 + 32:.1f}" cy="{cy0 + 29:.1f}" r="19" fill="#aab3c6"/>')
     body.append(runs(cx0 + 62, cy0 + 39, [("ethanw-24", "b g"), ("  student · Nov 7", "g")], size=28))
     ty = cy0 + 106
-    body.append(runs(cx0 + 24, ty, [("@claude", "mention"), (" combine ", ""), ("2-3 of the", "hl")], size=32))
-    body.append(runs(cx0 + 24, ty + 48, [("existing dispensing setups", "hl")], size=32))
-    body.append(runs(cx0 + 24, ty + 96, [("on a single base", "hl"), (" …", "g")], size=32))
-    # arrow to the result
-    ax = cx0 + cw + 8
-    body.append(f'<path d="M{ax:.1f},{cy0 + ch / 2:.1f} h34" stroke="{CLAUDE}" stroke-width="6" fill="none"/>'
-                f'<path d="M{ax + 50:.1f},{cy0 + ch / 2:.1f} l-18,-13 v26 z" fill="{CLAUDE}"/>')
-    # the result: Claude's tri-star concept (idea B2), 45 min after the ask
-    rx0 = ax + 62
-    rw = W - PAD - rx0
-    body.append(f'<rect x="{rx0:.1f}" y="{cy0:.1f}" width="{rw:.1f}" height="{ch:.1f}" rx="14" fill="#ffffff" stroke="#e4e2dc" stroke-width="3"/>')
-    body.append(f'<image href="assets/i204_b2_concept_crop.jpg" x="{rx0 + 10:.1f}" y="{cy0 + 8:.1f}" width="{rw - 20:.1f}" height="{ch - 66:.1f}" preserveAspectRatio="xMidYMid meet"/>')
-    body.append(f'<circle cx="{rx0 + 26:.1f}" cy="{cy0 + ch - 31:.1f}" r="11" fill="{CLAUDE}"/>')
-    body.append(runs(rx0 + 44, cy0 + ch - 21, [("45 min:", "b"), (" a tri-star", "")], size=28))
-    # the numbers
-    nums = [("29", "asks"), ("27", "agent runs"), ("12.5 h", "of agent time")]
-    nx = [PAD, PAD + 300, PAD + 610]
-    ny = cy0 + ch + 100
-    for (n, lab), x in zip(nums, nx):
-        body.append(f'<text x="{x:.1f}" y="{ny:.1f}" class="big">{esc(n)}</text>')
-        body.append(f'<text x="{x:.1f}" y="{ny + 50:.1f}" class="lab g">{esc(lab)}</text>')
-    # timeline: every ask as a dot on its day (Philip's in black), at most four to a column
+    lines = [[("@claude", "mention"), (" … ", "g"), ("combine ", ""), ("2-3", "hl")],
+             [("of the existing dispensing", "hl")],
+             [("setups on a single base", "hl"), (" …", "g")],
+             [("without someone having", "hl")],
+             [("to switch the augers", "hl")]]
+    for i, ln in enumerate(lines):
+        body.append(runs(cx0 + 24, ty + i * 46, ln, size=32))
+    # 45 minutes later
+    ax0, ax1, ay = cx0 + cw + 14, cx0 + cw + 92, cy0 + ch / 2
+    body.append(f'<path d="M{ax0:.1f},{ay:.1f} H{ax1 - 16:.1f}" stroke="{CLAUDE}" stroke-width="6" fill="none"/>'
+                f'<path d="M{ax1:.1f},{ay:.1f} l-20,-14 v28 z" fill="{CLAUDE}"/>')
+    body.append(f'<text x="{(ax0 + ax1) / 2:.1f}" y="{ay - 22:.1f}" text-anchor="middle" font-size="28" font-weight="700" style="fill:{CLAUDE}">45 min</text>')
+    ix0, iy0, ih_ = ax1 + 6, 262.0, 360.0
+    iw_ = ih_ * 950 / 970
+    ixc = (ix0 + W - PAD) / 2
+    body.append(f'<image href="assets/i204_b2_concept_crop.jpg" x="{ixc - iw_ / 2:.1f}" y="{iy0:.1f}" width="{iw_:.1f}" height="{ih_:.1f}" preserveAspectRatio="xMidYMid meet"/>')
+    body.append(f'<circle cx="{ixc - text_width("First design concept", 28, 700) / 2 - 20:.1f}" cy="{iy0 + ih_ + 26:.1f}" r="10" fill="{CLAUDE}"/>')
+    body.append(f'<text x="{ixc:.1f}" y="{iy0 + ih_ + 36:.1f}" class="t28" font-weight="700" text-anchor="middle">First design concept</text>')
+    # subordinate: every ask as a dot on its day (Philip's in black), at most four to a column
     t0, t1 = dt.date(2026, 11, 7), dt.date(2026, 12, 1)
-    lx0, lx1, ly = PAD + 10, W - PAD - 10, H - PAD - 52
+    lx0, lx1, ly = PAD + 10, W - PAD - 26, 801.0
     span = (t1 - t0).days
     X = lambda d: lx0 + (lx1 - lx0) * (d - t0).days / span
+    body.append(rich(PAD, ly - 98, "**29 asks** over 24 days, one dot each", cls="lab"))
     body.append(f'<path d="M{lx0:.1f},{ly:.1f} H{lx1:.1f}" stroke="{RULE}" stroke-width="4" stroke-linecap="round"/>')
     for day, n in ASKS_UTC.items():
         d = dt.date.fromisoformat(day)
         cols = (n + 3) // 4
         for k in range(n):
             col_i, row_i = divmod(k, 4)
-            xx = X(d) - (cols - 1 - col_i) * 15 if d == t1 else X(d) + (col_i - (cols - 1) / 2) * 15
+            xx = X(d) + (col_i - (cols - 1) / 2) * 15
             fill = INK if (day == "2026-11-10" and k == 1) else "#8a8a8a"
             body.append(f'<circle cx="{xx:.1f}" cy="{ly - 16 - row_i * 15:.1f}" r="6.5" fill="{fill}"/>')
-    for day, lab, anchor in (("2026-11-07", "first ask", "start"), ("2026-11-20", "Onshape parts", "middle"),
-                             ("2026-12-01", "poster figures", "end")):
-        d = dt.date.fromisoformat(day)
-        body.append(f'<text x="{X(d) - (8 if anchor == "start" else 0):.1f}" y="{ly + 40:.1f}" class="lab g t28" text-anchor="{anchor}">{esc(lab)}</text>')
-    # Philip's question, the one black dot
     xp = X(dt.date(2026, 11, 10))
-    body.append(f'<text x="{xp:.1f}" y="{ly - 56:.1f}" class="lab t28" text-anchor="middle">the chemist</text>')
+    body.append(f'<text x="{xp:.1f}" y="{ly - 50:.1f}" class="lab t28" text-anchor="middle">the chemist</text>')
+    body.append(f'<text x="{lx0 - 8:.1f}" y="{ly + 36:.1f}" class="lab g t28">Nov 7</text>')
+    body.append(f'<text x="{lx1 + 24:.1f}" y="{ly + 36:.1f}" class="lab g t28" text-anchor="end">Dec 1</text>')
+    body.append(rich(PAD, H - PAD + 4, "One dot per @claude comment (black: Philip's). The agent ran 27 times, 12.5 h in all.",
+                     cls="src"))
     return page("A chemist's need became a three-auger design in 24 days", CARD_W_IN, CARD_H_IN, "\n".join(body))
 
 # ---------------------------------------------------------------- P2: the chemistry
 # An illustration of Philip Lampkin's description (#117, 20 Oct 2026): "dose once, then wait an hour, then dose
 # the other" makes blocks; dosing A and B at once makes a "mixed" block; 0.25-5 g a dose; bigger doses, longer
 # blocks; 5-25 g of polymer in the end. Not measured data.
-SCHEDULE = [(0, {"A": 3}), (1, {"B": 3}), (2, {"A": 1}), (3, {"A": 2, "B": 2}), (4, {"C": 5}), (5, {"B": 1})]
+SCHEDULE = [(0, {"A": 3}), (1, {"B": 3}), (2, {"C": 2}), (3, {"A": 1, "B": 1}), (4, {"A": 2})]
 DATA["p2_schedule"] = {"doses": [{"hour": h, "grams": d} for h, d in SCHEDULE],
                        "note": "illustration built from Philip Lampkin's comment in issue #117 (2026-10-20), not measured",
                        "source": "github.com/vertical-cloud-lab/powder-doser/issues/117#issuecomment-6298772227"}
 PCOL = {"A": A, "B": B, "C": C}
 MIXED_ORDER = "ABBA"          # the four beads of the mixed block
+BLOCK_NAME = {"A": "A block", "B": "B block", "C": "C block"}
+
+
+def letter_badge(cx, cy, k, r=19.0, size=28, ring_w=6.0):
+    """A powder's letter on a white disc ringed in its colour: the letter stays dark, so it reads on any colour
+    (white on the green fill was 2.5:1; Edison rubber duck 2)."""
+    col = PCOL.get(k, k)
+    return (f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="#ffffff" stroke="{col}" stroke-width="{ring_w}"/>'
+            f'<text x="{cx:.1f}" y="{cy + size * 0.35:.1f}" text-anchor="middle" font-size="{size}" font-weight="900" '
+            f'style="fill:{INK}">{esc(k)}</text>')
+
+
+def kicker(n: int, text: str, y: float = PAD + 22) -> str:
+    """The card's number and topic, so the grid's reading order is visible (Edison rubber duck 2)."""
+    return runs(PAD, y, [(f"0{n}", "b g"), (f"  ·  {text}", "g")], size=28)
 
 
 def p2_chemistry() -> str:
-    body = [rich(PAD, PAD + 38, "In a living polymerization,\n**the order of the doses becomes**\n**the order along the chain**",
+    body = [kicker(2, "Chemistry"),
+            rich(PAD, PAD + 88, "In a living polymerization,\n**the order of the doses becomes**\n**the order along the chain**",
                  cls="h", line_h=56)]
-    # the run: total grams added vs hours, one step per dose
-    total = sum(sum(d.values()) for _, d in SCHEDULE)
-    hours = SCHEDULE[-1][0] + 1
-    xc = W - PAD - 34                     # the chain
-    x0, x6 = PAD + 112, xc - 56
-    y0, ytop = 768.0, 286.0
-    sx, sy = (x6 - x0) / hours, (y0 - ytop) / total
+    # Philip's words
+    qy = 312.0
+    body.append(f'<rect x="{PAD:.1f}" y="{qy - 32:.1f}" width="8" height="78" rx="2" fill="#89197e"/>')
+    body.append(f'<text x="{PAD + 26:.1f}" y="{qy:.1f}" class="lab t36" font-style="italic">'
+                '“dose once, then wait an hour, then dose the other”</text>')
+    body.append(f'<text x="{PAD + 26:.1f}" y="{qy + 38:.1f}" class="lab g t28">'
+                'Philip Lampkin, polymer chemist, University of Utah (issue #117)</text>')
+    # the doses: one lollipop per powder, height = grams, at the hour it goes in
+    ya, gpt = 566.0, 40.0                                   # axis y, pt per gram
+    x0, x5 = PAD + 46, W - PAD - 46
+    sx = (x5 - x0) / 5
     X = lambda t: x0 + t * sx
-    Y = lambda m: y0 - m * sy
-    body.append('<defs><pattern id="mix" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-                f'<rect width="7" height="14" fill="{A}" fill-opacity="0.24"/><rect x="7" width="7" height="14" fill="{B}" fill-opacity="0.24"/>'
-                '</pattern></defs>')
-    # ribbons: each dose's grams, carried from its step to the chain
-    m = 0.0
-    steps = []
+    body.append(f'<path d="M{x0 - 20:.1f},{ya:.1f} H{x5 + 10:.1f}" stroke="{RULE}" stroke-width="3"/>')
+    for t in range(6):
+        body.append(f'<path d="M{X(t):.1f},{ya:.1f} v10" stroke="{RULE}" stroke-width="3"/>')
+        body.append(f'<text x="{X(t):.1f}" y="{ya + 42:.1f}" class="lab g t28" text-anchor="middle">{t} h</text>')
+    feet = []
     for h, d in SCHEDULE:
-        g = sum(d.values())
-        fill = 'url(#mix)' if len(d) > 1 else PCOL[next(iter(d))]
-        op = '' if len(d) > 1 else ' fill-opacity="0.2"'
-        body.append(f'<rect x="{X(h):.1f}" y="{Y(m + g):.1f}" width="{xc - 20 - X(h):.1f}" height="{g * sy:.1f}" fill="{fill}"{op} '
-                    'stroke="#ffffff" stroke-width="2"/>')
-        steps.append((h, m, m + g, d))
-        m += g
-    # axes
-    body.append(f'<path d="M{x0:.1f},{ytop - 6:.1f} V{y0:.1f} H{x6 + 6:.1f}" fill="none" stroke="{RULE}" stroke-width="2.5"/>')
-    for t in range(hours + 1):
-        body.append(f'<path d="M{X(t):.1f},{y0:.1f} v10" stroke="{RULE}" stroke-width="2.5"/>')
-        body.append(f'<text x="{X(t):.1f}" y="{y0 + 42:.1f}" class="lab g t28" text-anchor="middle">{t}{" h" if t == hours else ""}</text>')
-    for g in (0, 5, 10, 15):
-        body.append(f'<path d="M{x0 - 10:.1f},{Y(g):.1f} h10" stroke="{RULE}" stroke-width="2.5"/>')
-        body.append(f'<text x="{x0 - 18:.1f}" y="{Y(g) + 10:.1f}" class="lab g t28" text-anchor="end">{g}</text>')
-    body.append(f'<text x="{PAD:.1f}" y="{ytop - 26:.1f}" class="lab g t28">grams added</text>')
-    # the staircase: flat while the dose polymerizes ("wait an hour"), up at each dose
-    for i, (h, m0, m1, d) in enumerate(steps):
-        t_next = steps[i + 1][0] if i + 1 < len(steps) else hours
-        body.append(f'<path d="M{X(h):.1f},{Y(m1):.1f} H{X(t_next):.1f}" stroke="{INK2}" stroke-width="3.5" stroke-linecap="round"/>')
-    for h, m0, m1, d in steps:
-        cols = [PCOL[k] for k in d]
-        body.append(f'<path d="M{X(h):.1f},{Y(m0):.1f} V{Y(m1):.1f}" stroke="{cols[0]}" stroke-width="8" stroke-linecap="round"/>')
-        if len(cols) > 1:
-            body.append(f'<path d="M{X(h):.1f},{Y(m0) - 4:.1f} V{Y(m1) + 4:.1f}" stroke="{cols[1]}" stroke-width="8" stroke-dasharray="10 10"/>')
-    body.append(f'<text x="{X(0.5):.1f}" y="{Y(3) - 50:.1f}" class="lab g t28" text-anchor="middle">wait</text>')
-    body.append(f'<text x="{X(0.5):.1f}" y="{Y(3) - 16:.1f}" class="lab g t28" text-anchor="middle">an hour</text>')
-    # the chain: one bead per gram, zig-zag like a skeletal formula, first dose at the bottom
-    beads = []
-    for h, m0, m1, d in steps:
-        if len(d) > 1:
-            beads += list(MIXED_ORDER)
-        else:
-            beads += [next(iter(d))] * int(round(m1 - m0))
-    pts = [(xc + (8 if k % 2 else -8), Y(k + 0.5)) for k in range(len(beads))]
-    body.append('<path d="M' + " L".join(f"{a:.1f},{b:.1f}" for a, b in pts) + f'" fill="none" stroke="#4d4d4d" stroke-width="3.5"/>')
+        ks = list(d)
+        offs = [0.0] if len(ks) == 1 else [-22.0, 22.0]
+        for k, dx in zip(ks, offs):
+            g = d[k]
+            xx = X(h) + dx
+            body.append(f'<rect x="{xx - 7:.1f}" y="{ya - g * gpt:.1f}" width="14" height="{g * gpt:.1f}" fill="{PCOL[k]}"/>')
+            body.append(letter_badge(xx, ya - g * gpt - 22, k))
+        gtxt = f"{d[ks[0]]} g" if len(ks) == 1 else f"{d[ks[0]]} g each"
+        top = ya - max(d.values()) * gpt - 22
+        body.append(f'<text x="{X(h) + max(offs) + 30:.1f}" y="{top + 10:.1f}" class="lab g t28">{gtxt}</text>')
+        feet.append(X(h))
+    body.append(f'<text x="{(X(0) + X(1)) / 2:.1f}" y="{ya - 16:.1f}" class="lab g t28" text-anchor="middle">wait an hour</text>')
+    # the chain: two beads a gram, left to right in the order the doses went in
+    beads, blocks = [], []
+    for h, d in SCHEDULE:
+        n0 = len(beads)
+        beads += list(MIXED_ORDER) if len(d) > 1 else [next(iter(d))] * int(round(2 * sum(d.values())))
+        blocks.append((n0, len(beads), "mixed block" if len(d) > 1 else BLOCK_NAME[next(iter(d))]))
+    yc = 706.0
+    pitch = (x5 - x0) / (len(beads) - 1)
+    pts = [(x0 + i * pitch, yc + (7 if i % 2 else -7)) for i in range(len(beads))]
+    # guides: each dose to its block
+    for xf, (b0, b1, _) in zip(feet, blocks):
+        xm = x0 + (b0 + b1 - 1) / 2 * pitch
+        body.append(f'<path d="M{xf:.1f},{ya + 56:.1f} L{xm:.1f},{yc - 30:.1f}" stroke="{RULE}" stroke-width="3" '
+                    'stroke-dasharray="2 7" stroke-linecap="round"/>')
+        body.append(f'<path d="M{xm:.1f},{yc - 22:.1f} l-7,-12 h14 z" fill="{RULE}"/>')
+    body.append('<path d="M' + " L".join(f"{a:.1f},{b:.1f}" for a, b in pts) + '" fill="none" stroke="#4d4d4d" stroke-width="4"/>')
     for (bx, by), k in zip(pts, beads):
-        body.append(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="12" fill="{PCOL[k]}" stroke="#ffffff" stroke-width="2"/>')
-    body.append(f'<text x="{xc + 10:.1f}" y="{ytop - 26:.1f}" class="labb" text-anchor="end">the chain</text>')
-    # labels, in the ribbons beside the blocks they name (Philip's words)
-    halo = 'style="paint-order:stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"'
-    def lab(m_mid, text, n_lines=1, extra=""):
-        y = Y(m_mid) + 11 - (n_lines - 1) * 19
-        return rich(xc - 40, y, text, cls="lab", anchor="end", extra=extra, line_h=38)
-    body.append(lab(1.5, "**one dose,** one block"))
-    body.append(lab(9.0, "**A and B at once:**\na mixed block", 2, halo))
-    body.append(lab(13.5, "**a bigger dose:**\na longer block", 2))
-    qx, qy = x0 + 34, ytop + 30
-    body.append(f'<rect x="{qx:.1f}" y="{qy - 36:.1f}" width="8" height="156" rx="2" fill="#89197e"/>')
-    body.append(rich(qx + 26, qy, "“dose once, then wait an hour,\nthen dose the other”", cls="lab t36",
-                     extra='font-style="italic"', line_h=44))
-    body.append(rich(qx + 26, qy + 86, "Philip Lampkin, polymer chemist,\nUniversity of Utah (issue #117)", cls="lab g t28", line_h=34))
+        body.append(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="15" fill="{PCOL[k]}" stroke="#ffffff" stroke-width="2.5"/>')
+    for b0, b1, name in blocks:
+        xm = x0 + (b0 + b1 - 1) / 2 * pitch
+        body.append(f'<text x="{xm:.1f}" y="{yc + 58:.1f}" class="lab" text-anchor="middle">{esc(name)}</text>')
+    note = wrap("An example run within Philip's numbers, not data; each dose is used up before the next. Monomers added "
+                "one after another to a living ROMP give block copolymers (Blosch et al., Macromolecules 2022).",
+                24, W - 2 * PAD)
+    body.append(rich(PAD, H - PAD + 4 - 29 * note.count("\n"), note, cls="src", line_h=29))
     return page("In a living polymerization, the order of the doses becomes the order along the chain",
                 CARD_W_IN, CARD_H_IN, "\n".join(body))
 
@@ -375,11 +378,13 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN) -> str:
     LAB_END = 10                                  # 6 PM: the chemist goes home
     dose_cols = (A_D, B_D)
     body = []
+    # what this is: an example, not a measurement (Edison rubber duck 2: say so where the counts are read)
+    body.append(f'<text x="{X(0) - 34:.1f}" y="56" class="lab w2"><tspan font-weight="700" style="fill:#ffffff">Example schedule, not test data:</tspan> a dose of A or B every hour</text>')
     # the clock, shared by both rows
-    body.append(ct.sun(X(LAB_END / 2), 50, 18))
-    body.append(ct.moon(X((LAB_END + 24) / 2), 50, 22, WARM, PLUM))
+    body.append(ct.sun(X(LAB_END / 2), 104, 18))
+    body.append(ct.moon(X((LAB_END + 24) / 2), 104, 22, WARM, PLUM))
     for h, lab in ((0, "8 AM"), (4, "12 PM"), (8, "4 PM"), (12, "8 PM"), (16, "12 AM"), (20, "4 AM"), (24, "8 AM")):
-        body.append(f'<text x="{X(h):.1f}" y="118" class="lab w2" text-anchor="middle">{lab}</text>')
+        body.append(f'<text x="{X(h):.1f}" y="170" class="lab w2" text-anchor="middle">{lab}</text>')
 
     def strip(ys: float, hs: float, cid: str) -> str:
         x0, x1 = X(0) - 34, X(24) + 34
@@ -403,7 +408,7 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN) -> str:
 
     hs = 270.0
     # ---- row 1: by hand
-    ys1 = 206.0
+    ys1 = 256.0
     body.append(row_label(ys1 - 22, "By hand", "10 doses"))
     body.append(strip(ys1, hs, "s1"))
     bench1 = ys1 + hs - 80
@@ -413,9 +418,10 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN) -> str:
     body.append(rich(X(13.6), ys1 + 102, "gone home:\nno doses until 8 AM", cls="lab w2", anchor="middle", line_h=40))
     body.append(home_asleep(X(20.4), bench1))
     rail1 = ys1 + hs - 36
-    for h in range(LAB_END):
-        body.append(ct.glove(X(h), rail1, 0.95, dose_cols[h % 2]))
+    body.append(f'<path d="M{X(0):.1f},{rail1:.1f} H{X(LAB_END - 1):.1f}" stroke="#6d4a69" stroke-width="4"/>')
     body.append(f'<path d="M{X(LAB_END) - 8:.1f},{rail1:.1f} H{X(24) + 10:.1f}" stroke="#6d4a69" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>')
+    for h in range(LAB_END):
+        body.append(f'<circle cx="{X(h):.1f}" cy="{rail1:.1f}" r="12" fill="{dose_cols[h % 2]}"/>')
 
     # ---- row 2: with the doser
     ys2 = ys1 + hs + 100
@@ -425,10 +431,7 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN) -> str:
     body.append(ct.chemist_loading(X(1.2), bench2, 1.0, jar=B_D))
     body.append(icon_tristar(X(4.6) - 104, bench2 - 153, 1.3, colors=(A_D, B_D, C_D), ink="#e8dfe7", glass="#6d4a69"))
     body.append(rich(X(7.9), ys2 + 92, "load it,\ngo home", cls="lab w2", anchor="middle", line_h=40))
-    # the night shift: the doser keeps going, lit by its own lamp
-    body.append(f'<defs><radialGradient id="glow"><stop offset="0" stop-color="{WARM}" stop-opacity="0.32"/>'
-                f'<stop offset="1" stop-color="{WARM}" stop-opacity="0"/></radialGradient></defs>')
-    body.append(f'<ellipse cx="{X(13.6):.1f}" cy="{bench2 - 70:.1f}" rx="150" ry="110" fill="url(#glow)"/>')
+    # the night shift: the doser keeps going on its own
     body.append(icon_tristar(X(13.6) - 104, bench2 - 153, 1.3, colors=(A_D, B_D, C_D), ink="#e8dfe7", glass="#6d4a69"))
     for k, (dx, dy) in enumerate(((0, 0), (-5, 12), (4, 22))):      # a dose falling into the beaker
         body.append(f'<circle cx="{X(13.6) + dx:.1f}" cy="{bench2 - 70 + dy:.1f}" r="3.6" fill="{B_D}"/>')
@@ -440,15 +443,14 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN) -> str:
         body.append(f'<circle cx="{X(h):.1f}" cy="{rail2:.1f}" r="12" fill="{dose_cols[h % 2]}"/>')
 
     # ---- the sentence, and the fine print
-    yt = ys2 + hs + 76
-    body.append(f'<text x="{X(0) - 34:.1f}" y="{yt:.1f}" class="h w">By hand, the doses stop when the chemist goes home.</text>')
-    body.append(f'<text x="{X(0) - 34:.1f}" y="{yt + 58:.1f}" class="h" style="fill:{WARM};font-weight:900">The doser works the night shift.</text>')
-    body.append(rich(X(0) - 34, yt + 108,
-                     "An illustration, not data: one dose an hour, A then B, as in Philip Lampkin's “dose once, then wait an hour,\n"
-                     "then dose the other” (issue #117). Glove: a dose weighed out by hand. Dot: a dose by the doser.\n"
-                     "The doser is designed to run a program like this; the prototype is being built.",
-                     cls="src w2", line_h=30))
-    return page("By hand, the doses stop when the chemist goes home. The doser works the night shift.", w_in, h_in,
+    yt = ys2 + hs + 72
+    body.append(f'<text x="{X(0) - 34:.1f}" y="{yt:.1f}" class="h" style="fill:{WARM};font-weight:900">'
+                'We designed the doser to work the night shift.</text>')
+    body.append(rich(X(0) - 34, yt + 52, wrap(
+        "The hourly rhythm is Philip Lampkin's: “dose once, then wait an hour, then dose the other” (issue #117). "
+        "Keeping it going overnight is what the doser is designed for; it is not yet built or tested.",
+        24, X(24) - X(0) + 68), cls="src w2", line_h=30))
+    return page("By hand, the doses stop when the chemist goes home. We designed the doser to work the night shift.", w_in, h_in,
                 "\n".join(body), bg=PLUM)
 
 
