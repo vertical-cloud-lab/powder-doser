@@ -45,8 +45,8 @@ inference of properties, multi-task BO, validation on held-out tests):
     Lumay et al. 2012, Wensrich & Katterfeld 2012;
   - feeders: the group's PAMM 2018 and 2021 loss-in-weight papers, and Katagiri et al. 2021.
 - **Re-analysing the dissertation's data shows why our doser is a different instrument.** Their vertical, stirred
-  augers run with the flights full. Mass per revolution is close to bulk density × swept volume for all 10 powders,
-  however cohesive. A line on bulk density predicts a held-out powder to 0.087 decades. A line on angle of repose
+  augers run with the flights full. On their auger C, mass per revolution is 0.82 to 1.20 times bulk density × swept
+  volume for all 10 powders, however cohesive. A line on bulk density predicts a held-out powder to 0.087 decades. A line on angle of repose
   does worse than the plain mean.
 
   Our tilted auger runs 0.01 to 20 % full, and the angle of repose controls it. The same contrast holds for speed
@@ -76,7 +76,7 @@ Ranked within each score. *Read* says how the ranking was informed; full details
 
    PCA gave six components. The regression for predicting a new powder failed, and they say why (quoted below).
    *Read:* the dissertation, Chapters 2 and 3 and Tables 2.2, 2.3 and 3.1 to 3.3, through the Pi.
-   ScienceDirect blocked the browser.
+   ScienceDirect showed its bot check.
 
    > "the underlying target after performing the PCA and regression analyses was to assess the feasibility of
    > predicting the performance of auger feeders from powder attributes … Unfortunately, the prediction model did
@@ -87,7 +87,8 @@ Ranked within each score. *Read* says how the ranking was informed; full details
    with one test leaves many parameter sets that fit equally well. A second test, chosen because it responds
    differently, picks one. KONA compares its 20 DEM runs with this paper's 384. This is the reference for our
    identifiability checks (runs 28 and 29, Edison q10) and for why the tilt sweep is worth more than one tilt.
-   *Read:* not opened. Elsevier blocked the browser, and Edison q14 summarised it from citing works: a single
+   *Read:* not opened. Elsevier was not requested after its bot check (below), and Edison q14 summarised it from
+   citing works: a single
    angle of repose leaves an isoline of sliding and rolling friction, and a draw-down or shear test, each with
    several outputs, cuts across it.
 3. **Roessler & Katterfeld 2019, *Particuology* 45:105–115** (KONA ref. 40). Cohesive calibration on a pull-up
@@ -108,8 +109,8 @@ Ranked within each score. *Read* says how the ranking was informed; full details
 
 ### Score 4
 
-- **Screw mechanics**, for auger redesign (#204), for a prior mean, and for why fill level matters. Elsevier
-  blocked the browser; Edison q15 read what it could.
+- **Screw mechanics**, for auger redesign (#204), for a prior mean, and for why fill level matters. Elsevier was
+  not requested after its bot check; Edison q15 read what it could.
   - Owen & Cleary 2009 (ref. 34), read in full by Edison. A 38 mm screw with about a 1 mm flight gap, at
     600–1400 rpm, 30–70 % fill and 0–90° upward tilt. Findings:
     - flow falls about linearly with upward tilt to 60°, then levels off;
@@ -155,12 +156,12 @@ Ranked within each score. *Read* says how the ranking was informed; full details
   one parameter set, not a posterior. *Read:* Edison q14 read the first author's thesis (2023, chapter 5).
 - **Krantz, Zhang, Zhu 2009** (ref. 22): static and dynamic flow tests on the same powders disagree in rank. This
   is the reference for expecting only partial agreement between properties inferred by the doser and #205's
-  held-out tests. *Read:* not read; Elsevier blocked the browser.
+  held-out tests. *Read:* not read (Elsevier, not requested after its bot check).
 - **Lumay et al. 2012** (ref. 26): automated heap, drum, tapping and shear tests (GranuHeap, GranuDrum,
   GranuPack), the commercial versions of #205's in-house tests. *Read:* not read; the repository preprint did not
   load.
 - **Wensrich & Katterfeld 2012** (ref. 48): rolling friction as a stand-in for particle shape, as in our twin
-  and run 15, and where it stops working. *Read:* not read; Elsevier.
+  and run 15, and where it stops working. *Read:* not read (Elsevier, as above).
 - **El Kassem et al. 2018, *PAMM*** (ref. 11): the group's first auger-dosing DEM paper. *Read:* not read; Wiley
   blocked the browser. Its content is carried into the dissertation.
 - **El Kassem et al. 2021, *Pharm. Dev. Technol.* 26:559–575** (cites KONA): a vertical loss-in-weight auger feeder for
@@ -190,8 +191,9 @@ These are worth a sentence where the topic comes up:
   carried to rotating drums was "not wholly successful" quantitatively;
 - statistical sensitivity of DEM outputs: Yan et al. 2015; Wilkinson et al. 2017 (FT4);
 - LIGGGHTS: Kloss et al. 2012;
-- calibration methods: Nasato et al. 2021 (neural network on coarse-grained shapes), García Montagut et al. 2025 (four tests and a GA, read in full), and Díaz
-  Muñoz et al. 2026 (polyhedral pharmaceutical granules, Edison q14).
+- calibration methods: Nasato et al. 2021 (neural network on coarse-grained shapes), García Montagut et al. 2025
+  (four tests and a GA, read in full), and Díaz Muñoz et al. 2026 (polyhedral pharmaceutical granules; abstract
+  only, as Edison q14 could not open it either).
 
 ## What the dissertation's data say about our doser
 
@@ -234,8 +236,9 @@ median over augers for El Kassem and protocol D for ours. Code: [`elkassem2021_d
     (Taylor & Francis, through BYU's subscription); Marigo & Stitt 2015 (KONA, open); Johnstone 2010 (Edinburgh
     Research Archive, open). Earlier, on 23 Nov: the KONA paper, the CPM paper, Katagiri et al. 2021, García
     Montagut et al. 2025 and Imole et al. 2016.
-  - *Bot check shown, left alone:* ScienceDirect on the first try (the JDDST paper). No further ScienceDirect
-    papers were requested, except that Yan et al. 2015's Springer DOI unexpectedly redirected there. Wiley
+  - *Bot check shown, left alone:* ScienceDirect on the first try (the JDDST paper). No further Elsevier papers
+    were requested, so as not to keep hitting it from BYU's shared address. The one exception was Yan et al. 2015,
+    whose Springer DOI unexpectedly redirected there. Wiley
     (PAMM 2018), ASCE (Shimizu & Cundall 2001) and AIP (Sementsov et al. 2024) also showed bot checks.
   - *No PDF found:* Inderscience (Cleary 2007, Owen & Cleary 2010), ORBi (Lumay et al. 2012 preprint), and
     Guo et al. 2025.

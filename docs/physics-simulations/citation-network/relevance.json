@@ -74,7 +74,7 @@
   "score": 4,
   "topics": "calib, ident",
   "why": "The standard calibration review: direct measurement against bulk calibration, non-unique parameter sets; frames the inference section",
-  "access": "not read: Elsevier blocked the browser and Edison q14 could not open it (used Coetzee & Scheffler 2023 instead)"
+  "access": "not read: Elsevier not requested after its bot check, and Edison q14 could not open it (used Coetzee & Scheffler 2023 instead)"
  },
  {
   "role": "cited",
@@ -126,7 +126,7 @@
   "score": 4,
   "topics": "rolling",
   "why": "Rolling friction as a stand-in for particle shape, as in our twin and run 15, and where it stops working",
-  "access": "not read (Elsevier blocked the browser)"
+  "access": "not read (Elsevier not requested after its bot check)"
  },
  {
   "role": "cited",
@@ -152,7 +152,7 @@
   "score": 4,
   "topics": "test",
   "why": "Static and dynamic flow tests on the same powders; the reference for expecting only partial agreement between doser-inferred properties and held-out tests",
-  "access": "not read (Elsevier blocked the browser)"
+  "access": "not read (Elsevier not requested after its bot check)"
  },
  {
   "role": "cited",
@@ -266,7 +266,7 @@
   "score": 3,
   "topics": "calib, stats",
   "why": "Statistical sensitivity of bulk outputs to DEM inputs",
-  "access": "Elsevier blocked the browser"
+  "access": "abstract only (its DOI redirected to ScienceDirect, which showed its bot check)"
  },
  {
   "role": "cited",
@@ -395,7 +395,7 @@
   "score": 3,
   "topics": "calib",
   "why": "Polyhedral pharmaceutical granules, multi-response optimisation with validation",
-  "access": "abstract only (Elsevier blocked the browser; Edison q14 could not open it)"
+  "access": "abstract only (Elsevier not requested after its bot check; Edison q14 could not open it)"
  },
  {
   "role": "citing",
