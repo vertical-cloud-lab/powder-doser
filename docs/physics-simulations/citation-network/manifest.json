@@ -84,5 +84,55 @@
   "ok": false,
   "error": "TimeoutError: Locator.scroll_into_view_if_needed: Timeout 19994.420999999857ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 \u00d7 waiting for element to be stable\n      - element is not visible\n    - retrying scroll into view action\n    - waiting 20ms\n    2 \u00d7 waiting for element to b",
   "retrieved_utc": "2026-11-23T23:49:29Z"
+ },
+ "elkassem2020_jddst_multivariate": {
+  "doi": "10.1016/j.jddst.2020.101950",
+  "landing": "https://doi.org/10.1016/j.jddst.2020.101950",
+  "ok": false,
+  "error": "RuntimeError: no visible PDF link",
+  "retrieved_utc": "2026-12-04T23:01:43Z"
+ },
+ "elkassem_rwth_jddst_record": {
+  "doi": "https://publications.rwth-aachen.de/record/796125",
+  "landing": "https://publications.rwth-aachen.de/record/796125",
+  "ok": false,
+  "error": "RuntimeError: no visible PDF link",
+  "retrieved_utc": "2026-12-04T23:03:55Z"
+ },
+ "elkassem_rwth_liw_record": {
+  "doi": "https://publications.rwth-aachen.de/record/815672",
+  "landing": "https://publications.rwth-aachen.de/record/815672",
+  "ok": false,
+  "error": "RuntimeError: no visible PDF link",
+  "retrieved_utc": "2026-12-04T23:04:04Z"
+ },
+ "elkassem_rwth_search": {
+  "doi": "https://publications.rwth-aachen.de/search?p=El%20Kassem%20auger&ln=en",
+  "landing": "https://publications.rwth-aachen.de/search?p=El%20Kassem%20auger&ln=en",
+  "ok": false,
+  "error": "RuntimeError: no visible PDF link",
+  "retrieved_utc": "2026-12-04T23:04:13Z"
+ },
+ "elkassem2018_pamm_auger_dosing": {
+  "doi": "10.1002/pamm.201800261",
+  "landing": "https://doi.org/10.1002/pamm.201800261",
+  "ok": false,
+  "error": "RuntimeError: blocked by the publisher's bot check (left alone, not bypassed)",
+  "retrieved_utc": "2026-12-04T23:04:45Z"
+ },
+ "elkassem2021_vertical_liw_feeder": {
+  "doi": "10.1080/10837450.2021.1901915",
+  "landing": "https://doi.org/10.1080/10837450.2021.1901915",
+  "url": "https://www.tandfonline.com/doi/full/10.1080/10837450.2021.1901915",
+  "kind": "html",
+  "bytes": 64871,
+  "sha256": "9baf0c31c6d6a71f551bcf3a4e643d0e1b3c70e334fab74231d496795dd64f01",
+  "text_chars": 64517,
+  "via": "article body (div.hlFld-Fulltext) read from the page",
+  "route": "headed Chrome (Playwright, Xvfb) through the doser Pi as SOCKS5 (BYU network), 400 kB/s",
+  "retrieved_utc": "2026-12-04T23:06:10Z",
+  "seconds": 82.0,
+  "ok": true,
+  "committed": "no (notes only, in RELEVANCE.md)"
  }
 }
