@@ -159,30 +159,33 @@ Feed factor per powder, g/rev at `sin(tilt) = 1` (medians over the trials in the
 - **It agrees with the corrected fit.** Per trial the two correlate at 0.999. Per powder the endpoint
   slope is 1 % lower to 8 % higher, mostly because it gives the auger the bulk's taps (4–12 % of the
   bulk at `theta1` each). Of the trials in the medians, only three differ by more than 15 %, all of
-  them salt: trials 4, 7 and 25, by 1.2–1.6×. In trial 25 the fine stage stalled as the tube ran dry. The least-squares fit
-  covers every frame and averages that in, while the endpoint slope only sees the bulk.
-- **All 49 of the notebook's negatives are in trials that never reached the tap stage.** In those 78
-  trials (fewer than 3 taps in a tap stage) every tap came while the auger was turning, so least
-  squares had nothing to tell the two apart. In the 33 trials with a tap stage, the notebook's
-  `theta0` is never negative. So the negative feed factors on the poster come from the fit splitting
-  the mass between two inputs that rise together. No bulk lost mass.
+  them salt: trials 4, 7 and 25, by 1.2–1.6×. In trial 25 the fine stage stalled as the tube ran
+  dry. The least-squares fit covers every frame and averages that in, while the endpoint slope only
+  sees the bulk.
+- **All 49 of the notebook's negatives are in trials that never reached the tap stage.** In the 78
+  trials with fewer than 3 taps in a tap stage, 99.8 % of the taps came in the bulk or the fine stage,
+  while the auger was turning, so least squares had nothing to tell the two apart. None of the 49 had
+  a single tap-stage tap. In the 33 trials with a tap stage, the notebook's `theta0` is never
+  negative. So the negative feed factors on the poster come from the fit splitting the mass between
+  two inputs that rise together. No bulk lost mass.
 - **A tap on its own, from the one direct test in the repo.** The salt test of 2026-07-31
   ([`data/tap-characterization/2026-07-31_salt_angles`](https://github.com/vertical-cloud-lab/powder-doser/tree/401815e/data/tap-characterization/2026-07-31_salt_angles)
   on PR #131) tapped 10 times with the auger still, three times at each plate angle from 0° to 70°. A
   tap released a median 0.34 mg at 0°, 1.5 mg at 40°, 2.5 mg at 50° and 6.0 mg at 60°.
-  - The tap stage's 4.4 mg per cycle for salt is mostly its 15° auger turn, since a tap alone at 0°
-    released about 0.3 mg. So `theta1` from the tap stage overstates a tap, and the "taps taken off"
-    column is a lower bound.
+  - The tap stage's 4.4 mg per cycle for salt is likely mostly its 15° auger turn, since a tap alone
+    at 0° released about 0.3 mg in July. So `theta1` from the tap stage overstates a tap, and the
+    "taps taken off" column is a lower bound.
   - At the bulk's 40–60°, salt's median 23 bulk taps would release about 35–140 mg if they acted
     alone, 4–16 % of the bulk. The [plan for repeats](repeats_across_augers.md) measures this for
     each powder at the bulk's angles.
 - **The feed factor drifts within a run.** From the first third of a run's trials to the last third,
   the endpoint slope rises for salt (0.078 → 0.110 g/rev, +40 %), sodium sulfate (0.303 → 0.363,
   +20 %) and xanthan gum (0.098 → 0.105, +8 %). Spearman's ρ against trial number is 0.74, 0.89 and
-  0.56. Calcium lactate stays flat (ρ = −0.37, p = 0.13), and AlSi10Mg has no clear trend between its
-  two dry-outs (ρ = 0.37, p = 0.10). Each run is one load of one tube, so trial order goes with how
-  full the tube was, and each run ended when the tube ran dry or the beaker reached its limit. The spread
-  between trials of one load is therefore not the spread between loads or between augers.
+  0.56 (p < 0.001, < 0.001 and 0.015). Calcium lactate stays flat (ρ = −0.37, p = 0.13), and
+  AlSi10Mg, which was refilled partway through, shows no clear trend (ρ = 0.37, p = 0.10). Except for
+  that refill, each run is one load of one tube, so trial order goes with how full the tube was, and
+  each run ended when the tube ran dry or the beaker reached its limit. The spread between trials of
+  one load is therefore not the spread between loads or between augers.
 
 ## Repeats across printed copies of the auger
 

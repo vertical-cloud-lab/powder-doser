@@ -12,21 +12,24 @@ so each copy is its own hopper too.
 ## What the trials so far say
 
 - **Each powder's repeats come from one load of one tube.** Each stepped-tilt run put 18–27 trials
-  through a single load. Their spread is the spread within a load: an endpoint-slope CV of 2.5 % for
-  calcium lactate, 3.4 % for xanthan gum, 7.7 % for sodium sulfate, 16 % for salt and 27 % for
-  AlSi10Mg. It doesn't measure a second load or a second copy.
+  through a single load (AlSi10Mg's was refilled once, after it ran dry). Their spread is the spread
+  within a load: an endpoint-slope CV of 2.5 % for calcium lactate, 3.4 % for xanthan gum, 7.7 % for
+  sodium sulfate, 16 % for salt and 27 % for AlSi10Mg. It doesn't measure a second load or a second
+  copy.
 - **Within a load, the feed factor drifts.** From the first third of a run to the last, the endpoint
   slope rose 40 % for salt, 20 % for sodium sulfate and 8 % for xanthan gum (see the
   [README](README.md#the-endpoint-slope-2026-12-04-meeting)). Trial order goes with how full the tube
   is.
 - **The first trial after loading only primes the tube.** AlSi10Mg trials 1 and 21 (the first after a
   refill) each delivered under 3 mg while the powder worked its way to the outlet.
-- **A run ends when the tube runs dry,** after a trial or two that stall (salt 25–27, AlSi10Mg 18–20).
+- **A load ends with a trial or two that stall as the tube runs dry** (salt 25–27, AlSi10Mg 18–20).
+  The other runs stopped first, when the beaker reached its limit.
 - **Copies may differ a lot, but the one comparison so far can't say by how much.** On 2026-11-19 a
   newly printed tube gave 65 mg in a flow probe that gave 515 mg on the old tube the day before, and
   none of its 9 salt trials reached 1 g. With the old tube back on, 24 of 27 trials did. But the
-  fill, the packing and the protocol (80 rpm with taps) changed too, and the new tube was opaque where
-  the old one lets the camera see the powder, so it may not even be the same filament.
+  fill, the packing and the protocol (80 rpm with taps) changed too. The new tube was also opaque, so
+  the camera couldn't show the salt in it, and whether it came from the same file and filament as the
+  old tube isn't recorded.
 - **Which tube ran isn't recorded.** The trial CSVs have no auger column. The 19a run's MongoDB
   documents name the tube (`auger: "new tube, installed 2026-11-19"`), but the AlSi10Mg, calcium
   lactate and barium chloride READMEs give the old tube's empty mass (56.716 g) "if it's the old
@@ -59,7 +62,7 @@ so each copy is its own hopper too.
 ### 3. Three copies per powder, two loads each, on different days
 
 Per powder: 3 copies × 2 loads × (1 priming trial + 5 counted trials) = 36 trials, against the 18–27
-trials per powder now, all from one load.
+trials per powder now, mostly from one load.
 
 - **Each load:** weigh the copy, load a fixed mass (the 6 trials' doses plus the same margin every
   time), and weigh it again. Log the difference as `loaded_g`. Run the priming trial (logged, not
@@ -93,7 +96,7 @@ copies that differ by 3 % or more would stand out. At salt's 16 %, a copy's mean
   which found 0.34 mg per tap at 0° and 2.5 mg at 50°.
 - It gives the tap yield per copy, load and angle, with no auger turn mixed in. That is what the
   endpoint slope needs for its tap correction. The tap stage's per-cycle yield includes a 15° turn,
-  which for salt is most of it. It also shows whether taps release less as the tube empties.
+  which for salt is likely most of it. It also shows whether taps release less as the tube empties.
 
 ### 5. Log the copy, the load and the fill on every row
 
@@ -105,8 +108,8 @@ moment, which tube ran is only in the 19a run's documents and in README text.
 
 - The endpoint slope per trial, from [`fit_feed_factor.py`](fit_feed_factor.py) as it is, with the
   new columns carried through.
-- A mixed model: `ep_theta0 ~ powder + fill_g + (1 | auger_id) + (1 | load_id)`. statsmodels'
-  `MixedLM` fits it, or it can be written as a Bayesian hierarchical model, which suits the data
+- A mixed model: `ep_theta0 ~ powder + fill_g + (1 | auger_id) + (1 | load_id)`, with a fill slope
+  per powder if they differ. statsmodels' `MixedLM` fits it, or it can be written as a Bayesian hierarchical model, which suits the data
   assimilation framing.
 - Report each powder's feed factor with an interval that includes the copy spread, the copy and load
   spreads as a percentage of the feed factor, and the fill slope. If the copy spread is similar
