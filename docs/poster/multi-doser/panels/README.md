@@ -16,7 +16,7 @@ GitHub Pages address, `vertical-cloud-lab.github.io/powder-doser`, is printed un
 ([54 × 36 in](../poster-landscape-panels-b-no-video.pdf), or [fitted to 40 × 30 in](../poster-landscape-panels-b-no-video-40x30.pdf))
 or portrait ([36 × 48 in](../poster-portrait-panels-b-no-video.pdf), or [fitted to 30 × 40 in](../poster-portrait-panels-b-no-video-30x40.pdf)).
 Edison's seventh and eighth reviews were go with no fixes; its ninth, a cold read, changed 04 Hardware's
-heading. Before ordering, a person checks the board size, Philip's OK to be quoted, the
+heading, and the tenth, a second cold read, took the card as a design. Before ordering, a person checks the board size, Philip's OK to be quoted, the
 Quantos price, and a printed proof ([what to check](#what-is-illustrative-and-what-to-check-before-printing)). With the team's billboard
 (A) instead: landscape [54 × 36 in](../poster-landscape-panels-no-video.pdf) or [40 × 30 in](../poster-landscape-panels-no-video-40x30.pdf),
 portrait [36 × 48 in](../poster-portrait-panels-no-video.pdf) or [30 × 40 in](../poster-portrait-panels-no-video-30x40.pdf).
@@ -111,7 +111,7 @@ competed, and numbers could read as an order to use the feeds in).
   still says the doser isn't built.
 - **The dosing animation on a tablet** next to P0, looping, until the YouTube playlist exists.
 
-## Nine rubber ducks from Edison
+## Ten rubber ducks from Edison
 
 1. **The plan** ([`edison/rubber-duck-1-plan/`](edison/rubber-duck-1-plan), literature search): which delights carry
    the finding, strips rather than dials, cut the decorative ideas.
@@ -200,6 +200,15 @@ competed, and numbers could read as an order to use the feeds in).
    "(estimate)" and "capabilities differ"; what $2,360 leaves out is a question for the presenter) and 02
    Chemistry's caption (it read A, B and C as monomers and the chain as an illustration, as meant). Its questions
    for the presenter are in [Presenting it](#presenting-it-a-suggestion).
+10. **The cold read again** ([`edison/rubber-duck-10-cold-read-2/`](edison/rubber-duck-10-cold-read-2), the same
+    question, on the poster with the new heading): this reader took 04 Hardware as a design ("three augers … would
+    each tilt, turn and tap out a dose … render shows the layout, not dosing or weighing performance"), again got
+    the billboard's message and status from the glance, and wouldn't cut any of the repeated caveats. Not taken:
+    "planned: hourly doses through the night" for P0's "would continue overnight" (as with the third rubber duck's
+    "Planned dosing": "would" already marks it as hypothetical, under "Design only · not yet built or tested" and
+    "Example schedule, not test data"), a cost heading without the bottleneck, and a longer chemistry caption. Both
+    cold reads found the mixed A+B block neater than the chemistry can promise. Its four beads are drawn A B B A, not
+    alternating, and how two monomers dosed together mix depends on the pair, so that is left to the presenter.
 
 ## The billboard
 
@@ -229,13 +238,14 @@ poster's own words, so the spoken claims stay as careful as the printed ones:
   one GitHub comment at a time).
 - **To close:** a receipt to take away, and the QR code for the CAD and the code.
 
-Edison's cold read (the ninth rubber duck) listed what a first-time reader would ask, most wanted first: what would
-count as a successful overnight run, and what happens after a clog, a missed dose or a wrong mass; which powders,
-what dose range and tolerance (Philip's numbers are 0.25 to 5 g a dose), and how one balance checks two powders
-dosed together, as in 02's mixed A+B; whether a real recipe drives these requirements, and how you'd know a dose was
-used up; what $2,360 leaves out, and what the commercial systems do that this design isn't meant to; and what
-survived from the agent's first concept. The first has a plain answer for now: the doser hasn't been built or
-tested yet.
+Edison's two cold reads (the ninth and tenth rubber ducks) asked much the same questions, most wanted first: what
+would count as a successful overnight run, and what happens after a clog, a missed dose or a wrong mass; which
+powders, what dose range and tolerance (Philip's numbers are 0.25 to 5 g a dose); how one balance checks two
+powders dosed together, as in 02's mixed A+B, whether they go in together or one after the other, and how they
+would mix on the chain; whether a real recipe drives these requirements, and how you'd know a dose was used up;
+what $2,360 leaves out, what a complete working setup would cost, and which commercial system is the fairest
+comparison; and what the agent produced on its own and what people changed. The first has a plain answer for now:
+the doser hasn't been built or tested yet.
 
 ## Sources
 
