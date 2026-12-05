@@ -87,6 +87,17 @@ rubber duck: P0's gloves (a glove for a dose by hand and a dot for a dose by the
 marks for one thing), its lamp glow, and P3's ①②③ badges for tilt, rotate and tap (two badge systems on one render
 competed, and numbers could read as an order to use the feeds in).
 
+**At the poster session** (ideas; only the receipts are made. Each carries a panel's finding, so it isn't a seductive detail):
+
+- **Receipts to take away** (01 Cost): the four prices as a till receipt with the QR code at the bottom, the panel's
+  delight in the reader's pocket. Ready to print: [`out/receipt_cards.pdf`](out/receipt_cards.pdf), six to a letter
+  page of card, cut along the dashes ([preview](out/receipt_cards.png); `receipt_cards.py`).
+- **A layered vial** (02 Chemistry): coloured sand or salt poured in the example's order (A, B, C, A and B together,
+  A), so the order of the pours is the order of the layers, like the chain. Label it "sand, not a polymer".
+- **One printed auger** (04 Hardware): an auger from the #204 CAD to pick up and turn. It shows the scale; the card
+  still says the doser isn't built.
+- **The dosing animation on a tablet** next to P0, looping, until the YouTube playlist exists.
+
 ## Five rubber ducks from Edison
 
 1. **The plan** ([`edison/rubber-duck-1-plan/`](edison/rubber-duck-1-plan), literature search): which delights carry
@@ -231,5 +242,6 @@ and work as `<img>` in the poster; PowerPoint gets each one's PNG twin (`html_to
 | `clean_render.py` | Paints the callout leaders out of `../../three-auger/figures/tristar_labeled_balance.png` (OpenCV inpainting) for P3. |
 | `first_look.py` | Where the eye lands first on each poster at its 3 m size (centre–surround contrast, as in Edison's fourth rubber duck). |
 | `poster_text.py` | Every printed string of the panels and posters in one Markdown file, for proofreading. |
+| `receipt_cards.py` | The take-away receipts (`out/receipt_cards.pdf`), from the same prices as 01 Cost. |
 | `proof_tiles.py` | Eight US-letter pages of a poster at 100 %, cut from its PDF, to print and check before ordering the poster. |
 | `edison_tasks.py` | Submits, waits for and fetches the Edison tasks under `edison/`. Big paper indexes are kept gzipped. |
