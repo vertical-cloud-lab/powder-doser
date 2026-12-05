@@ -45,6 +45,9 @@ python figure_still.py dosing_schedule.html 53 ../figures/key_figure.png --clip 
 
 `key_figure.png` is that last clip with the counter row (`--clip 1236,905,644,108 --scale 4`) pasted 20 px under it,
 260 px right of centre. In a browser the posters play the MP4s; printed (and in `build.py`'s PDF) they show the stills.
+The PPTX copies keep Chrome's line breaks, with wrapping turned off (PowerPoint knows neither `white-space: nowrap`
+nor `<wbr>`), so a line you lengthen in PowerPoint needs a line break of its own. The PPTX files of the two drafts
+above predate that and may wrap a line differently from their PDFs; the panel posters' are current.
 Each animation is a single HTML page driven by `renderAt(t)`, so `record.py` captures it frame by frame and any
 frame can be re-made exactly.
 
