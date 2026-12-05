@@ -212,7 +212,7 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
   would print landscape B on a wide board and portrait B on a tall one. Send the printer the PDF, not the PNG.
 - **Checked on Dec 5, 2026:** every poster's QR code decodes to `https://vertical-cloud-lab.github.io/powder-doser/`,
   and the site loads; each PDF is one page at 54 × 36 or 36 × 48 in, with PosterSans (Lato) as its only, embedded,
-  font. A printed proof still needs a phone scan.
+  font. All 22 DOIs on this page resolve in Crossref to the papers named. A printed proof still needs a phone scan.
 
 ## Rebuilding
 
