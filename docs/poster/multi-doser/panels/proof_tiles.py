@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 
 PT = 72.0
 PAGE_W, PAGE_H = 11 * PT, 8.5 * PT        # US letter, landscape
-M, CAP = 0.4 * PT, 0.4 * PT               # margin, and the band for the caption
+M, CAP = 0.3 * PT, 0.4 * PT               # margin (most office printers reach 0.25 in), and the caption's band
 CW, CH = PAGE_W - 2 * M, PAGE_H - 2 * M - CAP
 
 # element boxes in the poster's own coordinates, in pt (CSS px x 0.75), measured with print media as build.py prints
@@ -50,12 +50,12 @@ def tiles(b: dict) -> list[tuple[str, float, float]]:
     inch = PT
     return [
         ("Billboard: the status line, pale on plum", s[0] - 0.3 * inch, s[3] + 0.5 * inch - CH),
-        ("P0, top left: the header with its A and B badges, the hours, 'By hand'", p0[0], p0[1]),
+        ("P0, top left: the header with its A and B badges, the hours, 'By hand'", p0[0] + 40, p0[1]),  # 40 pt: header's start
         ("P0, bottom right: 'the night shift', and the 24 pt fine print on plum", p0[2] - CW, p0[3] - CH - 40),
         ("01 Cost: the receipts, and the 24 pt fine print", c1[0], c1[3] - CH),
         ("02 Chemistry: the lollipops, the chain, and the notes under it", c2[0], c2[3] - CH),
         ("03 Design process: the comment, the timeline, and the fine print", c3[0], c3[3] - CH),
-        ("04 Hardware: the callouts and their thin grey leaders", c4[2] - CW, c4[3] - CH),
+        ("04 Hardware: the callouts and their thin grey leaders", c4[0] + 266, c4[3] - CH),   # 266 pt: left of the beaker's dot
         ("The QR code at its printed size: scan it with a phone", (q[0] + q[2]) / 2 - CW / 2 + 2.5 * inch,
          (q[1] + q[3]) / 2 - CH / 2),
     ]

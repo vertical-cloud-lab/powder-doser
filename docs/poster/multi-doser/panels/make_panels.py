@@ -250,7 +250,7 @@ def p4_how_we_built_it() -> str:
     ixc = (ix0 + W - PAD) / 2
     body.append(f'<image href="assets/i204_b2_concept_crop.jpg" x="{ixc - iw_ / 2:.1f}" y="{iy0:.1f}" width="{iw_:.1f}" height="{ih_:.1f}" preserveAspectRatio="xMidYMid meet"/>')
     # the two clocks kept apart (Edison rubber duck 3): 45 min to this concept, 24 days to the design
-    cap = [("First concept", "b"), (", 45 min after the comment", "")]
+    cap = [("First concept", "b"), (", 45 min after the first comment", "")]
     cw_ = sum(text_width(t_, 28, 700 if st == "b" else 400) for t_, st in cap)
     cx_ = min(ixc - (cw_ + 30) / 2, W - PAD - (cw_ + 30))       # centred under the render, unless that runs off the card
     body.append(f'<circle cx="{cx_ + 10:.1f}" cy="{iy0 + ih_ + 26:.1f}" r="10" fill="{CLAUDE}"/>')
@@ -272,11 +272,12 @@ def p4_how_we_built_it() -> str:
             body.append(f'<circle cx="{xx:.1f}" cy="{ly - 16 - row_i * 15:.1f}" r="6.5" fill="{fill}"/>')
     xp = X(dt.date(2026, 11, 10))
     body.append(f'<text x="{xp - 30:.1f}" y="{ly - 50:.1f}" class="lab t28">chemist’s comment</text>')
-    body.append(f'<text x="{lx0 - 8:.1f}" y="{ly + 36:.1f}" class="lab g t28">Nov 7</text>')
-    body.append(f'<text x="{lx1 + 24:.1f}" y="{ly + 36:.1f}" class="lab g t28" text-anchor="end">Dec 1</text>')
+    body.append(f'<text x="{lx0 - 8:.1f}" y="{ly + 33:.1f}" class="lab g t28">Nov 7</text>')
+    body.append(f'<text x="{lx1 + 24:.1f}" y="{ly + 33:.1f}" class="lab g t28" text-anchor="end">Dec 1</text>')
     # 27 runs finished (a 28th stopped on an error), 753 min in all: issue 204's "Claude finished ... in" lines
-    body.append(rich(PAD, H - PAD + 4, "One dot per comment; black: Philip's. 27 finished agent runs took 12 h 33 min in all.",
-                     cls="src"))
+    # a note, not a source, so 28 pt (Edison rubber duck 5); the black dot is named by its own label
+    body.append(f'<text x="{PAD:.1f}" y="{H - PAD + 9:.1f}" class="lab g t28">One dot per comment. 27 finished agent runs '
+                'took 12 h 33 min in all.</text>')
     return page("With an AI agent, a chemist's need became a three-auger design in 24 days", CARD_W_IN, CARD_H_IN, "\n".join(body))
 
 # ---------------------------------------------------------------- P2: the chemistry
@@ -483,8 +484,9 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN, punchline: bool 
     else:
         yf = ys2 + hs + 64
     body.append(rich(X(0) - 34, yf, wrap(
+        # a source line only: the design's status is at billboard size right next to P0 (Edison rubber duck 5)
         "The example uses the one-hour wait Philip Lampkin described: “dose once, then wait an hour, then dose the "
-        "other” (issue #117). The doser is designed for overnight use; it is not yet built or tested.",
+        "other” (issue #117).",
         24, X(24) - X(0) + 68), cls="src w2", line_h=30))
     title = ("By hand, the doses stop when the chemist goes home. We designed the doser to work the night shift." if punchline
              else "By hand, the doses stop when the chemist goes home; the doser is designed to keep dosing through the night")

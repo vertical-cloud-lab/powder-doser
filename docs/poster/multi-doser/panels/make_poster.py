@@ -40,7 +40,7 @@ CARDS = [
     ("p4_how_we_built_it", "03, Design process. With an AI agent, a chemist's need became a three-auger design in 24 days, "
                            "one GitHub comment at a time. Ethan's first comment on issue #204, to combine 2-3 of the existing dispensing setups on "
                            "a single base without someone having to switch the augers, and the agent's first design "
-                           "concept 45 minutes after the comment. Below, the 29 comments to @claude over 24 days as dots, one of "
+                           "concept 45 minutes after that first comment. Below, the 29 comments to @claude over 24 days as dots, one of "
                            "them the chemist's."),
     ("p3_design", "04, Hardware. Three augers share one beaker and one balance, so nobody swaps augers by hand. The CAD "
                   "render with powders A, B and C on the three augers, and callouts: three augers, one per powder, each "

@@ -27,7 +27,7 @@ the room.
 | [P0](out/p0_pictograph.png) pictograph, plum column | 17.76 × 15.59 | **We designed the doser to work the night shift.** | "Example schedule, not test data: a dose of Ⓐ or Ⓑ every hour" across the top (the letters as badges, so the two dot colours have names), then two 24-hour strips from 8 AM to 8 AM with one dose mark (a dot) in both. **By hand … stops after work:** a chemist weighs a dose every hour, then "gone home: no doses until 8 AM". **With the doser … would continue overnight:** the chemist loads the powders; "the night shift" keeps going while the chemist sleeps. The dots show 10 and 24 doses; the labels say it in words, so the counts don't read as measured throughput. |
 | [P1](out/p1_bottleneck.png) grid, top left · **01 Cost** | 14.97 × 12.59 | Powder dispensing is a bottleneck in self-driving labs: robots cost an estimated **$75k–$300k; our design, $2,360** with a balance | Bars drawn as torn till receipts, length = price, against a stub for our design (an estimate: $860 of parts and a $1,500 balance), striped with the three powders. "Bar length = price only; capabilities differ" sits just above the bars. |
 | [P2](out/p2_chemistry.png) grid, top right · **02 Chemistry** | 14.97 × 12.59 | In a living polymerization, **the order of the doses can become the order along the chain** | Philip's words first ("dose once, then wait an hour, then dose the other"), then an example run as lollipops (grams at the hour they go in, each with its letter) and, under it, a left-to-right bead chain, each dose linked to its block by an arrow in its colour (two for the mixed dose): A block, B block, C block, mixed A+B, A block. Under the chain: "Example, not data: assumes each dose is used up before the next; not to scale". |
-| [P4](out/p4_how_we_built_it.png) grid, bottom left · **03 Design process** | 14.97 × 12.59 | With an AI agent, a chemist's need became **a three-auger design in 24 days,** one GitHub comment at a time | Ethan's first ask as a GitHub comment ("combine 2-3 of the existing dispensing setups on a single base … without someone having to switch the augers"), an arrow, and the agent's first concept, captioned "First concept, 45 min after the comment". Under them, "29 comments to @claude over 24 days" as dots, the chemist's comment in black. |
+| [P4](out/p4_how_we_built_it.png) grid, bottom left · **03 Design process** | 14.97 × 12.59 | With an AI agent, a chemist's need became **a three-auger design in 24 days,** one GitHub comment at a time | Ethan's first ask as a GitHub comment ("combine 2-3 of the existing dispensing setups on a single base … without someone having to switch the augers"), an arrow, and the agent's first concept, captioned "First concept, 45 min after the first comment". Under them, "29 comments to @claude over 24 days" as dots, the chemist's comment in black, and a 28 pt note: "One dot per comment. 27 finished agent runs took 12 h 33 min in all." |
 | [P3](out/p3_design.png) grid, bottom right · **04 Hardware** | 14.97 × 12.59 | Three augers share **one beaker and one balance,** so nobody swaps augers by hand | The #204 render with its callout leaders painted out (`clean_render.py`), A/B/C on the augers, and a column that reads the way the powder goes: three augers, one per powder → into one beaker → on one balance to weigh each dose, with thin grey leaders. "Design render · not yet built" in bold. |
 
 The grid reads why → what for → how → what, row by row, and each card now says so with a small number and topic
@@ -87,7 +87,7 @@ rubber duck: P0's gloves (a glove for a dose by hand and a dot for a dose by the
 marks for one thing), its lamp glow, and P3's ①②③ badges for tilt, rotate and tap (two badge systems on one render
 competed, and numbers could read as an order to use the feeds in).
 
-## Four rubber ducks from Edison
+## Five rubber ducks from Edison
 
 1. **The plan** ([`edison/rubber-duck-1-plan/`](edison/rubber-duck-1-plan), literature search): which delights carry
    the finding, strips rather than dials, cut the decorative ideas.
@@ -131,6 +131,12 @@ competed, and numbers could read as an order to use the feeds in).
    describe the design's parts rather than a result and "Design render · not yet built" sits under them; marking
    P2's mixed block "schematic" (the whole panel already says it is an example); and splitting P4's fine print into
    student and chemist comments (the black dot does that). It also decoded the QR code to the Pages site.
+5. **A last check** ([`edison/rubber-duck-5-verify/`](edison/rubber-duck-5-verify), the four posters, every printed
+   string and the proof tiles): all seven changes there and reading well, no regressions or typos, and **go for a
+   printed proof** of all four; the final print waits only on the YouTube placeholder. Made: P4's note is 28 pt (a
+   note, not a source, so the 24 pt exception doesn't cover it), and P0's fine print is a source line only (the
+   design's status is at billboard size right beside it); "45 min after the *first* comment", so it can't be read as
+   the chemist's; and the proof tiles now take in both of P0's badges and both of P3's leader ends.
 
 ## The billboard
 
