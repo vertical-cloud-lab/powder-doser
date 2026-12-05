@@ -1,13 +1,16 @@
-"""Write poster.html: the multi-doser poster on the first powder-doser poster's landscape layout.
+"""Write poster.html and poster-portrait.html: the multi-doser poster on the first powder-doser poster's layouts.
 
-    python make_poster.py                # -> poster.html
-    python build.py                      # -> poster.pdf, poster.png, checks (type size, overflow)
-    python ../html_to_pptx.py poster.html && cp build/poster.pptx .   # PowerPoint copy
+    python make_poster.py                                  # -> poster.html, poster-portrait.html
+    python build.py && python build.py poster-portrait.html  # -> PDF, PNG and checks (type size, overflow)
+    (cd .. && python html_to_pptx.py landscape-c/poster.html)  # PowerPoint copy in build/, then cp build/poster.pptx .
 
-Geometry is the first poster's (original/poster.html, 54 x 36 in, from powder-doser-betterposter.pptx):
+Landscape, 54 x 36 in: the first poster's geometry (original/poster.html, from powder-doser-betterposter.pptx):
 plum column 0-20.37 in; title top right; one white card across the top row with a heading in each half;
-two headings and cards below; footer with the QR code, the authors' headshots with names, and the
-logos. Headings use its three-line style: plain, bold, grey, 48 pt.
+two headings and cards below; footer with the QR code, the authors' headshots with names, and the logos.
+Portrait, 36 x 48 in: the first poster's portrait arrangement (powder-doser-poster.pptx, 36 x 46 in): a band
+across the top, the title row, the same wide card, two cards below, the footer. The band is taller here because
+it carries the pictograph beside the billboard, so the page is 2 in taller.
+Headings use the first poster's three-line style: plain, bold, grey, 48 pt.
 Provenance (who said what, where each number and picture comes from) is in SOURCES.md, not on the poster.
 """
 from __future__ import annotations
@@ -77,24 +80,23 @@ def heading(h, left, top, width, size=48):
             f'<span>{a}</span><br><b>{b}</b><br><span class="q">{c}</span></div>')
 
 
-def chain_card(left, top, w, h):
+def chain_card(left, top, w, h, name="overlay_chain", pw=6.45):
     out = [f'<div class="card" style="left:{left}in;top:{top}in;width:{w}in;height:{h}in"></div>']
     row_h = 3.22
     y = top + 0.33
     px0 = left + 0.33            # prompt bubble
-    pw = 6.45
-    ox0 = left + 7.55            # output image
+    ox0 = px0 + pw + 0.77        # output image, after the arrow
     ow = w - (ox0 - left) - 0.33
     oh = 2.98
     svg = []
     for i, (who, head, pre, hl, post, img, cap) in enumerate(CHAIN):
         by = y + i * (row_h + 0.11)
         out.append(
-            f'<div class="prompt" style="left:{px0}in;top:{by}in;width:{pw}in">'
+            f'<div class="prompt" style="left:{px0:.3f}in;top:{by:.3f}in;width:{pw}in">'
             f'<div class="who"><img src="assets/heads/{head}_round.png" alt=""><span>{who}</span></div>'
             f'<p>{pre}<mark>{hl}</mark>{post}</p></div>')
         out.append(
-            f'<figure class="out" style="left:{ox0}in;top:{by}in;width:{ow}in;height:{oh}in">'
+            f'<figure class="out" style="left:{ox0:.3f}in;top:{by:.3f}in;width:{ow:.3f}in;height:{oh}in">'
             f'<img src="{img}" alt="{cap}"><figcaption>{cap}</figcaption></figure>')
         # the agent's output gets Claude's orange frame (in the overlay, so PowerPoint draws it the same)
         svg.append(f'<rect x="{ox0:.3f}" y="{by:.3f}" width="{ow:.3f}" height="{oh:.3f}" rx="0.14" fill="none" '
@@ -110,11 +112,11 @@ def chain_card(left, top, w, h):
             ym = by + oh + 0.17
             svg.append(f'<path d="M{x_out:.2f},{by + oh + 0.04:.2f} L{x_out:.2f},{ym:.2f} L{x_in:.2f},{ym:.2f} L{x_in:.2f},{ny - 0.06:.2f}" {AR2}/>'
                        f'<path d="M{x_in - 0.14:.2f},{ny - 0.24:.2f} L{x_in:.2f},{ny - 0.06:.2f} L{x_in + 0.14:.2f},{ny - 0.24:.2f}" {AR2}/>')
-    out.append(overlay("overlay_chain", left, top, w, h, svg))
+    out.append(overlay(name, left, top, w, h, svg))
     return "\n".join(out)
 
 
-def hardware_card(left, top, w, h):
+def hardware_card(left, top, w, h, name="overlay_hardware"):
     out = [f'<div class="card" style="left:{left}in;top:{top}in;width:{w}in;height:{h}in"></div>']
     ih = 8.85
     iw = ih * 2188 / 2300
@@ -144,78 +146,130 @@ def hardware_card(left, top, w, h):
     # the price, set the way the first poster set it ($200 + $1500 (scale))
     out.append(f'<div class="price" style="left:{left + 0.45:.3f}in;top:{iy + ih + 0.18:.3f}in;width:{w - 0.9:.3f}in">'
                f'<b>≈ $860</b> <span class="q">+ $1500 (scale)</span></div>')
-    out.append(overlay("overlay_hardware", left, top, w, h, svg))
+    out.append(overlay(name, left, top, w, h, svg))
     return "\n".join(out)
 
 
-def footer():
+def footer(left=22.75, right=51.47, top=30.6):
+    """QR code and address at the left, headshots with names in the middle, the logos at the right."""
     out = []
-    qx, qy, qs = 22.75, 30.75, 2.75
+    qx, qy, qs = left, top + 0.15, 2.75
     out.append(f'<img class="abs" src="assets/qr_project_page.svg" alt="QR code: vertical-cloud-lab.github.io/powder-doser" '
-               f'style="left:{qx}in;top:{qy}in;width:{qs}in;height:{qs}in">')
-    out.append(f'<div class="url" style="left:{qx + qs + 0.3}in;top:{qy + 0.18}in;width:3.6in">Project page<br>'
+               f'style="left:{qx}in;top:{qy:.3f}in;width:{qs}in;height:{qs}in">')
+    out.append(f'<div class="url" style="left:{qx + qs + 0.3:.3f}in;top:{qy + 0.18:.3f}in;width:3.6in">Project page<br>'
                f'<b>vertical-cloud-lab<br>.github.io/<br>powder-doser</b></div>')
-    x0, x1 = 29.75, 45.15
+    lw = 5.72                       # VCL logo width; BYU's sits centred under it
+    lx = right - lw
+    x0, x1 = left + 7.0, lx - 0.6
     tw = (x1 - x0) / len(AUTHORS)
     ps = 2.15
     for i, (first, last, head, mark) in enumerate(AUTHORS):
         tx = x0 + i * tw
         out.append(f'<img class="head" src="assets/heads/{head}.jpg" alt="{first} {last}" '
-                   f'style="left:{tx + (tw - ps) / 2:.3f}in;top:30.6in;width:{ps}in;height:{ps}in">')
+                   f'style="left:{tx + (tw - ps) / 2:.3f}in;top:{top}in;width:{ps}in;height:{ps}in">')
         nm = f'<b>{first}</b><br>{last}{mark}'
-        out.append(f'<div class="name" style="left:{tx:.3f}in;top:{30.6 + ps + 0.08:.3f}in;width:{tw:.3f}in">{nm}</div>')
-    out.append(f'<div class="affil" style="left:{x0}in;top:34.0in;width:{x1 - x0}in">'
+        out.append(f'<div class="name" style="left:{tx:.3f}in;top:{top + ps + 0.08:.3f}in;width:{tw:.3f}in">{nm}</div>')
+    out.append(f'<div class="affil" style="left:{x0:.3f}in;top:{top + 3.4:.3f}in;width:{x1 - x0:.3f}in">'
                'Mechanical Engineering, Brigham Young University · *Chemistry, University of Utah</div>')
-    out.append('<img class="abs" src="assets/vcl_logo.png" alt="Vertical Cloud Laboratory" style="left:45.75in;top:30.75in;width:5.72in;height:1.551in">')
-    out.append('<img class="abs" src="assets/byu_logo.png" alt="Brigham Young University" style="left:46.85in;top:32.6in;width:3.52in;height:1.775in">')
+    out.append(f'<img class="abs" src="assets/vcl_logo.png" alt="Vertical Cloud Laboratory" '
+               f'style="left:{lx:.3f}in;top:{top + 0.15:.3f}in;width:{lw}in;height:1.551in">')
+    out.append(f'<img class="abs" src="assets/byu_logo.png" alt="Brigham Young University" '
+               f'style="left:{lx + (lw - 3.52) / 2:.3f}in;top:{top + 2.0:.3f}in;width:3.52in;height:1.775in">')
     return "\n".join(out)
 
 
-def poster() -> str:
+PICTO_ALT = ('A dose of A or B every hour. Two 24-hour strips from 8 AM to 8 AM. By hand, dosing stops after work. '
+             'With the doser, dosing would continue overnight while the chemist sleeps.')
+CHEM_ALT = ('Three dosing schedules with the same powders A, B and C: all at once gives a mixed chain; one after another '
+            'gives three long blocks; taking turns hourly gives six short blocks')
+COST_ALT = ('Commercial powder dispensers at $75k, $100k and $300k, and a $500 trickler with a $1,500 balance, which jams '
+            'on fine powders')
+BILL = ('We designed a <strong>three-powder doser</strong> to <strong class="tw">run overnight</strong>')
+TITLE = 'Generative prototyping of a three-feed{br}powder doser for self-driving chemistry labs'
+CARD_H, LOW_H = 10.8813, 10.5267       # the first poster's card heights
+
+
+def top_card(left, top, w, chem_x, cost_x):
+    """One white card, chemistry in the left half and the cost comparison in the right half."""
+    return "\n".join([
+        f'<div class="card" style="left:{left}in;top:{top:.4f}in;width:{w:.4f}in;height:{CARD_H}in"></div>',
+        heading(H_CHEM, chem_x + 0.04, top + 0.516, 13.9),
+        f'<img class="abs" src="../panels/out/chem_v3.svg" alt="{CHEM_ALT}" '
+        f'style="left:{chem_x:.3f}in;top:{top + 3.536:.3f}in;width:13.40in;height:7.05in">',
+        heading(H_COST, cost_x - 0.15, top + 0.516, 14.56),
+        f'<img class="abs" src="../figures/bottleneck_panel.png" alt="{COST_ALT}" '
+        f'style="left:{cost_x:.3f}in;top:{top + 3.586:.3f}in;width:14.0in;height:7.2in">',
+    ])
+
+
+def poster_landscape() -> str:
+    """54 x 36 in, the first poster's landscape geometry: plum column at the left, cards at the right."""
     body = []
-    # plum column: billboard, status, pictograph
-    body.append(f'<div class="plum"></div>')
-    body.append('<h1 class="bill" style="left:1.42in;top:6.45in;width:18.6in">We designed a <strong>three-powder doser</strong> '
-                'to <strong class="tw">run overnight</strong></h1>')
+    body.append('<div class="plum" style="left:0;top:0;width:20.37in;height:36in"></div>')
+    body.append(f'<h1 class="bill" style="left:1.42in;top:6.45in;width:18.6in">{BILL}</h1>')
     body.append('<p class="status" style="left:1.42in;top:12.55in;width:18.4in">Design only · not yet built or tested</p>')
-    body.append('<img class="abs" src="../panels/out/p0_pictograph_c.svg" alt="A dose of A or B every hour. Two 24-hour strips '
-                'from 8 AM to 8 AM. By hand, dosing stops after work. With the doser, dosing would continue overnight while the '
-                'chemist sleeps." style="left:1.30in;top:15.05in;width:17.76in;height:14.03in">')
-    # title
-    body.append('<h2 class="title" style="left:22.75in;top:0.62in;width:29in">Generative prototyping of a three-feed<br>'
-                'powder doser for self-driving chemistry labs</h2>')
-    # top card: chemistry | cost
-    body.append('<div class="card" style="left:22.75in;top:4.664in;width:28.7165in;height:10.8813in"></div>')
-    body.append(heading(H_CHEM, 23.14, 5.18, 13.9))
-    body.append('<img class="abs" src="../panels/out/chem_v3.svg" alt="Three dosing schedules with the same powders A, B and C: '
-                'all at once gives a mixed chain; one after another gives three long blocks; taking turns hourly gives six '
-                'short blocks" style="left:23.10in;top:8.20in;width:13.40in;height:7.05in">')
-    body.append(heading(H_COST, 36.90, 5.18, 14.56))
-    body.append('<img class="abs" src="../figures/bottleneck_panel.png" alt="Commercial powder dispensers at $75k, $100k and $300k, '
-                'and a $500 trickler with a $1,500 balance, which jams on fine powders" style="left:37.05in;top:8.25in;width:14.0in;height:7.2in">')
-    # bottom row
+    body.append(f'<img class="abs" src="../panels/out/p0_pictograph_c.svg" alt="{PICTO_ALT}" '
+                'style="left:1.30in;top:15.05in;width:17.76in;height:14.03in">')
+    body.append(f'<h2 class="title" style="left:22.75in;top:0.62in;width:29in">{TITLE.format(br="<br>")}</h2>')
+    body.append(top_card(22.75, 4.664, 28.7165, 23.10, 37.05))
     body.append(heading(H_CHAIN, 22.62, 16.30, 14.2))
-    body.append(chain_card(22.75, 19.136, 13.2917, 10.5267))
+    body.append(chain_card(22.75, 19.136, 13.2917, LOW_H))
     body.append(heading(H_HW, 38.51, 16.30, 13.9))
-    body.append(hardware_card(38.51, 19.136, 12.96, 10.5267))
+    body.append(hardware_card(38.51, 19.136, 12.96, LOW_H))
     body.append(footer())
     return "\n".join(body)
 
 
-CSS = f"""
-@page {{ size: 54in 36in; margin: 0; }}
+def poster_portrait() -> str:
+    """36 x 48 in, the first poster's portrait arrangement: a plum band across the top (here with the pictograph
+    beside the billboard, as the landscape keeps it in the plum column), the title row, one wide card with two
+    halves, two cards below, and the footer."""
+    L, R = 1.84, 34.16
+    cw = R - L
+    pic_w, pic_h, pad = 17.76, 14.03, 0.28
+    band = pic_h + 2 * pad
+    body = [f'<div class="plum" style="left:0;top:0;width:36in;height:{band:.3f}in"></div>']
+    px = R - pic_w
+    bill_pt, gap = 104, 0.5
+    bill_h, stat_h = 3 * bill_pt * 1.13 / 72, 60 * 1.15 / 72
+    by = (band - bill_h - gap - stat_h) / 2
+    body.append(f'<h1 class="bill" style="left:{L}in;top:{by:.3f}in;width:{px - 0.55 - L:.3f}in;font-size:{bill_pt}pt">{BILL}</h1>')
+    body.append(f'<p class="status" style="left:{L}in;top:{by + bill_h + gap:.3f}in;width:{px - 0.55 - L:.3f}in">'
+                'Design only · not yet built or tested</p>')
+    body.append(f'<img class="abs" src="../panels/out/p0_pictograph_c.svg" alt="{PICTO_ALT}" '
+                f'style="left:{px:.3f}in;top:{pad}in;width:{pic_w}in;height:{pic_h}in">')
+    ty = band + 0.36
+    body.append(f'<h2 class="title" style="left:{L}in;top:{ty:.3f}in;width:{cw:.3f}in">{TITLE.format(br=" ").replace("powder doser ", "powder doser<br>")}</h2>')
+    T = ty + 2 * 80 * 1.15 / 72 + 0.42
+    w1, gap2 = 16.0, 1.2              # chain card, gap; the hardware card takes the rest
+    x2 = L + w1 + gap2
+    # top card: chemistry inset like the landscape's; the cost half lines up with the hardware card below
+    body.append(top_card(L, T, cw, L + 0.40, x2 + 0.15))
+    hb = T + CARD_H + 0.72
+    cy = hb + 2.836
+    body.append(heading(H_CHAIN, L - 0.13, hb, w1))
+    body.append(chain_card(L, cy, w1, LOW_H, name="overlay_chain_portrait", pw=8.5))
+    body.append(heading(H_HW, x2, hb, R - x2))
+    body.append(hardware_card(x2, cy, R - x2, LOW_H, name="overlay_hardware_portrait"))
+    body.append(footer(L, R, cy + LOW_H + 0.5))
+    return "\n".join(body)
+
+
+def css(w, h) -> str:
+    return f"""
+@page {{ size: {w}in {h}in; margin: 0; }}
 @font-face {{ font-family: "PosterSans"; font-weight: 300; src: url("../fonts/PosterSans-Light.woff2") format("woff2"); }}
 @font-face {{ font-family: "PosterSans"; font-weight: 400; src: url("../fonts/PosterSans-Regular.woff2") format("woff2"); }}
 @font-face {{ font-family: "PosterSans"; font-weight: 400; font-style: italic; src: url("../fonts/PosterSans-Italic.woff2") format("woff2"); }}
 @font-face {{ font-family: "PosterSans"; font-weight: 700; src: url("../fonts/PosterSans-Bold.woff2") format("woff2"); }}
 @font-face {{ font-family: "PosterSans"; font-weight: 900; src: url("../fonts/PosterSans-Black.woff2") format("woff2"); }}
 html, body {{ margin: 0; padding: 0; background: #8c8c8c; }}
-.poster-page {{ position: relative; width: 54in; height: 36in; overflow: hidden; background: #fff; color: {INK};
+.poster-page {{ position: relative; width: {w}in; height: {h}in; overflow: hidden; background: #fff; color: {INK};
                font-family: "PosterSans", "Lato", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 @media screen {{ .poster-page {{ transform-origin: 0 0; transform: scale(var(--preview-scale, 1)); }} }}
 .poster-page > * {{ position: absolute; margin: 0; box-sizing: border-box; }}
 .abs {{ position: absolute; object-fit: contain; }}
-.plum {{ left: 0; top: 0; width: 20.37in; height: 36in; background: {PLUM}; }}
+.plum {{ background: {PLUM}; }}
 .bill {{ font-size: 125pt; line-height: 1.13; font-weight: 400; color: #fff; }}
 .bill strong {{ font-weight: 900; white-space: nowrap; }}
 .bill .tw {{ color: {YELLOW}; }}
@@ -234,13 +288,6 @@ html, body {{ margin: 0; padding: 0; background: #8c8c8c; }}
 .out img {{ width: 100%; height: 100%; object-fit: contain; display: block; }}
 .out figcaption {{ position: absolute; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.92); font-size: 30pt; white-space: nowrap;
                    font-weight: 700; line-height: 1.2; padding: 0.06in 0.16in 0.1in; }}
-.over {{ position: absolute; pointer-events: none; overflow: visible; }}
-.over .ar {{ fill: none; stroke: {INK}; stroke-width: 0.045; stroke-linecap: round; stroke-linejoin: round; }}
-.over .ar2 {{ fill: none; stroke: {CLAUDE}; stroke-width: 0.045; stroke-linecap: round; stroke-linejoin: round; }}
-.over .lead {{ fill: none; stroke: #666; stroke-width: 0.03; }}
-.over .dot {{ fill: #666; }}
-.badge {{ width: 0.72in; height: 0.72in; border-radius: 50%; background: #fff; border: 0.11in solid; box-sizing: border-box;
-          font-size: 34pt; font-weight: 900; line-height: 0.5in; text-align: center; color: #191919; }}
 .lab {{ font-size: 36pt; line-height: 1.2; white-space: nowrap; }}
 .price {{ font-size: 44pt; line-height: 1.2; }}
 .url {{ font-size: 30pt; line-height: 1.2; }}
@@ -250,31 +297,37 @@ html, body {{ margin: 0; padding: 0; background: #8c8c8c; }}
 """
 
 
-def main() -> None:
-    html = f"""<!doctype html>
+def page(body, w, h, title) -> str:
+    return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>We designed a three-powder doser to run overnight (multi-doser poster, landscape C, 54 x 36 in)</title>
-<!-- Made by make_poster.py on the first powder-doser poster's landscape layout. Edit that, not this file.
+<title>{title}</title>
+<!-- Made by make_poster.py on the first powder-doser poster's layout. Edit that, not this file.
      Sources for every word, number and picture: SOURCES.md. -->
-<style>{CSS}</style>
+<style>{css(w, h)}</style>
 </head>
 <body>
 <main class="poster-page">
-{poster()}
+{body}
 </main>
 <script>
 // fit the poster to the window on screen; printing uses the real size
-function fit() {{ const s = Math.min(innerWidth / (54 * 96), innerHeight / (36 * 96)); document.documentElement.style.setProperty('--preview-scale', s); }}
+function fit() {{ const s = Math.min(innerWidth / ({w} * 96), innerHeight / ({h} * 96)); document.documentElement.style.setProperty('--preview-scale', s); }}
 if (!matchMedia('print').matches) {{ addEventListener('resize', fit); fit(); }}
 </script>
 </body>
 </html>
 """
-    (HERE / "poster.html").write_text(html)
+
+
+def main() -> None:
+    (HERE / "poster.html").write_text(page(poster_landscape(), 54, 36,
+        "We designed a three-powder doser to run overnight (multi-doser poster C, landscape, 54 x 36 in)"))
+    (HERE / "poster-portrait.html").write_text(page(poster_portrait(), 36, 48,
+        "We designed a three-powder doser to run overnight (multi-doser poster C, portrait, 36 x 48 in)"))
     render_overlays()
-    print("wrote", HERE / "poster.html", "and", ", ".join(n for n, _, _ in OVERLAYS))
+    print("wrote poster.html, poster-portrait.html and", ", ".join(n for n, _, _ in OVERLAYS))
 
 
 if __name__ == "__main__":

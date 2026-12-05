@@ -9,6 +9,12 @@ Kept here so the poster itself carries no issue numbers, dates or source lines.
   (22.75, 4.66) in, 28.72 × 10.88 in, with a heading in each half; bottom-left card (22.75, 19.14), 13.29 × 10.53 in;
   bottom-right card at x = 38.51 in; headings 48 pt in its three-line style (plain / bold / grey `#808080`); card shadow
   `0.088in 0.088in 0.79in rgba(0,0,0,0.10)`; footer with a QR code at the left, headshots with names, logos at the right.
+- **Portrait geometry**: the first poster's portrait version (`powder-doser-poster.pptx`, 36 × 46 in, public at
+  [`docs/static/powder-doser-poster.pdf`](../../../static/powder-doser-poster.pdf)): a band across the top with the
+  billboard, a title row, one wide card from 1.84 in with a heading in each half, two cards below, the footer with QR code,
+  headshots and logo. Poster C's portrait is 36 × 48 in: its band also carries the pictograph (17.76 × 14.03 in, which
+  can't shrink without taking its words under 28 pt), as the landscape carries it in the plum column. The first poster's
+  title row held "Spatial reasoning: the final AI frontier" and a starship; here it holds the formal title instead.
 - **Logos**: Vertical Cloud Laboratory and BYU, from the closing slide ("Everything from the talk") of Sterling's
   MRS 2026 deck (`mrs-2026.pptx`, slide 179), as `assets/vcl_logo.png` and `assets/byu_logo.png`.
 - **Headshots**: each author's GitHub profile photo (ethanw-24, swcharles, williamulbz, brandonmunk, plampkin,
