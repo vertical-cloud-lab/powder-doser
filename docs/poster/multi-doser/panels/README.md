@@ -7,8 +7,9 @@ animations ([`../animations/`](../animations)), Philip Lampkin's own words (chec
 [`../README.md`](../README.md#what-philip-said)), and Edison literature searches ([`edison/`](edison)). No star
 or space imagery, as asked.
 
-The panels are put together into four posters (each with its PDF, PNG and PPTX next to it, and a PDF fitted to
-HIYER's 40 × 30 in board: see [Check the board size](#what-is-illustrative-and-what-to-check-before-printing)). The
+The panels are put together into four posters, each with its PDF, PNG and PPTX next to it, a copy without the
+YouTube box, and PDFs of both fitted to HIYER's 40 × 30 in board, or 30 × 40 in for the portrait (see
+[Check the board size](#what-is-illustrative-and-what-to-check-before-printing)). The
 GitHub Pages address, `vertical-cloud-lab.github.io/powder-doser`, is printed under the QR code on all four.
 
 **To print now:** the B posters without the YouTube box, landscape
