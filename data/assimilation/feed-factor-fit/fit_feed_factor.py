@@ -1,6 +1,6 @@
 """Feed factor and grams per tap from the stepped-tilt trials (issue #210).
 
-Compares three things for every trial that doser.ipynb fits:
+Compares four things for every trial that doser.ipynb fits:
 
 1. the notebook's two-parameter fit, exactly as its cell 4 is written
    (``stage3_model_2param``, the missing ``*`` before ``np.sin`` restored),
@@ -11,7 +11,11 @@ Compares three things for every trial that doser.ipynb fits:
    ``dm = theta0 * revs * sin(tilt) + theta1 * taps``:
    the tap yield is learned in the tap stage only (the one stage where taps
    act alone), the feed factor is then fitted to every frame with the
-   balance's lag modelled, and the inputs use the right interval.
+   balance's lag modelled, and the inputs use the right interval;
+4. the endpoint slope proposed in the 2026-12-04 meeting: once the bulk has
+   stopped, the slope of the line between its two resting ends, with all of
+   the bulk's mass credited to the auger (``ep_*``), and the same with the
+   tap stage's yield per tap taken off for the bulk's taps (``ep_*_tapcorr``).
 
 Usage (from anywhere in a checkout):
 
@@ -175,6 +179,36 @@ def stage_estimates(df):
 
 
 # ---------------------------------------------------------------------------
+# 4. endpoint slope (2026-12-04 meeting)
+# ---------------------------------------------------------------------------
+def endpoint_slope(df):
+    """The bulk's two resting ends, for the slope between them.
+
+    Start: the last frame before the bulk, with the cup at rest. End: once the bulk has stopped.
+    When a fine stage follows, that is the bulk's last frame, which closes the bulk's settle wait
+    about 2.3 s after the auger halted. When the bulk ended the trial (a stall, or a sodium sulfate
+    dose that reached its target in the bulk), it is the median of the post-roll, and the last
+    frame if there is no post-roll (AlSi10Mg trial 26, cut short by the balance's range).
+
+    Both ends are at rest, so the balance's lag drops out, and nothing is split between the taps
+    and the auger. The revolutions, revolutions x sin(tilt) and taps between the two ends are the
+    bulk's (``bulk_revs``, ``bulk_revs_sin``, ``bulk_taps`` from ``stage_estimates``).
+    """
+    stage = df.stage.to_numpy()
+    m = df.mass_g.to_numpy(float)
+    idx = np.where(stage == "bulk")[0]
+    i0, i1 = idx[0], idx[-1]
+    nxt = stage[i1 + 1] if i1 + 1 < len(stage) else None
+    if nxt == "post":
+        end, src = np.median(m[stage == "post"]), "post-roll median (the bulk ended the trial)"
+    elif nxt is None:
+        end, src = m[i1], "last frame (the trial ended in the bulk)"
+    else:
+        end, src = m[i1], "last bulk frame (after its settle wait)"
+    return {"ep_end_from": src, "ep_start_g": m[i0 - 1], "ep_end_g": end, "ep_mass_g": end - m[i0 - 1]}
+
+
+# ---------------------------------------------------------------------------
 # 3. corrected fit of the same model
 # ---------------------------------------------------------------------------
 def first_order_lag(x, t, tau):
@@ -226,6 +260,7 @@ def main():
                    "nb_printed0": np.exp(theta[0]), "nb_printed1": np.exp(theta[1]),
                    "nb_rms_g": rms, "nb_input_corr": corr}
             row.update(stage_estimates(df))
+            row.update(endpoint_slope(df))
             rows.append(row)
     T = pd.DataFrame(rows)
     T["bulk_g_per_rev"] = T.bulk_mass_g / T.bulk_revs
@@ -252,16 +287,50 @@ def main():
                       "fixed_tau_s": tau, "fixed_rms_g": rms})
     T = pd.concat([T, pd.DataFrame(fixed)], axis=1)
 
+    # 4. endpoint slope: the bulk's mass between its two resting ends over its revolutions
+    # (x sin(tilt), as theta0 is defined), and the same with the bulk's taps credited theta1 each
+    T["ep_g_per_rev"] = T.ep_mass_g / T.bulk_revs
+    T["ep_theta0_g_per_rev"] = T.ep_mass_g / T.bulk_revs_sin
+    T["ep_theta0_tapcorr_g_per_rev"] = (T.ep_mass_g - T.fixed_theta1_g_per_tap * T.bulk_taps) / T.bulk_revs_sin
+
     order = ["powder", "trial_file", "in_medians", "note", "final_mass_g",
-             "nb_theta0", "nb_theta1", "nb_printed0", "nb_printed1", "nb_rms_g", "nb_input_corr",
+             # the feed factor four ways, side by side
+             "nb_theta0", "fixed_theta0_g_per_rev", "ep_theta0_g_per_rev", "ep_theta0_tapcorr_g_per_rev",
+             "ep_g_per_rev", "ep_end_from", "ep_start_g", "ep_end_g", "ep_mass_g",
+             "nb_theta1", "nb_printed0", "nb_printed1", "nb_rms_g", "nb_input_corr",
              "bulk_mass_g", "bulk_revs", "bulk_revs_sin", "bulk_taps", "bulk_g_per_rev", "bulk_g_per_rev_sin",
              "bulk_g_per_bulk_tap", "fine_mass_g", "fine_revs", "fine_revs_sin", "fine_taps",
              "tap_mass_g", "tap_revs", "tap_taps", "tap_g_per_tap",
-             "fixed_theta0_g_per_rev", "fixed_theta1_g_per_tap", "fixed_tau_s", "fixed_rms_g"]
+             "fixed_theta1_g_per_tap", "fixed_tau_s", "fixed_rms_g"]
     T = T[order]
     T.to_csv(HERE / "fits_per_trial.csv", index=False, float_format="%.6g")
 
+    # trials with a negative feed factor, per method: every trial, and the ones in the medians
+    methods = {"nb": "nb_theta0", "fixed": "fixed_theta0_g_per_rev", "ep": "ep_theta0_g_per_rev",
+               "ep_tapcorr": "ep_theta0_tapcorr_g_per_rev"}
+    neg = pd.DataFrame({f"{k}_negative": T.groupby("powder", sort=False)[c].apply(lambda v: int((v < 0).sum()))
+                        for k, c in methods.items()})
+    neg_in = pd.DataFrame({f"{k}_negative_in_medians": T[T.in_medians == 1].groupby("powder", sort=False)[c]
+                           .apply(lambda v: int((v < 0).sum())) for k, c in methods.items()})
+
     g = T[T.in_medians == 1].groupby("powder", sort=False)
+    E = pd.DataFrame({
+        "ep_theta0_median": g.ep_theta0_g_per_rev.median(),
+        "ep_theta0_iqr_lo": g.ep_theta0_g_per_rev.quantile(0.25),
+        "ep_theta0_iqr_hi": g.ep_theta0_g_per_rev.quantile(0.75),
+        "ep_theta0_min": g.ep_theta0_g_per_rev.min(),
+        "ep_theta0_max": g.ep_theta0_g_per_rev.max(),
+        "ep_theta0_mean": g.ep_theta0_g_per_rev.mean(),
+        "ep_theta0_sd": g.ep_theta0_g_per_rev.std(),
+        "ep_theta0_cv_pct": 100 * g.ep_theta0_g_per_rev.std() / g.ep_theta0_g_per_rev.mean(),
+        # all of a powder's trials as one line: total bulk mass over total revs x sin(tilt)
+        "ep_theta0_pooled": g.ep_mass_g.sum() / g.bulk_revs_sin.sum(),
+        "ep_theta0_tapcorr_median": g.ep_theta0_tapcorr_g_per_rev.median(),
+        "ep_g_per_rev_median": g.ep_g_per_rev.median(),
+        "ep_over_fixed_median": (T.ep_theta0_g_per_rev / T.fixed_theta0_g_per_rev)[T.in_medians == 1]
+        .groupby(T.powder[T.in_medians == 1], sort=False).median(),
+    })
+
     P = pd.DataFrame({
         "trials": T.groupby("powder", sort=False).size(),
         "trials_in_medians": g.size(),
@@ -287,6 +356,10 @@ def main():
         "nb_rms_median_g": g.nb_rms_g.median(),
         "fixed_rms_median_g": g.fixed_rms_g.median(),
     })
+    P = pd.concat([P, E, neg, neg_in], axis=1)
+    total = P[["trials", "trials_in_medians"] + list(neg) + list(neg_in)].sum().to_frame("all").T
+    P = pd.concat([P, total])
+    P.index.name = "powder"
     P.to_csv(HERE / "fits_per_powder.csv", float_format="%.6g")
     with pd.option_context("display.width", 200, "display.max_columns", 30):
         print(P.T.round(4).to_string())
