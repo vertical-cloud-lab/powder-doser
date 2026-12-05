@@ -19,7 +19,7 @@ no issue or PR numbers on the poster.
 
 | Place | Panel |
 |---|---|
-| Plum column | Billboard B, "We designed a **three-powder doser** to **run overnight**", the design status, and the by-hand vs. doser pictograph without its fine print |
+| Plum column | Billboard B, "We designed a **three-powder doser** to **run overnight**", and below it the by-hand vs. doser pictograph without its fine print. No status line under the billboard since 5 Dec 2026 (Sterling on PR 227: no need for "not built yet"); the pictograph took its room and has more space between its header, clock, row labels and strips |
 | Top left | The chemistry: when polymer chains grow dose by dose, the dosing schedule sets the polymer (same powders, three schedules, three chains) |
 | Top right | The cost comparison from the first poster, word for word |
 | Bottom left | Generative prototyping as a chain: three real prompts from the #204 thread, each with what the agent sent back |
@@ -27,7 +27,8 @@ no issue or PR numbers on the poster.
 | Footer | QR code and address of the project page, the six authors' headshots with names, the VCL and BYU logos, and the HIYER acknowledgement |
 
 The portrait has the same panels, set out like the first poster's portrait version: a plum band across the top (the
-billboard, with the pictograph beside it), the title, the wide card (chemistry | cost), the prompt chain and the hardware
+billboard, with the pictograph beside it at 91 %, so the band keeps its height and the pictograph's smallest words print
+at 29 pt), the title, the wide card (chemistry | cost), the prompt chain and the hardware
 side by side, and the footer.
 
 ## From the 2026-12-04 poster review
@@ -65,6 +66,7 @@ pip install playwright python-pptx segno pillow fonttools brotli
 export CHROME=/usr/bin/google-chrome
 
 python make_chem_variants.py                       # ../panels/chem_v1..v6.html
+(cd ../panels && python make_panels.py)            # ../panels/p0_pictograph_c.html (and the A/B panels, unchanged)
 (cd ../panels && python build_panels.py chem_v1.html chem_v2.html chem_v3.html chem_v4.html chem_v5.html chem_v6.html \
                 p0_pictograph_c.html --dpi 200)
 python make_poster.py                              # poster.html, poster-portrait.html

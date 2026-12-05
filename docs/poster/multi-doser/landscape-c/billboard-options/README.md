@@ -3,7 +3,7 @@
 The poster review of 2026-12-04 ([transcript](../../../2026-12-04-poster-review-transcript.md)) asked for a message,
 not a description: one full sentence that someone walking by remembers ([14:21], [17:21]). It didn't settle on one.
 These are the candidates said in the meeting or written during it, set in poster C's plum column at print size, above
-the same status line and pictograph. Poster C still carries option 1; nothing here changes the poster.
+the same pictograph. Poster C still carries option 1; nothing here changes the poster.
 
 ![The four options side by side](options.png)
 
@@ -21,13 +21,14 @@ What the meeting said to weigh:
 - **The hook.** The single-auger poster's billboard ("AI agents helped us design the best powder dispenser (maybe),
   but engineers still have job security") worked because it has a hook, and a passer-by can tell at once whether
   agents or powder dosing are relevant to them ([17:33]-[17:54], [21:19]).
-- **Honesty.** Each option sits above "Design only · not yet built or tested". Options 2 and 4 hedge with "could";
-  options 1 and 3 state a goal ("to run overnight").
+- **Honesty.** Options 2 and 4 hedge with "could"; options 1 and 3 state a goal ("to run overnight"). The status line
+  "Design only · not yet built or tested" is no longer under the billboard (Sterling on PR 227, 5 Dec 2026: no need for
+  "not built yet"); the pictograph's "would continue overnight" still marks the night run as the design's aim.
 - **Length.** At 125 pt, options 1 and 3 take three and four lines; options 2 and 4 take five and start higher in the
   column.
 
 To try another wording, add it to `OPTIONS` in [`../billboard_options.py`](../billboard_options.py) and run
 `python billboard_options.py` from `landscape-c/`. To put one on the poster, set `BILL` in
 [`../make_poster.py`](../make_poster.py) and rebuild as in [`../README.md`](../README.md); a billboard longer than
-three lines also needs the bill's `top` moved up in `poster_landscape()` and its type size checked in
-`poster_portrait()`.
+three lines also needs `BILL_LINES` set to its number of lines (it then starts higher; the pictograph stays put) and
+its type size checked in `poster_portrait()`.

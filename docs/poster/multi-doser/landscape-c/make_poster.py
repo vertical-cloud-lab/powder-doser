@@ -263,6 +263,21 @@ COST_ALT = ('Commercial powder dispensers at $75k, $100k and $300k, and a $500 t
 BILL = ('We designed a <strong>three-powder doser</strong> to <strong class="tw">run overnight</strong>')
 TITLE = 'Generative prototyping of a three-feed{br}powder doser for self-driving chemistry labs'
 CARD_H, LOW_H = 10.8813, 10.5267       # the first poster's card heights
+P0_SVG = "../panels/out/p0_pictograph_c.svg"
+# Landscape plum column: the billboard, then the pictograph PIC_GAP below its last line. No status line under the
+# billboard ("no need for 'not built yet'", PR 227, 5 Dec 2026), so the pictograph takes its room. The two together
+# sit in the middle of the column. A billboard with more lines starts higher (set BILL_LINES); the pictograph stays.
+PIC_TOP, PIC_GAP = 13.935, 1.6
+BILL_PT, BILL_LINES = 125, 3
+BILL_TOP = round(PIC_TOP - PIC_GAP - BILL_LINES * BILL_PT * 1.13 / 72, 2)     # 6.45 in for three lines
+PORTRAIT_PIC_H = 14.03                 # the pictograph's height in the portrait's band, which keeps its height
+
+
+def p0_size() -> tuple[float, float]:
+    """The pictograph's print size (in), from its panel page: make_panels.py sets the height its rows need."""
+    import re
+    m = re.search(r'data-w="([\d.]+)" data-h="([\d.]+)"', (HERE.parent / "panels" / "p0_pictograph_c.html").read_text())
+    return float(m.group(1)), float(m.group(2))
 
 
 def top_card(left, top, w, chem_x, cost_x):
@@ -281,11 +296,11 @@ def top_card(left, top, w, chem_x, cost_x):
 def poster_landscape() -> str:
     """54 x 36 in, the first poster's landscape geometry: plum column at the left, cards at the right."""
     body = []
+    pw, ph = p0_size()
     body.append('<div class="plum" style="left:0;top:0;width:20.37in;height:36in"></div>')
-    body.append(f'<h1 class="bill" style="left:1.42in;top:6.45in;width:18.6in">{BILL}</h1>')
-    body.append('<p class="status" style="left:1.42in;top:12.55in;width:18.4in">Design only · not yet built or tested</p>')
-    body.append(f'<img class="abs" src="../panels/out/p0_pictograph_c.svg" alt="{PICTO_ALT}" '
-                'style="left:1.30in;top:15.05in;width:17.76in;height:14.03in">')
+    body.append(f'<h1 class="bill" style="left:1.42in;top:{BILL_TOP}in;width:18.6in">{BILL}</h1>')
+    body.append(f'<img class="abs" src="{P0_SVG}" alt="{PICTO_ALT}" '
+                f'style="left:1.30in;top:{PIC_TOP:.3f}in;width:{pw}in;height:{ph}in">')
     body.append(f'<h2 class="title" style="left:22.75in;top:0.62in;width:29in">{TITLE.format(br="<br>")}</h2>')
     body.append(top_card(22.75, 4.664, 28.7165, 23.10, 37.05))
     body.append(heading(H_CHAIN, 22.62, 16.30, 14.2))
@@ -302,18 +317,20 @@ def poster_portrait() -> str:
     halves, two cards below, and the footer."""
     L, R = 1.84, 34.16
     cw = R - L
-    pic_w, pic_h, pad = 17.76, 14.03, 0.28
+    # the pictograph with its roomier rows, set at 91 % so the band (and the page) keep their height; its smallest
+    # words (32 pt in the panel) print at 29 pt here
+    pw0, ph0 = p0_size()
+    pic_h, pad = PORTRAIT_PIC_H, 0.28
+    pic_w = pw0 * pic_h / ph0
     band = pic_h + 2 * pad
     body = [f'<div class="plum" style="left:0;top:0;width:36in;height:{band:.3f}in"></div>']
     px = R - pic_w
-    bill_pt, gap = 104, 0.5
-    bill_h, stat_h = 3 * bill_pt * 1.13 / 72, 60 * 1.15 / 72
-    by = (band - bill_h - gap - stat_h) / 2
+    bill_pt = 104
+    bill_h = 3 * bill_pt * 1.13 / 72
+    by = (band - bill_h) / 2          # no status line under it any more: the billboard is centred in the band
     body.append(f'<h1 class="bill" style="left:{L}in;top:{by:.3f}in;width:{px - 0.55 - L:.3f}in;font-size:{bill_pt}pt">{BILL}</h1>')
-    body.append(f'<p class="status" style="left:{L}in;top:{by + bill_h + gap:.3f}in;width:{px - 0.55 - L:.3f}in">'
-                'Design only · not yet built or tested</p>')
-    body.append(f'<img class="abs" src="../panels/out/p0_pictograph_c.svg" alt="{PICTO_ALT}" '
-                f'style="left:{px:.3f}in;top:{pad}in;width:{pic_w}in;height:{pic_h}in">')
+    body.append(f'<img class="abs" src="{P0_SVG}" alt="{PICTO_ALT}" '
+                f'style="left:{px:.3f}in;top:{pad}in;width:{pic_w:.3f}in;height:{pic_h}in">')
     ty = band + 0.36
     body.append(f'<h2 class="title" style="left:{L}in;top:{ty:.3f}in;width:{cw:.3f}in">{TITLE.format(br=" ").replace("powder doser ", "powder doser<br>")}</h2>')
     T = ty + 2 * 80 * 1.15 / 72 + 0.30   # (0.12 in less than before, for the HIYER line at the foot)

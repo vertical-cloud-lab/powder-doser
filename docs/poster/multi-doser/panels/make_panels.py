@@ -393,33 +393,52 @@ DATA["p0"] = {"start": "8 AM", "dose_every_h": 1, "by_hand_doses": 10, "doser_do
               "note": "the same scenario as animations/dosing_schedule.html: one dose an hour, A then B; an illustration, not data"}
 
 
-def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN, punchline: bool = True) -> str:
+P0_C_HEAD = [("For example, a dose of ", 400, "#ffffff"), ("A", 0, A_D), (" or ", 400, "#ffffff"), ("B", 0, B_D),
+             (" every hour", 400, "#ffffff")]
+
+
+def p0_pictograph(w_in: float = P0_W_IN, h_in: float | None = P0_H_IN, punchline: bool = True, head=None,
+                  source_line: bool = True, roomy: bool = False) -> str:
     """punchline=False is for a billboard that already says "We designed ... to take the night shift" (Edison rubber
-    duck 2's suggestion): the sentence is not repeated, and the strips take the room."""
+    duck 2's suggestion): the sentence is not repeated, and the strips take the room.
+
+    roomy=True is poster C's (landscape-c/): its header (head), no source line, and more room between the header, the
+    clock, the row labels and the strips ("Vertical spacing a bit cramped", PR 227, 5 Dec 2026). Each label sits
+    close to what it names and further from the next group; the page is as tall as the drawing needs (h_in=None)."""
     import cartoon as ct
-    W0, H0 = w_in * PT_PER_IN, h_in * PT_PER_IN
+    W0 = w_in * PT_PER_IN
     xa, xb = 84.0, W0 - 84.0
     sx = (xb - xa) / 24
     X = lambda h: xa + h * sx
     LAB_END = 10                                  # 6 PM: the chemist goes home
     dose_cols = (A_D, B_D)
+    # vertical layout, pt: clock (sun, moon), time labels, first strip's top, row label above its strip, strip
+    # height, gap between the strips, "the night shift" below the second strip's top, margin under the last strip
+    if roomy:
+        clock_y, axis_y, ys1, lab_dy, hs, row_gap, night_dy, foot = 131.0, 206, 316.0, 31, 310.0, 130, 50, 44.0
+        badge = dict(r=22.0, size=32)             # 32 pt letters: still 29 pt where the portrait sets this at 91 %
+    else:
+        clock_y, axis_y, ys1, lab_dy, row_gap, night_dy, foot = 104, 170, 256.0, 22, 100, 38, None
+        hs = 270.0 if punchline else 300.0
+        badge = {}
     body = []
     # what this is: an example, not a measurement (Edison rubber duck 2: say so where the counts are read)
     hx, hy = X(0) - 34, 56.0
-    head = [("Example schedule, not test data:", 700, "#ffffff"), (" a dose of ", 400, LAV), ("A", 0, A_D), (" or ", 400, LAV),
-            ("B", 0, B_D), (" every hour", 400, LAV)]
+    head = head or [("Example schedule, not test data:", 700, "#ffffff"), (" a dose of ", 400, LAV), ("A", 0, A_D),
+                    (" or ", 400, LAV), ("B", 0, B_D), (" every hour", 400, LAV)]
     for txt, wt, col in head:
         if wt == 0:                                   # a powder's letter badge
-            body.append(letter_badge(hx + 21, hy - 11, txt, col=col))
-            hx += 42
+            r = badge.get("r", 19.0)
+            body.append(letter_badge(hx + r + 2, hy - 11, txt, col=col, **badge))
+            hx += 2 * r + 4
             continue
         body.append(f'<text x="{hx:.1f}" y="{hy:.1f}" font-size="32" font-weight="{wt}" style="fill:{col};white-space:pre">{esc(txt)}</text>')
         hx += text_width(txt, 32, wt)
     # the clock, shared by both rows
-    body.append(ct.sun(X(LAB_END / 2), 104, 18))
-    body.append(ct.moon(X((LAB_END + 24) / 2), 104, 22, WARM, PLUM))
+    body.append(ct.sun(X(LAB_END / 2), clock_y, 18))
+    body.append(ct.moon(X((LAB_END + 24) / 2), clock_y, 22, WARM, PLUM))
     for h, lab in ((0, "8 AM"), (4, "12 PM"), (8, "4 PM"), (12, "8 PM"), (16, "12 AM"), (20, "4 AM"), (24, "8 AM")):
-        body.append(f'<text x="{X(h):.1f}" y="170" class="lab w2" text-anchor="middle">{lab}</text>')
+        body.append(f'<text x="{X(h):.1f}" y="{axis_y}" class="lab w2" text-anchor="middle">{lab}</text>')
 
     def strip(ys: float, hs: float, cid: str) -> str:
         x0, x1 = X(0) - 34, X(24) + 34
@@ -441,16 +460,16 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN, punchline: bool 
                 + f'<text x="{cx - 4:.1f}" y="{floor - 112:.1f}" class="lab w2">z</text>'
                 + f'<text x="{cx + 16:.1f}" y="{floor - 134:.1f}" class="lab w2">z</text>')
 
-    hs = 270.0 if punchline else 300.0
     # ---- row 1: by hand
-    ys1 = 256.0
-    body.append(row_label(ys1 - 22, "By hand", "stops after work"))
+    body.append(row_label(ys1 - lab_dy, "By hand", "stops after work"))
     body.append(strip(ys1, hs, "s1"))
     bench1 = ys1 + hs - 80
     body.append(ct.chemist_at_bench(X(2.2), bench1, 1.0, reach=118, spatula_powder=A_D))
     body.append(ct.balance(X(2.2) + 178, bench1))
     body.append(ct.flask(X(7.6), bench1, 1.0, liquid="#8f7a8c", bands=(A_D, B_D, A_D)))
-    body.append(rich(X(13.6), ys1 + 102, "gone home:\nno doses until 8 AM", cls="lab w2", anchor="middle", line_h=40))
+    # (roomy: the words keep their place beside the drawings, which stand on the bench)
+    body.append(rich(X(13.6), (bench1 - 118) if roomy else (ys1 + 102), "gone home:\nno doses until 8 AM", cls="lab w2",
+                     anchor="middle", line_h=40))
     body.append(home_asleep(X(20.4), bench1))
     rail1 = ys1 + hs - 36
     body.append(f'<path d="M{X(0):.1f},{rail1:.1f} H{X(LAB_END - 1):.1f}" stroke="#6d4a69" stroke-width="4"/>')
@@ -459,18 +478,19 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN, punchline: bool 
         body.append(f'<circle cx="{X(h):.1f}" cy="{rail1:.1f}" r="12" fill="{dose_cols[h % 2]}"/>')
 
     # ---- row 2: with the doser
-    ys2 = ys1 + hs + 100
-    body.append(row_label(ys2 - 22, "With the doser", "would continue overnight", WARM))
+    ys2 = ys1 + hs + row_gap
+    body.append(row_label(ys2 - lab_dy, "With the doser", "would continue overnight", WARM))
     body.append(strip(ys2, hs, "s2"))
     bench2 = ys2 + hs - 80
     body.append(ct.chemist_loading(X(1.2), bench2, 1.0, jar=B_D))
     body.append(icon_tristar(X(4.6) - 104, bench2 - 153, 1.3, colors=(A_D, B_D, C_D), ink="#e8dfe7", glass="#6d4a69"))
-    body.append(rich(X(7.9), ys2 + 92, "loads the\npowders", cls="lab w2", anchor="middle", line_h=40))
+    body.append(rich(X(7.9), (bench2 - 128) if roomy else (ys2 + 92), "loads the\npowders", cls="lab w2", anchor="middle",
+                     line_h=40))
     # the night shift: the doser keeps going on its own
     body.append(icon_tristar(X(13.6) - 104, bench2 - 153, 1.3, colors=(A_D, B_D, C_D), ink="#e8dfe7", glass="#6d4a69"))
     for k, (dx, dy) in enumerate(((0, 0), (-5, 12), (4, 22))):      # a dose falling into the beaker
         body.append(f'<circle cx="{X(13.6) + dx:.1f}" cy="{bench2 - 70 + dy:.1f}" r="3.6" fill="{B_D}"/>')
-    body.append(f'<text x="{X(13.6):.1f}" y="{ys2 + 38:.1f}" class="labb" text-anchor="middle" style="fill:{WARM}">the night shift</text>')
+    body.append(f'<text x="{X(13.6):.1f}" y="{ys2 + night_dy:.1f}" class="labb" text-anchor="middle" style="fill:{WARM}">the night shift</text>')
     body.append(home_asleep(X(20.4), bench2))
     rail2 = ys2 + hs - 36
     body.append(f'<path d="M{X(0):.1f},{rail2:.1f} H{X(23):.1f}" stroke="#6d4a69" stroke-width="4"/>')
@@ -485,11 +505,14 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN, punchline: bool 
         yf = yt + 52
     else:
         yf = ys2 + hs + 64
-    body.append(rich(X(0) - 34, yf, wrap(
-        # a source line only: the design's status is at billboard size right next to P0 (Edison rubber duck 5)
-        "The example uses the one-hour wait Philip Lampkin described: “dose once, then wait an hour, then dose the "
-        "other” (issue #117).",
-        24, X(24) - X(0) + 68), cls="src w2", line_h=30))
+    if source_line:
+        body.append(rich(X(0) - 34, yf, wrap(
+            # a source line only: the design's status is at billboard size right next to P0 (Edison rubber duck 5)
+            "The example uses the one-hour wait Philip Lampkin described: “dose once, then wait an hour, then dose the "
+            "other” (issue #117).",
+            24, X(24) - X(0) + 68), cls="src w2", line_h=30))
+    if h_in is None:                              # as tall as the drawing: the last strip and a margin under it
+        h_in = round((ys2 + hs + foot) / PT_PER_IN, 3)
     title = ("By hand, the doses stop when the chemist goes home. We designed the doser to work the night shift." if punchline
              else "By hand, the doses stop when the chemist goes home; the doser is designed to keep dosing through the night")
     return page(title, w_in, h_in, "\n".join(body), bg=PLUM)
@@ -498,6 +521,8 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN, punchline: bool 
 PANELS = {
     "p0_pictograph.html": p0_pictograph,
     "p0_pictograph_b.html": lambda: p0_pictograph(punchline=False),      # for the alternative billboard (make_poster.py)
+    # poster C (landscape-c/make_poster.py): B's strips with its own header, no source line, more room between rows
+    "p0_pictograph_c.html": lambda: p0_pictograph(h_in=None, punchline=False, head=P0_C_HEAD, source_line=False, roomy=True),
     "p1_bottleneck.html": p1_bottleneck,
     "p2_chemistry.html": p2_chemistry,
     "p3_design.html": p3_design,

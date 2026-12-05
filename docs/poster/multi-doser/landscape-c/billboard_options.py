@@ -3,8 +3,9 @@ message can be picked by eye. Nothing on the poster changes; poster.html keeps m
 
     python billboard_options.py        # -> billboard-options/option-1..4.png and billboard-options/options.png
 
-Each option is set in the same box (left 1.42 in, 18.6 in wide) above the same status line and pictograph. A longer
-billboard moves up, and if it still doesn't fit above the status line its type shrinks in 5 pt steps from 125 pt.
+Each option is set in the same box (left 1.42 in, 18.6 in wide) above the same pictograph. A longer billboard moves up
+so it ends as far above the pictograph as the poster's own (make_poster.PIC_GAP), and if it still doesn't fit its type
+shrinks in 5 pt steps from 125 pt.
 Where each wording comes from is in billboard-options/README.md. Needs playwright, Pillow and Chrome.
 """
 from __future__ import annotations
@@ -35,12 +36,12 @@ OPTIONS = [  # (label for the sheet, billboard HTML)
      '<strong class="tw">chemists go home at night</strong>'),
 ]
 
-STATUS_TOP, MIN_TOP = 12.55, 1.2      # the status line's top (make_poster.poster_landscape) and the highest a bill may start
+BILL_END, MIN_TOP = mp.PIC_TOP - mp.PIC_GAP, 1.2   # the lowest a bill may end (as on the poster) and the highest it may start
 
 
 def html_for(bill: str, pt: int, top: float) -> str:
     body = mp.poster_landscape().replace(mp.BILL, bill).replace(
-        'class="bill" style="left:1.42in;top:6.45in;width:18.6in"',
+        f'class="bill" style="left:1.42in;top:{mp.BILL_TOP}in;width:18.6in"',
         f'class="bill" style="left:1.42in;top:{top:.3f}in;width:18.6in;font-size:{pt}pt"')
     page = mp.page(body, 54, 36, "billboard option")
     if bill == mp.BILL:          # the poster's own billboard keeps its no-wrap bold phrases, as on the poster
@@ -57,19 +58,20 @@ def main() -> None:
         pg = b.new_page(viewport={"width": 54 * 96, "height": 36 * 96}, device_scale_factor=40 / 96)
         pg.emulate_media(media="print")
         for i, (label, bill) in enumerate(OPTIONS, 1):
-            pt, top = 125, 6.45
+            pt, top = mp.BILL_PT, mp.BILL_TOP
             while True:
                 tmp.write_text(html_for(bill, pt, top))
                 pg.goto(tmp.as_uri())
                 pg.evaluate("document.fonts.ready")
                 h = pg.evaluate("document.querySelector('.bill').getBoundingClientRect().height / 96")
-                top = 6.45 if 6.45 + h <= STATUS_TOP - 0.1 else STATUS_TOP - 0.25 - h   # option 1 sits where it does on the poster
+                # option 1 sits where it does on the poster; a longer bill ends where option 1 ends
+                top = mp.BILL_TOP if mp.BILL_TOP + h <= BILL_END + 0.01 else BILL_END - h
                 if top >= MIN_TOP or pt <= 70:
                     tmp.write_text(html_for(bill, pt, top))
                     pg.goto(tmp.as_uri())
                     pg.evaluate("document.fonts.ready")
                     break
-                pt, top = pt - 5, 6.45
+                pt, top = pt - 5, mp.BILL_TOP
             f = OUT / f"option-{i}.png"
             pg.screenshot(path=str(f), clip={"x": 0, "y": 0, "width": 20.37 * 96, "height": 36 * 96})
             shots.append((label, f, pt))

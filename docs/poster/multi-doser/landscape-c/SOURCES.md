@@ -81,9 +81,12 @@ gear and red solenoid are in view. Positions are in `dosing_steps()` in `make_po
 
 ## Plum column
 
-Billboard B ("We designed a three-powder doser to run overnight") and its status line, from
-`../poster-landscape-panels-b.html`. The pictograph is `../panels/p0_pictograph_c.html`: `p0_pictograph_b.html` without
-its "Example schedule, not test data:" lead-in and its grey source line. The one-hour wait is Philip's (#117).
+Billboard B ("We designed a three-powder doser to run overnight"), from `../poster-landscape-panels-b.html`. Its status
+line ("Design only · not yet built or tested") was dropped on 5 Dec 2026: "no need for 'not built yet'" (Sterling, PR 227).
+The pictograph is `../panels/p0_pictograph_c.html`, made by `../panels/make_panels.py` (`p0_pictograph(..., roomy=True)`):
+`p0_pictograph_b.html`'s strips with "For example," in place of its "Example schedule, not test data:" lead-in, without
+its grey source line, and with more room between its rows ("Vertical spacing a bit cramped for the bottom left-most
+sidebar figure", same comment). The one-hour wait is Philip's (#117).
 
 ## Footer
 
