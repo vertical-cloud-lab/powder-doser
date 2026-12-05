@@ -255,6 +255,12 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
   figure, change the price in `DATA` and the range in P1's heading ("$75k–$300k"), both in `make_panels.py`, and
   rebuild. Our $2,360 is the parts list priced on Dec 1, 2026 plus the balance, for a design not yet built.
 - **Philip** is named and quoted in P2 and P0, as on the earlier poster: ask him first ([`../README.md`](../README.md#before-printing)).
+- **Credits.** Ethan's HIYER draft acknowledges the program: "This work was performed within the High Impact BYU
+  Experiential Research (HIYER) program within the BYU Department of Mechanical Engineering". These posters don't
+  yet. If HIYER expects it, "HIYER program, " fits at the start of the affiliation line in
+  [`../poster-landscape.html`](../poster-landscape.html), which every poster's byline comes from (then
+  `make_poster.py` and rebuild). The same line has "William Mulberry", as Ethan's draft does; the repository's
+  citation has "Mulberry, Will".
 - **Print the proof tiles** at Actual size on US letter: [`../proof-tiles-landscape-panels-b.pdf`](../proof-tiles-landscape-panels-b.pdf)
   or [`../proof-tiles-portrait-panels-b.pdf`](../proof-tiles-portrait-panels-b.pdf). Each is eight parts of the poster at
   100 % (the billboard's status line, both ends of P0, a part of each card, and the QR code), cut from the vector
