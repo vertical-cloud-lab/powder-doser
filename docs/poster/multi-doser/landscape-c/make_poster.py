@@ -91,11 +91,14 @@ def chain_card(left, top, w, h):
         by = y + i * (row_h + 0.11)
         out.append(
             f'<div class="prompt" style="left:{px0}in;top:{by}in;width:{pw}in">'
-            f'<div class="who"><img src="assets/heads/{head}.jpg" alt=""><span>{who}</span></div>'
+            f'<div class="who"><img src="assets/heads/{head}_round.png" alt=""><span>{who}</span></div>'
             f'<p>{pre}<mark>{hl}</mark>{post}</p></div>')
         out.append(
             f'<figure class="out" style="left:{ox0}in;top:{by}in;width:{ow}in;height:{oh}in">'
             f'<img src="{img}" alt="{cap}"><figcaption>{cap}</figcaption></figure>')
+        # the agent's output gets Claude's orange frame (in the overlay, so PowerPoint draws it the same)
+        svg.append(f'<rect x="{ox0:.3f}" y="{by:.3f}" width="{ow:.3f}" height="{oh:.3f}" rx="0.14" fill="none" '
+                   f'stroke="{CLAUDE}" stroke-width="0.05"/>')
         # prompt -> output
         ay = by + oh / 2
         svg.append(f'<path d="M{px0 + pw + 0.1:.2f},{ay:.2f} L{ox0 - 0.12:.2f},{ay:.2f}" {AR}/>'
@@ -119,16 +122,18 @@ def hardware_card(left, top, w, h):
     out.append(f'<img class="abs" src="../panels/assets/tristar_balance_clean.jpg" alt="Design render of the three-auger doser '
                f'over one beaker on one balance" style="left:{ix:.3f}in;top:{iy:.3f}in;width:{iw:.3f}in;height:{ih:.3f}in">')
     # badges at the auger tips (fractions of the render, from panels/p3_design.html)
+    svg = []
     for L, fx, fy, col in (("A", 0.4845, 0.038, "#ec4647"), ("B", 0.1503, 0.1251, "#257de0"), ("C", 0.8381, 0.0819, "#00b894")):
-        cx, cy = ix + fx * iw, iy + fy * ih
-        out.append(f'<div class="badge" style="left:{cx - 0.36:.3f}in;top:{cy - 0.36:.3f}in;border-color:{col}">{L}</div>')
+        cx, cy = ix + fx * iw, iy + fy * ih   # badges drawn in the overlay, so PowerPoint gets them as they look here
+        svg.append(f'<circle cx="{cx:.3f}" cy="{cy:.3f}" r="0.305" fill="#ffffff" stroke="{col}" stroke-width="0.11"/>'
+                   f'<text x="{cx:.3f}" y="{cy + 0.165:.3f}" text-anchor="middle" font-family="Lato, PosterSans, Arial, sans-serif" '
+                   f'font-weight="900" font-size="0.47" fill="#191919">{L}</text>')
     lx = left + iw + 0.55
     labels = [
         (0.10, '<b>Three augers,</b><br>one per powder', None),
         (0.4348, 'into <b>one beaker</b>', (0.5018, 0.4348)),
         (0.7783, 'on <b>one balance</b>', (0.6079, 0.7783)),
     ]
-    svg = []
     for fy, html, pt in labels:
         y = iy + fy * ih
         out.append(f'<div class="lab" style="left:{lx:.3f}in;top:{y - 0.30:.3f}in;width:{left + w - lx - 0.2:.3f}in">{html}</div>')
@@ -225,7 +230,7 @@ html, body {{ margin: 0; padding: 0; background: #8c8c8c; }}
 .prompt .who img {{ width: 0.72in; height: 0.72in; border-radius: 50%; object-fit: cover; }}
 .prompt p {{ margin: 0; font-size: 32pt; line-height: 1.28; }}
 .prompt mark {{ background: #fff1a8; color: inherit; padding: 0 0.04in; }}
-.out {{ margin: 0; border: 0.05in solid {CLAUDE}; border-radius: 0.14in; overflow: hidden; background: #fff; }}
+.out {{ margin: 0; border-radius: 0.14in; overflow: hidden; background: #fff; }}
 .out img {{ width: 100%; height: 100%; object-fit: contain; display: block; }}
 .out figcaption {{ position: absolute; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.92); font-size: 30pt; white-space: nowrap;
                    font-weight: 700; line-height: 1.2; padding: 0.06in 0.16in 0.1in; }}
