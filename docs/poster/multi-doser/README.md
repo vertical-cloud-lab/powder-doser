@@ -10,6 +10,9 @@ University of Utah) wrote in this repo. Ideas for swapping every piece are in [`
 |---|---|
 | [`poster-landscape.html`](poster-landscape.html) | 54 × 36 in draft. Open it in a browser: the two animation panels play. [PDF](poster-landscape.pdf), [PNG](poster-landscape.png), [PPTX](poster-landscape.pptx) |
 | [`poster-portrait.html`](poster-portrait.html) | 36 × 48 in draft with a different billboard. [PDF](poster-portrait.pdf), [PNG](poster-portrait.png), [PPTX](poster-portrait.pptx) |
+| [`poster-landscape-panels-b.html`](poster-landscape-panels-b.html), [`poster-portrait-panels-b.html`](poster-portrait-panels-b.html) | **The newest:** the same posters with five static panels in place of the animations and cards, and the billboard "We designed a three-powder doser to run overnight" (Edison's wording). [Landscape PDF](poster-landscape-panels-b.pdf), [PNG](poster-landscape-panels-b.png), [PPTX](poster-landscape-panels-b.pptx) · [Portrait PDF](poster-portrait-panels-b.pdf), [PNG](poster-portrait-panels-b.png), [PPTX](poster-portrait-panels-b.pptx) |
+| [`poster-landscape-panels.html`](poster-landscape-panels.html), [`poster-portrait-panels.html`](poster-portrait-panels.html) | The same with the team's billboard. [Landscape PDF](poster-landscape-panels.pdf), [PNG](poster-landscape-panels.png), [PPTX](poster-landscape-panels.pptx) · [Portrait PDF](poster-portrait-panels.pdf), [PNG](poster-portrait-panels.png), [PPTX](poster-portrait-panels.pptx) |
+| [`panels/`](panels) | The five static panels (a pictograph for the plum column and four cards for the 2 × 2 grid), how they follow Doumont and #betterposter, four Edison reviews, sources, and the scripts that build the four posters above ([README](panels/README.md)) |
 | [`IDEAS.md`](IDEAS.md) | Billboard sentences, titles and panel swaps, with where each comes from, and what to check with Philip |
 | [`original/`](original) | The digital copy of Sterling's poster: `poster.html` and a one-slide `poster.pptx`, made by `pptx_to_html.py` |
 | [`animations/dosing_schedule.html`](animations/dosing_schedule.html) | Animation 1, why dose powder on a schedule: Philip's block-copolymer dosing program, by hand vs. the doser ([MP4](animations/media/dosing_schedule.mp4), [GIF](animations/media/dosing_schedule.gif)) |
@@ -79,3 +82,5 @@ the playlist QR goes: put the playlist URL in a `<div class="qr" data-qr="…">`
 4. The price line uses $75,000 for a Quantos, as the first poster did; `paper/background/01` puts a standalone
    Quantos at $30,000–50,000 (see [`../three-auger/README.md`](../three-auger/README.md)).
 5. Re-run `python build.py …` with no errors before sending a PDF to the printer.
+6. For the panel posters, follow [`panels/README.md`](panels/README.md#what-is-illustrative-and-what-to-check-before-printing):
+   print the letter-size proof tiles at 100 % to check the type and scan the QR code at its printed size.

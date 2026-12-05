@@ -181,7 +181,10 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
 - **Prices** (P1): vendor estimates. `paper/background/01` puts a standalone Quantos at $30k–50k. Our $2,360 is
   the parts list priced on Dec 1, 2026 plus the balance, for a design not yet built.
 - **Philip** is named and quoted in P2 and P0, as on the earlier poster: ask him first ([`../README.md`](../README.md#before-printing)).
-- **Print a panel at 100 %** (e.g. `out/p2_chemistry.pdf` on letter paper, cropped) and read it from 2 m.
+- **Print the proof tiles** at Actual size on US letter: [`../proof-tiles-landscape-panels-b.pdf`](../proof-tiles-landscape-panels-b.pdf)
+  or [`../proof-tiles-portrait-panels-b.pdf`](../proof-tiles-portrait-panels-b.pdf). Each is eight parts of the poster at
+  100 % (the billboard's status line, both ends of P0, a part of each card, and the QR code), cut from the vector
+  PDF. Read them from 2 m, and scan the QR code with a phone. `proof_tiles.py` makes them for the A posters too.
 - **The YouTube box is still a placeholder** ("YouTube playlist QR goes here", from the earlier session): put in the
   playlist's QR code, or delete the box and its "Watch the animations" line. Scan every QR code from a printed proof.
 - **Pick A or B** for the billboard (see [The billboard](#the-billboard)) and print one; the other is for comparison.
@@ -194,7 +197,7 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
 ## Rebuilding
 
 ```bash
-pip install playwright pillow fonttools brotli segno python-pptx   # system Chrome at /usr/bin/google-chrome
+pip install playwright pillow fonttools brotli segno python-pptx pymupdf scipy   # system Chrome at /usr/bin/google-chrome
 python make_panels.py          # p0_*.html ... p4_*.html and panels_data.json, from the code and DATA in make_panels.py
 python build_panels.py         # out/<panel>.pdf, .png (150 dpi; --dpi 200 for the poster) and .svg, and out/check.txt
 python make_poster.py          # ../poster-{landscape,portrait}-panels{,-b}.html and grid_2x2.html
@@ -202,6 +205,11 @@ python build_panels.py grid_2x2.html --dpi 100
 cd .. && for f in poster-{landscape,portrait}-panels{,-b}; do
   python build.py $f.html && python html_to_pptx.py $f.html && cp build/$f.{pdf,png,pptx} .
 done
+cd panels
+python proof_tiles.py ../poster-landscape-panels-b.html   # ../proof-tiles-landscape-panels-b.pdf (needs pymupdf)
+python proof_tiles.py ../poster-portrait-panels-b.html
+python first_look.py ../poster-*-panels*.png              # where the eye lands first (needs scipy)
+python poster_text.py . /tmp/poster_text.md                # every printed string, for proofreading
 ```
 
 `out/*.svg` are standalone (fonts subset and embedded, pictures inlined), so they open in Inkscape or Illustrator
@@ -217,4 +225,5 @@ and work as `<img>` in the poster; PowerPoint gets each one's PNG twin (`html_to
 | `clean_render.py` | Paints the callout leaders out of `../../three-auger/figures/tristar_labeled_balance.png` (OpenCV inpainting) for P3. |
 | `first_look.py` | Where the eye lands first on each poster at its 3 m size (centre–surround contrast, as in Edison's fourth rubber duck). |
 | `poster_text.py` | Every printed string of the panels and posters in one Markdown file, for proofreading. |
+| `proof_tiles.py` | Eight US-letter pages of a poster at 100 %, cut from its PDF, to print and check before ordering the poster. |
 | `edison_tasks.py` | Submits, waits for and fetches the Edison tasks under `edison/`. Big paper indexes are kept gzipped. |
