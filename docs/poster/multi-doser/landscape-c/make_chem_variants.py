@@ -12,6 +12,8 @@ v1  doses become blocks: one run on a clock, each dose making the next block of 
 v2  every chain grows at once: four flasks, one dose apart
 v3  same powders, different order: three schedules with the same powders, three different chains
 v4  a longer program: by hand the chain stops at the end of the day; with the doser it keeps going
+v5  stacking rings: the same three schedules as v3 as a stacking toy (after Szczepaniak et al., JACS 2024, TOC graphic)
+v6  draw it, dose it: the polymer you want -> its dosing program -> the doser (after Walsh et al., Nat. Commun. 2020, Fig. 1)
 All four are illustrations of the idea (living polymerization: the chain end stays active, so a dose
 adds a block), not data. Bead counts are schematic.
 """
@@ -208,8 +210,8 @@ def v3() -> None:
     body = []
     ax0, ax1 = 24.0, 372.0
     cx0 = 455.0
-    body.append(text(ax0, 40, "Dosing schedule", size=32, weight=700, fill=GREY))
-    body.append(text(cx0 - 10, 40, "Polymer chain it makes", size=32, weight=700, fill=GREY))
+    body.append(text(ax0, 40, "Dosing schedule", size=32, weight=400))
+    body.append(text(cx0 - 10, 40, "Polymer chain it makes", size=32, weight=400))
     for r, (label, doses, seq) in enumerate(rows):
         yb = 172 + r * 140          # axis line
         body.append(text(ax0, yb - 68, label, size=32, weight=700))
@@ -236,7 +238,7 @@ def v4() -> None:
     """A longer program: by hand the chain stops when the chemist goes home; the doser keeps adding blocks."""
     body = []
     x0 = 30.0
-    gap = 14.6
+    gap = 13.0
     order = "ABC"
     def seq_for(nblocks, per=3):
         return "".join(order[i % 3] * per for i in range(nblocks))
@@ -246,14 +248,90 @@ def v4() -> None:
         y = 120 + r * 210
         body.append(text(x0, y - 50, label, size=36, weight=700))
         s = seq_for(nb)
-        c, xe = chain(x0 + 10, y, s, r=6.4, gap=gap, end=(r == 1))
+        c, xe = chain(x0 + 10, y, s, r=5.8, gap=gap, end=(r == 1))
         body.append(c)
-        body.append(text(x0 + 10, y + 56, f"{nb} blocks", size=32, fill=GREY))
+        body.append(text(x0 + 10, y + 56, f"{nb} blocks", size=32))
         if tail:
-            body.append(text(xe + 18, y + 11, tail, size=32, fill=GREY))
+            body.append(text(xe + 18, y + 11, tail, size=32))
     body.append(text(x0, 470, "Same chemistry, same powders: the program just keeps going", size=32))
     page("chem_v4", "By hand the sequence stops at the end of the day; with the doser it keeps growing", "\n".join(body))
 
 
+def ring(cx, y, h, col, w=150, mixed=False):
+    """One ring of a stacking toy seen from the side: y is its bottom edge."""
+    r = min(h / 2, 16)
+    if not mixed:
+        return f'<rect x="{cx - w / 2:.1f}" y="{y - h:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r:.1f}" fill="{col}" stroke="#ffffff" stroke-width="3"/>'
+    clip = f"mix{int(cx)}{int(y)}"
+    out = [f'<clipPath id="{clip}"><rect x="{cx - w / 2:.1f}" y="{y - h:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r:.1f}"/></clipPath>']
+    cols = [COL["A"], COL["B"], COL["C"]]
+    n = 9
+    for i in range(n):
+        out.append(f'<rect x="{cx - w / 2 + i * w / n:.1f}" y="{y - h:.1f}" width="{w / n + 0.5:.1f}" height="{h:.1f}" fill="{cols[(i * 2) % 3]}" clip-path="url(#{clip})"/>')
+    out.append(f'<rect x="{cx - w / 2:.1f}" y="{y - h:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r:.1f}" fill="none" stroke="#ffffff" stroke-width="3"/>')
+    return "".join(out)
+
+
+def v5() -> None:
+    """Stacking rings: three schedules, three stacks (after the stacking-toy picture in Szczepaniak et al. 2024)."""
+    body = [text(30, 40, "Same three powders, three schedules, three different stacks", size=32)]
+    pegs = [
+        (170, "All at once", [("M", 300)]),
+        (482, "One after another", [("A", 100), ("B", 100), ("C", 100)]),
+        (794, "Taking turns", [("A", 50), ("B", 50), ("C", 50), ("A", 50), ("B", 50), ("C", 50)]),
+    ]
+    base_y = 420
+    for cx, label, rings in pegs:
+        body.append(f'<rect x="{cx - 120:.1f}" y="{base_y:.1f}" width="240" height="22" rx="6" fill="#d9d4c7"/>')
+        body.append(f'<rect x="{cx - 7:.1f}" y="{base_y - 330:.1f}" width="14" height="330" rx="7" fill="#b9b1a0"/>')
+        y = base_y
+        for L, h in rings:
+            body.append(ring(cx, y, h - 2, COL.get(L, "#999"), mixed=(L == "M")))
+            y -= h
+        body.append(text(cx, base_y + 70, label, size=32, weight=700, anchor="middle"))
+    page("chem_v5", "Same three powders, three schedules, three different stacks", "\n".join(body))
+
+
+def doser_icon(cx, by, s=1.0):
+    """Three augers (A, B, C) over a beaker on a balance, after the poster's pictograph."""
+    out = []
+    for L, ang in (("A", -38), ("B", 0), ("C", 38)):
+        import math
+        a = math.radians(ang)
+        x0, y0 = cx + math.sin(a) * 26 * s, by - 150 * s
+        x1, y1 = cx + math.sin(a) * 120 * s, by - 150 * s - math.cos(a) * 95 * s
+        out.append(f'<path d="M{x0:.1f},{y0:.1f} L{x1:.1f},{y1:.1f}" stroke="{COL[L]}" stroke-width="{16 * s:.1f}" stroke-linecap="round"/>')
+    out.append(f'<path d="M{cx - 42 * s:.1f},{by - 128 * s:.1f} L{cx - 36 * s:.1f},{by - 40 * s:.1f} L{cx + 36 * s:.1f},{by - 40 * s:.1f} L{cx + 42 * s:.1f},{by - 128 * s:.1f}" fill="#eef3f8" stroke="{INK}" stroke-width="4"/>')
+    out.append(f'<rect x="{cx - 70 * s:.1f}" y="{by - 40 * s:.1f}" width="{140 * s:.1f}" height="{36 * s:.1f}" rx="6" fill="#d9d4c7" stroke="{INK}" stroke-width="3"/>')
+    return "".join(out)
+
+
+def v6() -> None:
+    """Draw the polymer you want; the doser turns it into a dosing program (after Walsh et al. 2020, Fig. 1)."""
+    body = []
+    want = [("A", 6), ("B", 3), ("C", 5), ("A", 3), ("B", 4)]
+    # 1: the polymer you want
+    body.append(text(30, 40, "1  Draw it", size=32, weight=700))
+    seq = "".join(L * n for L, n in want)
+    c, _ = chain(40, 190, seq, r=6.6, gap=13.4, end=True)
+    body.append(c)
+    # 2: the program, dose size = block length, one an hour
+    body.append(text(380, 40, "2  Program it", size=32, weight=700))
+    x0, yb = 380, 300
+    body.append(f'<path d="M{x0:.1f},{yb} L{x0 + 270:.1f},{yb}" stroke="{RULE}" stroke-width="3"/>')
+    for i, (L, n) in enumerate(want):
+        x = x0 + 20 + i * 54
+        hgt = n * 26
+        body.append(f'<rect x="{x:.1f}" y="{yb - hgt:.1f}" width="34" height="{hgt:.1f}" fill="{COL[L]}"/>')
+    body.append(text(x0, yb + 42, "dose size, hour by hour", size=28))
+    # 3: the doser runs it
+    body.append(text(712, 40, "3  Dose it", size=32, weight=700))
+    body.append(doser_icon(820, 330, s=1.05))
+    body.append(arrow(330, 190, 368, 190, col=INK, w=4, head=12))
+    body.append(arrow(660, 180, 720, 180, col=INK, w=4, head=12))
+    body.append(text(30, 440, "Dose size sets block length; the schedule sets their order", size=32))
+    page("chem_v6", "Draw the polymer, get the dosing program, let the doser run it", "\n".join(body))
+
+
 if __name__ == "__main__":
-    v1(); v2(); v3(); v4()
+    v1(); v2(); v3(); v4(); v5(); v6()
