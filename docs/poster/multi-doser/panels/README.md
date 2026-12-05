@@ -11,6 +11,12 @@ The panels are put together into four posters (each with its PDF, PNG and PPTX n
 HIYER's 40 × 30 in board: see [Check the board size](#what-is-illustrative-and-what-to-check-before-printing)). The
 GitHub Pages address, `vertical-cloud-lab.github.io/powder-doser`, is printed under the QR code on all four.
 
+**To print now:** the B posters without the YouTube box, landscape
+([54 × 36 in](../poster-landscape-panels-b-no-video.pdf), or [fitted to 40 × 30 in](../poster-landscape-panels-b-no-video-40x30.pdf))
+or portrait ([36 × 48 in](../poster-portrait-panels-b-no-video.pdf), or [fitted to 30 × 40 in](../poster-portrait-panels-b-no-video-30x40.pdf)).
+Edison's eight reviews end on go. Before ordering, a person checks the board size, Philip's OK to be quoted, and a
+printed proof ([what to check](#what-is-illustrative-and-what-to-check-before-printing)).
+
 | Poster | Billboard | Layout |
 |---|---|---|
 | [`../poster-landscape-panels.html`](../poster-landscape-panels.html) ([PNG](../poster-landscape-panels.png)) | the team's: "Our generatively prototyped multi-doser keeps adding three powders …" + "Design only · not yet built or tested" | 54 × 36 in, the earlier session's landscape poster with its key figure and cards swapped for the panels |
