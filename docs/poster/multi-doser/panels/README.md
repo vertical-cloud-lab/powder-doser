@@ -12,7 +12,7 @@ address, `vertical-cloud-lab.github.io/powder-doser`, is printed under the QR co
 
 | Poster | Billboard | Layout |
 |---|---|---|
-| [`../poster-landscape-panels.html`](../poster-landscape-panels.html) ([PNG](../poster-landscape-panels.png)) | the team's: "Our generatively prototyped multi-doser keeps adding three powders …" | 54 × 36 in, the earlier session's landscape poster with its key figure and cards swapped for the panels |
+| [`../poster-landscape-panels.html`](../poster-landscape-panels.html) ([PNG](../poster-landscape-panels.png)) | the team's: "Our generatively prototyped multi-doser keeps adding three powders …" + "Design only · not yet built or tested" | 54 × 36 in, the earlier session's landscape poster with its key figure and cards swapped for the panels |
 | [`../poster-landscape-panels-b.html`](../poster-landscape-panels-b.html) ([PNG](../poster-landscape-panels-b.png)) | Edison's: "We designed a three-powder doser to run overnight" + "Design only · not yet built or tested" | the same |
 | [`../poster-portrait-panels.html`](../poster-portrait-panels.html) ([PNG](../poster-portrait-panels.png)) | the team's | 36 × 48 in: a plum band with the billboard and P0 side by side, the title row with the QR code, then the 2 × 2 grid |
 | [`../poster-portrait-panels-b.html`](../poster-portrait-panels-b.html) ([PNG](../poster-portrait-panels-b.png)) | Edison's | the same |
@@ -24,10 +24,10 @@ the room.
 
 | Panel | Size (in) | Message (the panel's heading) | What's drawn |
 |---|---|---|---|
-| [P0](out/p0_pictograph.png) pictograph, plum column | 17.76 × 15.59 | **We designed the doser to work the night shift.** | "Example schedule, not test data: a dose of Ⓐ or Ⓑ every hour" across the top (the letters as badges, so the two dot colours have names), then two 24-hour strips from 8 AM to 8 AM with one dose mark (a dot) in both. **By hand … stops after work:** a chemist weighs a dose every hour, then "gone home: no doses until 8 AM". **With the doser … continues overnight:** the chemist loads the powders; "the night shift" keeps going while the chemist sleeps. The dots show 10 and 24 doses; the labels say it in words, so the counts don't read as measured throughput. |
-| [P1](out/p1_bottleneck.png) grid, top left · **01 Cost** | 14.97 × 12.59 | Powder dispensing is a bottleneck in self-driving labs: robots cost **$75k–$300k; our design: $2,360**, balance included | Bars drawn as torn till receipts, length = price, against a stub for our design (an estimate: $860 of parts and a $1,500 balance), striped with the three powders. "Bar length = price only; capabilities differ" sits just above the bars. |
-| [P2](out/p2_chemistry.png) grid, top right · **02 Chemistry** | 14.97 × 12.59 | In a living polymerization, **the order of the doses becomes the order along the chain** | Philip's words first ("dose once, then wait an hour, then dose the other"), then an example run as lollipops (grams at the hour they go in, each with its letter) and, under it, a left-to-right bead chain, each dose linked to its block by an arrow in its colour (two for the mixed dose): A block, B block, C block, mixed A+B, A block. Under the chain: "Example, not data: each dose is used up before the next; beads not to scale". |
-| [P4](out/p4_how_we_built_it.png) grid, bottom left · **03 Design process** | 14.97 × 12.59 | With an AI agent, a chemist's need became **a three-auger design in 24 days,** one GitHub comment at a time | Ethan's first ask as a GitHub comment ("combine 2-3 of the existing dispensing setups on a single base … without someone having to switch the augers"), an arrow, and the agent's first concept, captioned "First concept, 45 min later". Under them, "29 @claude comments over 24 days" as dots, the chemist's comment in black. |
+| [P0](out/p0_pictograph.png) pictograph, plum column | 17.76 × 15.59 | **We designed the doser to work the night shift.** | "Example schedule, not test data: a dose of Ⓐ or Ⓑ every hour" across the top (the letters as badges, so the two dot colours have names), then two 24-hour strips from 8 AM to 8 AM with one dose mark (a dot) in both. **By hand … stops after work:** a chemist weighs a dose every hour, then "gone home: no doses until 8 AM". **With the doser … would continue overnight:** the chemist loads the powders; "the night shift" keeps going while the chemist sleeps. The dots show 10 and 24 doses; the labels say it in words, so the counts don't read as measured throughput. |
+| [P1](out/p1_bottleneck.png) grid, top left · **01 Cost** | 14.97 × 12.59 | Powder dispensing is a bottleneck in self-driving labs: robots cost an estimated **$75k–$300k; our design, $2,360** with a balance | Bars drawn as torn till receipts, length = price, against a stub for our design (an estimate: $860 of parts and a $1,500 balance), striped with the three powders. "Bar length = price only; capabilities differ" sits just above the bars. |
+| [P2](out/p2_chemistry.png) grid, top right · **02 Chemistry** | 14.97 × 12.59 | In a living polymerization, **the order of the doses can become the order along the chain** | Philip's words first ("dose once, then wait an hour, then dose the other"), then an example run as lollipops (grams at the hour they go in, each with its letter) and, under it, a left-to-right bead chain, each dose linked to its block by an arrow in its colour (two for the mixed dose): A block, B block, C block, mixed A+B, A block. Under the chain: "Example, not data: assumes each dose is used up before the next; not to scale". |
+| [P4](out/p4_how_we_built_it.png) grid, bottom left · **03 Design process** | 14.97 × 12.59 | With an AI agent, a chemist's need became **a three-auger design in 24 days,** one GitHub comment at a time | Ethan's first ask as a GitHub comment ("combine 2-3 of the existing dispensing setups on a single base … without someone having to switch the augers"), an arrow, and the agent's first concept, captioned "First concept, 45 min after the comment". Under them, "29 comments to @claude over 24 days" as dots, the chemist's comment in black. |
 | [P3](out/p3_design.png) grid, bottom right · **04 Hardware** | 14.97 × 12.59 | Three augers share **one beaker and one balance,** so nobody swaps augers by hand | The #204 render with its callout leaders painted out (`clean_render.py`), A/B/C on the augers, and a column that reads the way the powder goes: three augers, one per powder → into one beaker → on one balance to weigh each dose, with thin grey leaders. "Design render · not yet built" in bold. |
 
 The grid reads why → what for → how → what, row by row, and each card now says so with a small number and topic
@@ -45,7 +45,7 @@ five panels; P4's "without someone having to switch the augers" comes back as P3
 
 **#betterposter v1 and v2.** The billboard sentence is the earlier session's; the panels are its evidence (but see
 [the billboard](#the-billboard) below). P0 is the "challenge mode" key image: readable in five seconds from two strips
-and their two labels (stops after work, continues overnight), with an emotion (the sleeping chemist) and a delight
+and their two labels (stops after work, would continue overnight), with an emotion (the sleeping chemist) and a delight
 that *is* the finding. Detail that only some readers need (prices being estimates, references) is 24 pt fine print;
 what changes how the whole poster should be read (an example schedule, not test data; a design render, not yet
 built) is main copy.
@@ -87,7 +87,7 @@ rubber duck: P0's gloves (a glove for a dose by hand and a dot for a dose by the
 marks for one thing), its lamp glow, and P3's ①②③ badges for tilt, rotate and tap (two badge systems on one render
 competed, and numbers could read as an order to use the feeds in).
 
-## Three rubber ducks from Edison
+## Four rubber ducks from Edison
 
 1. **The plan** ([`edison/rubber-duck-1-plan/`](edison/rubber-duck-1-plan), literature search): which delights carry
    the finding, strips rather than dials, cut the decorative ideas.
@@ -114,6 +114,23 @@ competed, and numbers could read as an order to use the feeds in).
    price comparison second in P1's heading (it would lose the bottleneck), and moving P3's labels into the render
    (the render has no open areas big enough at 32 pt; the leaders are lighter instead). It suggested no new delight,
    and advised keeping all four.
+4. **Print readiness, and the portrait posters** ([`edison/rubber-duck-4-print/`](edison/rubber-duck-4-print),
+   analysis of the four posters and of every printed string, [`poster_text.md`](edison/rubber-duck-4-print/poster_text.md),
+   with its saliency maps and 3 m mock-ups): print **B**, landscape on a wide board and portrait on a tall one, and
+   keep the portrait's title row where it is, as the step from the aisle message to the cards. A centre–surround
+   contrast model (after Itti, Koch & Niebur 1998) put the billboard first on both landscapes but the BYU logo first
+   on both portraits (13.04 against 12.95 and 12.35); with the logo at 1.2 in instead of 1.5 in it scores 12.08, and
+   the billboard comes first on all four (measured again here with the same method). Made: the team's billboard now
+   has B's "Design only · not yet built or tested" under it; P0's doser row "would continue overnight", and its fine
+   print credits Philip with the one-hour wait only; P1 "robots cost an estimated $75k–$300k; our design, $2,360 with
+   a balance"; P2 "the order of the doses can become the order along the chain", "assumes each dose is used up before
+   the next", and Foster et al. 2023 (the time a dose enters a living ROMP fixes where it sits on the chain) next to
+   Blosch et al., instead of an unexplained "ROMP"; P4 "29 comments to @claude" (to it, not by it) and "45 min after
+   the comment"; the animations' caption "how the team designed the doser with an AI agent", one agent as in P4.
+   Not taken: hedging P3's heading and callouts ("The design uses three augers …", "designed to tilt …"), since they
+   describe the design's parts rather than a result and "Design render · not yet built" sits under them; marking
+   P2's mixed block "schematic" (the whole panel already says it is an example); and splitting P4's fine print into
+   student and chemist comments (the black dot does that). It also decoded the QR code to the Pages site.
 
 ## The billboard
 
@@ -125,6 +142,9 @@ punchline ("We designed the doser to work the night shift.") and fine print carr
 Edison's sentence, with "generatively prototyped" left to the title and to P4, whose heading now names the AI agent.
 Its third rubber duck would print B, worded more plainly: **"We designed a three-powder doser to run overnight."**
 That is what B now says; "the night shift" stays as a label in P0, where the moon and the sleeping chemist explain it.
+The fourth rubber duck would also print B, and asked that A, if chosen, carry the design's status at billboard size,
+not only in P0's fine print. A now has the same status line under the team's unchanged sentence, so A and B differ
+only in the sentence.
 
 ## Sources
 
@@ -134,7 +154,7 @@ From Edison (each task's question, answer, every artifact and the full trajector
 |---|---|
 | P1, solid dispensing as a bottleneck | Tom et al., *Chem. Rev.* 2024, [10.1021/acs.chemrev.4c00055](https://doi.org/10.1021/acs.chemrev.4c00055); Seifrid et al., *Acc. Chem. Res.* 2022, [10.1021/acs.accounts.2c00220](https://doi.org/10.1021/acs.accounts.2c00220); Lisowski et al., *Commun. Chem.* 2026, [10.1038/s42004-026-02153-w](https://doi.org/10.1038/s42004-026-02153-w) |
 | P1, how commercial dispensers do | Jiang et al., *Digital Discovery* 2023, [10.1039/D3DD00075C](https://doi.org/10.1039/D3DD00075C): Quantos and Chemspeed GDU-Pfd failed on about 27 % of dispenses across 13 diverse solids |
-| P2, sequential addition makes blocks | Blosch et al., *Macromolecules* 2022, [10.1021/acs.macromol.2c00338](https://doi.org/10.1021/acs.macromol.2c00338) |
+| P2, sequential addition makes blocks | Blosch et al., *Macromolecules* 2022, [10.1021/acs.macromol.2c00338](https://doi.org/10.1021/acs.macromol.2c00338); Foster, Damron & Zhang, *Macromolecules* 2023, [10.1021/acs.macromol.3c01068](https://doi.org/10.1021/acs.macromol.3c01068) (when a dose enters a living ROMP fixes where it sits on the chain) |
 | P2, when you add sets what you get | Gentekos, Sifri & Fors, *Nat. Rev. Mater.* 2019, [10.1038/s41578-019-0138-8](https://doi.org/10.1038/s41578-019-0138-8); Sun et al., *AIChE J.* 2008, [10.1002/aic.11446](https://doi.org/10.1002/aic.11446) (programmed feeding gives gradient copolymers) |
 | P0, strips not dials | Waldner et al., *IEEE TVCG* 2020, [10.48550/arXiv.1907.13534](https://doi.org/10.48550/arXiv.1907.13534) |
 | Delight vs. seductive detail | Yeo & McKasy, *PNAS* 2021, [10.1073/pnas.2002484118](https://doi.org/10.1073/pnas.2002484118); Wang & Adesope 2014, [10.5296/jse.v4i3.6024](https://doi.org/10.5296/jse.v4i3.6024) |
@@ -142,6 +162,9 @@ From Edison (each task's question, answer, every artifact and the full trajector
 | #betterposter works | Lewis et al., *PRiMER* 2025, [10.22454/PRiMER.2025.182427](https://doi.org/10.22454/PRiMER.2025.182427) (readers got the key conclusion more often) |
 | Second rubber duck: colour-blind simulation | Machado, Oliveira & Fernandes, *IEEE TVCG* 2009, [10.1109/TVCG.2009.113](https://doi.org/10.1109/TVCG.2009.113) |
 | Second rubber duck: P1 common baseline and scale | Cleveland & McGill, *JASA* 1984, [10.1080/01621459.1984.10478080](https://doi.org/10.1080/01621459.1984.10478080) |
+| Fourth rubber duck: where the eye lands first | Itti, Koch & Niebur, *IEEE TPAMI* 1998, [10.1109/34.730558](https://doi.org/10.1109/34.730558) |
+| Fourth rubber duck: what can be read from 3 m | Legge & Bigelow, *J. Vis.* 2011, [10.1167/11.5.8](https://doi.org/10.1167/11.5.8) |
+| Doumont's three laws | Doumont, *IEEE Trans. Prof. Commun.* 2002, [10.1109/TPC.2002.805164](https://doi.org/10.1109/TPC.2002.805164) |
 | Third rubber duck: plain words over idioms on the billboard | Cieślicka, *Second Language Research* 2006, [10.1191/0267658306sr263oa](https://doi.org/10.1191/0267658306sr263oa) |
 | Second rubber duck: P0 trim distractions, P2 link each dose to its block | Harp & Mayer, *J. Educ. Psychol.* 1998, [10.1037/0022-0663.90.3.414](https://doi.org/10.1037/0022-0663.90.3.414); Ginns, *Learn. Instr.* 2006, [10.1016/j.learninstruc.2006.10.001](https://doi.org/10.1016/j.learninstruc.2006.10.001) |
 
@@ -156,12 +179,17 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
   described separate doses with waits, not overnight dosing: the overnight part is what the doser is designed for,
   and P0 says it is not yet built or tested. P3 says the same under the render.
 - **Prices** (P1): vendor estimates. `paper/background/01` puts a standalone Quantos at $30k–50k. Our $2,360 is
-  the parts list priced on 1 Dec 2026 plus the balance, for a design not yet built.
+  the parts list priced on Dec 1, 2026 plus the balance, for a design not yet built.
 - **Philip** is named and quoted in P2 and P0, as on the earlier poster: ask him first ([`../README.md`](../README.md#before-printing)).
 - **Print a panel at 100 %** (e.g. `out/p2_chemistry.pdf` on letter paper, cropped) and read it from 2 m.
 - **The YouTube box is still a placeholder** ("YouTube playlist QR goes here", from the earlier session): put in the
   playlist's QR code, or delete the box and its "Watch the animations" line. Scan every QR code from a printed proof.
 - **Pick A or B** for the billboard (see [The billboard](#the-billboard)) and print one; the other is for comparison.
+- **Check the board** before choosing landscape (54 × 36 in) or portrait (36 × 48 in): Edison's fourth rubber duck
+  would print landscape B on a wide board and portrait B on a tall one. Send the printer the PDF, not the PNG.
+- **Checked on Dec 5, 2026:** every poster's QR code decodes to `https://vertical-cloud-lab.github.io/powder-doser/`,
+  and the site loads; each PDF is one page at 54 × 36 or 36 × 48 in, with PosterSans (Lato) as its only, embedded,
+  font. A printed proof still needs a phone scan.
 
 ## Rebuilding
 
@@ -187,4 +215,6 @@ and work as `<img>` in the poster; PowerPoint gets each one's PNG twin (`html_to
 | `build_panels.py` | Renders with Chrome, checks the type, writes `out/`. |
 | `make_poster.py` | Swaps the panels into a copy of `../poster-landscape.html` (A and B billboards), lays out the portrait posters from the same pieces, and `grid_2x2.html`. |
 | `clean_render.py` | Paints the callout leaders out of `../../three-auger/figures/tristar_labeled_balance.png` (OpenCV inpainting) for P3. |
+| `first_look.py` | Where the eye lands first on each poster at its 3 m size (centre–surround contrast, as in Edison's fourth rubber duck). |
+| `poster_text.py` | Every printed string of the panels and posters in one Markdown file, for proofreading. |
 | `edison_tasks.py` | Submits, waits for and fetches the Edison tasks under `edison/`. Big paper indexes are kept gzipped. |

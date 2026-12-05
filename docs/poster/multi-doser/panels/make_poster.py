@@ -21,29 +21,36 @@ PAGES = "vertical-cloud-lab.github.io/powder-doser"
 URL_HTML = ('<span class="url"><span class="nowrap">vertical-cloud-lab.github.io/</span><wbr>'
             '<span class="nowrap">powder-doser</span></span>')
 
+# the animations' caption, with one agent and the team's credit (Edison rubber duck 4)
+WATCH = "why dose on a schedule, and how the team designed the doser with an AI agent"
+WATCH_OLD = "why dose on a schedule, and how AI agents designed the doser"
+STATUS = '<p class="status">Design only · not yet built or tested</p>'
+
 # grid order follows the story: why (bottleneck), what for (chemistry), how (agents), what (design)
 CARDS = [
-    ("p1_bottleneck", "01, Cost. Powder dispensing is a bottleneck in self-driving labs: robots cost $75k to $300k; our "
-                      "design: $2,360, balance included. Price receipts for a CHRONECT XPR workstation ($300,000), an MTI "
+    ("p1_bottleneck", "01, Cost. Powder dispensing is a bottleneck in self-driving labs: robots cost an estimated $75k to "
+                      "$300k; our design, $2,360 with a balance. Price receipts for a CHRONECT XPR workstation ($300,000), an MTI "
                       "robotic dosing line ($100,000), a Mettler Toledo Quantos ($75,000), and our three-powder design (an "
-                      "estimate: $860 of parts and a $1,500 balance)."),
-    ("p2_chemistry", "02, Chemistry. In a living polymerization, the order of the doses becomes the order along the chain. "
+                      "estimate: $860 of parts and a $1,500 balance). Bar length is price only; capabilities differ."),
+    ("p2_chemistry", "02, Chemistry. In a living polymerization, the order of the doses can become the order along the chain. "
                      "Philip Lampkin: dose once, then wait an hour, then dose the other. An example run, hour by hour: 3 g "
                      "of A, 3 g of B, 2 g of C, 1 g each of A and B, 2 g of A, each linked to its block of a bead chain: "
-                     "A block, B block, C block, mixed block, A block."),
+                     "A block, B block, C block, mixed A+B, A block. An example, not data: it assumes each dose is used up "
+                     "before the next."),
     ("p4_how_we_built_it", "03, Design process. With an AI agent, a chemist's need became a three-auger design in 24 days, "
-                           "one GitHub comment at a time. Ethan's first ask on issue 204, to combine 2-3 of the existing dispensing setups on "
+                           "one GitHub comment at a time. Ethan's first comment on issue #204, to combine 2-3 of the existing dispensing setups on "
                            "a single base without someone having to switch the augers, and the agent's first design "
-                           "concept 45 minutes later. Below, the 29 asks over 24 days as dots, one of them the chemist's."),
+                           "concept 45 minutes after the comment. Below, the 29 comments to @claude over 24 days as dots, one of "
+                           "them the chemist's."),
     ("p3_design", "04, Hardware. Three augers share one beaker and one balance, so nobody swaps augers by hand. The CAD "
                   "render with powders A, B and C on the three augers, and callouts: three augers, one per powder, each "
-                  "tilts, turns and taps out its own dose, into one beaker, on one balance that weighs every dose. "
+                  "tilts, turns and taps out its own dose, into one beaker, on one balance to weigh each dose. "
                   "Design render, not yet built."),
 ]
 P0_ALT = ("Example schedule, not test data: a dose of A or B every hour. Two 24-hour strips from 8 AM to 8 AM. By hand, "
           "dosing stops after work: a chemist weighs a dose every hour until 6 PM, then goes home, and nothing is added "
-          "until 8 AM. With the doser, dosing continues overnight: the chemist loads the powders, and the doser keeps "
-          "dosing through the night shift while the chemist sleeps. We designed the doser to work the night shift; it is "
+          "until 8 AM. With the doser, dosing would continue overnight: the chemist loads the powders, and the doser "
+          "would keep dosing through the night shift while the chemist sleeps. We designed the doser to work the night shift; it is "
           "not yet built or tested.")
 
 # Edison's billboard: a design claim, and its status where the claim is read (README, "The billboard"). Rubber duck 2
@@ -53,9 +60,9 @@ BILLBOARD_B = ('<h2 class="main-finding">We designed a <strong class="nowrap">th
                '    <p class="status">Design only · not yet built or tested</p>')
 P0_ALT_B = ("Example schedule, not test data: a dose of A or B every hour. Two 24-hour strips from 8 AM to 8 AM. By hand, "
             "dosing stops after work: a chemist weighs a dose every hour until 6 PM, then goes home, and nothing is added "
-            "until 8 AM. With the doser, dosing continues overnight: the chemist loads the powders, and the doser keeps "
-            "dosing through the night shift while the chemist sleeps. Keeping it going overnight is what the doser is "
-            "designed for; it is not yet built or tested.")
+            "until 8 AM. With the doser, dosing would continue overnight: the chemist loads the powders, and the doser "
+            "would keep dosing through the night shift while the chemist sleeps. The doser is designed for overnight "
+            "use; it is not yet built or tested.")
 
 EXTRA_CSS = """
 <style>
@@ -84,9 +91,14 @@ def poster(variant: str = "a") -> str:
                       "<!--\n  Made by panels/make_poster.py from poster-landscape.html: the key figure and the four cards are the\n"
                       "  static panels in panels/out/ (sources in panels/make_panels.py). Edit those, not this file.\n\n"
                       "  Landscape draft of the multi-doser poster,", 1)
+    h2 = re.search(r'<h2 class="main-finding">.*?</h2>', out, re.S)
     if variant == "b":
-        h2 = re.search(r'<h2 class="main-finding">.*?</h2>', out, re.S)
         out = out[:h2.start()] + BILLBOARD_B + out[h2.end():]
+    else:
+        # the team's sentence, unchanged, with the design's status under it at billboard size (Edison rubber duck 4)
+        out = out[:h2.end()] + "\n    " + STATUS + out[h2.end():]
+    assert WATCH_OLD in out
+    out = out.replace(WATCH_OLD, WATCH)
     # the key figure
     p0, alt = ("p0_pictograph", P0_ALT) if variant == "a" else ("p0_pictograph_b", P0_ALT_B)
     fig = re.search(r'<figure class="key-figure".*?</figure>', out, re.S)
@@ -133,7 +145,7 @@ PORTRAIT_CSS = """
 .layout-panels-portrait .toprow .authors { font-size: 36pt; }
 .layout-panels-portrait .toprow .qr-block .qr { --qr-size: 2.8in; }
 .layout-panels-portrait .toprow .qr-block p { max-width: 6in; }
-.layout-panels-portrait .toprow .logo-byu { height: 1.5in; }
+.layout-panels-portrait .toprow .logo-byu { height: 1.2in; }   /* 1.5 in outdrew the billboard for first look (Edison rubber duck 4) */
 .layout-panels-portrait .grid { display: grid; grid-template-columns: 14.97in 14.97in; grid-template-rows: 12.59in 12.59in;
                                 gap: 0.7in 1.06in; justify-content: center; }
 </style>
@@ -145,7 +157,9 @@ def poster_portrait(variant: str = "a") -> str:
     land = (POSTER_DIR / "poster-landscape.html").read_text()
     head = re.search(r'<header class="head">.*?</header>', land, re.S).group(0)
     head = head.replace(" · chemistry advice from", "<br>Chemistry advice from")      # two lines by design
-    finding = BILLBOARD_B if variant == "b" else re.search(r'<h2 class="main-finding">.*?</h2>', land, re.S).group(0)
+    head = head.replace("three-feed powder doser for self-driving", "three-feed powder doser<br>for self-driving")
+    finding = (BILLBOARD_B if variant == "b"
+               else re.search(r'<h2 class="main-finding">.*?</h2>', land, re.S).group(0) + "\n    " + STATUS)
     p0, alt = ("p0_pictograph", P0_ALT) if variant == "a" else ("p0_pictograph_b", P0_ALT_B)
     cards = "".join(f'\n      <article class="card region panel"><img src="panels/out/{stem}.svg" alt="{alt_}"></article>'
                     for stem, alt_ in CARDS)
@@ -172,7 +186,7 @@ def poster_portrait(variant: str = "a") -> str:
     {finding}
       <div class="qr-block">
         <div class="qr-todo">YouTube playlist QR goes here</div>
-        <p><b>Watch</b> the animations: why dose on a schedule, and how AI agents designed the doser</p>
+        <p><b>Watch</b> the animations: {WATCH}</p>
       </div>
     </div>
     <figure class="key-figure panel0">

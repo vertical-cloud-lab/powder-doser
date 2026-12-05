@@ -157,6 +157,11 @@ def fetch(slug: str) -> None:
             p.write_bytes(content)
         elif isinstance(content, (str,)):
             p.write_text(content)
+        elif (isinstance(content, Path) or hasattr(content, "__fspath__")) and Path(content).is_dir():
+            # the client unpacks a .zip into a temporary folder: pack it again under the artifact's own name
+            import shutil
+            base = p.with_suffix("") if p.suffix == ".zip" else p
+            shutil.make_archive(str(base), "zip", root_dir=str(content))
         elif isinstance(content, Path) or (hasattr(content, "__fspath__")):
             p.write_bytes(Path(content).read_bytes())
         else:

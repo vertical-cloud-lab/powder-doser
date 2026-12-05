@@ -109,8 +109,8 @@ ICONS = {"chronect": icon_chronect, "mti": icon_mti, "quantos": icon_quantos, "o
 def p1_bottleneck() -> str:
     # the heading leads with our estimate against the robots' prices (Edison rubber duck 2)
     body = [kicker(1, "Cost"),
-            rich(PAD, PAD + 88, "Powder dispensing is a bottleneck in\nself-driving labs: robots cost **$75k–$300k;**\n"
-                 "**our design: $2,360**, balance included", cls="h", line_h=56)]
+            rich(PAD, PAD + 88, "Powder dispensing is a bottleneck in\nself-driving labs: robots cost an estimated\n"
+                 "**$75k–$300k; our design, $2,360** with a balance", cls="h", line_h=56)]
     # the comparison's limit, where the prices are read (Edison rubber duck 3)
     body.append(f'<text x="{PAD:.1f}" y="{PAD + 254:.1f}" class="lab g t28">Bar length = price only; capabilities differ</text>')
     rows = DATA["prices"]
@@ -250,9 +250,9 @@ def p4_how_we_built_it() -> str:
     ixc = (ix0 + W - PAD) / 2
     body.append(f'<image href="assets/i204_b2_concept_crop.jpg" x="{ixc - iw_ / 2:.1f}" y="{iy0:.1f}" width="{iw_:.1f}" height="{ih_:.1f}" preserveAspectRatio="xMidYMid meet"/>')
     # the two clocks kept apart (Edison rubber duck 3): 45 min to this concept, 24 days to the design
-    cap = [("First concept", "b"), (", 45 min later", "")]
+    cap = [("First concept", "b"), (", 45 min after the comment", "")]
     cw_ = sum(text_width(t_, 28, 700 if st == "b" else 400) for t_, st in cap)
-    cx_ = ixc - (cw_ + 30) / 2
+    cx_ = min(ixc - (cw_ + 30) / 2, W - PAD - (cw_ + 30))       # centred under the render, unless that runs off the card
     body.append(f'<circle cx="{cx_ + 10:.1f}" cy="{iy0 + ih_ + 26:.1f}" r="10" fill="{CLAUDE}"/>')
     body.append(runs(cx_ + 30, iy0 + ih_ + 36, cap, size=28))
     # subordinate: every ask as a dot on its day (Philip's in black), at most four to a column
@@ -260,7 +260,7 @@ def p4_how_we_built_it() -> str:
     lx0, lx1, ly = PAD + 10, W - PAD - 26, 801.0
     span = (t1 - t0).days
     X = lambda d: lx0 + (lx1 - lx0) * (d - t0).days / span
-    body.append(rich(PAD, ly - 98, "**29 @claude comments** over 24 days", cls="lab"))
+    body.append(rich(PAD, ly - 98, "**29 comments to @claude** over 24 days", cls="lab"))
     body.append(f'<path d="M{lx0:.1f},{ly:.1f} H{lx1:.1f}" stroke="{RULE}" stroke-width="4" stroke-linecap="round"/>')
     for day, n in ASKS_UTC.items():
         d = dt.date.fromisoformat(day)
@@ -309,7 +309,7 @@ def kicker(n: int, text: str, y: float = PAD + 22) -> str:
 
 def p2_chemistry() -> str:
     body = [kicker(2, "Chemistry"),
-            rich(PAD, PAD + 88, "In a living polymerization,\n**the order of the doses becomes**\n**the order along the chain**",
+            rich(PAD, PAD + 88, "In a living polymerization,\n**the order of the doses can become**\n**the order along the chain**",
                  cls="h", line_h=56)]
     # Philip's words
     qy = 312.0
@@ -372,11 +372,12 @@ def p2_chemistry() -> str:
         xm = x0 + (b0 + b1 - 1) / 2 * pitch
         body.append(f'<text x="{xm:.1f}" y="{yc + 58:.1f}" class="lab" text-anchor="middle">{esc(name)}</text>')
     # the illustration's assumption, next to the chain rather than in the fine print (Edison rubber duck 3)
-    body.append(f'<text x="{PAD:.1f}" y="{yc + 106:.1f}" class="lab g t28">Example, not data: each dose is used up before '
-                'the next; beads not to scale</text>')
-    body.append(rich(PAD, H - PAD + 4, "Monomers added in turn to a living ROMP give blocks: Blosch et al., Macromolecules 2022",
+    body.append(f'<text x="{PAD:.1f}" y="{yc + 106:.1f}" class="lab g t28">Example, not data: assumes each dose is used up '
+                'before the next; not to scale</text>')
+    # Foster et al. 2023: when a one-equivalent dose enters a living ROMP fixes where it sits on the chain
+    body.append(rich(PAD, H - PAD + 4, "Sources: Blosch et al., Macromolecules 2022; Foster et al., Macromolecules 2023",
                      cls="src"))
-    return page("In a living polymerization, the order of the doses becomes the order along the chain",
+    return page("In a living polymerization, the order of the doses can become the order along the chain",
                 CARD_W_IN, CARD_H_IN, "\n".join(body))
 
 
@@ -384,7 +385,7 @@ def p2_chemistry() -> str:
 P0_W_IN, P0_H_IN = 17.76, 15.59                 # the key-figure slot of the plum column, poster-landscape.html at 3fdd17d
 PLUM, PLUM_DAY, PLUM_NIGHT, LAV, WARM = "#31092d", "#4e2047", "#1d0519", "#c9b8c7", "#fbe2a3"
 DATA["p0"] = {"start": "8 AM", "dose_every_h": 1, "by_hand_doses": 10, "doser_doses": 24, "doser_doses_at_night": 14,
-              "drawn_not_counted": "the dots show these counts; the labels say 'stops after work' / 'continues overnight' instead",
+              "drawn_not_counted": "the dots show these counts; the labels say 'stops after work' / 'would continue overnight' instead",
               "lab_hours": "8 AM to 6 PM (last dose by hand at 5 PM)",
               "note": "the same scenario as animations/dosing_schedule.html: one dose an hour, A then B; an illustration, not data"}
 
@@ -456,7 +457,7 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN, punchline: bool 
 
     # ---- row 2: with the doser
     ys2 = ys1 + hs + 100
-    body.append(row_label(ys2 - 22, "With the doser", "continues overnight", WARM))
+    body.append(row_label(ys2 - 22, "With the doser", "would continue overnight", WARM))
     body.append(strip(ys2, hs, "s2"))
     bench2 = ys2 + hs - 80
     body.append(ct.chemist_loading(X(1.2), bench2, 1.0, jar=B_D))
@@ -482,8 +483,8 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float = P0_H_IN, punchline: bool 
     else:
         yf = ys2 + hs + 64
     body.append(rich(X(0) - 34, yf, wrap(
-        "The hourly rhythm is Philip Lampkin's: “dose once, then wait an hour, then dose the other” (issue #117). "
-        "Keeping it going overnight is what the doser is designed for; it is not yet built or tested.",
+        "The example uses the one-hour wait Philip Lampkin described: “dose once, then wait an hour, then dose the "
+        "other” (issue #117). The doser is designed for overnight use; it is not yet built or tested.",
         24, X(24) - X(0) + 68), cls="src w2", line_h=30))
     title = ("By hand, the doses stop when the chemist goes home. We designed the doser to work the night shift." if punchline
              else "By hand, the doses stop when the chemist goes home; the doser is designed to keep dosing through the night")
