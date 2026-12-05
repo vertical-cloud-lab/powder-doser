@@ -172,8 +172,8 @@ yet built or tested"** under it at billboard scale, and its third rubber duck ma
 three-powder doser to run overnight."** That is the B posters' billboard, with "generatively prototyped" left to the
 title and to P4, whose heading names the AI agent; "the night shift" stays as a label in P0, where the moon and the
 sleeping chemist explain it. The billboard is the team's sentence, so the A posters keep it word for word; since the
-fourth rubber duck it has the same status line under it, so A and B differ only in the sentence. Edison's third,
-fourth and fifth reviews would print B.
+fourth rubber duck it has the same status line under it, so A and B differ only in the sentence. Edison's third to
+sixth reviews would print B.
 
 ## Sources
 
