@@ -6,7 +6,8 @@
 Chrome lays the poster out (print media, as build.py does); this script reads where everything
 ended up and rebuilds it in PowerPoint:
   - filled boxes (backgrounds) become rectangles,
-  - text blocks become text boxes, with bold, colour and size kept run by run,
+  - text blocks become text boxes, with bold, colour and size kept run by run, and Chrome's line
+    breaks (wrapping is off, so a line you lengthen won't wrap: add a line break),
   - pictures become pictures, at the size `object-fit: contain` drew them,
   - QR codes (data-qr) become PNG pictures,
   - a figure with data-video="file.mp4" becomes a movie that plays in the slide show, with the
@@ -44,19 +45,45 @@ COLLECT_JS = r"""
   const out = [];
   const TEXT_SKIP = 'script, style, svg, img, video, .qr, .qr-todo-skip';
 
+  // Where Chrome wrapped the lines: the offsets in a text node whose character starts a new line, judged against the
+  // paragraph's previous visible character (a new line when the two overlap by less than half the smaller's height,
+  // so a bigger word on the same line doesn't count). PowerPoint gets these as line breaks, because it knows neither
+  // white-space: nowrap nor <wbr>, and would otherwise break "three-powder" or "powder-doser" at the hyphen.
+  const rng = document.createRange();
+  function wraps(node, para) {
+    const s = node.textContent, cuts = [];
+    for (let i = 0; i < s.length; i++) {
+      if (/\s/.test(s[i])) continue;
+      rng.setStart(node, i); rng.setEnd(node, i + 1);
+      const r = rng.getBoundingClientRect();
+      if (!r.width && !r.height) continue;
+      const q = para.last;
+      if (q && Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top) < 0.5 * Math.min(q.height, r.height)) cuts.push(i);
+      para.last = {top: r.top, bottom: r.bottom, height: r.height};
+    }
+    return cuts;
+  }
+
   // Collects paragraphs of runs. Returns the paragraph still open at the end; callers push it.
   function runsOf(el, paras, cur) {
     const close = p => { if (p.runs.length && !paras.includes(p)) paras.push(p); };
     for (const n of el.childNodes) {
       if (n.nodeType === 3) {
-        const t = n.textContent.replace(/\s+/g, ' ');
-        if (!t.trim() && !cur.runs.length) continue;
+        const raw = n.textContent;
+        if (!raw.replace(/\s+/g, ' ').trim() && !cur.runs.length) continue;
         const cs = getComputedStyle(n.parentElement);
-        cur.runs.push({t, size: parseFloat(cs.fontSize) * 0.75, weight: +cs.fontWeight, italic: cs.fontStyle === 'italic',
-                       color: cs.color, bg: cs.backgroundColor});
+        const style = {size: parseFloat(cs.fontSize) * 0.75, weight: +cs.fontWeight, italic: cs.fontStyle === 'italic',
+                       color: cs.color, bg: cs.backgroundColor};
+        let a = 0;
+        for (const c of [...wraps(n, cur), raw.length]) {
+          const t = raw.slice(a, c).replace(/\s+/g, ' ');
+          if (t) cur.runs.push({t, ...style});
+          if (c < raw.length) cur.runs.push({br: true, wrap: true});
+          a = c;
+        }
       } else if (n.nodeType === 1) {
         if (n.matches(TEXT_SKIP) || !visible(n)) continue;
-        if (n.tagName === 'BR') { cur.runs.push({br: true}); continue; }
+        if (n.tagName === 'BR') { cur.runs.push({br: true}); cur.last = null; continue; }
         if (isBlock(n)) {
           close(cur);
           const np = runsOf(n, paras, {align: getComputedStyle(n).textAlign, runs: [], spaceBefore: parseFloat(getComputedStyle(n).marginTop) * 0.75});
@@ -134,10 +161,10 @@ FACE = {900: "Lato Black", 800: "Lato Black", 700: "Lato", 600: "Lato", 300: "La
 
 
 def add_text(slide, it):
-    pad = 0.03 * it["w"]  # a little slack so PowerPoint's line breaks match Chrome's
+    pad = 0.03 * it["w"]  # a little slack, in case PowerPoint's Lato sets a line a hair wider than Chrome's
     tb = slide.shapes.add_textbox(Emu(int(it["x"] * PX)), Emu(int(it["y"] * PX)), Emu(int((it["w"] + pad) * PX)), Emu(int(it["h"] * PX)))
     tf = tb.text_frame
-    tf.word_wrap = True
+    tf.word_wrap = False  # the lines are Chrome's (COLLECT_JS puts a line break wherever it wrapped): no re-wrapping
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
     tf.vertical_anchor = MSO_ANCHOR.TOP
     first = True
@@ -157,9 +184,9 @@ def add_text(slide, it):
                 p.add_line_break() if hasattr(p, "add_line_break") else None
                 continue
             t = r["t"]
-            if i == 0:
+            if i == 0 or runs[i - 1].get("br"):        # the space Chrome dropped at each line's start and end
                 t = t.lstrip()
-            if i == len(runs) - 1:
+            if i == len(runs) - 1 or runs[i + 1].get("br"):
                 t = t.rstrip()
             if not t:
                 continue
