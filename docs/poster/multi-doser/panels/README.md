@@ -24,7 +24,7 @@ the room.
 
 | Panel | Size (in) | Message (the panel's heading) | What's drawn |
 |---|---|---|---|
-| [P0](out/p0_pictograph.png) pictograph, plum column | 17.76 × 15.59 | **We designed the doser to work the night shift.** | "Example schedule, not test data: a dose of Ⓐ or Ⓑ every hour" across the top (the letters as badges, so the two dot colours have names), then two 24-hour strips from 8 AM to 8 AM with one dose mark (a dot) in both. **By hand … stops after work:** a chemist weighs a dose every hour, then "gone home: no doses until 8 AM". **With the doser … would continue overnight:** the chemist loads the powders; "the night shift" keeps going while the chemist sleeps. The dots show 10 and 24 doses; the labels say it in words, so the counts don't read as measured throughput. |
+| [P0](out/p0_pictograph.png) pictograph, plum column | 17.76 × 15.59 | **We designed the doser to work the night shift.** | "Example schedule, not test data: a dose of Ⓐ or Ⓑ every hour" across the top (the letters as badges, so the two dot colours have names), then two 24-hour strips from 8 AM to 8 AM with one dose mark (a dot) in both. **By hand … stops after work:** a chemist weighs a dose every hour, then "gone home: no doses until 8 AM". **With the doser … would continue overnight:** the chemist loads the powders; "the night shift" would keep going while the chemist sleeps. Fine print: the one-hour wait is Philip's (#117). The dots show 10 and 24 doses; the labels say it in words, so the counts don't read as measured throughput. |
 | [P1](out/p1_bottleneck.png) grid, top left · **01 Cost** | 14.97 × 12.59 | Powder dispensing is a bottleneck in self-driving labs: robots cost an estimated **$75k–$300k; our design, $2,360** with a balance | Bars drawn as torn till receipts, length = price, against a stub for our design (an estimate: $860 of parts and a $1,500 balance), striped with the three powders. "Bar length = price only; capabilities differ" sits just above the bars. |
 | [P2](out/p2_chemistry.png) grid, top right · **02 Chemistry** | 14.97 × 12.59 | In a living polymerization, **the order of the doses can become the order along the chain** | Philip's words first ("dose once, then wait an hour, then dose the other"), then an example run as lollipops (grams at the hour they go in, each with its letter) and, under it, a left-to-right bead chain, each dose linked to its block by an arrow in its colour (two for the mixed dose): A block, B block, C block, mixed A+B, A block. Under the chain: "Example, not data: assumes each dose is used up before the next; not to scale". |
 | [P4](out/p4_how_we_built_it.png) grid, bottom left · **03 Design process** | 14.97 × 12.59 | With an AI agent, a chemist's need became **a three-auger design in 24 days,** one GitHub comment at a time | Ethan's first ask as a GitHub comment ("combine 2-3 of the existing dispensing setups on a single base … without someone having to switch the augers"), an arrow, and the agent's first concept, captioned "First concept, 45 min after the first comment". Under them, "29 comments to @claude over 24 days" as dots, the chemist's comment in black, and a 28 pt note: "One dot per comment. 27 finished agent runs took 12 h 33 min in all." |
@@ -83,7 +83,7 @@ Kept, because each one carries the finding (Edison's first rubber duck,
    billboard's yellow.
 
 Cut: film-poster credits and a Morse-code chain (seductive details, per the first rubber duck); clock dials for P0
-(people read 24-hour linear charts faster and more accurately than radial ones: Waldner et al. 2019); a four-frame
+(people read 24-hour linear charts faster and more accurately than radial ones: Waldner et al. 2020); a four-frame
 comic (better suited to the video than to a five-second read); star and space analogies (Sterling). After the second
 rubber duck: P0's gloves (a glove for a dose by hand and a dot for a dose by the doser asked the reader to learn two
 marks for one thing), its lamp glow, and P3's ①②③ badges for tilt, rotate and tap (two badge systems on one render
@@ -153,17 +153,15 @@ competed, and numbers could read as an order to use the feeds in).
 
 ## The billboard
 
-Edison's top finding was about the billboard, not the panels: "keeps adding" reads as a demonstrated result, and
-"go home at night" as a promise that unattended dosing is safe, for a doser that is designed but not built. Its
-suggestion: **"We designed a three-powder doser to take the night shift."** with **"Design only · not yet built or
-tested"** under it at billboard scale. The billboard is the team's sentence, so the A posters keep it, and P0's
-punchline ("We designed the doser to work the night shift.") and fine print carry the status. The B posters use
-Edison's sentence, with "generatively prototyped" left to the title and to P4, whose heading now names the AI agent.
-Its third rubber duck would print B, worded more plainly: **"We designed a three-powder doser to run overnight."**
-That is what B now says; "the night shift" stays as a label in P0, where the moon and the sleeping chemist explain it.
-The fourth rubber duck would also print B, and asked that A, if chosen, carry the design's status at billboard size,
-not only in P0's fine print. A now has the same status line under the team's unchanged sentence, so A and B differ
-only in the sentence.
+Edison's top finding in its second rubber duck was about the billboard, not the panels: "keeps adding" reads as a
+demonstrated result, and "go home at night" as a promise that unattended dosing is safe, for a doser that is designed
+but not built. It suggested "We designed a three-powder doser to take the night shift", with **"Design only · not
+yet built or tested"** under it at billboard scale, and its third rubber duck made that plainer: **"We designed a
+three-powder doser to run overnight."** That is the B posters' billboard, with "generatively prototyped" left to the
+title and to P4, whose heading names the AI agent; "the night shift" stays as a label in P0, where the moon and the
+sleeping chemist explain it. The billboard is the team's sentence, so the A posters keep it word for word; since the
+fourth rubber duck it has the same status line under it, so A and B differ only in the sentence. Edison's last three
+reviews would print B.
 
 ## Sources
 
@@ -175,7 +173,7 @@ From Edison (each task's question, answer, every artifact and the full trajector
 | P1, how commercial dispensers do | Jiang et al., *Digital Discovery* 2023, [10.1039/D3DD00075C](https://doi.org/10.1039/D3DD00075C): Quantos and Chemspeed GDU-Pfd failed on about 27 % of dispenses across 13 diverse solids |
 | P2, sequential addition makes blocks | Blosch et al., *Macromolecules* 2022, [10.1021/acs.macromol.2c00338](https://doi.org/10.1021/acs.macromol.2c00338); Foster, Damron & Zhang, *Macromolecules* 2023, [10.1021/acs.macromol.3c01068](https://doi.org/10.1021/acs.macromol.3c01068) (when a dose enters a living ROMP fixes where it sits on the chain) |
 | P2, when you add sets what you get | Gentekos, Sifri & Fors, *Nat. Rev. Mater.* 2019, [10.1038/s41578-019-0138-8](https://doi.org/10.1038/s41578-019-0138-8); Sun et al., *AIChE J.* 2008, [10.1002/aic.11446](https://doi.org/10.1002/aic.11446) (programmed feeding gives gradient copolymers) |
-| P0, strips not dials | Waldner et al., *IEEE TVCG* 2020, [10.48550/arXiv.1907.13534](https://doi.org/10.48550/arXiv.1907.13534) |
+| P0, strips not dials | Waldner et al., *IEEE TVCG* 2020, [10.1109/TVCG.2019.2934784](https://doi.org/10.1109/TVCG.2019.2934784) (preprint [arXiv:1907.13534](https://arxiv.org/abs/1907.13534)) |
 | Delight vs. seductive detail | Yeo & McKasy, *PNAS* 2021, [10.1073/pnas.2002484118](https://doi.org/10.1073/pnas.2002484118); Wang & Adesope 2014, [10.5296/jse.v4i3.6024](https://doi.org/10.5296/jse.v4i3.6024) |
 | Pictographs and embellished charts | Burns et al., *IEEE TVCG* 2022, [10.1109/TVCG.2021.3092680](https://doi.org/10.1109/TVCG.2021.3092680); Bateman et al., CHI 2010, [10.1145/1753326.1753716](https://doi.org/10.1145/1753326.1753716) |
 | #betterposter works | Lewis et al., *PRiMER* 2025, [10.22454/PRiMER.2025.182427](https://doi.org/10.22454/PRiMER.2025.182427) (readers got the key conclusion more often) |
@@ -196,7 +194,8 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
   uses the dosing animation's scenario (a dose an hour, A then B, chemist in from 8 AM to 6 PM); P2 says so under
   its chain, and its run stays within Philip's numbers (0.25 to 5 g a dose, 5 to 25 g of polymer). Philip
   described separate doses with waits, not overnight dosing: the overnight part is what the doser is designed for,
-  and P0 says it is not yet built or tested. P3 says the same under the render.
+  so P0's doser row says it "would continue overnight", and the billboard says "Design only · not yet built or
+  tested". P3 says "Design render · not yet built" under the render.
 - **Prices** (P1): vendor estimates. `paper/background/01` puts a standalone Quantos at $30k–50k. Our $2,360 is
   the parts list priced on Dec 1, 2026 plus the balance, for a design not yet built.
 - **Philip** is named and quoted in P2 and P0, as on the earlier poster: ask him first ([`../README.md`](../README.md#before-printing)).
