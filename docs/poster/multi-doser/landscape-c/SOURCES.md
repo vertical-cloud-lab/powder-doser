@@ -1,0 +1,72 @@
+# Where everything on poster C comes from
+
+Kept here so the poster itself carries no issue numbers, dates or source lines.
+
+## Layout and look
+
+- **Geometry**: the lab's first powder-doser poster, landscape (`powder-doser-betterposter.pptx`, slide 1,
+  54 × 36 in; digital copy in [`../original/`](../original)). Plum column 0–20.37 in; white card across the top row at
+  (22.75, 4.66) in, 28.72 × 10.88 in, with a heading in each half; bottom-left card (22.75, 19.14), 13.29 × 10.53 in;
+  bottom-right card at x = 38.51 in; headings 48 pt in its three-line style (plain / bold / grey `#808080`); card shadow
+  `0.088in 0.088in 0.79in rgba(0,0,0,0.10)`; footer with a QR code at the left, headshots with names, logos at the right.
+- **Logos**: Vertical Cloud Laboratory and BYU, from the closing slide ("Everything from the talk") of Sterling's
+  MRS 2026 deck (`mrs-2026.pptx`, slide 179), as `assets/vcl_logo.png` and `assets/byu_logo.png`.
+- **Headshots**: each author's GitHub profile photo (ethanw-24, swcharles, williamulbz, brandonmunk, plampkin,
+  sgbaird), 460 px, cropped square. Sam's, Will's and Sterling's are the ones on the first poster.
+- **Font**: PosterSans (Lato) throughout, as in the other multi-doser drafts.
+
+## Authors
+
+Ethan Webster, Sam Charles, William Mulberry, Brandon Munk, Sterling Baird: Ethan's HIYER draft
+(`../../three-auger/three-auger-poster-draft1.pptx`). Philip Lampkin added second to last, as Sterling asked on
+PR 227 (4 Dec 2026). His affiliation: postdoctoral research associate in the Lessard group, Department of Chemistry,
+University of Utah ([group page](https://www.chemistry.utah.edu/lessard-research-group/the-people/); his GitHub
+profile also says University of Utah). **Ask Philip before printing** whether he is happy to be an author and to be quoted.
+
+## Top left: the chemistry
+
+- What Philip asked for (powder-doser #117, 20 Oct 2026): "Monomers could be dosed sequentially (i.e., dose once,
+  then wait an hour, then dose the other) to get discrete blocks of monomer A and then B. Alternatively, monomers could
+  be dosed simultaneously to get a "mixed" block where both A and B are present." and "The goals is to allow the doser
+  to dose repeatedly over several hours, yielding long block copolymers with specific sequences." His glovebox trial
+  (#117, 24 Jul 2026) used a solid norbornene monomer.
+- The drawing (`../panels/chem_v3.html`, made by `make_chem_variants.py`) is an illustration, not data: same powders
+  (A, B, C), three schedules, three chains. Bead counts are schematic. It assumes a living polymerization, where the
+  chain ends stay active between doses, which is the case Philip describes.
+- The other options for this panel, and published figures for inspiration, are in [`chemistry-options/`](chemistry-options).
+
+## Top right: the cost comparison (word for word from the first poster)
+
+Heading and figure as on the portrait version of the first poster (`powder-doser-poster.pptx`, public at
+[`docs/static/powder-doser-poster.pdf`](../../../static/powder-doser-poster.pdf)): "As scientists build autonomous labs,
+**powder dispensing is a major bottleneck** even with large research budgets". The figure is
+[`../figures/bottleneck_panel.png`](../figures/bottleneck_panel.png), that slide's bottleneck figure rendered at 200 dpi
+(Mettler Toledo Quantos $75k, MTI $100k, CHRONECT XPR $300k, Autotrickler v4 $500 + $1500 scale; the vendor
+pictures and prices are the first poster's).
+
+## Bottom left: the prompts and what came back (issue #204)
+
+| Prompt | Who, when | What came back | Picture |
+|---|---|---|---|
+| "…combine 2-3 of the existing dispensing setups on a single base…" (full: "…such that the augers can dispense into a beaker at the same time (or at least to have the 2-3 different powders capable of dispensing without someone having to switch the augers)") | Ethan, 7 Nov 2026, 22:19 UTC | Concepts including the B2 tri-star; the run took 44 min 46 s | `assets/out1_concept.jpg` (= `../panels/assets/i204_b2_concept_crop.jpg`) |
+| "what clearance under the doser would be possible?" (continues: "Is this clearance set by the hinge towers shown in the image, or could it be adjusted by perching the device on a stand?") | Philip, 10 Nov 2026, 02:05 UTC | Side sections of the tri-star on a stand over a 250 mL beaker | `assets/out2_clearance.jpg`, cropped from `../animations/assets/i204_b2_clearance.jpg` (middle panel) |
+| "…create one of the tripod stand adjustable units … in Onshape" (full: "Using those, create one of the tripod stand adjustable units with the actuator mount for the lever+lean option through REST API in Onshape.") | Ethan, 24 Nov 2026, 00:34 UTC | Leg units over the A&D HR-250AZ balance, built in Onshape; the run took 48 min 48 s | `assets/out3_legs.jpg`, cropped from `../animations/assets/i204_leg_unit_station.jpg` |
+
+"45 min later" is the first run's 44 min 46 s. The agent is Claude (Claude Code GitHub Action).
+
+## Bottom right: the hardware
+
+Render: `../panels/assets/tristar_balance_clean.jpg`, the #204 poster render (`three-auger/figures/tristar_labeled_balance.png`,
+1 Dec 2026) with its callouts painted out (`../panels/clean_render.py`). A/B/C badge positions from `../panels/p3_design.html`.
+Price: $860 of parts (`../../three-auger/figures/cost.json`, priced 1 Dec 2026) and the same $1,500 balance as the first
+poster, set the way the first poster set "$200 + $1500 (scale)".
+
+## Plum column
+
+Billboard B ("We designed a three-powder doser to run overnight") and its status line, from
+`../poster-landscape-panels-b.html`. The pictograph is `../panels/p0_pictograph_c.html`: `p0_pictograph_b.html` without
+its "Example schedule, not test data:" lead-in and its grey source line. The one-hour wait is Philip's (#117).
+
+## Footer
+
+QR code: `https://vertical-cloud-lab.github.io/powder-doser/` (version 4, error correction M), black on white.
