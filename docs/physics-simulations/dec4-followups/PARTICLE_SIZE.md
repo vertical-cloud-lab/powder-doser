@@ -49,7 +49,7 @@ represented by 5 classes, the smallest 20 µm.
 - **The GPU figure** is q17's: Chrono::GPU managed about 40 M particle-steps per second on an RTX 2060 (Reger
   et al. 2023). Newer GPUs and DEM-Engine may be several times faster. That changes the hours, not the conclusion.
 - **Stiffness multiplies all of this.** A tenfold stiffer grain needs a step about 3.2 times shorter (Δt ∝ E^-1/2).
-  Run 35 asks whether E = 2e5 Pa is stiff enough for salt. For a cohesive 45 µm powder, the overlap at the
+  Run 35 recommends E = 2e6 Pa for calibrating salt (mean overlap 0.1 %). For a cohesive 45 µm powder, the overlap at the
   pull-off force is about (Bo·ρgd·π/6 / E*)^(2/3). At Bo = 50 that is about 0.4 % of the diameter at E = 2e5 Pa and
   0.1 % at 2e6 Pa, so the stiffer grain probably meets the 0.3 % rule of q15. Bo around 50 is what Roy et al.
   calibrated for Ti-6Al-4V (q10).

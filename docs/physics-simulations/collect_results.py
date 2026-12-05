@@ -29,6 +29,8 @@ ORDER = [
     "ml-property-dose",
     # follow-up: a BO campaign's own doses as training data
     "campaign-as-data",
+    # follow-up: Dec 4 meeting, does the softened stiffness change the DEM's answers?
+    "dem-stiffness-check",
 ]
 
 

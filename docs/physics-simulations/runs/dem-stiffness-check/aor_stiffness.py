@@ -11,6 +11,7 @@ Cases (4000 salt-sized grains poured onto a 12 mm base, exactly as in ../dem-lig
     aor_E2e5_dry, aor_E2e5_k6000                       the deck as run there (Bo about 5 at k = 6000 J/m3)
     aor_E2e6_dry, aor_E2e6_k6000, aor_E2e6_kBo5        10x stiffer: k fixed, and k scaled to keep Bo
     aor_E2e7_dry, aor_E2e7_k6000, aor_E2e7_kBo5        100x stiffer
+    aor_E2e5_k6000_s2, aor_E2e6_kBo5_s2, aor_E2e7_kBo5_s2   the Bo-about-5 cases poured again with another seed
 
 The time step is 0.2 of the Rayleigh time at each E (the deck's own rule), so the cost grows as sqrt(E).
 
@@ -45,6 +46,10 @@ for E, tag in ((2.0e5, "E2e5"), (2.0e6, "E2e6"), (2.0e7, "E2e7")):
     CASES[f"aor_{tag}_k6000"] = (E, K0)
     if E != E0:
         CASES[f"aor_{tag}_kBo5"] = (E, round(k_same_bo(E), 1))
+# a second pour (another insertion seed) of the cases at Bo about 5, to see how much one pour scatters
+for c in ("aor_E2e5_k6000", "aor_E2e6_kBo5", "aor_E2e7_kBo5"):
+    CASES[c + "_s2"] = CASES[c]
+SEED2 = 86028121          # a prime above 10000, and not one of the deck's particle-template seeds
 
 
 def configure(E, k):
@@ -60,6 +65,11 @@ def run(case):
     wd = os.path.join(SCRATCH, case)
     os.makedirs(wd, exist_ok=True)
     dt = AOR.build("coh" if k > 0 else "dry", wd)
+    if case.endswith("_s2"):
+        f = os.path.join(wd, "in.aor")
+        deck = open(f).read()
+        assert "seed 86028157" in deck
+        open(f, "w").write(deck.replace("seed 86028157", f"seed {SEED2}"))
     res = {"case": case, "youngs": E, "ced": k, "dt": dt}
     rc, wall, tail = L.run_liggghts(wd, "in.aor")
     res.update(rc=rc, wall_s=wall)

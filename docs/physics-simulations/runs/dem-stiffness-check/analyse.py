@@ -33,7 +33,7 @@ from geometry import AugerParams  # noqa: E402
 from run_case import free_point_mask  # noqa: E402
 
 SCRATCH = os.environ.get("SCRATCH", "/tmp/sims-scratch/dem-stiffness-check")
-TWINS = ["twin_E2e5", "twin_E2e6", "twin_E2e7"]
+TWINS = ["twin_E2e5", "twin_E2e6", "twin_E2e7", "twin_E2e5_s2", "twin_E2e6_s2"]
 
 
 def read_dump(path):
@@ -158,6 +158,93 @@ def twin(case):
     return res
 
 
+E_COLOR = {2.0e5: "#257de0", 2.0e6: "#f47230", 2.0e7: "#00b894"}   # fixed categorical order (validated palette)
+INK, INK2, GRID = "#2b2b2b", "#6b6b6b", "#e6e6e6"
+
+
+def figure(out):
+    """stiffness_check.png: (a) delivered mass after the plug opens, (b) grain overlaps, (c) heap angles."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 3, figsize=(13.2, 4.0))
+    # (a) cumulative mass out vs revolutions after opening
+    ax = axes[0]
+    for r in out["twin"]:
+        if "error" in r:
+            continue
+        wd = os.path.join(SCRATCH, r["case"])
+        meta = json.load(open(os.path.join(wd, "case.json")))
+        A = np.loadtxt(os.path.join(wd, "outflow.txt"), ndmin=2)
+        t, m = A[:, 0], A[:, 1] * 1e6
+        t0, T = meta["settle_s"], meta["period_s"]
+        k = t >= t0
+        rev = (t[k] - t0) / T
+        E = r["youngs_Pa"]
+        second = r["case"].endswith("_s2")
+        ax.plot(rev, m[k] - np.interp(t0, t, m), color=E_COLOR[E], lw=2, ls="--" if second else "-")
+        ax.annotate(f"{E:.0e}".replace("e+0", "e") + (" (seed 2)" if second else ""), (rev[-1], m[k][-1] - np.interp(t0, t, m)),
+                    xytext=(4, 0), textcoords="offset points", fontsize=7.5, color=INK, va="center")
+    ax.set_xlabel("revolutions after the exit opens")
+    ax.set_ylabel("mass delivered (mg)")
+    ax.set_title("(a) delivery, 27.5° and 60 rpm, by Young's modulus (Pa)", fontsize=9, loc="left")
+    ax.set_xlim(0, 1.0)
+    ax.text(0.02, 0.97, "solid: first initial packing\ndashed: second (seed 2)", transform=ax.transAxes, fontsize=7.5,
+            color=INK2, va="top")
+    # (b) overlaps of the settled bed
+    ax = axes[1]
+    rows = [r for r in out["twin"] if "settled" in r and not r["case"].endswith("_s2")]
+    Es = np.array([r["youngs_Pa"] for r in rows])
+    for key, mk, lab in (("overlap_mean_pct", "o", "mean"), ("overlap_p99_pct", "s", "99th percentile"),
+                         ("overlap_max_pct", "^", "maximum")):
+        v = np.array([r["settled"][key] for r in rows])
+        ax.plot(Es, v, color=INK2, lw=1, zorder=1)
+        ax.scatter(Es, v, c=[E_COLOR[e] for e in Es], marker=mk, s=46, edgecolors="white", linewidths=1.5, zorder=2)
+        ax.annotate(lab, (Es[-1], v[-1]), xytext=(6, 0), textcoords="offset points", fontsize=7.5, color=INK, va="center")
+    ax.axhline(0.3, color=INK2, lw=1, ls=":")
+    ax.annotate("0.3 % (q15)", (2.1e5, 0.3), xytext=(0, 3), textcoords="offset points", fontsize=7.5, color=INK2)
+    ax.set_xscale("log"); ax.set_yscale("log")
+    ax.set_xlim(1.4e5, 6e7)
+    ax.set_xlabel("Young's modulus E (Pa)")
+    ax.set_ylabel("grain overlap, % of pair diameter")
+    ax.set_title("(b) overlaps in the settled bed (twin)", fontsize=9, loc="left")
+    # (c) heap angles
+    ax = axes[2]
+    aor = out.get("aor") or []
+    by = {a["case"]: a for a in aor if a.get("angle_fit_deg") is not None}
+    for tag, mk, ls, lab in (("dry", "o", ":", "dry"), ("k6000", "D", "--", "k fixed at 6000 J/m³"),
+                             ("kBo", "o", "-", "k ∝ E^(2/3), Bo ≈ 5")):
+        pts = []
+        for E, et in ((2.0e5, "E2e5"), (2.0e6, "E2e6"), (2.0e7, "E2e7")):
+            name = f"aor_{et}_{'k6000' if (tag == 'kBo' and et == 'E2e5') else ('kBo5' if tag == 'kBo' else tag)}"
+            if name in by:
+                vals = [by[name]["angle_fit_deg"]] + ([by[name + "_s2"]["angle_fit_deg"]] if name + "_s2" in by else [])
+                pts.append((E, float(np.mean(vals)), vals))
+        if not pts:
+            continue
+        P = np.array([(e, mv) for e, mv, _ in pts])
+        ax.plot(P[:, 0], P[:, 1], color=INK2, lw=1, ls=ls, zorder=1)
+        for e, mv, vals in pts:
+            ax.scatter([e] * len(vals), vals, c=E_COLOR[e], marker=mk, s=40,
+                       edgecolors="white", linewidths=1.5, zorder=2, alpha=0.95 if tag != "dry" else 0.8)
+        dy = {"dry": -8, "k6000": 8, "kBo": 0}[tag]
+        ax.annotate(lab, (P[-1, 0], P[-1, 1]), xytext=(6, dy), textcoords="offset points", fontsize=7.5, color=INK, va="center")
+    ax.set_xscale("log")
+    ax.set_xlim(1.4e5, 2.2e8)
+    ax.set_xlabel("Young's modulus E (Pa)")
+    ax.set_ylabel("heap angle, cone fit (°)")
+    ax.set_title("(c) angle of repose (dots: pours; lines: means)", fontsize=9, loc="left")
+    for ax in axes:
+        ax.grid(color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        ax.tick_params(colors=INK2, labelsize=8)
+    fig.suptitle("Run 35: does the softened stiffness (E = 2e5 Pa) change what the DEM predicts?", fontsize=10.5)
+    fig.tight_layout()
+    fig.savefig(os.path.join(HERE, "stiffness_check.png"), dpi=150)
+
+
 def main():
     out = {"twin": [], "aor": None}
     for c in TWINS:
@@ -170,8 +257,23 @@ def main():
     p = os.path.join(HERE, "aor_stiffness.json")
     if os.path.exists(p):
         out["aor"] = json.load(open(p))
+    # summary fields in the survey's result.json format (collect_results.py)
+    tw = [r for r in out["twin"] if "error" not in r]
+    walls = [r.get("wall_s") or 0 for r in tw] + [a.get("wall_s") or 0 for a in (out["aor"] or [])]
+    head = {"run": "dem-stiffness-check", "code": "LIGGGHTS-PUBLIC", "version": "3.8.0 (Debian package liggghts)",
+            "status": "ran",
+            "notes": "twin_E2e6_s2 was stopped at 0.70 of its 0.75 revolution by the runner's 30-minute limit on "
+                     "background jobs; its delivery window is 1/4 to 0.70 revolution",
+            "wall_s": round(float(sum(walls)), 1), "cores": "1-2 per case, 4 vCPUs shared"}
+    kr = {"twin_mg_per_rev_after_quarter": {r["case"]: r.get("mg_per_rev_after_quarter") for r in tw},
+          "settled_overlap_mean_pct": {r["case"]: r["settled"]["overlap_mean_pct"] for r in tw if "settled" in r},
+          "settled_overlap_max_pct": {r["case"]: r["settled"]["overlap_max_pct"] for r in tw if "settled" in r},
+          "aor_angle_fit_deg": {a["case"]: (round(a["angle_fit_deg"], 1) if a.get("angle_fit_deg") is not None else None)
+                                for a in (out["aor"] or [])}}
+    out = {**head, "key_results": kr, **out}
     with open(os.path.join(HERE, "result.json"), "w") as f:
         json.dump(out, f, indent=1)
+    figure(out)
     for r in out["twin"]:
         print(json.dumps({k: r.get(k) for k in ("case", "revs_simulated", "mg_per_rev_after_quarter", "mg_per_rev_whole",
                                                 "torque_mean_Nm", "no_flow_share_of_1_40_rev_windows")}))

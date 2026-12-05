@@ -27,7 +27,8 @@ per revolution plus afterflow, no-flow and tap release), and roughly how many DE
   - **For the DEM.** With 3–4 parameters, more conditions per set and more scatter, plan on **10–15 parameter sets,
     i.e. 30–75 DEM runs**. That is about 1.5 to 4 times KONA's 20, for one parameter set that fits every condition
     at once, plus its uncertainty.
-  - **Cost for salt.** About 35–85 core-hours at today's stiffness, more if run 35 says the grains must be stiffer.
+  - **Cost for salt.** About 55–140 core-hours at today's stiffness. The E = 2e6 Pa that run 35 recommends for
+    calibration costs 2–3× that, so this needs a 16–32-core machine rather than Actions runners.
 
 ## What KONA did, and what to keep
 
@@ -89,7 +90,7 @@ What it shows:
   they are in the plan.
 - **Caveats.**
   - The stand-in is smooth and cheap, and real DEM runs scatter more: #180's per-revolution means carry 5–20 %, and
-    run 35's eighths of a revolution swing from 2 to 21 mg.
+    in run 35 two initial packings at the same stiffness gave 82 and 157 mg/rev over half a revolution.
   - The KONA-style arm is our reconstruction of the method, not KONA's code.
   - Treat the counts as a rough guide, not a guarantee.
 
@@ -168,12 +169,13 @@ gives several responses:
 | Parameter sets | 10–15 (benchmark: 7 for 3 parameters; plus margin for a 4th parameter and DEM scatter) |
 | Runs per set | 3 (tilts) to 5 (tilts + 2 speeds) |
 | **DEM runs** | **30–75** |
-| Simulated time per run | about 3.1 s at 30 rpm, the speed of the measured fingerprint (0.12 s settle, 1.25 revolutions, 0.5 s stop); 1.9 s at 60 rpm; 5.6 s at 15 rpm |
-| Core-hours at E = 2e5 Pa (1,335 s per simulated second on one busy core, run 35) | **about 35–85** |
-| On this runner (2 physical cores) | 15–35 h, so 5–12 three-hour jobs |
-| On a 32-core workstation | 1–3 h |
+| Simulated time per run | 2 revolutions after a ¼-revolution warm-up, because run 35 found half-revolution windows scattering up to 1.9× between initial packings, plus 0.12 s settle and a 0.5 s stop: about 5.1 s at 30 rpm (the speed of the measured fingerprint), 2.9 s at 60 rpm, 9.6 s at 15 rpm |
+| Core-hours at E = 2e5 Pa (1,335 s per simulated second on one busy core, run 35) | **about 55–140** |
+| Core-hours at E = 2e6 Pa (run 35's recommendation for calibration; 2.1× the wall time on one core, 3.2× the steps) | **about 120–450** |
+| On this runner (2 physical cores) | 50–190 h at 2e6 Pa: 17–60 three-hour jobs, which is impractical |
+| On a 32-core workstation | 4–14 h at 2e6 Pa |
 
-- If run 35 shows E has to be raised tenfold, all costs rise by about 3.2× (Δt ∝ E^-1/2).
+- Run 35 recommends a tenfold stiffer E for calibration, which is already in the 2e6 Pa row (Δt ∝ E^-1/2).
 - The tap phase adds a few tenths of a second per run.
 - For AlSi10Mg at λ = 2–4, the same 30–75 runs are 50–2,000 GPU-hours (PARTICLE_SIZE.md). That is why the cheap
   multi-fidelity route matters there: many runs at λ = 4, a few at λ = 2 to correct them.
@@ -183,8 +185,10 @@ gives several responses:
 
 ## What is needed before starting
 
-- The run 35 conclusion on E (in progress at the time of writing; see
-  [`../runs/dem-stiffness-check`](../runs/dem-stiffness-check)).
+- Run 35's conclusions ([`../runs/dem-stiffness-check`](../runs/dem-stiffness-check)):
+  - E = 2e6 Pa for calibration runs;
+  - cohesion carried as Bo, with k ∝ E^(2/3);
+  - at least 2 revolutions per run, because half-revolution windows scatter up to 1.9× between initial packings.
 - **One measured fingerprint per powder,** taken in one session with its scatter. Run 34 showed that salt drifted
   14–17 % in a week, so the targets should come from the same jar and session as the validation tests (run 34's
   campaign `PLAN.md`).
@@ -201,5 +205,5 @@ gives several responses:
    - sieved salt fractions (tests transfer across size);
    - barium chloride (density);
    - or calcium lactate (cohesion at real size)?
-4. **Compute:** run the salt calibration on Actions runners (5–12 three-hour jobs), or is there a lab or cluster
-   machine with 16–32 cores?
+4. **Compute:** at 2e6 Pa the salt calibration is 120–450 core-hours, or 17–60 three-hour Actions jobs. Is there a
+   lab or cluster machine with 16–32 cores (4–14 h)?

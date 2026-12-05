@@ -11,12 +11,13 @@ attempt to run **all** of the methods found.
 | [`edison/`](edison/) | The nine Edison queries ([`run_queries.py`](edison/run_queries.py)). The key was refused with 403 in the session that wrote them ([`STATUS.md`](edison/STATUS.md)); after the key was rotated they were sent at 03:00 UTC from a session on #196, and their answers land here |
 | [`fulltext/`](fulltext/) | Headed-Chrome reader that opens open-access papers through the Pi with pointer moves and clicks ([`fetch_fulltexts.py`](fulltext/fetch_fulltexts.py)); [`manifest.json`](fulltext/manifest.json) pins what was read (texts not committed) |
 | [`citation-network/`](citation-network/) | El Kassem et al. (*KONA* 2021), the closest auger-dosing precedent: its references, its 21 citing works, key figures read through the Pi, and Edison q12–q13 on what is left new |
+| [`dec4-followups/`](dec4-followups/) | The six follow-ups from Sterling's Dec 4 meeting: KONA's DEM parameters next to ours, a Bayesian-optimization calibration plan, real particle size, a surface-oxidation experiment plan, journals, and the questions that need a decision ([`README.md`](dec4-followups/README.md)) |
 | [`runs/<id>/`](runs/) | One folder per simulation attempt: inputs and scripts to rerun, `README.md`, `result.json`, figure, and an animation where the run evolves in time |
 | [`results.md`](results.md), [`results.json`](results.json) | All runs in one table, built by [`collect_results.py`](collect_results.py) |
 
 ## Results
 
-31 runs, 24 ran and 7 partly (reduced scale or one part failing), plus two follow-ups (below): run 32 on held-out powders and run 33 on machine-learning models between properties and dosing. Animations and figures are in each folder; the PR description (#196) shows them all.
+31 runs, 24 ran and 7 partly (reduced scale or one part failing), plus four follow-ups (below): run 32 on held-out powders, run 33 on machine-learning models between properties and dosing, run 34 on a BO campaign's doses as data, and run 35, the stiffness check asked for after the Dec 4 meeting. Animations and figures are in each folder; the PR description (#196) shows them all.
 
 | # | Family ([catalog](LITERATURE.md)) | Run | Code | Status | Headline |
 |---|---|---|---|---|---|
@@ -54,6 +55,7 @@ attempt to run **all** of the methods found.
 | 32 | Follow-up: held-out powders | [`heldout-powders`](runs/heldout-powders) | LIGGGHTS 3.8 + numpy | ran | #180 twin vs Sam's salt with no fit: 286 vs 265 mg/rev (45°), 138 vs 146 (22.5°). Literature AoR → DEM path → mg/rev predicts held-out powders as well as an AoR regression (RMSE 0.71 vs 0.74 log₁₀), not better |
 | 33 | Follow-up: ML, properties ⇄ dosing | [`ml-property-dose`](runs/ml-property-dose) | scikit-learn | ran | Leave one powder out, 12 powders: the fingerprint predicts AoR (RMSE 3.0–3.5°, mean 5.9°) and nothing else; AoR predicts flow / no flow (11/12) and mg/rev within 0.74 log₁₀; adding the other handbook properties makes every model worse |
 | 34 | Follow-up: BO campaign doses as data | [`campaign-as-data`](runs/campaign-as-data) | numpy | ran | The 60 salt campaign doses give 58 bulk mg/rev values (15–40°, 20–100 rpm; ±19 % per dose), 2,467 taps and 58 afterflow events. They don't reproduce the August fingerprint (123 vs 146 mg/rev at 22.5°, speed exponent 0.58 vs 0.78), so each campaign needs its own fingerprint block ([`PLAN.md`](runs/campaign-as-data/PLAN.md)) |
+| 35 | Follow-up: stiffness check (Dec 4) | [`dem-stiffness-check`](runs/dem-stiffness-check) | LIGGGHTS 3.8 | ran | E = 2e5 → 2e7 Pa: auger torque and axial force within 1.5 %, bed 3 % less dense, dry heap +1.8°; delivery within its run-to-run scatter (82–157 mg/rev); fixed k loses cohesion, k ∝ E^(2/3) keeps it. Overlaps 0.44 % at 2e5 Pa: use 2e6 Pa to calibrate |
 
 One family has no run of its own: **coarse-grained DEM** (family 5). It is used inside runs 11, 13, 14 and 17, where grains were scaled up 2.9–4×.
 
@@ -122,6 +124,44 @@ ML models? Details: [`runs/campaign-as-data/`](runs/campaign-as-data/); the draf
   is identical for every powder, the BO, validation repeats, a closing fingerprint and a same-day salt reference.
   About 5–6 h per jar, half unattended. The fingerprint and tests feed the property predictor, the fixed screen the
   forward dose-outcome model, the BO doses the multi-task GP, and all of it the DEM.
+
+## Follow-up: the Dec 4 meeting (run 35 and `dec4-followups/`)
+
+Sterling's Dec 4 meeting read this PR next to the KONA paper (El Kassem et al. 2021) and asked for six follow-ups
+on #196. The index, with short answers and the questions that need a decision, is
+[`dec4-followups/README.md`](dec4-followups/README.md).
+
+- **KONA's DEM parameters next to ours** ([`KONA_PARAMETERS.md`](dec4-followups/KONA_PARAMETERS.md)). KONA:
+  - fixed its stiffness (130× ours), restitution, density and a 6× coarse-grained size;
+  - varied speed and three frictions in a 20-run design;
+  - ended with a different friction set for each speed.
+- **Stiffness check (run 35, [`runs/dem-stiffness-check`](runs/dem-stiffness-check))**, from E = 2e5 to 2e7 Pa:
+  - the auger's torque and axial force stay within 1.5 %;
+  - the soft bed packs 3 % denser, and the dry heap is 1.8° lower;
+  - delivery stays within its run-to-run scatter (two packings at one stiffness: 82 and 157 mg/rev over half a
+    revolution);
+  - cohesion survives a change of stiffness only if k is scaled as E^(2/3), i.e. carried as a Bond number;
+  - the 2e5 Pa overlaps (0.44 % mean) break the usual 0.3 % rule, so calibration runs should use 2e6 Pa and at
+    least 2 revolutions.
+- **Bayesian-optimization calibration** ([`BO_CALIBRATION.md`](dec4-followups/BO_CALIBRATION.md)):
+  - salt first, then a second coarse powder, then AlSi10Mg on a GPU;
+  - μs, μr and Bo fitted against mg/rev over tilt and speed, afterflow, the no-flow share and mass per tap;
+  - about 30–75 DEM runs.
+  - On the stand-in model, sequential BO matched the fingerprint 3.5× better than a KONA-style 20-run design with
+    the same budget.
+- **Real particle size** ([`PARTICLE_SIZE.md`](dec4-followups/PARTICLE_SIZE.md), Edison q17):
+  - 45 µm grains are about 25 M (42 M with a size distribution) in the twin's section, so they need coarse-graining
+    with Bo kept and a GPU;
+  - the size distribution should be measured, because the doser can't infer it.
+- **Surface oxidation** ([`OXIDATION_PLAN.md`](dec4-followups/OXIDATION_PLAN.md), Edison q16):
+  - commercial AlSi10Mg is already passivated, so the real test is never-exposed Al 4047;
+  - 4 printed copies of one auger, pairing within auger, a sham arm, dry and humid arms, and LECO and XPS as ground
+    truth.
+- **Journals** ([`JOURNALS.md`](dec4-followups/JOURNALS.md)):
+  - KONA, Powder Technology, Advanced Powder Technology, Particuology, Computational Particle Mechanics and
+    Granular Matter;
+  - on the AM side, Progress in Additive Manufacturing and JMMP;
+  - on the self-driving-lab side, Digital Discovery.
 
 ## What the Edison answers add
 

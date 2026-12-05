@@ -9,6 +9,7 @@ else identical:
     twin_E2e5   E = 2e5 Pa  (the twin as used so far)
     twin_E2e6   E = 2e6 Pa  (10x)
     twin_E2e7   E = 2e7 Pa  (100x, inside the range the speed-up studies call safe for E)
+    twin_E2e5_s2, twin_E2e6_s2   the same at 2e5 and 2e6 Pa from a second random initial packing (seed)
 
 Case: rig_t27p5_r60 of PR #180 (27.5 deg tilt, 60 rpm, about 29 k salt-sized grains, CAD cone exit with the
 core tip inside the 3 mm hole), 0.12 s settle with the exit plugged, then 0.75 revolution. Dry contacts
@@ -51,6 +52,9 @@ CASES = {
     "twin_E2e5": {"youngs": 2.0e5},
     "twin_E2e6": {"youngs": 2.0e6},
     "twin_E2e7": {"youngs": 2.0e7, "np": 2},
+    # a second initial packing at two stiffnesses, to measure the run-to-run spread of delivery
+    "twin_E2e5_s2": {"youngs": 2.0e5, "seed": 54321},
+    "twin_E2e6_s2": {"youngs": 2.0e6, "seed": 54321},
 }
 
 
