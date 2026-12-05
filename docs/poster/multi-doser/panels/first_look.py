@@ -27,6 +27,19 @@ def contrast(img, scales=(.7, 1.5, 3.0)):
         layers.append(np.sqrt(np.sum((dog * np.array([1, .5, .5])) ** 2, axis=-1)))
     return np.mean(layers, axis=0)
 
+def qr_box(im, size, pad=6):
+    """The QR code's box in the shrunk poster, found where it is printed (the no-video landscape has it further left),
+    or None without OpenCV or a readable code."""
+    try:
+        import cv2
+    except ImportError:
+        return None
+    ok, pts = cv2.QRCodeDetector().detect(np.asarray(im))
+    if not ok or pts is None:
+        return None
+    xs, ys = pts[0][:, 0] * size[0] / im.width, pts[0][:, 1] * size[1] / im.height
+    return int(xs.min()) - pad, int(ys.min()) - pad, int(xs.max()) + pad, int(ys.max()) + pad
+
 def best(score, box):
     x0, y0, x1, y1 = box
     return float(score[y0:y1, x0:x1].max())
@@ -43,6 +56,7 @@ for path in sys.argv[1:]:
     rois = ({"billboard": (0, 40, 225, 200), "P0": (0, 200, 225, 390), "BYU": (495, 340, 600, 400), "QR": (370, 345, 420, 395)}
             if land else
             {"billboard": (0, 0, 190, 135), "P0": (195, 0, 400, 175), "BYU": (300, 180, 400, 240), "QR": (215, 185, 260, 235)})
+    rois["QR"] = qr_box(im, small.size) or rois["QR"]
     res = {k: round(best(score, b), 2) for k, b in rois.items()}
     top = max(res, key=res.get)
     print(f"{path.split('/')[-1]:45s} {res}  -> first: {top}")
