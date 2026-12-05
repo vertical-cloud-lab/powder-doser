@@ -284,16 +284,27 @@ def main() -> None:
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--playlist", metavar="URL", help="print the YouTube playlist's QR code in place of the placeholder")
     g.add_argument("--no-playlist", action="store_true", help="leave out the animations' block (placeholder and caption)")
+    ap.add_argument("--suffix", default="", help="add this to each poster's file name (e.g. -no-video) and leave the "
+                                                 "main posters and grid_2x2.html as they are")
+    ap.add_argument("--only", choices=["a", "b"], help="write only the A posters, or only the B posters")
     a = ap.parse_args()
     playlist = "" if a.no_playlist else a.playlist
     pages = {"poster-landscape-panels.html": poster("a"), "poster-landscape-panels-b.html": poster("b"),
              "poster-portrait-panels.html": poster_portrait("a"), "poster-portrait-panels-b.html": poster_portrait("b")}
+    written = []
     for name, page in pages.items():
+        if a.only and ("b" if name.endswith("-b.html") else "a") != a.only:
+            continue
+        if playlist == "":
+            page = re.sub(r" \((\d+ x \d+ in)\)</title>", r", no animations block (\1)</title>", page, count=1)
+        name = name.replace(".html", f"{a.suffix}.html")
         (POSTER_DIR / name).write_text(fill_qr(video_block(page, playlist)))
-    (HERE / "grid_2x2.html").write_text(grid_2x2())
-    print("wrote ../poster-{landscape,portrait}-panels{,-b}.html and grid_2x2.html",
+        written.append(name)
+    if not a.suffix:
+        (HERE / "grid_2x2.html").write_text(grid_2x2())
+        written.append("grid_2x2.html")
+    print("wrote", ", ".join(written),
           {None: "(YouTube placeholder kept)", "": "(no animations block)"}.get(playlist, f"(playlist QR: {playlist})"))
-
 
 if __name__ == "__main__":
     main()

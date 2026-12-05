@@ -218,7 +218,12 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
 - **The YouTube box is still a placeholder** ("YouTube playlist QR goes here", from the earlier session). Once the
   playlist exists, `python make_poster.py --playlist <URL>` prints its QR code in the box's place; without one,
   `python make_poster.py --no-playlist` leaves the block and its "Watch the animations" line out (the footer and the
-  plum band close up). Then rebuild the posters as below, and scan every QR code from a printed proof.
+  plum band close up). Then rebuild the posters as below, and scan every QR code from a printed proof. The B posters
+  are ready to print without the block: landscape [54 × 36 in](../poster-landscape-panels-b-no-video.pdf)
+  ([PNG](../poster-landscape-panels-b-no-video.png)) or [fitted to 40 × 30 in](../poster-landscape-panels-b-no-video-40x30.pdf),
+  portrait [36 × 48 in](../poster-portrait-panels-b-no-video.pdf) ([PNG](../poster-portrait-panels-b-no-video.png))
+  or [fitted to 30 × 40 in](../poster-portrait-panels-b-no-video-30x40.pdf). The project page the QR code opens
+  still has the lab's powder-doser playlist, though not these two animations.
 - **Pick A or B** for the billboard (see [The billboard](#the-billboard)) and print one; the other is for comparison.
 - **Check the board size.** These posters are 54 × 36 in (landscape, the size of the lab's first powder-doser poster)
   and 36 × 48 in (portrait). HIYER's template, which Ethan's own poster uses, is laid out for 40 × 30 in: its notes say
@@ -259,6 +264,10 @@ python proof_tiles.py ../poster-landscape-panels-b.html   # ../proof-tiles-lands
 python proof_tiles.py ../poster-portrait-panels-b.html
 for f in landscape-panels{,-b}; do python fit_board.py ../poster-$f.html 40x30; done   # HIYER's board
 for f in portrait-panels{,-b}; do python fit_board.py ../poster-$f.html 30x40; done
+# the B posters without the animations block, ready to print before the playlist exists
+python make_poster.py --no-playlist --suffix=-no-video --only b
+cd .. && for f in poster-{landscape,portrait}-panels-b-no-video; do python build.py $f.html && cp build/$f.{pdf,png} .; done && cd panels
+python fit_board.py ../poster-landscape-panels-b-no-video.html 40x30 && python fit_board.py ../poster-portrait-panels-b-no-video.html 30x40
 python first_look.py ../poster-*-panels*.png              # where the eye lands first (needs scipy)
 python poster_text.py . /tmp/poster_text.md                # every printed string, for proofreading
 ```
