@@ -170,7 +170,8 @@ competed, and numbers could read as an order to use the feeds in).
    would have left it; a close look at every place a #204 leader had crossed the model found more (dark blotches
    where one ran over the base's holes, smears on the pinion, the clevis and a wing nut), so `clean_render.py` now
    fills each leader's band by interpolating across it along the direction in which its two sides match, and the
-   render prints clean. Its two checks for a person: the board's size and orientation, and a full-size proof (the
+   render prints clean ([before and after](out/render_fill_before_after.png); the pinion stays a little soft where a
+   leader's dot covered its teeth). Its two checks for a person: the board's size and orientation, and a full-size proof (the
    PNGs it saw were 50 ppi previews; the printer gets the vector PDF, where the render is 370 ppi on the fitted
    landscape).
 
