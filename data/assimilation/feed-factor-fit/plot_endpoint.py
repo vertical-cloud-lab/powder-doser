@@ -61,7 +61,7 @@ def main():
         k = int((T[col] < 0).sum())
         k_in = int((T.loc[T.in_medians == 1, col] < 0).sum())
         ax.barh(i, k, height=0.6, color="white" if hatch else color, edgecolor=color, hatch=hatch, lw=1.2)
-        note = f"{k}" + (f"  ({k_in} with powder flowing)" if k != k_in else "")
+        note = f"{k}" + (f"  ({k_in} of 105 in the medians)" if k != k_in else "")
         ax.text(k + 1, i, note, va="center", fontsize=9, color=INK)
         ax.text(0, i - 0.42, label, va="bottom", fontsize=8.5, color=INK2)
     ax.set_ylim(3.6, -0.8)
@@ -96,7 +96,7 @@ def main():
         k_nb = int((d.nb_theta0 < 0).sum())
         k_ep = int((d.ep_theta0_g_per_rev < 0).sum())
         letter = "BCDEF"[j]
-        ax.set_title(f"{letter}. {LABELS[p]}\nnegative in {k_nb} of {len(d)} trials (notebook), {k_ep} (endpoint)",
+        ax.set_title(f"{letter}. {LABELS[p]}\nnegative in {k_nb} of {len(d)} (notebook), {k_ep} (endpoint)",
                      loc="left", fontsize=9.5, color=INK)
         ax.set_xlim(0.3, d.n.max() + 0.7)
         ax.xaxis.set_major_locator(MaxNLocator(integer=True))

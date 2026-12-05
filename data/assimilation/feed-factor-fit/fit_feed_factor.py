@@ -357,7 +357,7 @@ def main():
         "fixed_rms_median_g": g.fixed_rms_g.median(),
     })
     P = pd.concat([P, E, neg, neg_in], axis=1)
-    total = P[["trials", "trials_in_medians"] + list(neg) + list(neg_in)].sum().to_frame("all").T
+    total = P[["trials", "trials_in_medians", "trials_with_tap_stage"] + list(neg) + list(neg_in)].sum().to_frame("all").T
     P = pd.concat([P, total])
     P.index.name = "powder"
     P.to_csv(HERE / "fits_per_powder.csv", float_format="%.6g")
