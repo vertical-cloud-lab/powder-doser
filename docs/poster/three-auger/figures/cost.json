@@ -1,0 +1,175 @@
+{
+ "file": "cost_comparison.png",
+ "commercial": {
+  "name": "Mettler Toledo Quantos",
+  "usd": 75000,
+  "note": "the last poster's figure; paper/background/01 puts a standalone Quantos at $30k-50k, and an integrated CHRONECT above $100k"
+ },
+ "today": {
+  "parts_usd": 200,
+  "balance_usd": 1500,
+  "source": "the last poster"
+ },
+ "tristar": {
+  "parts_usd": 860.0,
+  "balance_usd": 1500,
+  "rows": [
+   {
+    "item": "Actuonix P16-200-22-12-P linear actuator",
+    "qty": 3,
+    "unit_usd": 111.77,
+    "usd": 335.31,
+    "source": "RobotShop, 1 Dec 2026 (tariffs included); U-bracket and #8-32 screw ship with it"
+   },
+   {
+    "item": "Actuonix LAC actuator control board",
+    "qty": 3,
+    "unit_usd": 50.0,
+    "usd": 150.0,
+    "source": "DigiKey, 1 Dec 2026"
+   },
+   {
+    "item": "NEMA 11 stepper 11HS18-0674S",
+    "qty": 3,
+    "unit_usd": 14.0,
+    "usd": 42.0,
+    "source": "BOM: StepperOnline, $13-15"
+   },
+   {
+    "item": "Pololu Tic T500 stepper controller",
+    "qty": 3,
+    "unit_usd": 32.95,
+    "usd": 98.85,
+    "source": "BOM: Pololu #3135"
+   },
+   {
+    "item": "Pololu #3776 shunt regulator",
+    "qty": 3,
+    "unit_usd": 14.95,
+    "usd": 44.85,
+    "source": "BOM: required per channel"
+   },
+   {
+    "item": "Adafruit 412 solenoid",
+    "qty": 3,
+    "unit_usd": 7.5,
+    "usd": 22.5,
+    "source": "BOM"
+   },
+   {
+    "item": "Adafruit DRV8871 solenoid driver",
+    "qty": 3,
+    "unit_usd": 7.5,
+    "usd": 22.5,
+    "source": "BOM: Adafruit #3190"
+   },
+   {
+    "item": "Raspberry Pi Pico W",
+    "qty": 1,
+    "unit_usd": 6.0,
+    "usd": 6.0,
+    "source": "BOM"
+   },
+   {
+    "item": "Mean Well GST60A12-P1J 12 V supply, cord and pigtail",
+    "qty": 1,
+    "unit_usd": 26.1,
+    "usd": 26.1,
+    "source": "BOM: $18.60 + $5 + $2.50"
+   },
+   {
+    "item": "Pololu D24V22F5 5 V regulator",
+    "qty": 1,
+    "unit_usd": 18.95,
+    "usd": 18.95,
+    "source": "BOM: Pololu #2858"
+   },
+   {
+    "item": "Waveshare Pico-2CH-RS232 (balance link)",
+    "qty": 1,
+    "unit_usd": 8.95,
+    "usd": 8.95,
+    "source": "BOM"
+   },
+   {
+    "item": "Breadboard, wires, capacitors",
+    "qty": 1,
+    "unit_usd": 10.0,
+    "usd": 10.0,
+    "source": "BOM: about $10"
+   },
+   {
+    "item": "20 x 20 x 1.5 mm aluminium tube, 3 x 280 mm",
+    "qty": 1,
+    "unit_usd": 15.0,
+    "usd": 15.0,
+    "source": "estimate"
+   },
+   {
+    "item": "Screws, nuts, pins",
+    "qty": 1,
+    "unit_usd": 15.0,
+    "usd": 15.0,
+    "source": "estimate: about 90 pieces, M3-M5"
+   },
+   {
+    "item": "PLA for the printed parts",
+    "qty": 2253,
+    "unit_usd": 0.02,
+    "usd": 45.06,
+    "source": "3028 cm3 solid x 60% x 1.24 g/cm3, $20/kg"
+   }
+  ],
+  "total_usd": 861.07,
+  "groups": {
+   "actuators and their boards": 485.31,
+   "augers' motors, drivers, solenoids": 230.7,
+   "controller, power, balance link": 70.0,
+   "printed parts, tube, hardware": 75.06
+  },
+  "printed_volume_cm3": {
+   "base": [
+    232.48,
+    1
+   ],
+   "leg": [
+    741.12,
+    3
+   ],
+   "foot": [
+    28.84,
+    3
+   ],
+   "plate": [
+    59.68,
+    3
+   ],
+   "auger": [
+    53.19,
+    3
+   ],
+   "cap": [
+    4.33,
+    3
+   ],
+   "bracket": [
+    10.77,
+    3
+   ],
+   "tap": [
+    26.93,
+    3
+   ],
+   "pinion": [
+    3.16,
+    3
+   ],
+   "clevis": [
+    3.85,
+    3
+   ]
+  },
+  "printed_grams": 2253
+ },
+ "ratio": 31.8
+}

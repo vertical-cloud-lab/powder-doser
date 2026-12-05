@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Multi-doser poster, portrait draft (36 x 48 in)</title>
+<link rel="stylesheet" href="betterposter.css">
+<link rel="stylesheet" href="multidoser.css">
+<style>@page { size: 36in 48in; margin: 0; }</style>
+</head>
+<!--
+  Portrait draft of the multi-doser poster: the same pieces as poster-landscape.html, with the
+  billboard as a band across the top, as on the portrait version of the lab's first powder-doser
+  poster (docs/static/powder-doser-poster.pdf). It uses a different billboard sentence, so the two
+  drafts can be compared; the others are in IDEAS.md.
+
+  Digital: open in a browser. Print: python build.py poster-portrait.html
+  PowerPoint copy: python html_to_pptx.py poster-portrait.html
+-->
+<body class="layout-band size-36x48">
+<main class="poster-page">
+
+  <section class="billboard region">
+    <h2 class="main-finding">AI agents helped us design a <strong>three-powder doser</strong> for a <strong>chemist at the University of Utah</strong>, <span class="twist">in <strong>24 days</strong> of GitHub comments</span></h2>
+    <figure class="key-figure" data-video="animations/media/prompt_to_outcome.mp4">
+      <div class="media">
+        <video class="screen-only" src="animations/media/prompt_to_outcome.mp4" poster="figures/process_still.png" autoplay muted loop playsinline></video>
+        <img class="print-only" src="figures/process_still.png" alt="A still from the prompt-to-outcome animation of issue #204: Ethan's asks on the left, the agent's renders on the right, the clock at the bottom">
+      </div>
+      <figcaption><b>29 asks</b> (28 from Ethan, 1 from the chemist) and <b>12.5 h</b> of agent time, with renders and Onshape parts at every step (#204)</figcaption>
+    </figure>
+  </section>
+
+  <section class="right">
+    <header class="head">
+      <p class="formal-title">Generative prototyping of a three-feed powder doser for self-driving chemistry labs</p>
+      <p class="authors"><span class="nowrap"><b>Ethan</b> Webster</span>, <span class="nowrap">Sam Charles</span>,
+        <span class="nowrap">William Mulberry</span>, <span class="nowrap">Brandon Munk</span>, <span class="nowrap">Sterling Baird</span>
+        <span class="affil">Dept. of Mechanical Engineering, Brigham Young University · chemistry advice from Philip Lampkin, University of Utah</span></p>
+    </header>
+
+    <div class="grid">
+      <article class="card region wide">
+        <h3>As scientists build autonomous labs, <b>powder dispensing is a major bottleneck</b>
+          <span class="q">even with large research budgets</span></h3>
+        <figure><img src="figures/bottleneck_panel.png" alt="Commercial powder dispensers at $75k, $100k and $300k, and a $500 trickler with a $1,500 balance, which jams on fine powders"></figure>
+      </article>
+
+      <article class="card region">
+        <h3>A chemist wants <b>block copolymers with specific sequences</b>
+          <span class="q">grown by adding monomer powders on a schedule, for hours</span></h3>
+        <div class="voice">“Monomers could be dosed sequentially (i.e., <b>dose once, then wait an hour, then dose the other</b>) to get discrete blocks of monomer A and then B.”
+          <cite>Philip Lampkin, chemist, University of Utah (powder-doser #117)</cite></div>
+        <div class="chain">
+          <div class="blk"><i class="a"></i><span>dose A, wait an hour:<br><b>an A block</b></span></div>
+          <div class="blk"><i class="b"></i><span>dose B, wait an hour:<br><b>a B block</b></span></div>
+          <div class="blk"><i class="mix"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></i><span>A and B together:<br><b>a “mixed” block</b></span></div>
+        </div>
+        <p class="facts"><b>0.25 to 5 g</b> per dose, <b>5 to 25 g</b> of polymer in all. By hand, weighing solids in a glovebox is “a time-intensive pain”.</p>
+      </article>
+
+      <article class="card region">
+        <h3>Three augers share one beaker, so <b>three powders stay loaded</b>
+          <span class="q">for about $2,400 with its balance, against $75,000 for a commercial doser</span></h3>
+        <figure><img src="../three-auger/figures/tristar_labeled_balance.png" alt="The three-auger doser over an A&amp;D HR-250AZ balance, each part labelled"></figure>
+      </article>
+
+      <article class="card region wide">
+        <h3>By hand, a dosing program <b>stops when the chemist goes home</b>
+          <span class="q">the doser keeps adding each monomer on schedule, all night</span></h3>
+        <figure data-video="animations/media/dosing_schedule.mp4">
+          <div class="media">
+            <video class="screen-only" src="animations/media/dosing_schedule.mp4" poster="figures/schedule_still.png" autoplay muted loop playsinline></video>
+            <img class="print-only" src="figures/schedule_still.png" alt="Monomer added against the clock and the polymer chain it makes: by hand 10 blocks, with the doser 24 blocks, day and night">
+          </div>
+          <figcaption>An illustration with 1 g doses an hour apart, inside the chemist's numbers: <b>10 blocks</b> by hand, <b>24 blocks</b> with the doser</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <footer class="foot">
+      <div class="qr-block">
+        <div class="qr-todo">YouTube playlist QR goes here</div>
+        <p><b>Watch</b> the animations: why dose on a schedule, and how AI agents designed the doser</p>
+      </div>
+      <div class="qr-block">
+        <div class="qr" data-qr="https://vertical-cloud-lab.github.io/powder-doser/"></div>
+        <p><b>Scan</b> for the project page, CAD and code</p>
+      </div>
+      <img class="logo-byu" src="figures/byu_logo.png" alt="BYU">
+    </footer>
+  </section>
+
+</main>
+<script src="preview.js"></script>
+</body>
+</html>

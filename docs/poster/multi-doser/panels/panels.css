@@ -1,0 +1,59 @@
+/* Shared look for the multi-doser poster panels.
+ *
+ * Every panel is one SVG whose user unit is 1 pt at print size (72 per inch), so a
+ * font-size of 32 in the SVG prints at 32 pt. Sizes follow byu-vcl#495's rules:
+ * nothing under 28 pt except the grey source lines (24 pt), headings 46 pt.
+ * Colours: black and grey for words, the three powder colours for powders only,
+ * one font family (PosterSans = Lato).
+ */
+@font-face { font-family: "PosterSans"; font-weight: 300; src: url("../fonts/PosterSans-Light.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 400; src: url("../fonts/PosterSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 400; font-style: italic; src: url("../fonts/PosterSans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 700; src: url("../fonts/PosterSans-Bold.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 700; font-style: italic; src: url("../fonts/PosterSans-BoldItalic.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 900; src: url("../fonts/PosterSans-Black.woff2") format("woff2"); }
+
+:root {
+  --ink: #191919;        /* words */
+  --ink-2: #666666;      /* qualifiers, axis names, sources */
+  --rule: #c2c2c2;       /* axes, outlines of drawn objects */
+  --hair: #e7e7e7;       /* faint fills */
+  --paper: #ffffff;      /* card */
+  --night: #31092d;      /* the poster's plum column (the betterposter's centre colour) */
+  --night-ink: #ffffff;
+  --night-ink-2: #c9b8c7;
+  --night-rule: #6d4a69;
+  --warm: #fbe2a3;       /* the betterposter's punchline yellow */
+  /* powders A, B, C: red, blue, green as in the tri-star dosing animation (docs/static/videos/tristar_dosing.mp4),
+     stepped from the dataviz skill's palette. All pairs pass its colour-blindness check on white (worst
+     deutan dE 10.2); on plum the worst is 7.8, legal because every powder mark also carries its letter.
+     Orange stays Claude's colour, as in animations/prompt_to_outcome.html. */
+  --A: #ec4647; --B: #257de0; --C: #00b894;
+  --A-d: #eb6263; --B-d: #338ced; --C-d: #00a888;
+}
+
+html, body { margin: 0; padding: 0; }
+::-webkit-scrollbar { display: none; }      /* no scrollbar in the PNG screenshots */
+body { background: #8c8c8c; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media print { body { background: none; } }
+svg.art { display: block; font-family: "PosterSans", "Lato", sans-serif; }
+svg.art text { font-family: "PosterSans", "Lato", sans-serif; fill: var(--ink); }
+
+/* text roles, in pt (the SVG unit) */
+svg.art .h    { font-size: 46px; font-weight: 400; }
+svg.art .h b, svg.art .h .b { font-weight: 700; }
+svg.art .q    { font-size: 40px; font-weight: 400; fill: var(--ink-2); }
+svg.art .lab  { font-size: 32px; font-weight: 400; }
+svg.art .labb { font-size: 32px; font-weight: 700; }
+svg.art .big  { font-size: 64px; font-weight: 900; }
+svg.art .num  { font-size: 40px; font-weight: 700; }
+svg.art .src  { font-size: 24px; font-weight: 400; fill: var(--ink-2); }
+svg.art .src.w2 { fill: var(--night-ink-2); }
+svg.art .t28  { font-size: 28px; }      /* small labels: axis ticks, dates (the poster minimum) */
+svg.art .t36  { font-size: 36px; }
+svg.art .t54  { font-size: 54px; }
+svg.art .g    { fill: var(--ink-2); }
+svg.art .w    { fill: var(--night-ink); }
+svg.art .w2   { fill: var(--night-ink-2); }
+svg.art .warm { fill: var(--warm); }
+svg.art .hl   { fill: #fff3b0; }   /* highlighter behind quoted key words (slides 139+ style) */
