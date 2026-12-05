@@ -40,6 +40,39 @@ Licence for all eight: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 Europe PMC). Copies are the PubMed Central web versions, except the two *Nature*-family figures, which are the
 publisher's full-size images. They are here to discuss ideas; if one goes on the poster, it needs its credit line.
 
+### Three more, found by the Edison literature search
+
+Edison's search (query, answer and full record in
+[`../../panels/edison/chem-motivation-figures/`](../../panels/edison/chem-motivation-figures)) ranked figures for how well
+they would motivate this panel in five seconds. These three are open access; the copies are the figure images Edison cut
+from the published PDFs, unchanged, each under its own licence (two of them non-commercial):
+
+| File | What it shows | Why it's here | Source and licence |
+|---|---|---|---|
+| [`polymchem2014_automated_sequential_additions_scheme1.png`](literature/polymchem2014_automated_sequential_additions_scheme1.png) | An automated synthesizer adds one monomer after another to the same vial (BMA → MMA → DEGMA → BzMA), sampling at set times, to make ABCD and CBABC multiblocks in one pot | **The closest precedent for the doser** (Edison's first pick): scheduled, unattended additions to one vessel, drawn as a row of vials and arrows, much like our v2 | Haven, Guerrero-Sanchez, Keddie, Moad, Thang & Schubert, "One pot synthesis of higher order quasi-block copolymer libraries via sequential RAFT polymerization in an automated synthesizer", *Polym. Chem.* 5, 5236 (2014), [10.1039/C4PY00496E](https://doi.org/10.1039/C4PY00496E), Scheme 1. CC BY-NC 3.0 |
+| [`natcommun2024_in_a_given_order_fig1.png`](literature/natcommun2024_in_a_given_order_fig1.png) | Three ways to grow a polymer on a protein; in (c), monomers added "in a given order" build a multiblock chain, and a checklist shows what each route achieves | Coloured beads and four words, "in a given order", say what our v1 and v3 say | Li et al., "Sequence-encoded bioactive protein-multiblock polymer conjugates via quantitative one-pot iterative living polymerization", *Nat. Commun.* 15 (2024), [10.1038/s41467-024-51122-1](https://doi.org/10.1038/s41467-024-51122-1), Fig. 1. CC BY-NC-ND 4.0 |
+| [`angew2025_lessard_layered_resins_fig6.png`](literature/angew2025_lessard_layered_resins_fig6.png) | A polymerization front runs down a tube of three stacked norbornene-type resins in 85 s and leaves a material whose molecular weight steps from layer to layer | **From Philip's own group** (Lessard lab, University of Utah): programme the composition and you programme the polymer, here in frontal ROMP rather than in a flask | Stewart, Ivannikava, Massouh & Lessard, "Molecular weight control in frontal ring-opening metathesis polymerization", *Angew. Chem. Int. Ed.* (2025), [10.1002/anie.202510071](https://doi.org/10.1002/anie.202510071), Fig. 6. CC BY |
+
+Edison found no Lessard-group paper on dosing monomers into a solution polymerization over hours; the group's published
+work is on frontal ROMP. So the hourly dosing program is Philip's use case, not a published result, and the panel's
+drawing stays labelled as idealized.
+
+Edison's other top picks, not open access or with the licence unconfirmed, so linked only:
+
+- Blosch, Scannelli, Alaboalirat & Matson, "Complex polymer architectures using ring-opening metathesis polymerization:
+  synthesis, applications, and practical considerations", *Macromolecules* 55, 4200 (2022),
+  [10.1021/acs.macromol.2c00338](https://doi.org/10.1021/acs.macromol.2c00338), Fig. 2: a living ROMP chain extended into
+  di-, tri- and multiblocks, one monomer at a time (its second pick).
+- Abolhasani & Kumacheva, "The rise of self-driving labs in chemical and materials sciences", *Nat. Synth.* 2, 483 (2023),
+  [10.1038/s44160-022-00231-0](https://doi.org/10.1038/s44160-022-00231-0), Fig. 1: separate tasks at the bench, then
+  the same work joined up by robots and planning software (its third pick).
+- Tom et al. (Sterling is a co-author), "Self-driving laboratories for chemistry and materials science", *Chem. Rev.* 124,
+  9633 (2024), [10.1021/acs.chemrev.4c00055](https://doi.org/10.1021/acs.chemrev.4c00055), Figs. 1 and 2 (CC BY-NC-ND 4.0):
+  levels of autonomy, and lab hardware; the text says powders are harder to dispense than liquids.
+- Seifrid et al., "Autonomous chemical experiments: challenges and perspectives on establishing a self-driving lab",
+  *Acc. Chem. Res.* 55, 2454 (2022), [10.1021/acs.accounts.2c00220](https://doi.org/10.1021/acs.accounts.2c00220), Fig. 1:
+  the design-make-test-analyse loop; the text calls dispensing solids a significant obstacle for robots.
+
 ### Worth a look, but not open access (links only)
 
 - Lutz, Ouchi, Liu & Sawamoto, "Sequence-controlled polymers", *Science* 341, 1238149 (2013),

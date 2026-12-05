@@ -1,0 +1,85 @@
+{
+  "data": [
+    {
+      "id": 32004074,
+      "data_storage_id": "acd140ca-fae6-4aaa-abeb-0d579ae0bf0f",
+      "operation": "create",
+      "actor_id": "080a7668-0707-4992-9573-776461e2d0f0",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-05T02:15:02.950677Z",
+      "data_storage": {
+        "name": "pqa:docs:080a7668-0707-4992-9573-776461e2d0f0",
+        "description": null,
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "a017906a7f58",
+        "parent_id": null,
+        "dataset_id": "15bd4aa1-2585-45a8-9255-d3afa28812a8",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "acd140ca-fae6-4aaa-abeb-0d579ae0bf0f",
+        "path": "a017906a7f58",
+        "created_at": "2026-12-05T02:15:02.657532Z",
+        "modified_at": "2026-12-05T02:15:06.541038Z",
+        "tags": null,
+        "file_path": "/tmp/tmp9ttkhf9o.pkl",
+        "metadata": {
+          "size": 91152867
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 32004011,
+      "data_storage_id": "cbfc255a-acfd-4d4e-8cac-fbdde1a3d977",
+      "operation": "create",
+      "actor_id": "080a7668-0707-4992-9573-776461e2d0f0",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-05T02:12:20.834101Z",
+      "data_storage": {
+        "name": "Published Figure Inspiration Guide",
+        "description": "Recommended figures are grouped by sequence control, living ROMP, laboratory automation, and Lessard-group work, with licensing guidance and a final top-five ranking. Rights marked \u201cnot verified\u201d should be confirmed on the publisher\u2019s landing page before reproduction.",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "ad79e6e23739",
+        "parent_id": null,
+        "dataset_id": "52bbbef6-919b-4f6c-ab59-348ecded1c5e",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "cbfc255a-acfd-4d4e-8cac-fbdde1a3d977",
+        "path": "ad79e6e23739",
+        "created_at": "2026-12-05T02:12:20.807860Z",
+        "modified_at": "2026-12-05T02:12:20.807860Z",
+        "tags": null,
+        "file_path": null,
+        "metadata": {
+          "session_id": "080a7668-0707-4992-9573-776461e2d0f0",
+          "artifact_id": "4e99c521-c4ed-4fe2-b290-b3271b95eecc",
+          "state_artifact_id": "artifact-00",
+          "artifact_type": "table",
+          "artifact_title": "Published Figure Inspiration Guide",
+          "artifact_caption": "Recommended figures are grouped by sequence control, living ROMP, laboratory automation, and Lessard-group work, with licensing guidance and a final top-five ranking. Rights marked \u201cnot verified\u201d should be confirmed on the publisher\u2019s landing page before reproduction."
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    }
+  ]
+}
