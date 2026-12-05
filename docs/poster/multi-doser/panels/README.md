@@ -242,7 +242,8 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
   table's QR column is the code's box with its white margin; the code itself is 5.8 cm (landscape) and 5.1 cm
   (portrait), smaller than the 8 cm that #204's scan test read from about 1 m, so scan the proof from about 70 cm. For a fitted copy, print the proof tiles at the same scale (74 % or 83 %)
   instead of 100 %. Edison's fourth rubber duck would print landscape B on a wide board and portrait B on a tall one.
-  Send the printer the PDF, not the PNG.
+  Send the printer the PDF, not the PNG, and ask for matte or satin paper: over a third of each poster is dark plum, and on
+  gloss a dark field shows the room's lights.
 - **Checked on Dec 5, 2026:** every poster's QR code decodes to `https://vertical-cloud-lab.github.io/powder-doser/`,
   fitted copies included, and the site loads. Its menu has Code, CAD and Multi-doser, and its "Tri-star: three augers
   on one fixed base" section (under Multi-doser) describes this design, with #204's render, README and stills. Each

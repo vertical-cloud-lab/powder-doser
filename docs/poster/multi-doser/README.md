@@ -84,7 +84,8 @@ the block out); then rebuild them as in [`panels/README.md`](panels/README.md#re
 3. Replace the playlist placeholder with a real QR, and scan both QR codes from the printed size. Or print a B poster without the block (`poster-*-panels-b-no-video.pdf`); the project page still has the lab's powder-doser playlist, though not these animations.
 4. The price line uses $75,000 for a Quantos, as the first poster did; `paper/background/01` puts a standalone
    Quantos at $30,000–50,000 (see [`../three-auger/README.md`](../three-auger/README.md)).
-5. Re-run `python build.py …` with no errors before sending a PDF to the printer.
+5. Re-run `python build.py …` with no errors before sending a PDF to the printer, and ask for matte or satin
+   paper (gloss shows the room's lights on the dark plum).
 6. For the panel posters, follow [`panels/README.md`](panels/README.md#what-is-illustrative-and-what-to-check-before-printing):
    print the letter-size proof tiles at 100 % to check the type and scan the QR code at its printed size.
 7. **Check the board.** These posters are 54 × 36 and 36 × 48 in, but HIYER's template (Ethan's poster) is laid out
