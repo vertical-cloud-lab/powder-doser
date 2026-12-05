@@ -1,0 +1,2208 @@
+{
+ "rootAssembly": {
+  "occurrences": [
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.49999999999999994,
+     0.8660254037844386,
+     -1.1421335173280891e-15,
+     -0.5227329337242871,
+     -0.8660254037844385,
+     0.4999999999999993,
+     5.651529847727241e-17,
+     -0.3017999999999996,
+     6.200103912381203e-16,
+     9.60858999996252e-16,
+     0.9999999999999997,
+     -0.056000000000000445,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "M+bhYBsY2tORLvXl3"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.5135548642371732,
+     -0.499999999999986,
+     0.6973244592141997,
+     0.10600691305061247,
+     0.2965010391109802,
+     -0.8660254037844447,
+     -0.40260046423982454,
+     -0.02425270255759602,
+     0.8052009284796614,
+     1.1136057354033113e-14,
+     0.5930020782219532,
+     0.09022321106430145,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "M5+2hY6ozFVdIOJ67"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.5135548642371764,
+     -0.49999999999999495,
+     0.6973244592142032,
+     0.09136309940711398,
+     0.2965010391109799,
+     -0.8660254037844487,
+     -0.40260046423983054,
+     -0.015798092808559767,
+     0.8052009284796673,
+     6.7541458537156984e-15,
+     0.5930020782219586,
+     0.07777016742164063,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "M5/FIBuAgzpBEoKvI"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.4999999999999982,
+     0.6973244592142052,
+     -0.5135548642371819,
+     0.08563286272112111,
+     -0.8660254037844352,
+     -0.4026004642398282,
+     0.29650103911097875,
+     -0.04944015634351757,
+     2.0166160408230382e-16,
+     0.5930020782219579,
+     0.8052009284796591,
+     0.042725642348065335,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "M6IgShcRPPqz/cz41"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     1.0,
+     4.6384678157499236e-17,
+     8.480254731125877e-30,
+     -5.084455053182303e-32,
+     1.1502863745822852e-31,
+     1.0,
+     5.9164567891575885e-31,
+     -2.3880612583373427e-18,
+     0.0,
+     6.608573321410415e-24,
+     1.0000000000000002,
+     -0.006000000000000002,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "MKOkUyohIENnc3ANA"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.5000000000000051,
+     -0.6973244592141821,
+     -0.513554864237169,
+     0.12501859310184246,
+     0.8660254037844451,
+     0.4026004642398135,
+     0.2965010391109712,
+     -0.07217951838105867,
+     -1.4589024432964948e-15,
+     -0.593002078221941,
+     0.8052009284796389,
+     0.08367067448266068,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "MLoHoIVMrPsvrsXzc"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.8660254037844377,
+     0.4999999999999994,
+     3.891903190294163e-16,
+     0.33212074235133193,
+     -0.4999999999999988,
+     -0.866025403784437,
+     -9.87238378666039e-16,
+     -0.06674999999999999,
+     -1.5657052540796563e-16,
+     -1.0495686849566557e-15,
+     0.9999999999999987,
+     -0.24509999999999998,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "MPXxlUdsVpw3nvrCO"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.4999999999999987,
+     -0.6973244592142056,
+     -0.5135548642371821,
+     0.1280999222872662,
+     0.8660254037844353,
+     0.40260046423982926,
+     0.29650103911097897,
+     -0.07395852461572311,
+     4.150325916274511e-16,
+     -0.5930020782219585,
+     0.8052009284796589,
+     0.0788394689117826,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "MPo/PdTjl8922B2f2"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.49999999999999967,
+     0.8212106577220618,
+     -0.2749782821310563,
+     0.2025313581312304,
+     -0.8660254037844368,
+     -0.47412619429722497,
+     0.15875878520966655,
+     -0.11693153413640635,
+     -4.0871711397272303e-16,
+     0.31751757041933154,
+     0.9482523885944459,
+     -0.16242287692271612,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "MR7OQ+/6Kc67J4Tng"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.6973244592142004,
+     0.5135548642371789,
+     -0.5000000000000011,
+     0.13450173113200709,
+     0.4026004642398268,
+     -0.29650103911097586,
+     -0.8660254037844365,
+     -0.07765461067553481,
+     -0.5930020782219539,
+     -0.8052009284796542,
+     -5.5077470362263625e-17,
+     0.07217476401554986,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "MRErtUL+R+qslKLss"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.49999999999999967,
+     0.8212106577220646,
+     -0.27497828213105713,
+     0.22386756687827714,
+     -0.8660254037844372,
+     -0.4741261942972293,
+     0.15875878520966746,
+     -0.12924999999999992,
+     -7.871849873331005e-16,
+     0.31751757041933365,
+     0.9482523885944502,
+     -0.23600000000000007,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "MSs1kQCbg49eMWBpe"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.7017769952543388,
+     0.1457657281854816,
+     0.6973244592141757,
+     0.020739582543494242,
+     -0.5517562150886001,
+     -0.7303957456783183,
+     -0.40260046423981505,
+     -0.01197400356435874,
+     0.45063746852973996,
+     -0.6672888483869357,
+     0.5930020782219356,
+     0.03131853562828053,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "MeJ1kbSuzaQzBU4Fm"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.708343764527163,
+     -0.10948840046857303,
+     0.6973244592141997,
+     0.19507069734703814,
+     0.5134702944176777,
+     0.7578001866881237,
+     -0.40260046423982887,
+     -0.1126241196243125,
+     -0.4843525245171826,
+     0.6432349238173664,
+     0.5930020782219563,
+     0.1795690551837645,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "MehD25n3FKygzfWrI"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.5000000000000038,
+     -0.697324459214181,
+     -0.5135548642371697,
+     0.08131936121626583,
+     0.8660254037844451,
+     0.40260046423982176,
+     0.29650103911097136,
+     -0.04694975508854129,
+     6.075868974608767e-16,
+     -0.5930020782219411,
+     0.80520092847964,
+     0.04650901324672512,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "Mf8isYtoqKGITpZDj"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.8660254037844389,
+     -0.4999999999999998,
+     -1.1893867556192708e-15,
+     -0.062180623991723805,
+     0.4999999999999998,
+     0.8660254037844389,
+     2.1097926687509749e-16,
+     -0.03589999999999714,
+     9.245495154273353e-16,
+     -7.774067792706552e-16,
+     1.0,
+     -0.4019999999999999,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "MhdS0zscqONrgIkHR"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.4999999999999999,
+     0.866025403784437,
+     5.230728919402182e-16,
+     0.22386756687827708,
+     -0.866025403784437,
+     -0.4999999999999992,
+     -1.0645355181758936e-15,
+     -0.12924999999999992,
+     -6.603783952624366e-16,
+     -9.852621814653647e-16,
+     0.9999999999999987,
+     -0.23600000000000004,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "MkZkGEUPn1WecvUVg"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.4999999999999998,
+     -0.8660254037844385,
+     -1.1834512841318597e-15,
+     -2.8461123552674794e-17,
+     0.8660254037844384,
+     -0.4999999999999992,
+     7.927332931267854e-17,
+     -5.425488420998021e-17,
+     -6.603783198318993e-16,
+     -9.85262214851887e-16,
+     0.9999999999999996,
+     -0.0059999999999998865,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "Moshf9jWFn2H18Mg8"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.4999999999999998,
+     0.866025403784437,
+     5.230728919402182e-16,
+     0.273867566878277,
+     -0.8660254037844368,
+     -0.49999999999999906,
+     -1.0645355181758936e-15,
+     -0.04264745962155624,
+     -6.603783952624369e-16,
+     -9.852621814653647e-16,
+     0.9999999999999987,
+     -0.24509999999999998,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "Mr6DShMdes7fYe/6x"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.6973244592142054,
+     0.5135548642371811,
+     -0.49999999999999856,
+     0.15193484261236223,
+     0.4026004642398292,
+     -0.29650103911097925,
+     -0.8660254037844348,
+     -0.08771962228153055,
+     -0.5930020782219583,
+     -0.8052009284796585,
+     -4.0939474033052647e-16,
+     0.08699981597109882,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "MruCINP1EX4l194Sh"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.8660254037844369,
+     5.9046511479792e-16,
+     -0.5000000000000001,
+     0.15891566159444429,
+     -0.49999999999999906,
+     -1.1123494571740761e-15,
+     -0.8660254037844374,
+     -0.09175,
+     -9.029918349540009e-16,
+     0.9999999999999987,
+     -6.526664208638627e-16,
+     -0.236,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "Msn3+DISZNu1DcW92"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.49999999999999956,
+     0.866025403784439,
+     -1.1893867570519917e-15,
+     -0.5227329337242889,
+     -0.866025403784439,
+     0.49999999999999956,
+     2.1097926220895728e-16,
+     -0.30179999999999685,
+     7.77406779270655e-16,
+     9.245495154273355e-16,
+     1.0,
+     -0.056000000000000376,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "MwYb6Crh7+JMOIsWP"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.4999999999999831,
+     0.8660254037844095,
+     0.0,
+     -0.057157676649769805,
+     -0.8660254037844202,
+     -0.49999999999998423,
+     0.0,
+     0.03299999999999787,
+     3.02250443477037e-16,
+     5.531187506489012e-15,
+     0.9999999999999725,
+     -0.39599999999999985,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "My2LLeEi6Q5GFr+IR"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.8660254037844369,
+     5.9046511479792e-16,
+     -0.5000000000000001,
+     0.18056629668905524,
+     -0.49999999999999906,
+     -1.1123494571740761e-15,
+     -0.8660254037844374,
+     -0.10424999999999998,
+     -9.029918349540009e-16,
+     0.9999999999999987,
+     -6.526664208638627e-16,
+     -0.236,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "MypR66BX9+LRaInMt"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.5000000000000009,
+     -0.8660254037844393,
+     5.360008622880772e-16,
+     0.5227329337242868,
+     0.8660254037844398,
+     0.5000000000000013,
+     -9.933372561786432e-16,
+     -0.3018000000000003,
+     5.922548156224928e-16,
+     9.608589999962535e-16,
+     0.9999999999999998,
+     -0.056000000000000445,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "I7OuOxaF6DL1kFdVX"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.5000000000000016,
+     -0.8660254037844396,
+     3.9810218997352026e-16,
+     0.5227329337242852,
+     0.8660254037844396,
+     0.5000000000000016,
+     -1.1595658112160967e-15,
+     -0.30180000000000323,
+     8.051623548862871e-16,
+     9.24549515427337e-16,
+     1.0000000000000007,
+     -0.056000000000000376,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "IP//c/zdHSD3//wh0"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -1.0000000000000007,
+     -1.1657341758564161e-15,
+     7.774067792706544e-16,
+     3.873965826132753e-15,
+     1.1657341758564165e-15,
+     -1.0000000000000007,
+     9.245495154273361e-16,
+     0.6035999999999999,
+     7.774067792706554e-16,
+     9.245495154273367e-16,
+     0.9999999999999993,
+     -0.056000000000000376,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "Ibktpn5p72QYpW7/I"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -1.0000000000000002,
+     -1.165734175856356e-15,
+     6.200104428478271e-16,
+     6.728447507716259e-16,
+     4.996003610812778e-16,
+     -1.0,
+     9.60858991281162e-16,
+     0.6035999999999998,
+     6.200103912381208e-16,
+     9.608589999962525e-16,
+     0.9999999999999992,
+     -0.056000000000000445,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "IcQHBYqVxnJfsQDjY"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.5000000000000003,
+     0.8660254037844377,
+     5.230729250385528e-16,
+     6.121666978156328e-17,
+     -0.8660254037844382,
+     -0.5000000000000007,
+     -1.0645355408558296e-15,
+     2.4793860881268318e-18,
+     -6.603783198318997e-16,
+     -9.85262214851887e-16,
+     0.9999999999999996,
+     -0.005999999999999886,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "IetE80i2M954mXDk4"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     1.0000000000000002,
+     1.0547118733939247e-15,
+     6.603783590932863e-16,
+     -3.2755546228888876e-17,
+     -4.996003610813469e-16,
+     1.0,
+     9.85262211543165e-16,
+     5.177549812185395e-17,
+     -6.603783198319001e-16,
+     -9.852622148518874e-16,
+     0.9999999999999997,
+     -0.0059999999999998865,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "IiQAeDDvOk43/B52s"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.5000000000000039,
+     0.6973244592141788,
+     0.5135548642371642,
+     -0.0813193612162674,
+     -0.8660254037844466,
+     0.40260046423982143,
+     0.2965010391109704,
+     -0.04694975508853855,
+     5.841681305351898e-16,
+     -0.5930020782219396,
+     0.8052009284796393,
+     0.04650901324672513,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "I0+cNVIyrNlva//te"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -5.718027423128013e-15,
+     1.000000000000006,
+     -1.1136381056364369e-14,
+     -0.03200000000000022,
+     -0.5930020782219579,
+     1.0590116288094186e-14,
+     0.8052009284796713,
+     0.10393103095739659,
+     0.8052009284796706,
+     1.653319311435589e-14,
+     0.5930020782219554,
+     0.09022321106430145,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "I52ZfkF8tbfrFYnm0"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.09050643679079959,
+     0.7110184128987765,
+     -0.6973244592141774,
+     -0.1950706973470313,
+     -0.8701788419016416,
+     -0.28408035711855345,
+     -0.4026004642398183,
+     -0.11262411962432436,
+     -0.4843525245171695,
+     0.6432349238173491,
+     0.5930020782219373,
+     0.1795690551837645,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "I6yN7zvkf9eXPjKQ3"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     1.000000000000018,
+     -2.6335862514005785e-15,
+     -6.799721857893747e-16,
+     4.2727870465121827e-17,
+     -4.524725335781467e-15,
+     0.8052009284796477,
+     -0.593002078221947,
+     0.09888031268703512,
+     -2.643019850067266e-15,
+     0.5930020782219478,
+     0.8052009284796534,
+     0.04272564234806535,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "IB49g0pAuUUol9GKS"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -3.9001267452884426e-15,
+     1.0,
+     -1.1259664447135718e-14,
+     -0.03199999999999995,
+     -0.5930020782219311,
+     7.20707737936677e-15,
+     0.8052009284796342,
+     0.08702181145932357,
+     0.8052009284796369,
+     9.825753824475017e-15,
+     0.5930020782219287,
+     0.07777016742164063,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "ICQUFo6PphAl6Kmb+"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.8287233965898662,
+     0.559658406480777,
+     -2.8527527562438593e-15,
+     -7.0337954753176e-15,
+     -0.3318785981374867,
+     0.4914346964489376,
+     0.8052009284796495,
+     0.023948007128729673,
+     0.45063746852976416,
+     -0.6672888483869545,
+     0.5930020782219555,
+     0.03131853562828054,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "IOEYBnvEYfEKZ5rVH"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.12694640133550922,
+     -0.7054241346662455,
+     -0.6973244592141778,
+     -0.020739582543487213,
+     0.8836348132260744,
+     0.23896104922939332,
+     -0.40260046423981494,
+     -0.011974003564370917,
+     0.45063746852974274,
+     -0.6672888483869407,
+     0.5930020782219387,
+     0.03131853562828053,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "IUCcHhu023VuuK1Sv"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -1.0000000000000062,
+     -2.113468995654459e-15,
+     -1.1928426303317168e-15,
+     1.579553184853486e-15,
+     2.4919945751923804e-16,
+     -0.805200928479637,
+     -0.5930020782219437,
+     0.0938995101770799,
+     6.055912986952301e-16,
+     -0.5930020782219411,
+     0.8052009284796344,
+     0.04650901324672513,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "IYsoXNGr89y/AV4nG"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.7988502013179679,
+     -0.6015300124302231,
+     -5.493859911042308e-15,
+     -6.838244344009423e-15,
+     0.3567085474839881,
+     -0.47371982956955794,
+     0.8052009284796421,
+     0.22524823924863688,
+     -0.48435252451718397,
+     0.64323492381735,
+     0.593002078221946,
+     0.1795690551837645,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "Ic+FcNa3SYKc6LW3L"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.4999999999999958,
+     0.6973244592141774,
+     0.5135548642371666,
+     -0.12501859310184388,
+     -0.8660254037844346,
+     0.402600464239814,
+     0.2965010391109669,
+     -0.07217951838105616,
+     -1.4732139119733034e-15,
+     -0.5930020782219384,
+     0.8052009284796339,
+     0.08367067448266068,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "IiNIRjlgFwn3DdDj8"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.49999999999998995,
+     0.6973244592142223,
+     0.5135548642371397,
+     -0.1280999222872661,
+     -0.8660254037844233,
+     0.4026004642397472,
+     0.29650103911094944,
+     -0.07395852461572325,
+     4.2847669856627135e-16,
+     -0.5930020782219388,
+     0.805200928479685,
+     0.0788394689117826,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "Ik2jGYqjYmyHSt80w"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -1.0000000000000002,
+     -7.99918873259039e-14,
+     -1.7271173430377553e-15,
+     -1.2003607647704496e-16,
+     1.026929589909472e-15,
+     -0.8052009284796354,
+     -0.593002078221908,
+     0.14791704923144644,
+     4.1792334981115235e-16,
+     -0.5930020782219386,
+     0.8052009284796846,
+     0.07883946891178259,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "In2Ly/PRJZRrueztk"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -1.0000000000000409,
+     -3.069396859581245e-15,
+     -3.3336419042566397e-15,
+     1.4651519487190066e-15,
+     1.4442717537152974e-15,
+     -0.8052009284796636,
+     -0.5930020782219455,
+     0.1443590367621149,
+     -1.472931773541483e-15,
+     -0.5930020782219628,
+     0.8052009284796371,
+     0.08367067448266069,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "InDNLB5XRLwMEJz/T"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.5135548642371592,
+     -0.5000000000000084,
+     -0.6973244592141766,
+     -0.059363099407114046,
+     0.29650103911096554,
+     0.8660254037844349,
+     -0.4026004642398284,
+     -0.07122371865076381,
+     0.8052009284796373,
+     6.7888403232352346e-15,
+     0.5930020782219338,
+     0.07777016742164061,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "IrG5cTpjDuphdKau1"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     -0.5000000000000161,
+     -0.6973244592141862,
+     0.5135548642371698,
+     -0.08563286272112117,
+     0.8660254037844601,
+     -0.4026004642398233,
+     0.29650103911097836,
+     -0.04944015634351747,
+     3.1220685758892586e-15,
+     0.5930020782219443,
+     0.8052009284796494,
+     0.042725642348065355,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "IribuqjJbd6Afgrye"
+    ]
+   },
+   {
+    "mateStatuses": null,
+    "transform": [
+     0.5135548642371592,
+     -0.5000000000000158,
+     -0.6973244592141696,
+     -0.07400691305061227,
+     0.2965010391109678,
+     0.866025403784437,
+     -0.4026004642398364,
+     -0.07967832839980046,
+     0.8052009284796363,
+     1.1117409076666362e-14,
+     0.5930020782219323,
+     0.09022321106430144,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hidden": false,
+    "fixed": false,
+    "path": [
+     "Iv9TMIIAPvzV63u58"
+    ]
+   }
+  ],
+  "isRigid": false,
+  "parametricInstances": [
+   {
+    "type": "Circular pattern",
+    "children": [
+     {
+      "instanceIds": [
+       "IetE80i2M954mXDk4",
+       "IiQAeDDvOk43/B52s"
+      ],
+      "seedOccurrence": "Moshf9jWFn2H18Mg8"
+     },
+     {
+      "instanceIds": [
+       "I7OuOxaF6DL1kFdVX",
+       "IcQHBYqVxnJfsQDjY"
+      ],
+      "seedOccurrence": "M+bhYBsY2tORLvXl3"
+     },
+     {
+      "instanceIds": [
+       "IP//c/zdHSD3//wh0",
+       "Ibktpn5p72QYpW7/I"
+      ],
+      "seedOccurrence": "MwYb6Crh7+JMOIsWP"
+     }
+    ],
+    "suppressed": false,
+    "name": "Circular pattern 1",
+    "id": "MCCG7mg5XwfaLn3NV"
+   },
+   {
+    "type": "Circular pattern",
+    "children": [
+     {
+      "instanceIds": [
+       "Ic+FcNa3SYKc6LW3L",
+       "I6yN7zvkf9eXPjKQ3"
+      ],
+      "seedOccurrence": "MehD25n3FKygzfWrI"
+     },
+     {
+      "instanceIds": [
+       "IribuqjJbd6Afgrye",
+       "IB49g0pAuUUol9GKS"
+      ],
+      "seedOccurrence": "M6IgShcRPPqz/cz41"
+     },
+     {
+      "instanceIds": [
+       "IrG5cTpjDuphdKau1",
+       "ICQUFo6PphAl6Kmb+"
+      ],
+      "seedOccurrence": "M5/FIBuAgzpBEoKvI"
+     },
+     {
+      "instanceIds": [
+       "In2Ly/PRJZRrueztk",
+       "Ik2jGYqjYmyHSt80w"
+      ],
+      "seedOccurrence": "MPo/PdTjl8922B2f2"
+     },
+     {
+      "instanceIds": [
+       "I0+cNVIyrNlva//te",
+       "IYsoXNGr89y/AV4nG"
+      ],
+      "seedOccurrence": "Mf8isYtoqKGITpZDj"
+     },
+     {
+      "instanceIds": [
+       "InDNLB5XRLwMEJz/T",
+       "IiNIRjlgFwn3DdDj8"
+      ],
+      "seedOccurrence": "MLoHoIVMrPsvrsXzc"
+     },
+     {
+      "instanceIds": [
+       "Iv9TMIIAPvzV63u58",
+       "I52ZfkF8tbfrFYnm0"
+      ],
+      "seedOccurrence": "M5+2hY6ozFVdIOJ67"
+     },
+     {
+      "instanceIds": [
+       "IUCcHhu023VuuK1Sv",
+       "IOEYBnvEYfEKZ5rVH"
+      ],
+      "seedOccurrence": "MeJ1kbSuzaQzBU4Fm"
+     }
+    ],
+    "suppressed": false,
+    "name": "Circular pattern 2",
+    "id": "Mqflwc0x7aJc7ABjP"
+   }
+  ],
+  "patterns": [
+   {
+    "type": "CIRCULAR",
+    "seedToPatternInstances": {
+     "Moshf9jWFn2H18Mg8": [
+      "IetE80i2M954mXDk4",
+      "IiQAeDDvOk43/B52s"
+     ],
+     "M+bhYBsY2tORLvXl3": [
+      "I7OuOxaF6DL1kFdVX",
+      "IcQHBYqVxnJfsQDjY"
+     ],
+     "MwYb6Crh7+JMOIsWP": [
+      "IP//c/zdHSD3//wh0",
+      "Ibktpn5p72QYpW7/I"
+     ]
+    },
+    "suppressed": false,
+    "name": "Circular pattern 1",
+    "id": "MCCG7mg5XwfaLn3NV"
+   },
+   {
+    "type": "CIRCULAR",
+    "seedToPatternInstances": {
+     "MeJ1kbSuzaQzBU4Fm": [
+      "IOEYBnvEYfEKZ5rVH",
+      "IUCcHhu023VuuK1Sv"
+     ],
+     "MehD25n3FKygzfWrI": [
+      "Ic+FcNa3SYKc6LW3L",
+      "I6yN7zvkf9eXPjKQ3"
+     ],
+     "M6IgShcRPPqz/cz41": [
+      "IB49g0pAuUUol9GKS",
+      "IribuqjJbd6Afgrye"
+     ],
+     "M5/FIBuAgzpBEoKvI": [
+      "ICQUFo6PphAl6Kmb+",
+      "IrG5cTpjDuphdKau1"
+     ],
+     "MPo/PdTjl8922B2f2": [
+      "In2Ly/PRJZRrueztk",
+      "Ik2jGYqjYmyHSt80w"
+     ],
+     "Mf8isYtoqKGITpZDj": [
+      "IYsoXNGr89y/AV4nG",
+      "I0+cNVIyrNlva//te"
+     ],
+     "M5+2hY6ozFVdIOJ67": [
+      "I52ZfkF8tbfrFYnm0",
+      "Iv9TMIIAPvzV63u58"
+     ],
+     "MLoHoIVMrPsvrsXzc": [
+      "InDNLB5XRLwMEJz/T",
+      "IiNIRjlgFwn3DdDj8"
+     ]
+    },
+    "suppressed": false,
+    "name": "Circular pattern 2",
+    "id": "Mqflwc0x7aJc7ABjP"
+   }
+  ],
+  "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/5ed1dab79c1b9c5a9089b3d0?configuration=default",
+  "instances": [
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <1>",
+    "id": "MKOkUyohIENnc3ANA",
+    "partId": "JHD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "8dfbb42f71a321a61372c441",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <2>",
+    "id": "M6IgShcRPPqz/cz41",
+    "partId": "JmD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "3168dc9d095792f6212b928e",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <3>",
+    "id": "Mf8isYtoqKGITpZDj",
+    "partId": "JHD",
+    "documentMicroversion": "6b614c4269761288b0ea212d",
+    "documentId": "3db901b123bbee05f5c196f3",
+    "elementId": "68af1a083e7d90e44c40f87c",
+    "fullConfiguration": "default",
+    "documentVersion": "df6a2a476d52135089053122",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <4>",
+    "id": "MLoHoIVMrPsvrsXzc",
+    "partId": "JHD",
+    "documentMicroversion": "c3b96ca15df8403343e6fd7b",
+    "documentId": "5e6db88e8a8d5328b172ba6d",
+    "elementId": "59890746941ebde49fa31a66",
+    "fullConfiguration": "default",
+    "documentVersion": "a9beffa67344022457765a6c",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <5>",
+    "id": "MeJ1kbSuzaQzBU4Fm",
+    "partId": "JHD",
+    "documentMicroversion": "d97a0d5b25a4e5fa91389bc4",
+    "documentId": "51aa3e7d16cc046d79714a7a",
+    "elementId": "3c166b7f26f467535e63234e",
+    "fullConfiguration": "default",
+    "documentVersion": "c0b9d775bd4b0993a30d794d",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "auger_cap <1>",
+    "id": "MehD25n3FKygzfWrI",
+    "partId": "KFfT",
+    "documentMicroversion": "8ebfe273098ac49454caa78e",
+    "documentId": "662954c72126c8a483f03c0b",
+    "elementId": "63238e12e60f9e265e93dfde",
+    "fullConfiguration": "default",
+    "documentVersion": "f3c5523f488f74bce81d2963",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "stepper_motor <1>",
+    "id": "M5+2hY6ozFVdIOJ67",
+    "partId": "KFnT",
+    "documentMicroversion": "8ebfe273098ac49454caa78e",
+    "documentId": "662954c72126c8a483f03c0b",
+    "elementId": "63238e12e60f9e265e93dfde",
+    "fullConfiguration": "default",
+    "documentVersion": "f3c5523f488f74bce81d2963",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Spur Gear (20 teeth) <1>",
+    "id": "M5/FIBuAgzpBEoKvI",
+    "partId": "JFD",
+    "documentMicroversion": "120eff16b37d4b2f206ebab4",
+    "documentId": "0401d55bca2deb006cc69926",
+    "elementId": "34e4bc84d0ac2aa4e927b73b",
+    "fullConfiguration": "default",
+    "documentVersion": "3a977107d507a934cbe945a2",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Clevis block <1>",
+    "id": "MPo/PdTjl8922B2f2",
+    "partId": "JHD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "5ef6a37b85850c1d033f632a",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Leg head <1>",
+    "id": "Moshf9jWFn2H18Mg8",
+    "partId": "JHD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "32564b9b82482a7a84eb1ed6",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Leg tube <1>",
+    "id": "M+bhYBsY2tORLvXl3",
+    "partId": "JrD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "cd9d7a620fe2c97403cd28aa",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Leg foot <1>",
+    "id": "MwYb6Crh7+JMOIsWP",
+    "partId": "J3D",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "1cd848a86f46d57945d1503f",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Leg head <2>",
+    "id": "IetE80i2M954mXDk4",
+    "partId": "JHD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "32564b9b82482a7a84eb1ed6",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Leg tube <2>",
+    "id": "I7OuOxaF6DL1kFdVX",
+    "partId": "JrD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "cd9d7a620fe2c97403cd28aa",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Leg foot <2>",
+    "id": "IP//c/zdHSD3//wh0",
+    "partId": "J3D",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "1cd848a86f46d57945d1503f",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Leg head <3>",
+    "id": "IiQAeDDvOk43/B52s",
+    "partId": "JHD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "32564b9b82482a7a84eb1ed6",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Leg tube <3>",
+    "id": "IcQHBYqVxnJfsQDjY",
+    "partId": "JrD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "cd9d7a620fe2c97403cd28aa",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Leg foot <3>",
+    "id": "Ibktpn5p72QYpW7/I",
+    "partId": "J3D",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "1cd848a86f46d57945d1503f",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <6>",
+    "id": "MhdS0zscqONrgIkHR",
+    "partId": "JHD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "8012a60576485956c063ac1f",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <7>",
+    "id": "My2LLeEi6Q5GFr+IR",
+    "partId": "JHD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "9f790982ce437fc637087e0a",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Spur Gear (20 teeth) <2>",
+    "id": "ICQUFo6PphAl6Kmb+",
+    "partId": "JFD",
+    "documentMicroversion": "120eff16b37d4b2f206ebab4",
+    "documentId": "0401d55bca2deb006cc69926",
+    "elementId": "34e4bc84d0ac2aa4e927b73b",
+    "fullConfiguration": "default",
+    "documentVersion": "3a977107d507a934cbe945a2",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Clevis block <2>",
+    "id": "In2Ly/PRJZRrueztk",
+    "partId": "JHD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "5ef6a37b85850c1d033f632a",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <8>",
+    "id": "IYsoXNGr89y/AV4nG",
+    "partId": "JHD",
+    "documentMicroversion": "6b614c4269761288b0ea212d",
+    "documentId": "3db901b123bbee05f5c196f3",
+    "elementId": "68af1a083e7d90e44c40f87c",
+    "fullConfiguration": "default",
+    "documentVersion": "df6a2a476d52135089053122",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "auger_cap <2>",
+    "id": "Ic+FcNa3SYKc6LW3L",
+    "partId": "KFfT",
+    "documentMicroversion": "8ebfe273098ac49454caa78e",
+    "documentId": "662954c72126c8a483f03c0b",
+    "elementId": "63238e12e60f9e265e93dfde",
+    "fullConfiguration": "default",
+    "documentVersion": "f3c5523f488f74bce81d2963",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <10>",
+    "id": "IOEYBnvEYfEKZ5rVH",
+    "partId": "JHD",
+    "documentMicroversion": "d97a0d5b25a4e5fa91389bc4",
+    "documentId": "51aa3e7d16cc046d79714a7a",
+    "elementId": "3c166b7f26f467535e63234e",
+    "fullConfiguration": "default",
+    "documentVersion": "c0b9d775bd4b0993a30d794d",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "stepper_motor <2>",
+    "id": "I52ZfkF8tbfrFYnm0",
+    "partId": "KFnT",
+    "documentMicroversion": "8ebfe273098ac49454caa78e",
+    "documentId": "662954c72126c8a483f03c0b",
+    "elementId": "63238e12e60f9e265e93dfde",
+    "fullConfiguration": "default",
+    "documentVersion": "f3c5523f488f74bce81d2963",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <12>",
+    "id": "IB49g0pAuUUol9GKS",
+    "partId": "JmD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "3168dc9d095792f6212b928e",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <14>",
+    "id": "InDNLB5XRLwMEJz/T",
+    "partId": "JHD",
+    "documentMicroversion": "c3b96ca15df8403343e6fd7b",
+    "documentId": "5e6db88e8a8d5328b172ba6d",
+    "elementId": "59890746941ebde49fa31a66",
+    "fullConfiguration": "default",
+    "documentVersion": "a9beffa67344022457765a6c",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Spur Gear (20 teeth) <3>",
+    "id": "IrG5cTpjDuphdKau1",
+    "partId": "JFD",
+    "documentMicroversion": "120eff16b37d4b2f206ebab4",
+    "documentId": "0401d55bca2deb006cc69926",
+    "elementId": "34e4bc84d0ac2aa4e927b73b",
+    "fullConfiguration": "default",
+    "documentVersion": "3a977107d507a934cbe945a2",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Clevis block <3>",
+    "id": "Ik2jGYqjYmyHSt80w",
+    "partId": "JHD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "5ef6a37b85850c1d033f632a",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <9>",
+    "id": "I0+cNVIyrNlva//te",
+    "partId": "JHD",
+    "documentMicroversion": "6b614c4269761288b0ea212d",
+    "documentId": "3db901b123bbee05f5c196f3",
+    "elementId": "68af1a083e7d90e44c40f87c",
+    "fullConfiguration": "default",
+    "documentVersion": "df6a2a476d52135089053122",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "auger_cap <3>",
+    "id": "I6yN7zvkf9eXPjKQ3",
+    "partId": "KFfT",
+    "documentMicroversion": "8ebfe273098ac49454caa78e",
+    "documentId": "662954c72126c8a483f03c0b",
+    "elementId": "63238e12e60f9e265e93dfde",
+    "fullConfiguration": "default",
+    "documentVersion": "f3c5523f488f74bce81d2963",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <11>",
+    "id": "IUCcHhu023VuuK1Sv",
+    "partId": "JHD",
+    "documentMicroversion": "d97a0d5b25a4e5fa91389bc4",
+    "documentId": "51aa3e7d16cc046d79714a7a",
+    "elementId": "3c166b7f26f467535e63234e",
+    "fullConfiguration": "default",
+    "documentVersion": "c0b9d775bd4b0993a30d794d",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "stepper_motor <3>",
+    "id": "Iv9TMIIAPvzV63u58",
+    "partId": "KFnT",
+    "documentMicroversion": "8ebfe273098ac49454caa78e",
+    "documentId": "662954c72126c8a483f03c0b",
+    "elementId": "63238e12e60f9e265e93dfde",
+    "fullConfiguration": "default",
+    "documentVersion": "f3c5523f488f74bce81d2963",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <13>",
+    "id": "IribuqjJbd6Afgrye",
+    "partId": "JmD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "3168dc9d095792f6212b928e",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "Part 1 <15>",
+    "id": "IiNIRjlgFwn3DdDj8",
+    "partId": "JHD",
+    "documentMicroversion": "c3b96ca15df8403343e6fd7b",
+    "documentId": "5e6db88e8a8d5328b172ba6d",
+    "elementId": "59890746941ebde49fa31a66",
+    "fullConfiguration": "default",
+    "documentVersion": "a9beffa67344022457765a6c",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "P16-200 housing <1>",
+    "id": "MSs1kQCbg49eMWBpe",
+    "partId": "JFH",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "24c921a28500772499ee8c46",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "P16-200 rod <1>",
+    "id": "MR7OQ+/6Kc67J4Tng",
+    "partId": "JFD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "24c921a28500772499ee8c46",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "P16 U-bracket <1>",
+    "id": "MkZkGEUPn1WecvUVg",
+    "partId": "JHD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "481b1640d4ecfacf690c9c36",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "M4 x 20 socket head screw <1>",
+    "id": "MRErtUL+R+qslKLss",
+    "partId": "JFD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "685664c98f96579c0c89539b",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "M3 x 12 button head screw <1>",
+    "id": "Mr6DShMdes7fYe/6x",
+    "partId": "JFH",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "685664c98f96579c0c89539b",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "M3 hex nut <1>",
+    "id": "MPXxlUdsVpw3nvrCO",
+    "partId": "JFL",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "685664c98f96579c0c89539b",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "M4 nyloc nut <1>",
+    "id": "MruCINP1EX4l194Sh",
+    "partId": "JFP",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "685664c98f96579c0c89539b",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "8-32 lock nut <1>",
+    "id": "Msn3+DISZNu1DcW92",
+    "partId": "JFT",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "685664c98f96579c0c89539b",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   },
+   {
+    "type": "Part",
+    "isStandardContent": false,
+    "suppressed": false,
+    "name": "8-32 x 5-8 pan head screw <1>",
+    "id": "MypR66BX9+LRaInMt",
+    "partId": "JFD",
+    "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+    "documentId": "1f033c26f75115eeb9473763",
+    "elementId": "02cc5cab7ed65acbe45f234e",
+    "fullConfiguration": "default",
+    "configuration": "default"
+   }
+  ],
+  "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+  "documentId": "1f033c26f75115eeb9473763",
+  "elementId": "5ed1dab79c1b9c5a9089b3d0",
+  "fullConfiguration": "default",
+  "configuration": "default"
+ },
+ "subAssemblies": [],
+ "parts": [
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/5e6db88e8a8d5328b172ba6d/v/a9beffa67344022457765a6c/e/59890746941ebde49fa31a66/pi/026363f24bbf60119d2159bf?configuration=default&linkDocumentId=1f033c26f75115eeb9473763",
+   "bodyType": "solid",
+   "partId": "JHD",
+   "documentMicroversion": "c3b96ca15df8403343e6fd7b",
+   "documentId": "5e6db88e8a8d5328b172ba6d",
+   "elementId": "59890746941ebde49fa31a66",
+   "fullConfiguration": "default",
+   "documentVersion": "a9beffa67344022457765a6c",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/24c921a28500772499ee8c46/pi/72da3ab39c9eab3342bb3edb?configuration=default",
+   "bodyType": "solid",
+   "partId": "JFD",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "24c921a28500772499ee8c46",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/24c921a28500772499ee8c46/pi/f2c37352a299ab584f6d55ec?configuration=default",
+   "bodyType": "solid",
+   "partId": "JFH",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "24c921a28500772499ee8c46",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/685664c98f96579c0c89539b/pi/0699e49a2780b92d578ac6b3?configuration=default",
+   "bodyType": "solid",
+   "partId": "JFL",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "685664c98f96579c0c89539b",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/685664c98f96579c0c89539b/pi/5f1d91679cfe6a3d2ac27d55?configuration=default",
+   "bodyType": "solid",
+   "partId": "JFP",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "685664c98f96579c0c89539b",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/685664c98f96579c0c89539b/pi/484642824846722bf14068b3?configuration=default",
+   "bodyType": "solid",
+   "partId": "JFD",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "685664c98f96579c0c89539b",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/685664c98f96579c0c89539b/pi/a062c240e815be65c690e365?configuration=default",
+   "bodyType": "solid",
+   "partId": "JFT",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "685664c98f96579c0c89539b",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/685664c98f96579c0c89539b/pi/9608c6929a4c2ee4b9b64c9a?configuration=default",
+   "bodyType": "solid",
+   "partId": "JFH",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "685664c98f96579c0c89539b",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/0401d55bca2deb006cc69926/v/3a977107d507a934cbe945a2/e/34e4bc84d0ac2aa4e927b73b/pi/cc2036e648f5007136955170?configuration=default&linkDocumentId=1f033c26f75115eeb9473763",
+   "bodyType": "solid",
+   "partId": "JFD",
+   "documentMicroversion": "120eff16b37d4b2f206ebab4",
+   "documentId": "0401d55bca2deb006cc69926",
+   "elementId": "34e4bc84d0ac2aa4e927b73b",
+   "fullConfiguration": "default",
+   "documentVersion": "3a977107d507a934cbe945a2",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/32564b9b82482a7a84eb1ed6/pi/ab84a2a9e4d003dfc4c9c963?configuration=default",
+   "bodyType": "solid",
+   "partId": "JHD",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "32564b9b82482a7a84eb1ed6",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/481b1640d4ecfacf690c9c36/pi/521d95d26583b7bb12c94d74?configuration=default",
+   "bodyType": "solid",
+   "partId": "JHD",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "481b1640d4ecfacf690c9c36",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/662954c72126c8a483f03c0b/v/f3c5523f488f74bce81d2963/e/63238e12e60f9e265e93dfde/pi/ca2e6259c010632aa28d2363?configuration=default&linkDocumentId=1f033c26f75115eeb9473763",
+   "bodyType": "solid",
+   "partId": "KFnT",
+   "documentMicroversion": "8ebfe273098ac49454caa78e",
+   "documentId": "662954c72126c8a483f03c0b",
+   "elementId": "63238e12e60f9e265e93dfde",
+   "fullConfiguration": "default",
+   "documentVersion": "f3c5523f488f74bce81d2963",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/662954c72126c8a483f03c0b/v/f3c5523f488f74bce81d2963/e/63238e12e60f9e265e93dfde/pi/32a7ed02bf1937bd540ec4a3?configuration=default&linkDocumentId=1f033c26f75115eeb9473763",
+   "bodyType": "solid",
+   "partId": "KFfT",
+   "documentMicroversion": "8ebfe273098ac49454caa78e",
+   "documentId": "662954c72126c8a483f03c0b",
+   "elementId": "63238e12e60f9e265e93dfde",
+   "fullConfiguration": "default",
+   "documentVersion": "f3c5523f488f74bce81d2963",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/3db901b123bbee05f5c196f3/v/df6a2a476d52135089053122/e/68af1a083e7d90e44c40f87c/pi/49b1dda0d7ebbf9c65e7752e?configuration=default&linkDocumentId=1f033c26f75115eeb9473763",
+   "bodyType": "solid",
+   "partId": "JHD",
+   "documentMicroversion": "6b614c4269761288b0ea212d",
+   "documentId": "3db901b123bbee05f5c196f3",
+   "elementId": "68af1a083e7d90e44c40f87c",
+   "fullConfiguration": "default",
+   "documentVersion": "df6a2a476d52135089053122",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/1cd848a86f46d57945d1503f/pi/4a899fc6418bb1c3ad9e1922?configuration=default",
+   "bodyType": "solid",
+   "partId": "J3D",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "1cd848a86f46d57945d1503f",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/8012a60576485956c063ac1f/pi/044ae7ab11c6ddb35d556833?configuration=default",
+   "bodyType": "solid",
+   "partId": "JHD",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "8012a60576485956c063ac1f",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/5ef6a37b85850c1d033f632a/pi/a99733878ae386cc41cdc9a1?configuration=default",
+   "bodyType": "solid",
+   "partId": "JHD",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "5ef6a37b85850c1d033f632a",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/cd9d7a620fe2c97403cd28aa/pi/b6e5ed9cd07e49c8ea7a4ffe?configuration=default",
+   "bodyType": "solid",
+   "partId": "JrD",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "cd9d7a620fe2c97403cd28aa",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/3168dc9d095792f6212b928e/pi/4287a20533aedc206c9d2844?configuration=default",
+   "bodyType": "solid",
+   "partId": "JmD",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "3168dc9d095792f6212b928e",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/51aa3e7d16cc046d79714a7a/v/c0b9d775bd4b0993a30d794d/e/3c166b7f26f467535e63234e/pi/ceab0cb6264f11a20e4b173c?configuration=default&linkDocumentId=1f033c26f75115eeb9473763",
+   "bodyType": "solid",
+   "partId": "JHD",
+   "documentMicroversion": "d97a0d5b25a4e5fa91389bc4",
+   "documentId": "51aa3e7d16cc046d79714a7a",
+   "elementId": "3c166b7f26f467535e63234e",
+   "fullConfiguration": "default",
+   "documentVersion": "c0b9d775bd4b0993a30d794d",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/02cc5cab7ed65acbe45f234e/pi/4b5be0c958621fb2f5bbe261?configuration=default",
+   "bodyType": "solid",
+   "partId": "JFD",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "02cc5cab7ed65acbe45f234e",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/8dfbb42f71a321a61372c441/pi/f35b9b611241b5a4e3552de5?configuration=default",
+   "bodyType": "solid",
+   "partId": "JHD",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "8dfbb42f71a321a61372c441",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  },
+  {
+   "isStandardContent": false,
+   "metadataHref": "https://cad.onshape.com/api/metadata/d/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/9f790982ce437fc637087e0a/pi/0ebf3a8056c46fb1dea33eaf?configuration=default",
+   "bodyType": "solid",
+   "partId": "JHD",
+   "documentMicroversion": "88ba77ddd0c7a57b4944beb0",
+   "documentId": "1f033c26f75115eeb9473763",
+   "elementId": "9f790982ce437fc637087e0a",
+   "fullConfiguration": "default",
+   "configuration": "default"
+  }
+ ],
+ "partStudioFeatures": []
+}

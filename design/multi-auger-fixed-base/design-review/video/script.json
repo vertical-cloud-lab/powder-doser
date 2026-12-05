@@ -1,0 +1,229 @@
+{
+ "title": "Tri-auger powder doser: design review pre-read",
+ "voice": "af_heart",
+ "say": {
+  "NEMA 11": "NEMA eleven",
+  "P16-200": "P sixteen, two hundred",
+  "P16": "P sixteen",
+  "HR-250AZ": "H R two fifty A Z",
+  "TMC2209": "T M C twenty-two oh nine",
+  "#8-32": "number eight thirty-two",
+  "PLA": "P L A",
+  "LAC": "L A C",
+  "A&D": "A and D",
+  "Tic T500": "Tic T five hundred",
+  "DRV8871": "D R V eighty-eight seventy-one",
+  "#204": "two oh four",
+  "#228": "two twenty-eight",
+  "U-bracket": "U bracket",
+  "mL": "millilitre",
+  "1 Dec": "the first of December",
+  "4 Dec": "the fourth of December",
+  "Ethan's": "Ethan's",
+  "e.g.": "for example"
+ },
+ "segments": [
+  {
+   "id": "title",
+   "kind": "slide",
+   "title": "Tri-auger powder doser",
+   "subtitle": "Design review pre-read",
+   "bullets": [
+    "BYU Vertical Cloud Lab · review on Tuesday 8 December 2026",
+    "Issue #228 · design history in #204 · poster in #225",
+    "Script, renders and bill of materials made by Claude, an AI agent, from the repository; synthetic narration"
+   ],
+   "say": [
+    "This is the pre-read for next Tuesday's design review of the tri-auger powder doser.",
+    "In about seven minutes, it covers why we're building it, how it goes together, how it doses, what it costs, and the decisions we need to make in the meeting.",
+    "Please watch it before the meeting, so we can spend the hour on questions rather than on a presentation."
+   ]
+  },
+  {
+   "id": "why",
+   "kind": "image",
+   "title": "Why three augers",
+   "image": "../../poster/doser_comparison.png",
+   "say": [
+    "Today's doser holds one auger. To make a blend of three powders, someone swaps the auger by hand between powders.",
+    "The tri-auger keeps three augers loaded over one beaker, so ten three-powder blends take ten hands-on steps instead of thirty.",
+    "For scale, a commercial doser like the Mettler Toledo Quantos costs tens of thousands of dollars. This station's parts come to about eight hundred and sixty."
+   ]
+  },
+  {
+   "id": "station",
+   "kind": "image",
+   "title": "The station",
+   "caption": "Labelled poster render, 1 Dec 2026",
+   "image": "../../poster/tristar_labeled.png",
+   "say": [
+    "Here is the station. Three doser modules sit a hundred and twenty degrees apart on a one-piece printed base, with their outlets over a single beaker.",
+    "Each module keeps today's auger, cap, rear bracket, NEMA 11 stepper and drive pinion. The servo and the big tilt gears are gone.",
+    "Instead, an Actuonix P16 linear actuator with a two hundred millimetre stroke pushes on a clevis block under each mounting plate, and tilts the plate about its hinge.",
+    "Three telescoping aluminium legs hold the base high enough to stand over the balance."
+   ]
+  },
+  {
+   "id": "now",
+   "kind": "image",
+   "title": "What changed since the poster renders",
+   "caption": "Ethan's Onshape assembly on 4 Dec 2026",
+   "image": "../media/station_now.png",
+   "say": [
+    "This is Ethan's Onshape assembly as it is today, the fourth of December.",
+    "Since the poster renders on the first, all three actuators have been added to the Onshape pattern, and the plates now sit at nineteen degrees, with each rod forty millimetres out.",
+    "No printed part has changed shape since then."
+   ]
+  },
+  {
+   "id": "explode",
+   "kind": "clip",
+   "title": "Every part, pulled apart",
+   "caption": "From Ethan's Onshape assembly of 4 Dec, with the actuators, solenoids and hardware added",
+   "clip": "../media/explode.mp4",
+   "say": [
+    "Here's every part, pulled apart along the direction it goes on.",
+    "First, the plates come back to level. Then the screws, nuts and pins back out, the auger, brackets, stepper and solenoid lift off each plate, and the plates, actuators and legs follow.",
+    "Per station, that's one base, three identical modules with their legs and actuators, and eighty-four screws, nuts and pins in the model."
+   ]
+  },
+  {
+   "id": "status",
+   "kind": "image",
+   "title": "Where each part comes from",
+   "image": "../media/exploded_status.png",
+   "say": [
+    "Coloured by where each part comes from, the blue parts are new prints: the base, the leg heads, the feet, the clevis blocks and the tap brackets.",
+    "The orange mounting plate is today's plate with its gears removed. Grey parts reuse today's designs, and the dark parts are bought: the actuators, the leg tubes and the hardware.",
+    "So most of the new risk sits in the blue and orange parts, and in how they meet the actuators."
+   ]
+  },
+  {
+   "id": "dose",
+   "kind": "clip",
+   "title": "How it doses: tilt, rotate, tap",
+   "caption": "The #204 dosing animation of 1 Dec, drawn from the CAD of 30 Nov in that thread's colours; the augers turn slower than in a real dose",
+   "clip": "../../renders/dosing_animation.mp4",
+   "say": [
+    "Each module doses the way today's doser does: tilt, rotate, tap.",
+    "The actuator tilts the plate to forty degrees, running its rod from about four and a half to eighty-six millimetres out.",
+    "The stepper turns the auger through a twenty to forty-four tooth gear pair, and the powder screws out of the outlet. Then the solenoid taps the tube for the last few grains.",
+    "The modules can dose one at a time, or all three together into the same beaker.",
+    "One caution: the balance only weighs the total, so the last milligrams of each powder have to go one at a time."
+   ]
+  },
+  {
+   "id": "balance",
+   "kind": "image",
+   "title": "Over the balance",
+   "caption": "A&D HR-250AZ, modelled from A&D's drawing; 250 mL beaker on a printed column",
+   "image": "../../poster/tristar_labeled_balance.png",
+   "say": [
+    "The station stands over an A&D HR-250AZ analytical balance, with a two hundred and fifty millilitre beaker on a printed column, its rim just under the base.",
+    "In the model, the beaker clears the base by about five millimetres, and the balance, with its lid off, clears the station by sixty-eight millimetres.",
+    "The column and the beaker weigh about a hundred and eighty grams together, which leaves about seventy grams of the balance's two hundred and fifty-two gram capacity for powder."
+   ]
+  },
+  {
+   "id": "bom",
+   "kind": "image",
+   "title": "Bill of materials",
+   "image": "../media/bom_cost.png",
+   "say": [
+    "The bill of materials comes to about eight hundred and sixty dollars per station, before the balance.",
+    "The three actuators and their control boards are more than half of that. Reading the actuators' potentiometers on the Pico, and using TMC2209 stepper drivers, could save about two hundred dollars.",
+    "The printed parts take about two and a quarter kilograms of PLA, and the three leg heads are most of it."
+   ]
+  },
+  {
+   "id": "decisions",
+   "kind": "slide",
+   "title": "Decisions for Tuesday",
+   "bullets": [
+    "The gate: print and build a first article? One module, or the whole station?",
+    "Actuator control: three LAC boards, or the Pico's ADC pins and a DRV8871 each?",
+    "Stepper drivers: Tic T500 (today's firmware) or TMC2209?",
+    "Power: today's 60 W supply moving one actuator at a time, or a bigger supply?",
+    "Dose all three at once, or one powder at a time?",
+    "Vessel and tare: the 250 mL beaker on a column, or something lighter?",
+    "What gets fixed before printing (next slide)"
+   ],
+   "say": [
+    "The meeting should settle one gate: whether to print and build a first article, and if so, one module or the whole station.",
+    "Around that, there are six smaller decisions: how to drive the actuators, which stepper drivers to use, the power supply, whether to dose all three powders at once, the vessel and its tare, and what to fix before printing."
+   ]
+  },
+  {
+   "id": "open",
+   "kind": "slide",
+   "title": "Open items found in the CAD",
+   "bullets": [
+    "Leg screw holes: a shallow counterbore, not a countersink, so M4 heads stand about 2.3 mm proud (still so on 4 Dec)",
+    "U-bracket pocket: 15.1 mm, about 1.8 mm of play each way (still so on 4 Dec)",
+    "Clevis block: nut pockets 0.65 mm from the end of the 24 mm pad (still so on 4 Dec)",
+    "Rear-pin screw: #8-32 x 5/8 in is short for a nylon-insert nut",
+    "Actuator travel limits not set in Onshape; how the hinge screws are held not decided",
+    "Not in the CAD yet: stepper and bracket screws, set screws, cables, an electronics box, a power switch"
+   ],
+   "say": [
+    "The checks on issue #204 left a short fix list. Three items were re-measured on today's parts, and all three are still open.",
+    "The leg screw holes in the base have a shallow counterbore instead of a countersink, so the flat-head screws would stand proud, right where the plate clears the shelf by two millimetres.",
+    "The U-bracket pocket gives the bracket almost two millimetres of play, and the clevis block's nut pockets come within a millimetre of its end.",
+    "Also open: the rear pin screw is a little short for a nylon-insert nut, the actuator travel limits aren't set in Onshape, and nobody has decided how the hinge screws are held.",
+    "And some things aren't in the model at all yet: the stepper and bracket screws, the cables over the full tilt, a box for the electronics, and a power switch."
+   ]
+  },
+  {
+   "id": "meeting",
+   "kind": "slide",
+   "title": "How the hour runs",
+   "bullets": [
+    "0-5 min: the gate and the decisions",
+    "5-15: read the pre-read in silence",
+    "15-20: Ethan: what changed, and what is least certain",
+    "20-38: walk the checklist; log defects, questions and ideas, but don't fix them in the room",
+    "38-48: pre-mortem: \"It's June and the tri-auger failed. Why?\"",
+    "48-55: decisions, with the reasons written down",
+    "55-60: actions, each with an owner and a date"
+   ],
+   "say": [
+    "The meeting borrows a few proven practices.",
+    "It starts with the written pre-read, read in silence, the way Amazon starts meetings with its six-page memos.",
+    "Then a checklist walk-through, which finds problems without trying to fix them in the room, and a pre-mortem, where everyone imagines the project has failed and writes down why.",
+    "We finish with decisions and actions, each with an owner and a date."
+   ]
+  },
+  {
+   "id": "ai",
+   "kind": "slide",
+   "title": "Reviewing a design an AI agent helped make",
+   "bullets": [
+    "Every number has a source: a datasheet, a measurement, the CAD, or an unchecked AI estimate",
+    "Redo the key numbers by hand: actuator margin, power budget, tare",
+    "Check geometry with calipers and datasheets, not renders",
+    "Compare each revision with the last one reviewed",
+    "Each reviewer says what they checked themselves",
+    "People sign off, not the agent"
+   ],
+   "say": [
+    "Much of this design's concept work, clearance checks, renders and costing was done by an AI agent, Claude, working from Ethan's comments on GitHub, while Ethan built and refined the parts in Onshape.",
+    "That changes what we check. Every number in the pre-read should have a source, the key calculations should be redone by hand, and the geometry should be checked against datasheets and calipers, not renders.",
+    "Studies of AI-assisted work also find that people tend to over-trust it. So in the meeting, each of us should say what we checked ourselves, and the people, not the agent, sign off."
+   ]
+  },
+  {
+   "id": "close",
+   "kind": "slide",
+   "title": "Before Tuesday",
+   "bullets": [
+    "Look at the exploded views and the bill of materials: design/multi-auger-fixed-base/design-review",
+    "Read the decisions and the open items",
+    "Add your questions as comments on issue #228"
+   ],
+   "say": [
+    "Before Tuesday, please look over the exploded views and the bill of materials in the pull request linked in the description, and add any questions as comments on issue #228.",
+    "Thanks, and see you Tuesday."
+   ]
+  }
+ ]
+}

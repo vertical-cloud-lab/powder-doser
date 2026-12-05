@@ -1,0 +1,93 @@
+{
+ "what": "Animation of the tri-star dosing (tilt, rotate, tap), one auger at a time and all three; see animate_dosing.py",
+ "frames": 693,
+ "fps": 20,
+ "seconds": 34.65,
+ "dose_tilt_deg": 40.0,
+ "auger_deg_per_s": 80.0,
+ "pinion_ratio": 2.2,
+ "plunger_stroke_mm": 4.0,
+ "modules": {
+  "A": {
+   "onshape_module": false,
+   "tilt_in_onshape_deg": 43.27,
+   "rod_out_mm_at": {
+    "0": 4.47,
+    "20": 41.84,
+    "40": 85.71,
+    "60": 129.5,
+    "90": 185.71
+   },
+   "tube_inner_radius_mm": 10.68,
+   "solenoid_icp_rms_mm": 0.673,
+   "tap_and_rear_bracket_behind_hinge_mm": {
+    "tap": 52.3,
+    "rear": 124.0
+   }
+  },
+  "B": {
+   "onshape_module": false,
+   "tilt_in_onshape_deg": 43.27,
+   "rod_out_mm_at": {
+    "0": 4.47,
+    "20": 41.84,
+    "40": 85.71,
+    "60": 129.5,
+    "90": 185.71
+   },
+   "tube_inner_radius_mm": 10.68,
+   "solenoid_icp_rms_mm": 0.673,
+   "tap_and_rear_bracket_behind_hinge_mm": {
+    "tap": 52.3,
+    "rear": 124.0
+   }
+  },
+  "C": {
+   "onshape_module": true,
+   "tilt_in_onshape_deg": 43.27,
+   "rod_out_mm_at": {
+    "0": 4.47,
+    "20": 41.84,
+    "40": 85.71,
+    "60": 129.5,
+    "90": 185.71
+   },
+   "tube_inner_radius_mm": 10.68,
+   "solenoid_icp_rms_mm": 0.673,
+   "tap_and_rear_bracket_behind_hinge_mm": {
+    "tap": 52.3,
+    "rear": 124.0
+   }
+  }
+ },
+ "beaker": {
+  "od_mm": 70.0,
+  "h_mm": 95.0,
+  "rim_above_shelf_top_mm": 10.0
+ },
+ "camera": {
+  "az": -100.0,
+  "el": 30.0,
+  "scale": 190.32481947099274,
+  "focal": [
+   29.58334321518865,
+   42.35181189008633,
+   81.13876244976427
+  ]
+ },
+ "api": {
+  "stl_exports": 0,
+  "http_requests_incl_redirects": 0,
+  "note": "0 when the STL cache in /tmp/render_cache is warm"
+ },
+ "outputs": [
+  "renders/dosing_animation.mp4",
+  "renders/dosing_animation.gif",
+  "renders/dosing_storyboard.png"
+ ],
+ "bytes": {
+  "dosing_animation.mp4": 982383,
+  "dosing_animation.gif": 3218360
+ },
+ "seconds_to_render": 275.0
+}
