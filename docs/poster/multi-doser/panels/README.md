@@ -111,7 +111,7 @@ competed, and numbers could read as an order to use the feeds in).
   still says the doser isn't built.
 - **The dosing animation on a tablet** next to P0, looping, until the YouTube playlist exists.
 
-## Ten rubber ducks from Edison
+## Eleven rubber ducks from Edison
 
 1. **The plan** ([`edison/rubber-duck-1-plan/`](edison/rubber-duck-1-plan), literature search): which delights carry
    the finding, strips rather than dials, cut the decorative ideas.
@@ -209,6 +209,13 @@ competed, and numbers could read as an order to use the feeds in).
     "Example schedule, not test data"), a cost heading without the bottleneck, and a longer chemistry caption. Both
     cold reads found the mixed A+B block neater than the chemistry can promise. Its four beads are drawn A B B A, not
     alternating, and how two monomers dosed together mix depends on the pair, so that is left to the presenter.
+11. **A cold read of poster C** ([`edison/rubber-duck-11-cold-read-c/`](edison/rubber-duck-11-cold-read-c), the same
+    question, on [`../landscape-c/`](../landscape-c) as it stood at commit c02c3d0, which a separate run is making
+    from Sterling's "try again"): it got the message and the design-only status from the glance too. Without B's
+    "Example schedule, not test data", the timeline "isn't labeled as an example", and "stops after work" sounded
+    universal; it took "so nobody swaps augers by hand" as an achieved result even with "a design, not yet built"
+    under the heading, "Polymer chain it makes" as guaranteed, and "$860 + $1,500 (scale)" as not labelled an
+    estimate. Its suggested rewordings are in its answer, for that run and Sterling; this run changed nothing in C.
 
 ## The billboard
 
