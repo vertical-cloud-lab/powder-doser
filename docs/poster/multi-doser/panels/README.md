@@ -14,8 +14,8 @@ GitHub Pages address, `vertical-cloud-lab.github.io/powder-doser`, is printed un
 **To print now:** the B posters without the YouTube box, landscape
 ([54 × 36 in](../poster-landscape-panels-b-no-video.pdf), or [fitted to 40 × 30 in](../poster-landscape-panels-b-no-video-40x30.pdf))
 or portrait ([36 × 48 in](../poster-portrait-panels-b-no-video.pdf), or [fitted to 30 × 40 in](../poster-portrait-panels-b-no-video-30x40.pdf)).
-Edison's eight reviews end on go. Before ordering, a person checks the board size, Philip's OK to be quoted, and a
-printed proof ([what to check](#what-is-illustrative-and-what-to-check-before-printing)). With the team's billboard
+Edison's eight reviews end on go. Before ordering, a person checks the board size, Philip's OK to be quoted, the
+Quantos price, and a printed proof ([what to check](#what-is-illustrative-and-what-to-check-before-printing)). With the team's billboard
 (A) instead: landscape [54 × 36 in](../poster-landscape-panels-no-video.pdf) or [40 × 30 in](../poster-landscape-panels-no-video-40x30.pdf),
 portrait [36 × 48 in](../poster-portrait-panels-no-video.pdf) or [30 × 40 in](../poster-portrait-panels-no-video-30x40.pdf).
 
@@ -250,8 +250,10 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
   described separate doses with waits, not overnight dosing: the overnight part is what the doser is designed for,
   so P0's doser row says it "would continue overnight", and the billboard says "Design only · not yet built or
   tested". P3 says "Design render · not yet built" under the render.
-- **Prices** (P1): vendor estimates. `paper/background/01` puts a standalone Quantos at $30k–50k. Our $2,360 is
-  the parts list priced on Dec 1, 2026 plus the balance, for a design not yet built.
+- **Prices** (P1): vendor estimates. `paper/background/01` puts a standalone Quantos at $30k–50k (vendor quote
+  required), under the $75k that P1 and the receipts carry over from the lab's first poster; if that's the better
+  figure, change the price in `DATA` and the range in P1's heading ("$75k–$300k"), both in `make_panels.py`, and
+  rebuild. Our $2,360 is the parts list priced on Dec 1, 2026 plus the balance, for a design not yet built.
 - **Philip** is named and quoted in P2 and P0, as on the earlier poster: ask him first ([`../README.md`](../README.md#before-printing)).
 - **Print the proof tiles** at Actual size on US letter: [`../proof-tiles-landscape-panels-b.pdf`](../proof-tiles-landscape-panels-b.pdf)
   or [`../proof-tiles-portrait-panels-b.pdf`](../proof-tiles-portrait-panels-b.pdf). Each is eight parts of the poster at
