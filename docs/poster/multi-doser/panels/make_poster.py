@@ -43,7 +43,8 @@ CARDS = [
                            "a single base without someone having to switch the augers, and the agent's first design "
                            "concept 45 minutes after that first comment. Below, the 29 comments to @claude over 24 days as dots, one of "
                            "them the chemist's."),
-    ("p3_design", "04, Hardware. Three augers share one beaker and one balance, so nobody swaps augers by hand. The CAD "
+    ("p3_design", "04, Hardware. In this design, three augers share one beaker and one balance, so nobody swaps augers by "
+                  "hand. The CAD "
                   "render with powders A, B and C on the three augers, and callouts: three augers, one per powder, each "
                   "tilts, turns and taps out its own dose, into one beaker, on one balance to weigh each dose. "
                   "Design render, not yet built."),

@@ -171,7 +171,9 @@ def p3_design() -> str:
     img_w = iw * s
     P = lambda px, py: (x0 + px * s, y0 + py * s)          # render pixels -> pt
     body = [kicker(4, "Hardware"),
-            rich(PAD, PAD + 88, "Three augers share **one beaker**\n**and one balance**, so nobody\nswaps augers by hand",
+            # "In this design," first: a first-time reader took the present tense for a tested device, because
+            # "Design render · not yet built" comes after the heading (Edison rubber duck 9, a cold read)
+            rich(PAD, PAD + 88, "In this design, three augers\nshare **one beaker and one balance**,\nso nobody swaps augers by hand",
                  cls="h", line_h=56)]
     body.append('<defs><linearGradient id="fadeR" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
                 '<stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>'
@@ -204,7 +206,7 @@ def p3_design() -> str:
     # what this is: a design, not a device (Edison rubber duck 2: main copy, not a source note)
     body.append(f'<text x="{W - PAD:.1f}" y="{H - PAD - 26:.1f}" class="labb" text-anchor="end">Design render · not yet built</text>')
     body.append(f'<text x="{W - PAD:.1f}" y="{H - PAD + 6:.1f}" class="src" text-anchor="end">CAD, issue #204, Dec 2026</text>')
-    return page("Three augers share one beaker and one balance", CARD_W_IN, CARD_H_IN, "\n".join(body))
+    return page("In this design, three augers share one beaker and one balance", CARD_W_IN, CARD_H_IN, "\n".join(body))
 
 
 # ---------------------------------------------------------------- P4: how we built it

@@ -15,7 +15,8 @@ GitHub Pages address, `vertical-cloud-lab.github.io/powder-doser`, is printed un
 **To print now:** the B posters without the YouTube box, landscape
 ([54 × 36 in](../poster-landscape-panels-b-no-video.pdf), or [fitted to 40 × 30 in](../poster-landscape-panels-b-no-video-40x30.pdf))
 or portrait ([36 × 48 in](../poster-portrait-panels-b-no-video.pdf), or [fitted to 30 × 40 in](../poster-portrait-panels-b-no-video-30x40.pdf)).
-Edison's eight reviews end on go. Before ordering, a person checks the board size, Philip's OK to be quoted, the
+Edison's seventh and eighth reviews were go with no fixes; its ninth, a cold read, changed 04 Hardware's
+heading. Before ordering, a person checks the board size, Philip's OK to be quoted, the
 Quantos price, and a printed proof ([what to check](#what-is-illustrative-and-what-to-check-before-printing)). With the team's billboard
 (A) instead: landscape [54 × 36 in](../poster-landscape-panels-no-video.pdf) or [40 × 30 in](../poster-landscape-panels-no-video-40x30.pdf),
 portrait [36 × 48 in](../poster-portrait-panels-no-video.pdf) or [30 × 40 in](../poster-portrait-panels-no-video-30x40.pdf).
@@ -38,7 +39,7 @@ the room.
 | [P1](out/p1_bottleneck.png) grid, top left · **01 Cost** | 14.97 × 12.59 | Powder dispensing is a bottleneck in self-driving labs: robots cost an estimated **$75k–$300k; our design, $2,360** with a balance | Bars drawn as torn till receipts, length = price, against a stub for our design (an estimate: $860 of parts and a $1,500 balance), striped with the three powders. "Bar length = price only; capabilities differ" sits just above the bars. |
 | [P2](out/p2_chemistry.png) grid, top right · **02 Chemistry** | 14.97 × 12.59 | In a living polymerization, **the order of the doses can become the order along the chain** | Philip's words first ("dose once, then wait an hour, then dose the other"), then an example run as lollipops (grams at the hour they go in, each with its letter) and, under it, a left-to-right bead chain, each dose linked to its block by an arrow in its colour (two for the mixed dose): A block, B block, C block, mixed A+B, A block. Under the chain: "Example, not data: assumes each dose is used up before the next; not to scale". |
 | [P4](out/p4_how_we_built_it.png) grid, bottom left · **03 Design process** | 14.97 × 12.59 | With an AI agent, a chemist's need became **a three-auger design in 24 days,** one GitHub comment at a time | Ethan's first ask as a GitHub comment ("combine 2-3 of the existing dispensing setups on a single base … without someone having to switch the augers"), an arrow, and the agent's first concept, captioned "First concept, 45 min after the first comment". Under them, "29 comments to @claude over 24 days" as dots, the chemist's comment in black, and a 28 pt note: "One dot per comment. 27 finished agent runs took 12 h 33 min in all." |
-| [P3](out/p3_design.png) grid, bottom right · **04 Hardware** | 14.97 × 12.59 | Three augers share **one beaker and one balance,** so nobody swaps augers by hand | The #204 render with its callout leaders painted out (`clean_render.py`), A/B/C on the augers, and a column that reads the way the powder goes: three augers, one per powder → into one beaker → on one balance to weigh each dose, with thin grey leaders. "Design render · not yet built" in bold. |
+| [P3](out/p3_design.png) grid, bottom right · **04 Hardware** | 14.97 × 12.59 | In this design, three augers share **one beaker and one balance,** so nobody swaps augers by hand | The #204 render with its callout leaders painted out (`clean_render.py`), A/B/C on the augers, and a column that reads the way the powder goes: three augers, one per powder → into one beaker → on one balance to weigh each dose, with thin grey leaders. "Design render · not yet built" in bold. |
 
 The grid reads why → what for → how → what, row by row, and each card now says so with a small number and topic
 above its heading (01 Cost · 02 Chemistry · 03 Design process · 04 Hardware). [`out/grid_2x2.png`](out/grid_2x2.png)
@@ -110,7 +111,7 @@ competed, and numbers could read as an order to use the feeds in).
   still says the doser isn't built.
 - **The dosing animation on a tablet** next to P0, looping, until the YouTube playlist exists.
 
-## Eight rubber ducks from Edison
+## Nine rubber ducks from Edison
 
 1. **The plan** ([`edison/rubber-duck-1-plan/`](edison/rubber-duck-1-plan), literature search): which delights carry
    the finding, strips rather than dials, cut the decorative ideas.
@@ -189,6 +190,16 @@ competed, and numbers could read as an order to use the feeds in).
    meets its blue support and one slightly flattened hole on the base, none of which reads as a leader, and no new
    speckle, jagged edge or wrong colour. The soft pinion spans about 3 mm on paper, but the teeth it lost are 0.34 to
    0.42 mm apart (about 1.3 arcminutes at 1 m), so it wouldn't stand out: not worth more work.
+9. **A cold read** ([`edison/rubber-duck-9-cold-read/`](edison/rubber-duck-9-cold-read), landscape B as a
+   first-time reader sees it, with nothing else to go on: a 600 px glance, then the poster at 100 ppi). From the
+   glance it took away the billboard's message with its status ("a three-powder doser that would keep chemistry
+   experiments running overnight, but it has not been built or tested"), its eye going from the billboard to P0,
+   and it found no hedge too heavy. Made: 04 Hardware's heading now starts "In this design,". The fourth rubber duck
+   had suggested a hedge there too; this reader took the present tense for a tested device, because "Design render
+   · not yet built" comes after the heading. Not taken: rewording 01 Cost's heading (the card already says
+   "(estimate)" and "capabilities differ"; what $2,360 leaves out is a question for the presenter) and 02
+   Chemistry's caption (it read A, B and C as monomers and the chain as an illustration, as meant). Its questions
+   for the presenter are in [Presenting it](#presenting-it-a-suggestion).
 
 ## The billboard
 
@@ -209,14 +220,22 @@ poster's own words, so the spoken claims stay as careful as the printed ones:
 
 - **5 s, the billboard:** we designed a three-powder doser to run overnight; it is a design, not yet built or tested.
 - **30 s, P0 then 04 Hardware:** by hand, dosing on a schedule stops when the chemist goes home; with the doser it
-  would continue overnight. Three augers, one per powder (each tilts, turns and taps out its own dose), share one
-  beaker on one balance, so nobody swaps augers by hand.
+  would continue overnight. In this design, three augers, one per powder (each tilts, turns and taps out its own
+  dose), share one beaker on one balance, so nobody swaps augers by hand.
 - **2 min, the other three cards:** why a schedule matters (02: in a living polymerization the order of the doses can
   become the order along the chain, from Philip's "dose once, then wait an hour, then dose the other"), what it costs
   (01: robots an estimated $75k–$300k, this design an estimated $2,360 with its balance, and their capabilities
   differ), and how it was designed (03: with an AI agent, a chemist's need became a three-auger design in 24 days,
   one GitHub comment at a time).
 - **To close:** a receipt to take away, and the QR code for the CAD and the code.
+
+Edison's cold read (the ninth rubber duck) listed what a first-time reader would ask, most wanted first: what would
+count as a successful overnight run, and what happens after a clog, a missed dose or a wrong mass; which powders,
+what dose range and tolerance (Philip's numbers are 0.25 to 5 g a dose), and how one balance checks two powders
+dosed together, as in 02's mixed A+B; whether a real recipe drives these requirements, and how you'd know a dose was
+used up; what $2,360 leaves out, and what the commercial systems do that this design isn't meant to; and what
+survived from the agent's first concept. The first has a plain answer for now: the doser hasn't been built or
+tested yet.
 
 ## Sources
 
@@ -317,7 +336,7 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
 pip install playwright pillow fonttools brotli segno python-pptx pymupdf scipy opencv-python-headless   # system Chrome at /usr/bin/google-chrome
 python clean_render.py         # assets/tristar_balance_clean.jpg: #204's render without its callout leaders, for P3
 python make_panels.py          # p0_*.html ... p4_*.html and panels_data.json, from the code and DATA in make_panels.py
-python build_panels.py         # out/<panel>.pdf, .png (150 dpi; --dpi 200 for the poster) and .svg, and out/check.txt
+python build_panels.py --dpi 200   # out/<panel>.pdf, .png at 200 dpi (the PPTX copies use these) and .svg, and out/check.txt
 python make_poster.py          # ../poster-{landscape,portrait}-panels{,-b}.html and grid_2x2.html (--playlist URL | --no-playlist)
 python build_panels.py grid_2x2.html --dpi 100
 cd .. && for f in poster-{landscape,portrait}-panels{,-b}; do
