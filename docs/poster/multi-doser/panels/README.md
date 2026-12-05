@@ -7,8 +7,9 @@ animations ([`../animations/`](../animations)), Philip Lampkin's own words (chec
 [`../README.md`](../README.md#what-philip-said)), and Edison literature searches ([`edison/`](edison)). No star
 or space imagery, as asked.
 
-The panels are put together into four posters (each with its PDF, PNG and PPTX next to it). The GitHub Pages
-address, `vertical-cloud-lab.github.io/powder-doser`, is printed under the QR code on all four.
+The panels are put together into four posters (each with its PDF, PNG and PPTX next to it, and a PDF fitted to
+HIYER's 40 × 30 in board: see [Check the board size](#what-is-illustrative-and-what-to-check-before-printing)). The
+GitHub Pages address, `vertical-cloud-lab.github.io/powder-doser`, is printed under the QR code on all four.
 
 | Poster | Billboard | Layout |
 |---|---|---|
@@ -212,20 +213,22 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
   and 36 × 48 in (portrait). HIYER's template, which Ethan's own poster uses, is laid out for 40 × 30 in: its notes say
   "Columns are 13.33” wide" and "Text should be roughly 21 pt font or larger"
   ([`../../three-auger/README.md`](../../three-auger/README.md#check-before-printing), item 6). If that is the board,
-  print a copy made to fit it by `fit_board.py`, one scale for everything:
+  print a copy made to fit it by `fit_board.py` (one scale for everything):
 
-  | Board | Landscape (B, A) | Portrait (B, A) | 28 pt labels | 24 pt source lines | QR code |
+  | Board | Copy | Scale | 28 pt labels | 24 pt source lines | QR code |
   |---|---|---|---|---|---|
-  | 40 × 30 in | [B](../poster-landscape-panels-b-40x30.pdf), [A](../poster-landscape-panels-40x30.pdf): 74 %, the plum column run to the top and bottom edges | | 21 pt | 18 pt | 6.8 cm |
-  | 30 × 40 in | | [B](../poster-portrait-panels-b-30x40.pdf), [A](../poster-portrait-panels-30x40.pdf): 83 %, an exact fit | 23 pt | 20 pt | 5.9 cm |
+  | 40 × 30 in | landscape [B](../poster-landscape-panels-b-40x30.pdf) or [A](../poster-landscape-panels-40x30.pdf), the plum column run to the top and bottom edges | 74 % | 21 pt | 18 pt | 6.8 cm |
+  | 30 × 40 in | portrait [B](../poster-portrait-panels-b-30x40.pdf) or [A](../poster-portrait-panels-30x40.pdf) | 83 %, an exact fit | 23 pt | 20 pt | 5.9 cm |
 
-  Only the source lines fall under HIYER's 21 pt, and the QR code is smaller than the 8 cm that #204's scan test read
-  from about 1 m, so scan the proof from about 70 cm. For a fitted copy, print the proof tiles at the same scale
-  (74 % or 83 %) instead of 100 %. Edison's fourth rubber duck would print landscape B on a wide board and portrait B
-  on a tall one. Send the printer the PDF, not the PNG.
+  Only the source lines fall under HIYER's 21 pt; draft 2 of Ethan's HIYER poster, at 40 × 30 in, has Figure 4's
+  callout text at 18 pt and Figure 1's small text at 15 pt. The QR code is smaller than the 8 cm that #204's scan test read from about 1 m,
+  so scan the proof from about 70 cm. For a fitted copy, print the proof tiles at the same scale (74 % or 83 %)
+  instead of 100 %. Edison's fourth rubber duck would print landscape B on a wide board and portrait B on a tall one.
+  Send the printer the PDF, not the PNG.
 - **Checked on Dec 5, 2026:** every poster's QR code decodes to `https://vertical-cloud-lab.github.io/powder-doser/`,
-  and the site loads; each PDF is one page at 54 × 36 or 36 × 48 in, with PosterSans (Lato) as its only, embedded,
-  font. All 22 DOIs on this page resolve in Crossref to the papers named. A printed proof still needs a phone scan.
+  fitted copies included, and the site loads. Its menu has Code, CAD and Multi-doser, and its "Tri-star: three augers
+  on one fixed base" section (under Multi-doser) describes this design, with #204's render, README and stills. Each
+  PDF is one page at its stated size, with PosterSans (Lato) as its only, embedded, font. All 22 DOIs on this page resolve in Crossref to the papers named. A printed proof still needs a phone scan.
 
 ## Rebuilding
 
