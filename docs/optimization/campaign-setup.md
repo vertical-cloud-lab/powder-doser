@@ -615,8 +615,11 @@ suggestion late in a 60-trial campaign), Pareto readout and
      of the settings UI. This is optional — without it the laptop-side campaign
      mirror is skipped and the Zero still uploads every trial.
    - **CI / @claude sessions:** already wired. The workflow injects the repo
-     secrets `MONGODB_URI` (admin-grade user), `PI_MONGODB_URI` (identical to
-     the Zero's scoped user), and `MONGODB_USERNAME`/`MONGODB_PASSWORD`.
+     secrets `MONGODB_URI` (user `powder-doser-claude`, readWrite on
+     `powder_doser` only), `PI_MONGODB_URI` (identical to the Zero's scoped user
+     `powder-doser-pi`), and `MONGODB_USERNAME`/`MONGODB_PASSWORD` (the components
+     of `MONGODB_URI`). Neither has admin rights: the old atlasAdmin user was
+     deleted on 2026-12-05.
 
    Verify from any host with the preflight (it never prints the URI):
 
