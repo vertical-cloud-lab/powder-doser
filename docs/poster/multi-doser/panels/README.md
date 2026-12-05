@@ -193,6 +193,22 @@ sleeping chemist explain it. The billboard is the team's sentence, so the A post
 fourth rubber duck it has the same status line under it, so A and B differ only in the sentence. Edison's third to
 seventh reviews would print B.
 
+## Presenting it (a suggestion)
+
+A #betterposter is read in seconds from the aisle and then talked through. One way to talk this one through, in the
+poster's own words, so the spoken claims stay as careful as the printed ones:
+
+- **5 s, the billboard:** we designed a three-powder doser to run overnight; it is a design, not yet built or tested.
+- **30 s, P0 then 04 Hardware:** by hand, dosing on a schedule stops when the chemist goes home; with the doser it
+  would continue overnight. Three augers, one per powder (each tilts, turns and taps out its own dose), share one
+  beaker on one balance, so nobody swaps augers by hand.
+- **2 min, the other three cards:** why a schedule matters (02: in a living polymerization the order of the doses can
+  become the order along the chain, from Philip's "dose once, then wait an hour, then dose the other"), what it costs
+  (01: robots an estimated $75k–$300k, this design an estimated $2,360 with its balance, and their capabilities
+  differ), and how it was designed (03: with an AI agent, a chemist's need became a three-auger design in 24 days,
+  one GitHub comment at a time).
+- **To close:** a receipt to take away, and the QR code for the CAD and the code.
+
 ## Sources
 
 From Edison (each task's question, answer, every artifact and the full trajectory are in [`edison/`](edison)):
