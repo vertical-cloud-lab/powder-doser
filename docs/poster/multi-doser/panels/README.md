@@ -15,7 +15,9 @@ GitHub Pages address, `vertical-cloud-lab.github.io/powder-doser`, is printed un
 ([54 × 36 in](../poster-landscape-panels-b-no-video.pdf), or [fitted to 40 × 30 in](../poster-landscape-panels-b-no-video-40x30.pdf))
 or portrait ([36 × 48 in](../poster-portrait-panels-b-no-video.pdf), or [fitted to 30 × 40 in](../poster-portrait-panels-b-no-video-30x40.pdf)).
 Edison's eight reviews end on go. Before ordering, a person checks the board size, Philip's OK to be quoted, and a
-printed proof ([what to check](#what-is-illustrative-and-what-to-check-before-printing)).
+printed proof ([what to check](#what-is-illustrative-and-what-to-check-before-printing)). With the team's billboard
+(A) instead: landscape [54 × 36 in](../poster-landscape-panels-no-video.pdf) or [40 × 30 in](../poster-landscape-panels-no-video-40x30.pdf),
+portrait [36 × 48 in](../poster-portrait-panels-no-video.pdf) or [30 × 40 in](../poster-portrait-panels-no-video-30x40.pdf).
 
 | Poster | Billboard | Layout |
 |---|---|---|
@@ -258,13 +260,17 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
 - **The YouTube box is still a placeholder** ("YouTube playlist QR goes here", from the earlier session). Once the
   playlist exists, `python make_poster.py --playlist <URL>` prints its QR code in the box's place; without one,
   `python make_poster.py --no-playlist` leaves the block and its "Watch the animations" line out (the footer and the
-  plum band close up). Then rebuild the posters as below, and scan every QR code from a printed proof. The B posters
-  are ready to print without the block: landscape [54 × 36 in](../poster-landscape-panels-b-no-video.pdf)
+  plum band close up). Then rebuild the posters as below, and scan every QR code from a printed proof. All four
+  posters are ready to print without the block, as `../poster-*-panels*-no-video.pdf`, for instance B: landscape [54 × 36 in](../poster-landscape-panels-b-no-video.pdf)
   ([PNG](../poster-landscape-panels-b-no-video.png), [PPTX](../poster-landscape-panels-b-no-video.pptx)) or
   [fitted to 40 × 30 in](../poster-landscape-panels-b-no-video-40x30.pdf), portrait
   [36 × 48 in](../poster-portrait-panels-b-no-video.pdf) ([PNG](../poster-portrait-panels-b-no-video.png),
-  [PPTX](../poster-portrait-panels-b-no-video.pptx)) or [fitted to 30 × 40 in](../poster-portrait-panels-b-no-video-30x40.pdf). The project page the QR code opens
-  still has the lab's powder-doser playlist, though not these two animations.
+  [PPTX](../poster-portrait-panels-b-no-video.pptx)) or [fitted to 30 × 40 in](../poster-portrait-panels-b-no-video-30x40.pdf);
+  A: [landscape](../poster-landscape-panels-no-video.pdf) ([PNG](../poster-landscape-panels-no-video.png),
+  [PPTX](../poster-landscape-panels-no-video.pptx), [40 × 30 in](../poster-landscape-panels-no-video-40x30.pdf)) and
+  [portrait](../poster-portrait-panels-no-video.pdf) ([PNG](../poster-portrait-panels-no-video.png),
+  [PPTX](../poster-portrait-panels-no-video.pptx), [30 × 40 in](../poster-portrait-panels-no-video-30x40.pdf)). The
+  project page the QR code opens still has the lab's powder-doser playlist, though not these two animations.
 - **Pick A or B** for the billboard (see [The billboard](#the-billboard)) and print one; the other is for comparison.
 - **Check the board size.** These posters are 54 × 36 in (landscape, the size of the lab's first powder-doser poster)
   and 36 × 48 in (portrait). HIYER's template, which Ethan's own poster uses, is laid out for 40 × 30 in: its notes say
@@ -307,12 +313,13 @@ python proof_tiles.py ../poster-landscape-panels-b.html   # ../proof-tiles-lands
 python proof_tiles.py ../poster-portrait-panels-b.html
 for f in landscape-panels{,-b}; do python fit_board.py ../poster-$f.html 40x30; done   # HIYER's board
 for f in portrait-panels{,-b}; do python fit_board.py ../poster-$f.html 30x40; done
-# the B posters without the animations block, ready to print before the playlist exists
-python make_poster.py --no-playlist --suffix=-no-video --only b
-cd .. && for f in poster-{landscape,portrait}-panels-b-no-video; do
+# the four posters without the animations block, ready to print before the playlist exists
+python make_poster.py --no-playlist --suffix=-no-video
+cd .. && for f in poster-{landscape,portrait}-panels{,-b}-no-video; do
   python build.py $f.html && python html_to_pptx.py $f.html && cp build/$f.{pdf,png,pptx} .
 done && cd panels
-python fit_board.py ../poster-landscape-panels-b-no-video.html 40x30 && python fit_board.py ../poster-portrait-panels-b-no-video.html 30x40
+for f in landscape-panels{,-b}-no-video; do python fit_board.py ../poster-$f.html 40x30; done
+for f in portrait-panels{,-b}-no-video; do python fit_board.py ../poster-$f.html 30x40; done
 python first_look.py ../poster-*-panels*.png              # where the eye lands first (needs scipy)
 python poster_text.py . /tmp/poster_text.md                # every printed string, for proofreading
 ```
