@@ -49,7 +49,7 @@ def tiles(b: dict) -> list[tuple[str, float, float]]:
     s, p0, (c1, c2, c3, c4), q = b["status"], b["p0"], b["cards"], b["qr"]
     inch = PT
     return [
-        ("Billboard: the status line, pale on plum", s[0] - 0.3 * inch, s[3] + 0.5 * inch - CH),
+        ("Billboard: the sentence, and the status line under it on plum", s[0] - 0.3 * inch, s[3] + 0.5 * inch - CH),
         ("P0, top left: the header with its A and B badges, the hours, 'By hand'", p0[0] + 40, p0[1]),  # 40 pt: header's start
         ("P0, bottom right: 'the night shift', and the 24 pt fine print on plum", p0[2] - CW, p0[3] - CH - 40),
         ("01 Cost: the receipts, and the 24 pt fine print", c1[0], c1[3] - CH),
