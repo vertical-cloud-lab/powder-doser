@@ -31,7 +31,7 @@ AUTHORS = [  # (first, last, headshot, mark)
 ]
 
 # headings: (plain, bold, grey), the first poster's pattern; the cost one is word for word its own
-H_CHEM = ("In a living polymerization,", "the dosing schedule sets the polymer", "so chemists dose by hand, hour by hour")
+H_CHEM = ("When polymer chains grow dose by dose,", "the dosing schedule sets the polymer", "so chemists dose by hand, hour by hour")
 H_COST = ("As scientists build autonomous labs,", "powder dispensing is a major bottleneck", "even with large research budgets")
 H_CHAIN = ("We prototyped the doser with an AI agent:", "each prompt in plain words became CAD", "and each result set up the next prompt")
 H_HW = ("In our design, three augers share", "one beaker and one balance,", "so nobody would swap augers by hand")
@@ -130,6 +130,7 @@ def hardware_card(left, top, w, h, name="overlay_hardware"):
         svg.append(f'<circle cx="{cx:.3f}" cy="{cy:.3f}" r="0.305" fill="#ffffff" stroke="{col}" stroke-width="0.11"/>'
                    f'<text x="{cx:.3f}" y="{cy + 0.165:.3f}" text-anchor="middle" font-family="Lato, PosterSans, Arial, sans-serif" '
                    f'font-weight="900" font-size="0.47" fill="#191919">{L}</text>')
+    svg += dosing_steps(out, ix, iy, iw, ih)
     lx = left + iw + 0.55
     labels = [
         (0.10, '<b>Three augers,</b><br>one per powder', None),
@@ -148,6 +149,77 @@ def hardware_card(left, top, w, h, name="overlay_hardware"):
                f'<b>≈ $860</b> <span class="q">+ $1500 (scale)</span></div>')
     out.append(overlay(name, left, top, w, h, svg))
     return "\n".join(out)
+
+
+def arrowhead(tip, d, length=0.27, half=0.14, col=PLUM):
+    """A filled arrowhead with its point at tip, pointing along the unit vector d (page inches)."""
+    import math
+    nx, ny = -d[1], d[0]
+    bx, by = tip[0] - length * d[0], tip[1] - length * d[1]
+    return (f'<path d="M{tip[0]:.3f},{tip[1]:.3f} L{bx + half * nx:.3f},{by + half * ny:.3f} '
+            f'L{bx - half * nx:.3f},{by - half * ny:.3f} Z" fill="{col}"/>')
+
+
+def unit(dx, dy):
+    import math
+    n = math.hypot(dx, dy)
+    return dx / n, dy / n
+
+
+def dosing_steps(out, ix, iy, iw, ih):
+    """The dosing animation's three steps (1 Tilt, 2 Rotate, 3 Tap), drawn on the render for readers who won't watch
+    it, the way the first poster labelled its doser (Rotation, Tapping, Tilt): a plum arrow at each motion, a numbered
+    plum disc and the step's name beside it. Tilt is shown on C, whose tube end and actuator are in view; Rotate and Tap
+    on A, whose gear and red solenoid are in view. All three augers have all three. Positions are fractions of the
+    render (panels/assets/tristar_balance_clean.jpg). Returns SVG for the overlay; appends the names (live text) to out."""
+    import math
+    at = lambda fx, fy: (ix + fx * iw, iy + fy * ih)
+    stroke = f'fill="none" stroke="{PLUM}" stroke-width="0.065" stroke-linecap="round" stroke-linejoin="round"'
+    svg = []
+
+    # 1 Tilt: C's tube end swings up from lying flat (a curved arrow beside it)
+    s0, c1, e0 = at(0.838, 0.352), at(0.912, 0.272), at(0.818, 0.192)
+    d = unit(e0[0] - c1[0], e0[1] - c1[1])
+    b = (e0[0] - 0.25 * d[0], e0[1] - 0.25 * d[1])
+    svg.append(f'<path d="M{s0[0]:.3f},{s0[1]:.3f} Q{c1[0]:.3f},{c1[1]:.3f} {b[0]:.3f},{b[1]:.3f}" {stroke}/>')
+    svg.append(arrowhead(e0, d))
+
+    # 2 Rotate: a ring round A's tube near its top, with an arrowhead (the auger turns)
+    t0, t1 = at(0.465, 0.29), at(0.395, 0.02)            # A's tube axis, bottom to top
+    u = unit(t1[0] - t0[0], t1[1] - t0[1])
+    n = (-u[1], u[0]) if -u[1] > 0 else (u[1], -u[0])     # across the tube, pointing right
+    cx, cy = at(0.4163, 0.097)
+    a_, b_ = 0.42, 0.13
+    P = lambda th: (cx + a_ * math.cos(th) * n[0] + b_ * math.sin(th) * u[0],
+                    cy + a_ * math.cos(th) * n[1] + b_ * math.sin(th) * u[1])
+    th0, th1 = math.radians(-62), math.radians(206)    # the arrowhead ends at the left, away from badge A
+    pts = [P(th0 + (th1 - th0) * k / 48) for k in range(49)]
+    svg.append('<path d="M' + " L".join(f"{x:.3f},{y:.3f}" for x, y in pts) + f'" {stroke}/>')
+    tang = (-a_ * math.sin(th1) * n[0] + b_ * math.cos(th1) * u[0], -a_ * math.sin(th1) * n[1] + b_ * math.cos(th1) * u[1])
+    d = unit(*tang)
+    tip = (pts[-1][0] + 0.2 * d[0], pts[-1][1] + 0.2 * d[1])
+    svg.append(arrowhead(tip, d, 0.25, 0.13))
+
+    # 3 Tap: A's solenoid knocks its plunger into the tube (a short arrow along it, pointing at the tube)
+    a0, a1 = at(0.552, 0.198), at(0.487, 0.198)
+    d = unit(a1[0] - a0[0], a1[1] - a0[1])
+    svg.append(f'<path d="M{a0[0]:.3f},{a0[1]:.3f} L{a1[0] - 0.22 * d[0]:.3f},{a1[1]:.3f}" {stroke}/>')
+    svg.append(arrowhead(a1, d, 0.25, 0.13))
+
+    # numbered discs and names; a thin leader where the name sits away from its arrow
+    r = 0.25
+    for num, word, fx, fy, lead in (("1", "Tilt", 0.892, 0.252, None),
+                                    ("2", "Rotate", 0.108, 0.040, (0.364, 0.060, 0.377, 0.093)),
+                                    ("3", "Tap", 0.545, 0.113, (0.566, 0.145, 0.556, 0.186))):
+        x0, yc = at(fx, fy)
+        svg.append(f'<circle cx="{x0 + r:.3f}" cy="{yc:.3f}" r="{r}" fill="{PLUM}"/>'
+                   f'<text x="{x0 + r:.3f}" y="{yc + 0.125:.3f}" text-anchor="middle" font-family="Lato, PosterSans, Arial, sans-serif" '
+                   f'font-weight="900" font-size="0.36" fill="#ffffff">{num}</text>')
+        out.append(f'<div class="lab step" style="left:{x0 + 2 * r + 0.1:.3f}in;top:{yc - 0.30:.3f}in"><b>{word}</b></div>')
+        if lead:
+            p0, p1 = at(lead[0], lead[1]), at(lead[2], lead[3])
+            svg.append(f'<path d="M{p0[0]:.3f},{p0[1]:.3f} L{p1[0]:.3f},{p1[1]:.3f}" fill="none" stroke="#666666" stroke-width="0.03"/>')
+    return svg
 
 
 def footer(left=22.75, right=51.47, top=30.6):
@@ -171,6 +243,10 @@ def footer(left=22.75, right=51.47, top=30.6):
         out.append(f'<div class="name" style="left:{tx:.3f}in;top:{top + ps + 0.08:.3f}in;width:{tw:.3f}in">{nm}</div>')
     out.append(f'<div class="affil" style="left:{x0:.3f}in;top:{top + 3.4:.3f}in;width:{x1 - x0:.3f}in">'
                'Mechanical Engineering, Brigham Young University · *Chemistry, University of Utah</div>')
+    ac = (x0 + x1) / 2              # HIYER asks for the program to be acknowledged; same axis as the affiliation
+    out.append(f'<div class="affil" style="left:{ac - 13:.3f}in;top:{top + 3.93:.3f}in;width:26in">'
+               'This work was performed within the High Impact BYU Experiential Research (HIYER) program, '
+               'BYU Department of Mechanical Engineering.</div>')
     out.append(f'<img class="abs" src="assets/vcl_logo.png" alt="Vertical Cloud Laboratory" '
                f'style="left:{lx:.3f}in;top:{top + 0.15:.3f}in;width:{lw}in;height:1.551in">')
     out.append(f'<img class="abs" src="assets/byu_logo.png" alt="Brigham Young University" '
@@ -240,18 +316,18 @@ def poster_portrait() -> str:
                 f'style="left:{px:.3f}in;top:{pad}in;width:{pic_w}in;height:{pic_h}in">')
     ty = band + 0.36
     body.append(f'<h2 class="title" style="left:{L}in;top:{ty:.3f}in;width:{cw:.3f}in">{TITLE.format(br=" ").replace("powder doser ", "powder doser<br>")}</h2>')
-    T = ty + 2 * 80 * 1.15 / 72 + 0.42
+    T = ty + 2 * 80 * 1.15 / 72 + 0.30   # (0.12 in less than before, for the HIYER line at the foot)
     w1, gap2 = 16.0, 1.2              # chain card, gap; the hardware card takes the rest
     x2 = L + w1 + gap2
     # top card: chemistry inset like the landscape's; the cost half lines up with the hardware card below
     body.append(top_card(L, T, cw, L + 0.40, x2 + 0.15))
-    hb = T + CARD_H + 0.72
+    hb = T + CARD_H + 0.62
     cy = hb + 2.836
     body.append(heading(H_CHAIN, L - 0.13, hb, w1))
     body.append(chain_card(L, cy, w1, LOW_H, name="overlay_chain_portrait", pw=8.5))
     body.append(heading(H_HW, x2, hb, R - x2))
     body.append(hardware_card(x2, cy, R - x2, LOW_H, name="overlay_hardware_portrait"))
-    body.append(footer(L, R, cy + LOW_H + 0.5))
+    body.append(footer(L, R, cy + LOW_H + 0.40))
     return "\n".join(body)
 
 
