@@ -83,6 +83,11 @@ EXTRA_CSS = """
 """
 
 
+# Each poster's own build commands, in its header comment; main() fills in the file's name.
+BUILD_LINES = ("  Print: python build.py {name}\n"
+               "  PowerPoint copy: python html_to_pptx.py {name}\n")
+
+
 def poster(variant: str = "a") -> str:
     """variant "a" keeps the earlier session's billboard; "b" uses BILLBOARD_B and the pictograph without its punchline."""
     src = (POSTER_DIR / "poster-landscape.html").read_text()
@@ -95,6 +100,11 @@ def poster(variant: str = "a") -> str:
                       "<!--\n  Made by panels/make_poster.py from poster-landscape.html: the key figure and the four cards are the\n"
                       "  static panels in panels/out/ (sources in panels/make_panels.py). Edit those, not this file.\n\n"
                       "  Landscape draft of the multi-doser poster,", 1)
+    # the source's build lines name the source and its animations; this file is static and builds under its own name
+    old = ("  Digital: open in a browser, and the two animation panels play. Print: python build.py poster-landscape.html\n"
+           "  PowerPoint copy: python html_to_pptx.py poster-landscape.html\n")
+    assert old in out
+    out = out.replace(old, BUILD_LINES)
     h2 = re.search(r'<h2 class="main-finding">.*?</h2>', out, re.S)
     if variant == "b":
         out = out[:h2.start()] + BILLBOARD_B + out[h2.end():]
@@ -181,8 +191,7 @@ def poster_portrait(variant: str = "a") -> str:
 <!--
   Made by panels/make_poster.py: the portrait layout of the five static panels in panels/out/ (sources in
   panels/make_panels.py), with the title, authors and billboard of poster-landscape.html. Edit those, not this file.
-  Print: python build.py {"poster-portrait-panels" + ("-b" if variant == "b" else "")}.html
--->
+{BUILD_LINES}-->
 <body class="layout-panels-portrait size-36x48">
 <main class="poster-page">
 
@@ -298,6 +307,8 @@ def main() -> None:
         if playlist == "":
             page = re.sub(r" \((\d+ x \d+ in)\)</title>", r", no animations block (\1)</title>", page, count=1)
         name = name.replace(".html", f"{a.suffix}.html")
+        assert page.count(BUILD_LINES) == 1
+        page = page.replace(BUILD_LINES, BUILD_LINES.format(name=name))
         (POSTER_DIR / name).write_text(fill_qr(video_block(page, playlist)))
         written.append(name)
     if not a.suffix:
