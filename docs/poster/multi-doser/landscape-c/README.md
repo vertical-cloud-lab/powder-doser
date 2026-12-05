@@ -15,19 +15,48 @@ no issue or PR numbers on the poster.
 | [`poster.html`](poster.html), [`poster-portrait.html`](poster-portrait.html) | The sources the others are made from (open in Chrome), both written by [`make_poster.py`](make_poster.py) |
 | [`SOURCES.md`](SOURCES.md) | Where every word, number and picture comes from (what used to be fine print) |
 | [`chemistry-options/`](chemistry-options) | Other ways to draw the top-left chemistry panel, and published figures to borrow ideas from |
+| [`billboard-options/`](billboard-options) | The billboards said in the 2026-12-04 poster review, set side by side in the plum column (made by [`billboard_options.py`](billboard_options.py)) |
 
 | Place | Panel |
 |---|---|
 | Plum column | Billboard B, "We designed a **three-powder doser** to **run overnight**", the design status, and the by-hand vs. doser pictograph without its fine print |
-| Top left | The chemistry: in a living polymerization, the dosing schedule sets the polymer (same powders, three schedules, three chains) |
+| Top left | The chemistry: when polymer chains grow dose by dose, the dosing schedule sets the polymer (same powders, three schedules, three chains) |
 | Top right | The cost comparison from the first poster, word for word |
 | Bottom left | Generative prototyping as a chain: three real prompts from the #204 thread, each with what the agent sent back |
-| Bottom right | The three-auger design over one beaker and one balance, with its price set like the first poster's ("$860 + $1500 (scale)") |
-| Footer | QR code and address of the project page, the six authors' headshots with names, the VCL and BYU logos |
+| Bottom right | The three-auger design over one beaker and one balance, with the dosing animation's three steps marked on it (1 Tilt, 2 Rotate, 3 Tap) and its price set like the first poster's ("$860 + $1500 (scale)") |
+| Footer | QR code and address of the project page, the six authors' headshots with names, the VCL and BYU logos, and the HIYER acknowledgement |
 
 The portrait has the same panels, set out like the first poster's portrait version: a plum band across the top (the
 billboard, with the pictograph beside it), the title, the wide card (chemistry | cost), the prompt chain and the hardware
 side by side, and the footer.
+
+## From the 2026-12-04 poster review
+
+The meeting with the student about this poster is transcribed (redacted) in
+[`../../2026-12-04-poster-review-transcript.md`](../../2026-12-04-poster-review-transcript.md). Its "Points for the
+poster", against poster C (landscape and portrait alike). Where the meeting and a later comment on PR 227 differ, the
+comment wins (the 01:35 UTC "try again": layout, cost figure word for word, no grey fine print or issue numbers); where
+the meeting differs from Philip's own comments on the chemistry, Philip's words win.
+
+| Point (time in the recording) | Poster C |
+|---|---|
+| A message, not a description ([14:21], [17:21]) | The billboard is one full sentence, but none of the meeting's candidates. They are set side by side in [`billboard-options/`](billboard-options), for the student and Sterling to pick |
+| Lean on the chemistry ([16:07], [24:42], [1:01:56]) | Chemistry top left, the pictograph in the plum column, Philip's question in the prompt chain, his affiliation in the footer. Left out on purpose, going with Philip: continuous dosing every few seconds (he asked for a wait between doses, "dose once, then wait an hour, then dose the other") and the glove box as a must ("We can do it in the glovebox or outside!", #117) |
+| Audience: mostly mechanical engineers, little jargon ([21:19]-[23:12]) | About 220 words of live text. Changed in this round: "In a living polymerization," became "When polymer chains grow dose by dose,". "Self-driving chemistry labs" in the title is still jargon (a question) |
+| Flow: chemistry, by hand vs. automated, "why didn't you just buy one?", labelled render ([24:42], [36:21], [40:15]-[41:07], [47:10]-[47:52]) | In the places the 01:35 comment set: chemistry top left, cost top right (word for word), labelled render bottom right, the by-hand vs. doser pictograph in the plum column |
+| Generative prototyping, not generative CAD ([19:20]-[19:59]) | The title says "Generative prototyping"; the chain heading "We prototyped the doser with an AI agent". The three outputs shown are CAD |
+| The student's role through prompts ([27:22], [30:09]-[31:36]) | Bottom left: three real prompts, two of them the student's, shortened with ellipses, each with what came back, drawn for presenting rather than as GitHub screenshots |
+| Animations first, then static figures ([43:11]) | The pictograph and the prompt chain are stills of the two animations in [`../animations/`](../animations). The YouTube playlist and its QR code aren't made yet |
+| Show the animation's stages as a still ([03:00]) | Added in this round: the doser's own animation (tri-star dosing, from #204) wasn't on C; its three steps, 1 Tilt, 2 Rotate, 3 Tap, are now marked on the render |
+| Surprise and delight; no Star Trek ([48:31]) | The sleeping chemist, the moon and "the night shift" in the pictograph; no space theme |
+| Template and size ([04:40]-[04:45], [37:45]-[38:40]) | HIYER's template isn't used. Size: 54 x 36 in and 36 x 48 in until the student hears back from HIYER |
+| HIYER acknowledgement ([58:30]) | Added in this round, under the affiliation line, in the wording of the student's draft |
+| Authors, with pictures ([58:38]-[1:01:56]) | The student first, Philip second to last with his affiliation, Sterling last, three lab members between them (in the draft's order), headshots with names |
+| The Claude sessions ([08:17], [51:29]-[57:52]) | All on PR 227's branch, with PowerPoint copies for tweaks by hand. HIYER's rubric items (a caption on every visual, a references section) are held back, as the meeting asked |
+| Timeline ([49:12]-[49:37]) | To BYU print services by the last day of class, Thursday 10 December, as the student said |
+
+Not acted on here, as asked: the tri-auger design review (1:02:52 to 1:07:08, on #229) and the single-auger
+manuscript and project page.
 
 ## Rebuilding
 
@@ -39,6 +68,7 @@ python make_chem_variants.py                       # ../panels/chem_v1..v6.html
 (cd ../panels && python build_panels.py chem_v1.html chem_v2.html chem_v3.html chem_v4.html chem_v5.html chem_v6.html \
                 p0_pictograph_c.html --dpi 200)
 python make_poster.py                              # poster.html, poster-portrait.html
+python billboard_options.py                        # billboard-options/ (optional)
 python build.py && python build.py poster-portrait.html     # PDFs, PNGs, build/check-*.txt
 (cd .. && python html_to_pptx.py landscape-c/poster.html && python html_to_pptx.py landscape-c/poster-portrait.html)
 cp build/poster.pptx build/poster-portrait.pptx .
@@ -50,8 +80,13 @@ text inside the drawings is checked by `build_panels.py` when they are made (28 
 ## Before printing
 
 1. Ask Philip whether he is happy to be listed as an author and to have his question quoted.
-2. Pick the chemistry drawing (top left) from [`chemistry-options/`](chemistry-options).
-3. Check the board size. The landscape is 54 × 36 in, like the first poster; HIYER's template is 40 × 30 in (74 %).
-   The portrait is 36 × 48 in, 2 in taller than the first poster's portrait (36 × 46 in), because its band also holds
-   the pictograph.
-4. Scan the QR code from the printed size.
+2. Pick the billboard ([`billboard-options/`](billboard-options)) and the chemistry drawing (top left) from
+   [`chemistry-options/`](chemistry-options).
+3. Check the board size: the student is asking HIYER for the maximum width and height. The landscape is 54 × 36 in,
+   like the first poster; HIYER's template slide is 26.7 × 20 in, which the meeting thought too small to be the print
+   size. The portrait is 36 × 48 in, 2 in taller than the first poster's portrait (36 × 46 in), because its band also
+   holds the pictograph.
+4. HIYER's checklist (the student's handout on PR 227) also asks for a caption on every visual, a references section
+   and the source of funding. None is on the poster yet.
+5. Scan the QR code from the printed size.
+6. Send the poster to BYU print services by Thursday 10 December.

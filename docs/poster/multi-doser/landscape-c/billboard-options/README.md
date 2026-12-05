@@ -1,0 +1,33 @@
+# Billboard options for poster C
+
+The poster review of 2026-12-04 ([transcript](../../../2026-12-04-poster-review-transcript.md)) asked for a message,
+not a description: one full sentence that someone walking by remembers ([14:21], [17:21]). It didn't settle on one.
+These are the candidates said in the meeting or written during it, set in poster C's plum column at print size, above
+the same status line and pictograph. Poster C still carries option 1; nothing here changes the poster.
+
+![The four options side by side](options.png)
+
+| Option | Wording | From |
+|---|---|---|
+| 1 | We designed a **three-powder doser** to **run overnight** | Poster C now: billboard B, Edison's suggestion in the earlier panel reviews (`../../panels/edison/`) |
+| 2 | Our generatively prototyped **three-auger powder dispenser** could be **the answer to chemists' prayers** | The student's, word for word ([32:01]). Sterling: "I like that kind of thing, because I think there's some colloquial way of describing it" ([32:30]), and "the answer to a chemist's prayer: that idea that this is really helping chemists in a significant way" ([46:32]) |
+| 3 | We **generatively prototyped** a **three-powder doser** to **run overnight** | Sterling's start on one, "We generatively prototyped a versatile powder dispens[er]..." ([19:59]), finished with option 1's ending |
+| 4 | Our generatively prototyped **three-powder doser** could let **chemists go home at night** | Sterling's PR 227 comment of 21:54 UTC, written during the meeting: "Our generatively prototyped multi-doser for powders allows chemists to go home at night". Here "could let" in place of "allows", because the doser isn't built yet, and "three-powder doser" as in option 1 |
+
+What the meeting said to weigh:
+- **The term.** Every candidate in the meeting used "generatively prototyped": Sterling is starting to use
+  "generative prototyping" for prompting the whole prototype (CAD, simulations, electronics, tests), not only CAD
+  ([19:20]-[19:59]). Option 1 doesn't use it; poster C's title does.
+- **The hook.** The single-auger poster's billboard ("AI agents helped us design the best powder dispenser (maybe),
+  but engineers still have job security") worked because it has a hook, and a passer-by can tell at once whether
+  agents or powder dosing are relevant to them ([17:33]-[17:54], [21:19]).
+- **Honesty.** Each option sits above "Design only · not yet built or tested". Options 2 and 4 hedge with "could";
+  options 1 and 3 state a goal ("to run overnight").
+- **Length.** At 125 pt, options 1 and 3 take three and four lines; options 2 and 4 take five and start higher in the
+  column.
+
+To try another wording, add it to `OPTIONS` in [`../billboard_options.py`](../billboard_options.py) and run
+`python billboard_options.py` from `landscape-c/`. To put one on the poster, set `BILL` in
+[`../make_poster.py`](../make_poster.py) and rebuild as in [`../README.md`](../README.md); a billboard longer than
+three lines also needs the bill's `top` moved up in `poster_landscape()` and its type size checked in
+`poster_portrait()`.

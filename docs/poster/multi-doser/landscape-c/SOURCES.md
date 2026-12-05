@@ -36,6 +36,10 @@ profile also says University of Utah). **Ask Philip before printing** whether he
   be dosed simultaneously to get a "mixed" block where both A and B are present." and "The goals is to allow the doser
   to dose repeatedly over several hours, yielding long block copolymers with specific sequences." His glovebox trial
   (#117, 24 Jul 2026) used a solid norbornene monomer.
+- The heading's first line, "When polymer chains grow dose by dose," is the plain-words form of the earlier
+  "In a living polymerization," (the poster review of 2026-12-04: an audience of mostly mechanical engineers, little
+  jargon). It keeps the condition the drawing needs, and matches Philip's "there should be a waiting period between doses
+  to allow the monomers in the reaction to polymerize prior to adding a new monomer" (#117, 20 Oct 2026).
 - The drawing (`../panels/chem_v3.html`, made by `make_chem_variants.py`) is an illustration, not data: same powders
   (A, B, C), three schedules, three chains. Bead counts are schematic. It assumes a living polymerization, where the
   chain ends stay active between doses, which is the case Philip describes.
@@ -67,6 +71,14 @@ Render: `../panels/assets/tristar_balance_clean.jpg`, the #204 poster render (`t
 Price: $860 of parts (`../../three-auger/figures/cost.json`, priced 1 Dec 2026) and the same $1,500 balance as the first
 poster, set the way the first poster set "$200 + $1500 (scale)".
 
+Dosing steps (added after the poster review of 2026-12-04, [03:00]: readers of the printed poster won't see the
+animation, so show its steps): the step names and order are the ones the #204 dosing animation shows
+(`docs/static/videos/tristar_dosing.mp4`, "1 Tilt", "2 Rotate", "3 Tap"; its caption: "1 Tilt: the P16's rod runs out and
+the module tilts to 40°. 2 Rotate: the stepper turns the auger and the powder runs out of the tube. 3 Tap: the solenoid
+strikes the tube to shake the last grains loose."). They are drawn on the render the way the first poster labelled its
+doser (Rotation, Tapping, Tilt). Tilt is drawn on C, whose tube end and actuator are in view; Rotate and Tap on A, whose
+gear and red solenoid are in view. Positions are in `dosing_steps()` in `make_poster.py`.
+
 ## Plum column
 
 Billboard B ("We designed a three-powder doser to run overnight") and its status line, from
@@ -76,3 +88,12 @@ its "Example schedule, not test data:" lead-in and its grey source line. The one
 ## Footer
 
 QR code: `https://vertical-cloud-lab.github.io/powder-doser/` (version 4, error correction M), black on white.
+
+HIYER acknowledgement: the poster review of 2026-12-04 ([58:30], "it wants us to acknowledge the HIYER program") and
+HIYER's checklist in the student's handout on PR 227 ("Acknowledgements (bottom right)"). Wording from the student's
+HIYER draft (`../../three-auger/three-auger-poster-draft1.pptx`), with its second "within" made a comma. HIYER's checklist
+also asks for the source of funding, which isn't named yet.
+
+## Billboard options
+
+[`billboard-options/README.md`](billboard-options/README.md): the four wordings, who said each, and where.
