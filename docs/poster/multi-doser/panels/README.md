@@ -282,7 +282,7 @@ and work as `<img>` in the poster; PowerPoint gets each one's PNG twin (`html_to
 | `svgkit.py` | Text helpers: bold/grey runs, measured highlights, wrapping by measured width (Lato metrics via fontTools). |
 | `build_panels.py` | Renders with Chrome, checks the type, writes `out/`. |
 | `make_poster.py` | Swaps the panels into a copy of `../poster-landscape.html` (A and B billboards), lays out the portrait posters from the same pieces, and `grid_2x2.html`. |
-| `clean_render.py` | Paints the callout leaders out of `../../three-auger/figures/tristar_labeled_balance.png` (OpenCV inpainting) for P3. |
+| `clean_render.py` | Paints the callout leaders out of `../../three-auger/figures/tristar_labeled_balance.png` for P3, with OpenCV's frequency-selective reconstruction (`opencv-contrib-python-headless`); plain inpainting left a pale smudge on every edge a leader crossed. |
 | `first_look.py` | Where the eye lands first on each poster at its 3 m size (centre–surround contrast, as in Edison's fourth rubber duck). |
 | `poster_text.py` | Every printed string of the panels and posters in one Markdown file, for proofreading. |
 | `receipt_cards.py` | The take-away receipts (`out/receipt_cards.pdf`), from the same prices as 01 Cost. |
