@@ -1,0 +1,136 @@
+{
+ "file": "tri_auger_design_review.mp4",
+ "seconds": 421.2,
+ "voice": "af_heart",
+ "tts": "Kokoro-82M (hexgrad), local",
+ "segments": [
+  {
+   "id": "title",
+   "start": 0.0,
+   "seconds": 23.13,
+   "speech": 23.12,
+   "clip": null,
+   "frame": "video/frames/01_title.png"
+  },
+  {
+   "id": "why",
+   "start": 23.13,
+   "seconds": 28.38,
+   "speech": 28.37,
+   "clip": null,
+   "frame": "video/frames/02_why.png"
+  },
+  {
+   "id": "station",
+   "start": 51.51,
+   "seconds": 37.98,
+   "speech": 37.97,
+   "clip": null,
+   "frame": "video/frames/03_station.png"
+  },
+  {
+   "id": "now",
+   "start": 89.48,
+   "seconds": 20.88,
+   "speech": 20.87,
+   "clip": null,
+   "frame": "video/frames/04_now.png"
+  },
+  {
+   "id": "explode",
+   "start": 110.36,
+   "seconds": 27.07,
+   "speech": 27.05,
+   "clip": 21.0,
+   "frame": "video/frames/05_explode.png"
+  },
+  {
+   "id": "status",
+   "start": 137.43,
+   "seconds": 27.73,
+   "speech": 27.72,
+   "clip": null,
+   "frame": "video/frames/06_status.png"
+  },
+  {
+   "id": "dose",
+   "start": 165.16,
+   "seconds": 37.08,
+   "speech": 37.07,
+   "clip": 34.65,
+   "frame": "video/frames/07_dose.png"
+  },
+  {
+   "id": "balance",
+   "start": 202.23,
+   "seconds": 33.5,
+   "speech": 33.5,
+   "clip": null,
+   "frame": "video/frames/08_balance.png"
+  },
+  {
+   "id": "bom",
+   "start": 235.73,
+   "seconds": 28.9,
+   "speech": 28.9,
+   "clip": null,
+   "frame": "video/frames/09_bom.png"
+  },
+  {
+   "id": "decisions",
+   "start": 264.63,
+   "seconds": 23.43,
+   "speech": 23.42,
+   "clip": null,
+   "frame": "video/frames/10_decisions.png"
+  },
+  {
+   "id": "open",
+   "start": 288.07,
+   "seconds": 51.37,
+   "speech": 51.35,
+   "clip": null,
+   "frame": "video/frames/11_open.png"
+  },
+  {
+   "id": "meeting",
+   "start": 339.43,
+   "seconds": 27.33,
+   "speech": 27.32,
+   "clip": null,
+   "frame": "video/frames/12_meeting.png"
+  },
+  {
+   "id": "ai",
+   "start": 366.77,
+   "seconds": 38.98,
+   "speech": 38.97,
+   "clip": null,
+   "frame": "video/frames/13_ai.png"
+  },
+  {
+   "id": "close",
+   "start": 405.74,
+   "seconds": 15.4,
+   "speech": 15.4,
+   "clip": null,
+   "frame": "video/frames/14_close.png"
+  }
+ ],
+ "chapters": [
+  "0:00 Introduction",
+  "0:23 Why three augers",
+  "0:51 The station",
+  "1:29 What changed since the poster renders",
+  "1:50 Every part, pulled apart",
+  "2:17 Where each part comes from",
+  "2:45 How it doses: tilt, rotate, tap",
+  "3:22 Over the balance",
+  "3:55 Bill of materials",
+  "4:24 Decisions for Tuesday",
+  "4:48 Open items found in the CAD",
+  "5:39 How the hour runs",
+  "6:06 Reviewing a design an AI agent helped make",
+  "6:45 Before Tuesday"
+ ]
+}
