@@ -28,6 +28,11 @@ pattern, a white claim then a yellow twist, is kept in both drafts.
 | Landscape | Our generatively prototyped multi-doser keeps adding **three powders** to a reaction **on schedule**, *so chemists can **go home at night*** | Sterling's "go home at night", tied to what the doser does for Philip's chemistry. 20 words, 4 in bold |
 | Portrait | AI agents helped us design a **three-powder doser** for a **chemist at the University of Utah**, *in **24 days** of GitHub comments* | Sterling's "AI agents helped us design a multi-doser for a chemist at UofU", with the number from #204 (Nov 7 to Dec 1) |
 
+**With the static panels** ([`panels/`](panels/README.md#the-billboard)): the A posters keep the landscape draft's
+sentence, now with "Design only · not yet built or tested" under it. The B posters use Edison's: We designed a
+**three-powder doser** to ***run overnight*** (8 words), with the same status line; Edison's last two reviews would
+print B, because it claims a design rather than a result.
+
 **Other options, by angle**
 
 *Less manual work* (Sterling's list, grounded in Philip's schedule)

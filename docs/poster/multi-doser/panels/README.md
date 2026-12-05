@@ -61,7 +61,9 @@ Machado et al. 2009 matrices, OKLab × 100): on white every pair is at least 10.
 letter (P2, P3), and P0 only needs A and B, which stay 20 or more apart. The letters are dark on a white disc ringed
 in the powder's colour (17.6:1; white on the green was 2.5:1). The third rubber duck found P0's red and blue dots
 equally light (1.06:1 against each other), so in greyscale they differ only by place; P0's header now names them with
-the same badges.
+the same badges. Every text colour on its background is at least 5.6:1 (grey on white 5.7, the @claude chip 5.6,
+lavender on P0's day strip 6.9, everything else 8.4 to 17.6), which passes WCAG's AAA level for large text; all of
+the poster's type is large text (24 pt and up).
 
 ## Surprise and delight, and what was cut
 
