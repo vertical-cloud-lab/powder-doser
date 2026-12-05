@@ -208,8 +208,21 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
   `python make_poster.py --no-playlist` leaves the block and its "Watch the animations" line out (the footer and the
   plum band close up). Then rebuild the posters as below, and scan every QR code from a printed proof.
 - **Pick A or B** for the billboard (see [The billboard](#the-billboard)) and print one; the other is for comparison.
-- **Check the board** before choosing landscape (54 × 36 in) or portrait (36 × 48 in): Edison's fourth rubber duck
-  would print landscape B on a wide board and portrait B on a tall one. Send the printer the PDF, not the PNG.
+- **Check the board size.** These posters are 54 × 36 in (landscape, the size of the lab's first powder-doser poster)
+  and 36 × 48 in (portrait). HIYER's template, which Ethan's own poster uses, is laid out for 40 × 30 in: its notes say
+  "Columns are 13.33” wide" and "Text should be roughly 21 pt font or larger"
+  ([`../../three-auger/README.md`](../../three-auger/README.md#check-before-printing), item 6). If that is the board,
+  print a copy made to fit it by `fit_board.py`, one scale for everything:
+
+  | Board | Landscape (B, A) | Portrait (B, A) | 28 pt labels | 24 pt source lines | QR code |
+  |---|---|---|---|---|---|
+  | 40 × 30 in | [B](../poster-landscape-panels-b-40x30.pdf), [A](../poster-landscape-panels-40x30.pdf): 74 %, the plum column run to the top and bottom edges | | 21 pt | 18 pt | 6.8 cm |
+  | 30 × 40 in | | [B](../poster-portrait-panels-b-30x40.pdf), [A](../poster-portrait-panels-30x40.pdf): 83 %, an exact fit | 23 pt | 20 pt | 5.9 cm |
+
+  Only the source lines fall under HIYER's 21 pt, and the QR code is smaller than the 8 cm that #204's scan test read
+  from about 1 m, so scan the proof from about 70 cm. For a fitted copy, print the proof tiles at the same scale
+  (74 % or 83 %) instead of 100 %. Edison's fourth rubber duck would print landscape B on a wide board and portrait B
+  on a tall one. Send the printer the PDF, not the PNG.
 - **Checked on Dec 5, 2026:** every poster's QR code decodes to `https://vertical-cloud-lab.github.io/powder-doser/`,
   and the site loads; each PDF is one page at 54 × 36 or 36 × 48 in, with PosterSans (Lato) as its only, embedded,
   font. All 22 DOIs on this page resolve in Crossref to the papers named. A printed proof still needs a phone scan.
@@ -228,6 +241,8 @@ done
 cd panels
 python proof_tiles.py ../poster-landscape-panels-b.html   # ../proof-tiles-landscape-panels-b.pdf (needs pymupdf)
 python proof_tiles.py ../poster-portrait-panels-b.html
+for f in landscape-panels{,-b}; do python fit_board.py ../poster-$f.html 40x30; done   # HIYER's board
+for f in portrait-panels{,-b}; do python fit_board.py ../poster-$f.html 30x40; done
 python first_look.py ../poster-*-panels*.png              # where the eye lands first (needs scipy)
 python poster_text.py . /tmp/poster_text.md                # every printed string, for proofreading
 ```
@@ -247,4 +262,5 @@ and work as `<img>` in the poster; PowerPoint gets each one's PNG twin (`html_to
 | `poster_text.py` | Every printed string of the panels and posters in one Markdown file, for proofreading. |
 | `receipt_cards.py` | The take-away receipts (`out/receipt_cards.pdf`), from the same prices as 01 Cost. |
 | `proof_tiles.py` | Eight US-letter pages of a poster at 100 %, cut from its PDF, to print and check before ordering the poster. |
+| `fit_board.py` | A poster's PDF at one scale on a smaller board (HIYER's 40 × 30 in), with the plum billboard run to the board's edges, and what its type and QR code become. |
 | `edison_tasks.py` | Submits, waits for and fetches the Edison tasks under `edison/`. Big paper indexes are kept gzipped. |
