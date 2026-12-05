@@ -3,14 +3,16 @@ message can be picked by eye. Nothing on the poster changes; poster.html keeps m
 
     python billboard_options.py        # -> billboard-options/option-1..4.png and billboard-options/options.png
 
-Each option is set in the same box (left 1.42 in, 18.6 in wide) above the same pictograph. A longer billboard moves up
-so it ends as far above the pictograph as the poster's own (make_poster.PIC_GAP), and if it still doesn't fit its type
-shrinks in 5 pt steps from 125 pt.
+Each option is set in the same box (left 1.42 in, 18.6 in wide) above the same pictograph. Option 1 is the poster's
+own, with "via generative prototyping" under it as on the poster; the others already say "generatively prototyped",
+so they go without that line and may end where it ends (make_poster.PIC_GAP above the pictograph). A longer billboard
+moves up, and if it still doesn't fit its type shrinks in 5 pt steps from 125 pt.
 Where each wording comes from is in billboard-options/README.md. Needs playwright, Pillow and Chrome.
 """
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -40,7 +42,10 @@ BILL_END, MIN_TOP = mp.PIC_TOP - mp.PIC_GAP, 1.2   # the lowest a bill may end (
 
 
 def html_for(bill: str, pt: int, top: float) -> str:
-    body = mp.poster_landscape().replace(mp.BILL, bill).replace(
+    body = mp.poster_landscape()
+    if bill != mp.BILL:          # the other candidates say "generatively prototyped" themselves
+        body = re.sub(r'<p class="via"[^>]*>.*?</p>\n?', "", body)
+    body = body.replace(mp.BILL, bill).replace(
         f'class="bill" style="left:1.42in;top:{mp.BILL_TOP}in;width:18.6in"',
         f'class="bill" style="left:1.42in;top:{top:.3f}in;width:18.6in;font-size:{pt}pt"')
     page = mp.page(body, 54, 36, "billboard option")

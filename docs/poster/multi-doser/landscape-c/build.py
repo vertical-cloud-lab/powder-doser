@@ -36,7 +36,7 @@ MEASURE = r"""
     out.push({t: t.slice(0, 60), pt: parseFloat(cs.fontSize) * 72 / 96, fam: cs.fontFamily.split(',')[0],
               x: (b.left - P.left) / 96, y: (b.top - P.top) / 96, w: b.width / 96, h: b.height / 96});
   }
-  for (const el of page.querySelectorAll('.hd, .prompt, .lab, .price, .url, .name, .affil, .title, .bill, .status, figcaption')) {
+  for (const el of page.querySelectorAll('.hd, .prompt, .lab, .price, .url, .name, .affil, .bill, .via, figcaption')) {
     if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
       over.push({cls: el.className, t: el.textContent.trim().slice(0, 50), sw: el.scrollWidth / 96, cw: el.clientWidth / 96,
                  sh: el.scrollHeight / 96, ch: el.clientHeight / 96});

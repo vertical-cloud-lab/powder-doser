@@ -19,7 +19,7 @@ no issue or PR numbers on the poster.
 
 | Place | Panel |
 |---|---|
-| Plum column | Billboard B, "We designed a **three-powder doser** to **run overnight**", and below it the by-hand vs. doser pictograph without its fine print. No status line under the billboard since 5 Dec 2026 (Sterling on PR 227: no need for "not built yet"); the pictograph took its room and has more space between its header, clock, row labels and strips |
+| Plum column | Billboard B, "We designed a **three-powder doser** to **run overnight**", then "via **generative prototyping**" a size down, and below them the by-hand vs. doser pictograph without its fine print. The via line replaced the title that sat at the top right until 5 Dec 2026 (Sterling on PR 227: "Can't that just be removed, and then you add something like 'via generative prototyping' into the left sidebar?"); the cards moved up into its room. No status line under the billboard since 5 Dec 2026 (Sterling on PR 227: no need for "not built yet"); the pictograph took its room and has more space between its header, clock, row labels and strips |
 | Top left | The chemistry: when polymer chains grow dose by dose, the dosing schedule sets the polymer (same powders, three schedules, three chains) |
 | Top right | The cost comparison from the first poster, word for word |
 | Bottom left | Generative prototyping as a chain: three real prompts from the #204 thread, each with what the agent sent back |
@@ -27,9 +27,9 @@ no issue or PR numbers on the poster.
 | Footer | QR code and address of the project page, the six authors' headshots with names, the VCL and BYU logos, and the HIYER acknowledgement |
 
 The portrait has the same panels, set out like the first poster's portrait version: a plum band across the top (the
-billboard, with the pictograph beside it at 91 %, so the band keeps its height and the pictograph's smallest words print
-at 29 pt), the title, the wide card (chemistry | cost), the prompt chain and the hardware
-side by side, and the footer.
+billboard and its via line, with the pictograph beside it at full size), the wide card (chemistry | cost), the prompt
+chain and the hardware side by side, and the footer. Without the title row, the pictograph is back to full size (its
+smallest words 32 pt; it was set at 91 % to keep the band's height while the title row was there).
 
 ## From the 2026-12-04 poster review
 
@@ -43,9 +43,9 @@ the meeting differs from Philip's own comments on the chemistry, Philip's words 
 |---|---|
 | A message, not a description ([14:21], [17:21]) | The billboard is one full sentence, but none of the meeting's candidates. They are set side by side in [`billboard-options/`](billboard-options), for the student and Sterling to pick |
 | Lean on the chemistry ([16:07], [24:42], [1:01:56]) | Chemistry top left, the pictograph in the plum column, Philip's question in the prompt chain, his affiliation in the footer. Left out on purpose, going with Philip: continuous dosing every few seconds (he asked for a wait between doses, "dose once, then wait an hour, then dose the other") and the glove box as a must ("We can do it in the glovebox or outside!", #117) |
-| Audience: mostly mechanical engineers, little jargon ([21:19]-[23:12]) | About 220 words of live text. Changed in this round: "In a living polymerization," became "When polymer chains grow dose by dose,". "Self-driving chemistry labs" in the title is still jargon (a question) |
+| Audience: mostly mechanical engineers, little jargon ([21:19]-[23:12]) | About 220 words of live text. Changed in that round: "In a living polymerization," became "When polymer chains grow dose by dose,". The title, and with it "self-driving chemistry labs", is gone since 5 Dec 2026 |
 | Flow: chemistry, by hand vs. automated, "why didn't you just buy one?", labelled render ([24:42], [36:21], [40:15]-[41:07], [47:10]-[47:52]) | In the places the 01:35 comment set: chemistry top left, cost top right (word for word), labelled render bottom right, the by-hand vs. doser pictograph in the plum column |
-| Generative prototyping, not generative CAD ([19:20]-[19:59]) | The title says "Generative prototyping"; the chain heading "We prototyped the doser with an AI agent". The three outputs shown are CAD |
+| Generative prototyping, not generative CAD ([19:20]-[19:59]) | The billboard ends "via generative prototyping" (in place of the title, which led with it); the chain heading says "We prototyped the doser with an AI agent". The three outputs shown are CAD |
 | The student's role through prompts ([27:22], [30:09]-[31:36]) | Bottom left: three real prompts, two of them the student's, shortened with ellipses, each with what came back, drawn for presenting rather than as GitHub screenshots |
 | Animations first, then static figures ([43:11]) | The pictograph and the prompt chain are stills of the two animations in [`../animations/`](../animations). The YouTube playlist and its QR code aren't made yet |
 | Show the animation's stages as a still ([03:00]) | Added in this round: the doser's own animation (tri-star dosing, from #204) wasn't on C; its three steps, 1 Tilt, 2 Rotate, 3 Tap, are now marked on the render |

@@ -3,7 +3,9 @@
 The poster review of 2026-12-04 ([transcript](../../../2026-12-04-poster-review-transcript.md)) asked for a message,
 not a description: one full sentence that someone walking by remembers ([14:21], [17:21]). It didn't settle on one.
 These are the candidates said in the meeting or written during it, set in poster C's plum column at print size, above
-the same pictograph. Poster C still carries option 1; nothing here changes the poster.
+the same pictograph. Poster C carries option 1, with "via **generative prototyping**" under it since 5 Dec 2026 (in
+place of the title, at Sterling's request); options 2 to 4 say "generatively prototyped" themselves, so they are shown
+without that line. Nothing here changes the poster.
 
 ![The four options side by side](options.png)
 
@@ -17,7 +19,8 @@ the same pictograph. Poster C still carries option 1; nothing here changes the p
 What the meeting said to weigh:
 - **The term.** Every candidate in the meeting used "generatively prototyped": Sterling is starting to use
   "generative prototyping" for prompting the whole prototype (CAD, simulations, electronics, tests), not only CAD
-  ([19:20]-[19:59]). Option 1 doesn't use it; poster C's title does.
+  ([19:20]-[19:59]). Option 1 doesn't use it, so on the poster "via generative prototyping" sits under it, where the
+  title's "Generative prototyping" moved when the title went (5 Dec 2026).
 - **The hook.** The single-auger poster's billboard ("AI agents helped us design the best powder dispenser (maybe),
   but engineers still have job security") worked because it has a hook, and a passer-by can tell at once whether
   agents or powder dosing are relevant to them ([17:33]-[17:54], [21:19]).

@@ -5,11 +5,13 @@
     (cd .. && python html_to_pptx.py landscape-c/poster.html)  # PowerPoint copy in build/, then cp build/poster.pptx .
 
 Landscape, 54 x 36 in: the first poster's geometry (original/poster.html, from powder-doser-betterposter.pptx):
-plum column 0-20.37 in; title top right; one white card across the top row with a heading in each half;
-two headings and cards below; footer with the QR code, the authors' headshots with names, and the logos.
+plum column 0-20.37 in; one white card across the top row with a heading in each half; two headings and cards
+below; footer with the QR code, the authors' headshots with names, and the logos. The first poster had its starship
+banner above the top card; this one has no title row (Sterling, PR 227, 5 Dec 2026): the billboard is the title, and
+"via generative prototyping" under it says what the title used to, so the cards start 2 in from the top.
 Portrait, 36 x 48 in: the first poster's portrait arrangement (powder-doser-poster.pptx, 36 x 46 in): a band
-across the top, the title row, the same wide card, two cards below, the footer. The band is taller here because
-it carries the pictograph beside the billboard, so the page is 2 in taller.
+across the top, the same wide card, two cards below, the footer (again no title row). The band is taller here
+because it carries the pictograph beside the billboard, so the page is 2 in taller.
 Headings use the first poster's three-line style: plain, bold, grey, 48 pt.
 Provenance (who said what, where each number and picture comes from) is in SOURCES.md, not on the poster.
 """
@@ -81,13 +83,13 @@ def heading(h, left, top, width, size=48):
 
 
 def chain_card(left, top, w, h, name="overlay_chain", pw=6.45):
-    out = [f'<div class="card" style="left:{left}in;top:{top}in;width:{w}in;height:{h}in"></div>']
-    row_h = 3.22
+    out = [f'<div class="card" style="left:{left}in;top:{top:.3f}in;width:{w}in;height:{h:.3f}in"></div>']
+    row_h = (h - 0.88) / 3       # three rows, 0.33 in from the card's top and bottom and 0.11 in apart (3.22 at LOW_H)
     y = top + 0.33
     px0 = left + 0.33            # prompt bubble
     ox0 = px0 + pw + 0.77        # output image, after the arrow
     ow = w - (ox0 - left) - 0.33
-    oh = 2.98
+    oh = row_h - 0.24
     svg = []
     for i, (who, head, pre, hl, post, img, cap) in enumerate(CHAIN):
         by = y + i * (row_h + 0.11)
@@ -117,10 +119,12 @@ def chain_card(left, top, w, h, name="overlay_chain", pw=6.45):
 
 
 def hardware_card(left, top, w, h, name="overlay_hardware"):
-    out = [f'<div class="card" style="left:{left}in;top:{top}in;width:{w}in;height:{h}in"></div>']
-    ih = 8.85
+    out = [f'<div class="card" style="left:{left}in;top:{top:.3f}in;width:{w}in;height:{h:.3f}in"></div>']
+    # the render takes the card's height above the price (8.85 in at LOW_H) as long as the labels keep 3.7 in at
+    # the right; any height left over goes above and below it
+    ih = min(h - 1.677, (w - 4.45) * 2300 / 2188)
     iw = ih * 2188 / 2300
-    ix, iy = left + 0.2, top + 0.3
+    ix, iy = left + 0.2, top + 0.3 + (h - 1.677 - ih) / 2
     out.append(f'<img class="abs" src="../panels/assets/tristar_balance_clean.jpg" alt="Design render of the three-auger doser '
                f'over one beaker on one balance" style="left:{ix:.3f}in;top:{iy:.3f}in;width:{iw:.3f}in;height:{ih:.3f}in">')
     # badges at the auger tips (fractions of the render, from panels/p3_design.html)
@@ -261,16 +265,12 @@ CHEM_ALT = ('Three dosing schedules with the same powders A, B and C: all at onc
 COST_ALT = ('Commercial powder dispensers at $75k, $100k and $300k, and a $500 trickler with a $1,500 balance, which jams '
             'on fine powders')
 BILL = ('We designed a <strong>three-powder doser</strong> to <strong class="tw">run overnight</strong>')
-TITLE = 'Generative prototyping of a three-feed{br}powder doser for self-driving chemistry labs'
-CARD_H, LOW_H = 10.8813, 10.5267       # the first poster's card heights
+# The billboard's last words, a size down, on a line of their own: what the old title (top right) led with. No title
+# row any more: "Can't that just be removed, and then you add something like 'via generative prototyping' into the
+# left sidebar?" (Sterling, PR 227, 5 Dec 2026).
+VIA = 'via <b>generative prototyping</b>'
+CARD_H, LOW_H = 10.8813, 10.5267       # the first poster's card heights (the cards are taller here: no title row)
 P0_SVG = "../panels/out/p0_pictograph_c.svg"
-# Landscape plum column: the billboard, then the pictograph PIC_GAP below its last line. No status line under the
-# billboard ("no need for 'not built yet'", PR 227, 5 Dec 2026), so the pictograph takes its room. The two together
-# sit in the middle of the column. A billboard with more lines starts higher (set BILL_LINES); the pictograph stays.
-PIC_TOP, PIC_GAP = 13.935, 1.6
-BILL_PT, BILL_LINES = 125, 3
-BILL_TOP = round(PIC_TOP - PIC_GAP - BILL_LINES * BILL_PT * 1.13 / 72, 2)     # 6.45 in for three lines
-PORTRAIT_PIC_H = 14.03                 # the pictograph's height in the portrait's band, which keeps its height
 
 
 def p0_size() -> tuple[float, float]:
@@ -280,71 +280,92 @@ def p0_size() -> tuple[float, float]:
     return float(m.group(1)), float(m.group(2))
 
 
-def top_card(left, top, w, chem_x, cost_x):
-    """One white card, chemistry in the left half and the cost comparison in the right half."""
+# Landscape plum column: the billboard, the via line VIA_GAP under its last line, then the pictograph PIC_GAP below
+# that. No status line under the billboard ("no need for 'not built yet'", PR 227, 5 Dec 2026). The three together
+# sit in the middle of the column. A billboard with more lines starts higher (set BILL_LINES), and so does the rest.
+BILL_PT, BILL_LINES = 125, 3
+VIA_PT, VIA_GAP, PIC_GAP = 80, 0.10, 1.6
+BILL_H, VIA_H = BILL_LINES * BILL_PT * 1.13 / 72, VIA_PT * 1.15 / 72
+BILL_TOP = round((36 - (BILL_H + VIA_GAP + VIA_H + PIC_GAP + p0_size()[1])) / 2, 2)    # 5.86 in for three lines
+VIA_TOP = BILL_TOP + BILL_H + VIA_GAP
+PIC_TOP = VIA_TOP + VIA_H + PIC_GAP
+
+
+def top_card(left, top, w, chem_x, cost_x, h=CARD_H):
+    """One white card, chemistry in the left half and the cost comparison in the right half. A card taller than the
+    first poster's gets the extra as space: a quarter above the headings, a quarter between them and the drawings,
+    and half under the drawings."""
+    e = (h - CARD_H) / 4
     return "\n".join([
-        f'<div class="card" style="left:{left}in;top:{top:.4f}in;width:{w:.4f}in;height:{CARD_H}in"></div>',
-        heading(H_CHEM, chem_x + 0.04, top + 0.516, 13.9),
+        f'<div class="card" style="left:{left}in;top:{top:.4f}in;width:{w:.4f}in;height:{h:.4f}in"></div>',
+        heading(H_CHEM, chem_x + 0.04, top + 0.516 + e, 13.9),
         f'<img class="abs" src="../panels/out/chem_v3.svg" alt="{CHEM_ALT}" '
-        f'style="left:{chem_x:.3f}in;top:{top + 3.536:.3f}in;width:13.40in;height:7.05in">',
-        heading(H_COST, cost_x - 0.15, top + 0.516, 14.56),
+        f'style="left:{chem_x:.3f}in;top:{top + 3.536 + 2 * e:.3f}in;width:13.40in;height:7.05in">',
+        heading(H_COST, cost_x - 0.15, top + 0.516 + e, 14.56),
         f'<img class="abs" src="../figures/bottleneck_panel.png" alt="{COST_ALT}" '
-        f'style="left:{cost_x:.3f}in;top:{top + 3.586:.3f}in;width:14.0in;height:7.2in">',
+        f'style="left:{cost_x:.3f}in;top:{top + 3.586 + 2 * e:.3f}in;width:14.0in;height:7.2in">',
     ])
 
 
 def poster_landscape() -> str:
-    """54 x 36 in, the first poster's landscape geometry: plum column at the left, cards at the right."""
+    """54 x 36 in, the first poster's landscape geometry: plum column at the left, cards at the right. No title row:
+    the cards start 2 in from the top, and the room the title took is shared between the cards and the gaps between
+    the rows."""
     body = []
     pw, ph = p0_size()
     body.append('<div class="plum" style="left:0;top:0;width:20.37in;height:36in"></div>')
     body.append(f'<h1 class="bill" style="left:1.42in;top:{BILL_TOP}in;width:18.6in">{BILL}</h1>')
+    body.append(f'<p class="via" style="left:1.42in;top:{VIA_TOP:.3f}in;width:18.6in">{VIA}</p>')
     body.append(f'<img class="abs" src="{P0_SVG}" alt="{PICTO_ALT}" '
                 f'style="left:1.30in;top:{PIC_TOP:.3f}in;width:{pw}in;height:{ph}in">')
-    body.append(f'<h2 class="title" style="left:22.75in;top:0.62in;width:29in">{TITLE.format(br="<br>")}</h2>')
-    body.append(top_card(22.75, 4.664, 28.7165, 23.10, 37.05))
-    body.append(heading(H_CHAIN, 22.62, 16.30, 14.2))
-    body.append(chain_card(22.75, 19.136, 13.2917, LOW_H))
-    body.append(heading(H_HW, 38.51, 16.30, 13.9))
-    body.append(hardware_card(38.51, 19.136, 12.96, LOW_H))
-    body.append(footer())
+    top, card_h, gap, foot = 2.0, 11.6, 1.35, 30.6   # top card; the gap above the lower headings and above the footer
+    hy = top + card_h + gap                          # lower headings; their cards 2.836 in below, as on the first poster
+    cy = hy + 2.836
+    low_h = foot - gap - cy
+    body.append(top_card(22.75, top, 28.7165, 23.10, 37.05, h=card_h))
+    body.append(heading(H_CHAIN, 22.62, hy, 14.2))
+    body.append(chain_card(22.75, cy, 13.2917, low_h))
+    body.append(heading(H_HW, 38.51, hy, 13.9))
+    body.append(hardware_card(38.51, cy, 12.96, low_h))
+    body.append(footer(top=foot))
     return "\n".join(body)
 
 
 def poster_portrait() -> str:
     """36 x 48 in, the first poster's portrait arrangement: a plum band across the top (here with the pictograph
-    beside the billboard, as the landscape keeps it in the plum column), the title row, one wide card with two
-    halves, two cards below, and the footer."""
+    beside the billboard, as the landscape keeps it in the plum column), one wide card with two halves, two cards
+    below, and the footer. No title row: its room gives the pictograph its full size back, and the rest goes to the
+    cards and the gaps between the rows."""
     L, R = 1.84, 34.16
     cw = R - L
-    # the pictograph with its roomier rows, set at 91 % so the band (and the page) keep their height; its smallest
-    # words (32 pt in the panel) print at 29 pt here
-    pw0, ph0 = p0_size()
-    pic_h, pad = PORTRAIT_PIC_H, 0.28
-    pic_w = pw0 * pic_h / ph0
+    pic_w, pic_h = p0_size()          # full size, as in the landscape (its smallest words 32 pt)
+    pad = 0.28
     band = pic_h + 2 * pad
     body = [f'<div class="plum" style="left:0;top:0;width:36in;height:{band:.3f}in"></div>']
     px = R - pic_w
     bill_pt = 104
-    bill_h = 3 * bill_pt * 1.13 / 72
-    by = (band - bill_h) / 2          # no status line under it any more: the billboard is centred in the band
-    body.append(f'<h1 class="bill" style="left:{L}in;top:{by:.3f}in;width:{px - 0.55 - L:.3f}in;font-size:{bill_pt}pt">{BILL}</h1>')
+    via_pt = round(VIA_PT * bill_pt / BILL_PT)
+    bill_h, via_h = 3 * bill_pt * 1.13 / 72, via_pt * 1.15 / 72
+    by = (band - bill_h - VIA_GAP - via_h) / 2   # the billboard and its via line, centred in the band
+    bw = px - 0.55 - L
+    body.append(f'<h1 class="bill" style="left:{L}in;top:{by:.3f}in;width:{bw:.3f}in;font-size:{bill_pt}pt">{BILL}</h1>')
+    body.append(f'<p class="via" style="left:{L}in;top:{by + bill_h + VIA_GAP:.3f}in;width:{bw:.3f}in;font-size:{via_pt}pt">{VIA}</p>')
     body.append(f'<img class="abs" src="{P0_SVG}" alt="{PICTO_ALT}" '
                 f'style="left:{px:.3f}in;top:{pad}in;width:{pic_w:.3f}in;height:{pic_h}in">')
-    ty = band + 0.36
-    body.append(f'<h2 class="title" style="left:{L}in;top:{ty:.3f}in;width:{cw:.3f}in">{TITLE.format(br=" ").replace("powder doser ", "powder doser<br>")}</h2>')
-    T = ty + 2 * 80 * 1.15 / 72 + 0.30   # (0.12 in less than before, for the HIYER line at the foot)
     w1, gap2 = 16.0, 1.2              # chain card, gap; the hardware card takes the rest
     x2 = L + w1 + gap2
-    # top card: chemistry inset like the landscape's; the cost half lines up with the hardware card below
-    body.append(top_card(L, T, cw, L + 0.40, x2 + 0.15))
-    hb = T + CARD_H + 0.62
+    foot_h, margin = 4.43, 0.55       # headshots, names, affiliation and HIYER line; the page's foot under them
+    T, card_h, row_gap = band + 0.85, CARD_H + 0.3, 0.75
+    hb = T + card_h + row_gap
     cy = hb + 2.836
+    low_h = 48 - margin - foot_h - 0.55 - cy
+    # top card: chemistry inset like the landscape's; the cost half lines up with the hardware card below
+    body.append(top_card(L, T, cw, L + 0.40, x2 + 0.15, h=card_h))
     body.append(heading(H_CHAIN, L - 0.13, hb, w1))
-    body.append(chain_card(L, cy, w1, LOW_H, name="overlay_chain_portrait", pw=8.5))
+    body.append(chain_card(L, cy, w1, low_h, name="overlay_chain_portrait", pw=8.5))
     body.append(heading(H_HW, x2, hb, R - x2))
-    body.append(hardware_card(x2, cy, R - x2, LOW_H, name="overlay_hardware_portrait"))
-    body.append(footer(L, R, cy + LOW_H + 0.40))
+    body.append(hardware_card(x2, cy, R - x2, low_h, name="overlay_hardware_portrait"))
+    body.append(footer(L, R, cy + low_h + 0.55))
     return "\n".join(body)
 
 
@@ -366,8 +387,8 @@ html, body {{ margin: 0; padding: 0; background: #8c8c8c; }}
 .bill {{ font-size: 125pt; line-height: 1.13; font-weight: 400; color: #fff; }}
 .bill strong {{ font-weight: 900; white-space: nowrap; }}
 .bill .tw {{ color: {YELLOW}; }}
-.status {{ font-size: 60pt; font-weight: 700; color: #eee6ed; line-height: 1.15; }}
-.title {{ font-size: 80pt; font-weight: 700; line-height: 1.15; color: {INK}; }}
+.via {{ font-size: {VIA_PT}pt; line-height: 1.15; font-weight: 400; color: #fff; white-space: nowrap; }}
+.via b {{ font-weight: 900; }}
 .card {{ background: #fff; box-shadow: 0.0884in 0.0884in 0.7917in rgba(0,0,0,0.10); }}
 .hd {{ line-height: 1.33; color: {INK}; white-space: nowrap; }}
 .hd b {{ font-weight: 700; }}
@@ -416,9 +437,9 @@ if (!matchMedia('print').matches) {{ addEventListener('resize', fit); fit(); }}
 
 def main() -> None:
     (HERE / "poster.html").write_text(page(poster_landscape(), 54, 36,
-        "We designed a three-powder doser to run overnight (multi-doser poster C, landscape, 54 x 36 in)"))
+        "We designed a three-powder doser to run overnight via generative prototyping (multi-doser poster C, landscape, 54 x 36 in)"))
     (HERE / "poster-portrait.html").write_text(page(poster_portrait(), 36, 48,
-        "We designed a three-powder doser to run overnight (multi-doser poster C, portrait, 36 x 48 in)"))
+        "We designed a three-powder doser to run overnight via generative prototyping (multi-doser poster C, portrait, 36 x 48 in)"))
     render_overlays()
     print("wrote poster.html, poster-portrait.html and", ", ".join(n for n, _, _ in OVERLAYS))
 
