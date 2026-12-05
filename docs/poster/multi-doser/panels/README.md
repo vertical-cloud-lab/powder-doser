@@ -298,7 +298,13 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
   table's QR column is the code's box with its white margin; the code itself is 5.8 cm (landscape) and 5.1 cm
   (portrait), smaller than the 8 cm that #204's scan test read from about 1 m, so scan the proof from about 70 cm. For a fitted copy, print the proof tiles at the same scale (74 % or 83 %)
   instead of 100 %. Edison's fourth rubber duck would print landscape B on a wide board and portrait B on a tall one.
-  Send the printer the PDF, not the PNG, and ask for matte or satin paper: over a third of each poster is dark plum, and on
+  To put the cards into Ethan's HIYER template instead, insert their PNGs from [`out/`](out/): a card the full width
+  of one of its 13.33 in columns is at 89 % (13.33 × 11.2 in, 225 ppi), so labels print at 25 pt and source lines at
+  21 pt, the template's own size; with a half-inch gutter each side it is 82 % (23 pt and 20 pt). The pictograph,
+  [`p0_pictograph.png`](out/p0_pictograph.png) (the version with the punchline, as there's no billboard to say it),
+  fills a column at 75 % (13.33 × 11.7 in; 21 pt and 18 pt). Use the PNGs there, not the SVGs: the SVGs carry
+  PosterSans inside them, which a browser uses but PowerPoint may not. For a poster built here, send the printer the
+  PDF, not the PNG, and ask for matte or satin paper: over a third of each poster is dark plum, and on
   gloss a dark field shows the room's lights.
 - **Checked on Dec 5, 2026:** every poster's QR code decodes to `https://vertical-cloud-lab.github.io/powder-doser/`,
   fitted copies included, and the site loads. Its menu has Code, CAD and Multi-doser, and its "Tri-star: three augers
