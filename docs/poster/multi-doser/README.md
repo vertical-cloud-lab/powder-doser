@@ -94,4 +94,5 @@ the block out); then rebuild them as in [`panels/README.md`](panels/README.md#re
 7. **Check the board.** These posters are 54 × 36 and 36 × 48 in, but HIYER's template (Ethan's poster) is laid out
    for 40 × 30 in. The panel posters come fitted to 40 × 30 in (landscape, at 74 %) and 30 × 40 in (portrait, at
    83 %) as well; the table in [`panels/README.md`](panels/README.md#what-is-illustrative-and-what-to-check-before-printing)
-   says what the type becomes.
+   says what the type becomes, and how to put the cards into HIYER's template itself instead (89 % in one of its
+   columns).

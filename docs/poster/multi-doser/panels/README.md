@@ -339,8 +339,10 @@ python first_look.py ../poster-*-panels*.png              # where the eye lands 
 python poster_text.py . /tmp/poster_text.md                # every printed string, for proofreading
 ```
 
-`out/*.svg` are standalone (fonts subset and embedded, pictures inlined), so they open in Inkscape or Illustrator
-and work as `<img>` in the poster; PowerPoint gets each one's PNG twin (`html_to_pptx.py` now looks for it).
+`out/*.svg` are standalone (fonts subset and embedded, pictures inlined), so they look the same in any browser and
+work as `<img>` in the poster. An editor may not use an embedded font, but every text style falls back to Lato, which
+PosterSans is, so install Lato before editing one in Inkscape or Illustrator. PowerPoint gets each one's PNG twin
+(`html_to_pptx.py` now looks for it).
 
 | File | What it does |
 |---|---|
