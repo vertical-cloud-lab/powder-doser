@@ -6,12 +6,14 @@ across to the name in the side margin. balance_module.json records every anchor 
 leaders can be masked exactly and inpainted, and the margins cropped off. Re-rendering instead would need
 Onshape STL exports, and the Onshape API is out of calls (HTTP 402).
 
-The inpainting is OpenCV's frequency-selective reconstruction (cv2.xphoto, FSR_BEST, about 2.5 min), which rebuilds
-the edges a leader crossed. Plain cv2.inpaint (Telea) smeared each of those edges sideways into a pale smudge,
-visible on the proof tiles; it is the fallback when opencv-contrib isn't installed.
+Each leader is a thin band (17 px), so every masked pixel is filled by interpolating across the band between the
+render on its two sides, along the direction in which those two sides match best: an edge that crosses the band
+carries straight on through it (fill_across). Two general-purpose inpaintings came first and both left marks at
+print size: cv2.inpaint (Telea) smeared each crossed edge sideways into a pale smudge, and OpenCV's
+frequency-selective reconstruction (cv2.xphoto FSR_BEST) left dark blotches where a leader ran over the base's
+holes and a pale trace on auger B's cap (Edison rubber duck 7 saw the trace).
 
-    pip install opencv-contrib-python-headless      # for cv2.xphoto
-    python clean_render.py   ->  assets/tristar_balance_clean.jpg (+ assets/tristar_balance_clean.json)
+    python clean_render.py   ->  assets/tristar_balance_clean.jpg (+ assets/tristar_balance_clean.json), about 10 s
 """
 import json
 from pathlib import Path
@@ -26,19 +28,67 @@ META = HERE / "assets" / "balance_module_labels.json"   # copied from the #204 b
 MARGIN, W_RENDER, NAME_PX = 820, 2200, 84               # poster_figures.LABEL_MARGIN, render width, NAME_PX
 
 
-def inpaint(img, mask):
-    """Fill the masked pixels: FSR on the mask's bounding box (the rest of the render is left as it is)."""
-    if not hasattr(cv2, "xphoto"):
-        print("cv2.xphoto missing (pip install opencv-contrib-python-headless): falling back to Telea, which smears")
-        return cv2.inpaint(img, mask, 9, cv2.INPAINT_TELEA)
-    ys, xs = np.nonzero(mask)
-    y0, y1 = max(ys.min() - 64, 0), min(ys.max() + 64, img.shape[0])
-    x0, x1 = max(xs.min() - 64, 0), min(xs.max() + 64, img.shape[1])
-    sub, known = img[y0:y1, x0:x1].copy(), cv2.bitwise_not(mask[y0:y1, x0:x1])   # FSR wants 0 where missing
-    dst = np.zeros_like(sub)
-    cv2.xphoto.inpaint(sub, known, dst, cv2.xphoto.INPAINT_FSR_BEST)
+def fill_across(img, mask, cols, n_dir=72, max_len=70, lam=1.0, win=9, skip=2, temp=10.0):
+    """Fill the masked pixels whose column is in cols = (start, stop).
+
+    For each of n_dir directions, a ray from the pixel each way to where it leaves the mask (at most max_len px)
+    finds the render on both sides, sampled skip px further out, past the halo's anti-aliased fringe. The fill for
+    that direction is the two colours interpolated by distance; its cost is how much they differ (sum of |dRGB|)
+    plus lam per px of ray, which prefers short crossings in flat areas. Costs are averaged over a win x win window
+    so neighbouring pixels agree on a direction, and the directions are blended with weights exp(-(cost - best) /
+    temp) instead of taking only the best, which would leave speckle where two directions score alike. A 3 x 3 median
+    over the filled pixels takes out what speckle is left."""
+    H, W = mask.shape
+    m = mask > 0
+    sel = m.copy()
+    sel[:, :cols[0]] = False
+    sel[:, cols[1]:] = False
+    ys, xs = np.nonzero(sel)
+    f = img.astype(np.float32)
+    costs = np.full((n_dir, len(ys)), np.inf, np.float32)
+    vals = np.zeros((n_dir, len(ys), 3), np.float32)
+
+    def windowed(v):                         # sum of v over the win x win window round each selected pixel
+        g = np.zeros((H, W), np.float32)
+        g[ys, xs] = v
+        return cv2.boxFilter(g, -1, (win, win), normalize=False, borderType=cv2.BORDER_CONSTANT)[ys, xs]
+
+    for k in range(n_dir):
+        dx, dy = np.cos(np.pi * k / n_dir), np.sin(np.pi * k / n_dir)
+        sides = []
+        for sgn in (1, -1):
+            d = np.full(len(ys), -1, np.int32)                # distance to the first pixel outside the mask
+            for step in range(1, max_len + 1):
+                todo = np.nonzero(d < 0)[0]
+                if not len(todo):
+                    break
+                yy = np.rint(ys[todo] + sgn * step * dy).astype(np.int64)
+                xx = np.rint(xs[todo] + sgn * step * dx).astype(np.int64)
+                inside = (yy >= 0) & (yy < H) & (xx >= 0) & (xx < W)
+                left = ~inside
+                left[inside] = ~m[yy[inside], xx[inside]]
+                d[todo[left]] = step
+
+            def at(dist):
+                return (np.clip(np.rint(ys + sgn * dist * dy), 0, H - 1).astype(np.int64),
+                        np.clip(np.rint(xs + sgn * dist * dx), 0, W - 1).astype(np.int64))
+            (y1, x1), (y0, x0) = at(d + skip), at(d)
+            fringe_masked = m[y1, x1]                         # another leader just beyond: take the edge pixel
+            sides.append((d, f[np.where(fringe_masked, y0, y1), np.where(fringe_masked, x0, x1)]))
+        (d1, c1), (d2, c2) = sides
+        ok = (d1 > 0) & (d2 > 0)
+        cost = np.where(ok, np.abs(c1 - c2).sum(1) + lam * (d1 + d2), 0)
+        c = windowed(cost) / np.maximum(windowed(ok.astype(np.float32)), 1)
+        costs[k] = np.where(ok, c, np.inf)
+        t = (d1 / np.maximum(d1 + d2, 1))[:, None]            # 0 at side 1, 1 at side 2
+        vals[k] = c1 * (1 - t) + c2 * t
+    best = costs.min(0)
+    assert np.isfinite(best).all(), "a masked pixel with no crossing: widen max_len"
+    w = np.exp(-(costs - best) / temp)
+    fill = (w[..., None] * vals).sum(0) / w.sum(0)[:, None]
     out = img.copy()
-    out[y0:y1, x0:x1] = dst
+    out[ys, xs] = np.clip(np.rint(fill), 0, 255).astype(np.uint8)
+    out[ys, xs] = cv2.medianBlur(out, 3)[ys, xs]
     return out
 
 
@@ -53,8 +103,8 @@ def main():
         cv2.line(mask, (int(ax), int(ay)), (int(ex), int(round(ly))), 255, 17, cv2.LINE_AA)
         cv2.circle(mask, (int(ax), int(ay)), 15, 255, -1, cv2.LINE_AA)
     mask = (mask > 0).astype(np.uint8) * 255
-    out = inpaint(img, mask)
     x0, x1 = MARGIN + 6, MARGIN + W_RENDER - 6
+    out = fill_across(img, mask, (x0 - 4, x1 + 4))
     crop = out[:, x0:x1]
     cv2.imwrite(str(HERE / "assets" / "tristar_balance_clean.jpg"), crop, [cv2.IMWRITE_JPEG_QUALITY, 92])
     (HERE / "assets" / "tristar_balance_clean.json").write_text(json.dumps({

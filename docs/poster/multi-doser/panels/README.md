@@ -101,7 +101,7 @@ competed, and numbers could read as an order to use the feeds in).
   still says the doser isn't built.
 - **The dosing animation on a tablet** next to P0, looping, until the YouTube playlist exists.
 
-## Six rubber ducks from Edison
+## Seven rubber ducks from Edison
 
 1. **The plan** ([`edison/rubber-duck-1-plan/`](edison/rubber-duck-1-plan), literature search): which delights carry
    the finding, strips rather than dials, cut the decorative ideas.
@@ -162,6 +162,17 @@ competed, and numbers could read as an order to use the feeds in).
    limitation is caught from the aisle on every poster. It measured the QR code's dark modules at 5.8 cm on the fitted
    landscape and 5.1 cm on the fitted portrait: keep them if a printed proof scans from where people stand, and grow
    the portrait's first if not.
+7. **Ready to print** ([`edison/rubber-duck-7-ready/`](edison/rubber-duck-7-ready), the B copies without the
+   animations block fitted to their boards, and 04 Hardware at print size): **go** on the artwork, with no fixes.
+   Leave both layouts as they are: the 7 in of plum above and below the landscape's billboard reads as framing, and
+   the 9.8 in between the QR caption and the BYU logo as two footer anchors, not a hole. Nothing printed refers to
+   the animations. Both leader dots land on the beaker and the balance. It saw a faint pale trace above auger B and
+   would have left it; a close look at every place a #204 leader had crossed the model found more (dark blotches
+   where one ran over the base's holes, smears on the pinion, the clevis and a wing nut), so `clean_render.py` now
+   fills each leader's band by interpolating across it along the direction in which its two sides match, and the
+   render prints clean. Its two checks for a person: the board's size and orientation, and a full-size proof (the
+   PNGs it saw were 50 ppi previews; the printer gets the vector PDF, where the render is 370 ppi on the fitted
+   landscape).
 
 ## The billboard
 
@@ -173,7 +184,7 @@ three-powder doser to run overnight."** That is the B posters' billboard, with "
 title and to P4, whose heading names the AI agent; "the night shift" stays as a label in P0, where the moon and the
 sleeping chemist explain it. The billboard is the team's sentence, so the A posters keep it word for word; since the
 fourth rubber duck it has the same status line under it, so A and B differ only in the sentence. Edison's third to
-sixth reviews would print B.
+seventh reviews would print B.
 
 ## Sources
 
@@ -220,9 +231,10 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
   `python make_poster.py --no-playlist` leaves the block and its "Watch the animations" line out (the footer and the
   plum band close up). Then rebuild the posters as below, and scan every QR code from a printed proof. The B posters
   are ready to print without the block: landscape [54 × 36 in](../poster-landscape-panels-b-no-video.pdf)
-  ([PNG](../poster-landscape-panels-b-no-video.png)) or [fitted to 40 × 30 in](../poster-landscape-panels-b-no-video-40x30.pdf),
-  portrait [36 × 48 in](../poster-portrait-panels-b-no-video.pdf) ([PNG](../poster-portrait-panels-b-no-video.png))
-  or [fitted to 30 × 40 in](../poster-portrait-panels-b-no-video-30x40.pdf). The project page the QR code opens
+  ([PNG](../poster-landscape-panels-b-no-video.png), [PPTX](../poster-landscape-panels-b-no-video.pptx)) or
+  [fitted to 40 × 30 in](../poster-landscape-panels-b-no-video-40x30.pdf), portrait
+  [36 × 48 in](../poster-portrait-panels-b-no-video.pdf) ([PNG](../poster-portrait-panels-b-no-video.png),
+  [PPTX](../poster-portrait-panels-b-no-video.pptx)) or [fitted to 30 × 40 in](../poster-portrait-panels-b-no-video-30x40.pdf). The project page the QR code opens
   still has the lab's powder-doser playlist, though not these two animations.
 - **Pick A or B** for the billboard (see [The billboard](#the-billboard)) and print one; the other is for comparison.
 - **Check the board size.** These posters are 54 × 36 in (landscape, the size of the lab's first powder-doser poster)
@@ -252,7 +264,8 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
 ## Rebuilding
 
 ```bash
-pip install playwright pillow fonttools brotli segno python-pptx pymupdf scipy   # system Chrome at /usr/bin/google-chrome
+pip install playwright pillow fonttools brotli segno python-pptx pymupdf scipy opencv-python-headless   # system Chrome at /usr/bin/google-chrome
+python clean_render.py         # assets/tristar_balance_clean.jpg: #204's render without its callout leaders, for P3
 python make_panels.py          # p0_*.html ... p4_*.html and panels_data.json, from the code and DATA in make_panels.py
 python build_panels.py         # out/<panel>.pdf, .png (150 dpi; --dpi 200 for the poster) and .svg, and out/check.txt
 python make_poster.py          # ../poster-{landscape,portrait}-panels{,-b}.html and grid_2x2.html (--playlist URL | --no-playlist)
@@ -267,7 +280,9 @@ for f in landscape-panels{,-b}; do python fit_board.py ../poster-$f.html 40x30; 
 for f in portrait-panels{,-b}; do python fit_board.py ../poster-$f.html 30x40; done
 # the B posters without the animations block, ready to print before the playlist exists
 python make_poster.py --no-playlist --suffix=-no-video --only b
-cd .. && for f in poster-{landscape,portrait}-panels-b-no-video; do python build.py $f.html && cp build/$f.{pdf,png} .; done && cd panels
+cd .. && for f in poster-{landscape,portrait}-panels-b-no-video; do
+  python build.py $f.html && python html_to_pptx.py $f.html && cp build/$f.{pdf,png,pptx} .
+done && cd panels
 python fit_board.py ../poster-landscape-panels-b-no-video.html 40x30 && python fit_board.py ../poster-portrait-panels-b-no-video.html 30x40
 python first_look.py ../poster-*-panels*.png              # where the eye lands first (needs scipy)
 python poster_text.py . /tmp/poster_text.md                # every printed string, for proofreading
@@ -283,7 +298,7 @@ and work as `<img>` in the poster; PowerPoint gets each one's PNG twin (`html_to
 | `svgkit.py` | Text helpers: bold/grey runs, measured highlights, wrapping by measured width (Lato metrics via fontTools). |
 | `build_panels.py` | Renders with Chrome, checks the type, writes `out/`. |
 | `make_poster.py` | Swaps the panels into a copy of `../poster-landscape.html` (A and B billboards), lays out the portrait posters from the same pieces, and `grid_2x2.html`. |
-| `clean_render.py` | Paints the callout leaders out of `../../three-auger/figures/tristar_labeled_balance.png` for P3, with OpenCV's frequency-selective reconstruction (`opencv-contrib-python-headless`); plain inpainting left a pale smudge on every edge a leader crossed. |
+| `clean_render.py` | Paints the callout leaders out of `../../three-auger/figures/tristar_labeled_balance.png` for P3: each leader's band is filled by interpolating across it along the direction in which its two sides match, so an edge it crossed carries on through (about 10 s, plain OpenCV). Telea inpainting left a pale smudge on every crossed edge, and OpenCV's frequency-selective reconstruction dark blotches and smears. |
 | `first_look.py` | Where the eye lands first on each poster at its 3 m size (centre–surround contrast, as in Edison's fourth rubber duck). |
 | `poster_text.py` | Every printed string of the panels and posters in one Markdown file, for proofreading. |
 | `receipt_cards.py` | The take-away receipts (`out/receipt_cards.pdf`), from the same prices as 01 Cost. |
