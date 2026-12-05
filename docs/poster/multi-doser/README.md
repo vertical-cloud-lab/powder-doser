@@ -72,6 +72,8 @@ Not done yet. The two animations are ready to upload (`youtube/yt_service.py upl
 upload and list only: it can't create a playlist or add to one, so the playlist needs Sterling (or the full-control
 token). Following the lab's rule, these drafts would go up **unlisted**. Both posters have a dashed placeholder where
 the playlist QR goes: put the playlist URL in a `<div class="qr" data-qr="…">` in place of the `qr-todo` box and rebuild.
+For the four panel posters, `python panels/make_poster.py --playlist <URL>` does that (or `--no-playlist` leaves
+the block out); then rebuild them as in [`panels/README.md`](panels/README.md#rebuilding).
 
 ## Before printing
 

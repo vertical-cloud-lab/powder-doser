@@ -11,6 +11,7 @@ for the panels, and the GitHub Pages address is printed under its QR code.
 """
 from __future__ import annotations
 
+import html
 import re
 from pathlib import Path
 
@@ -137,6 +138,7 @@ PORTRAIT_CSS = """
 .layout-panels-portrait .billboard .qr-block p { color: #fff; max-width: 8in; }
 .layout-panels-portrait .billboard .qr-block p b { color: var(--gold); }
 .layout-panels-portrait .billboard .qr-todo { border-color: #c9b8c7; color: #c9b8c7; width: 3in; height: 3in; }
+.layout-panels-portrait .billboard .qr-block .qr { --qr-size: 3in; }
 .layout-panels-portrait .right { flex: 1 1 auto; display: flex; flex-direction: column; padding: 0.5in 1.0in 0.5in;
                                  gap: 0.4in; min-height: 0; justify-content: space-between; }
 .layout-panels-portrait .toprow { display: flex; align-items: center; gap: 0.6in; }
@@ -241,13 +243,38 @@ html, body {{ margin: 0; padding: 0; background: #f4f4f4; }}
 """
 
 
+TODO_BLOCK = re.compile(r'\s*<div class="qr-block">\s*<div class="qr-todo">YouTube playlist QR goes here</div>\s*<p>.*?</p>\s*</div>',
+                        re.S)
+
+
+def video_block(page: str, playlist: str | None) -> str:
+    """The animations' QR code: the dashed placeholder (None), the playlist's own code (a URL), or no block at all ("")."""
+    if playlist is None:
+        return page
+    if playlist == "":
+        out, n = TODO_BLOCK.subn("", page)
+    else:
+        out, n = re.subn(r'<div class="qr-todo">YouTube playlist QR goes here</div>',
+                         f'<div class="qr" data-qr="{html.escape(playlist)}"></div>', page)
+    assert n == 1, n
+    return out
+
+
 def main() -> None:
-    (POSTER_DIR / "poster-landscape-panels.html").write_text(poster("a"))
-    (POSTER_DIR / "poster-landscape-panels-b.html").write_text(poster("b"))
-    (POSTER_DIR / "poster-portrait-panels.html").write_text(poster_portrait("a"))
-    (POSTER_DIR / "poster-portrait-panels-b.html").write_text(poster_portrait("b"))
+    import argparse
+    ap = argparse.ArgumentParser(description="Write the four panel posters and grid_2x2.html.")
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--playlist", metavar="URL", help="print the YouTube playlist's QR code in place of the placeholder")
+    g.add_argument("--no-playlist", action="store_true", help="leave out the animations' block (placeholder and caption)")
+    a = ap.parse_args()
+    playlist = "" if a.no_playlist else a.playlist
+    pages = {"poster-landscape-panels.html": poster("a"), "poster-landscape-panels-b.html": poster("b"),
+             "poster-portrait-panels.html": poster_portrait("a"), "poster-portrait-panels-b.html": poster_portrait("b")}
+    for name, page in pages.items():
+        (POSTER_DIR / name).write_text(video_block(page, playlist))
     (HERE / "grid_2x2.html").write_text(grid_2x2())
-    print("wrote ../poster-{landscape,portrait}-panels{,-b}.html and grid_2x2.html")
+    print("wrote ../poster-{landscape,portrait}-panels{,-b}.html and grid_2x2.html",
+          {None: "(YouTube placeholder kept)", "": "(no animations block)"}.get(playlist, f"(playlist QR: {playlist})"))
 
 
 if __name__ == "__main__":

@@ -204,8 +204,10 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
   or [`../proof-tiles-portrait-panels-b.pdf`](../proof-tiles-portrait-panels-b.pdf). Each is eight parts of the poster at
   100 % (the billboard's status line, both ends of P0, a part of each card, and the QR code), cut from the vector
   PDF. Read them from 2 m, and scan the QR code with a phone. `proof_tiles.py` makes them for the A posters too.
-- **The YouTube box is still a placeholder** ("YouTube playlist QR goes here", from the earlier session): put in the
-  playlist's QR code, or delete the box and its "Watch the animations" line. Scan every QR code from a printed proof.
+- **The YouTube box is still a placeholder** ("YouTube playlist QR goes here", from the earlier session). Once the
+  playlist exists, `python make_poster.py --playlist <URL>` prints its QR code in the box's place; without one,
+  `python make_poster.py --no-playlist` leaves the block and its "Watch the animations" line out (the footer and the
+  plum band close up). Then rebuild the posters as below, and scan every QR code from a printed proof.
 - **Pick A or B** for the billboard (see [The billboard](#the-billboard)) and print one; the other is for comparison.
 - **Check the board** before choosing landscape (54 × 36 in) or portrait (36 × 48 in): Edison's fourth rubber duck
   would print landscape B on a wide board and portrait B on a tall one. Send the printer the PDF, not the PNG.
@@ -219,7 +221,7 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
 pip install playwright pillow fonttools brotli segno python-pptx pymupdf scipy   # system Chrome at /usr/bin/google-chrome
 python make_panels.py          # p0_*.html ... p4_*.html and panels_data.json, from the code and DATA in make_panels.py
 python build_panels.py         # out/<panel>.pdf, .png (150 dpi; --dpi 200 for the poster) and .svg, and out/check.txt
-python make_poster.py          # ../poster-{landscape,portrait}-panels{,-b}.html and grid_2x2.html
+python make_poster.py          # ../poster-{landscape,portrait}-panels{,-b}.html and grid_2x2.html (--playlist URL | --no-playlist)
 python build_panels.py grid_2x2.html --dpi 100
 cd .. && for f in poster-{landscape,portrait}-panels{,-b}; do
   python build.py $f.html && python html_to_pptx.py $f.html && cp build/$f.{pdf,png,pptx} .
