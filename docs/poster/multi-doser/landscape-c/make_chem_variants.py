@@ -68,7 +68,7 @@ def heap(x, y, letters, w=34, h=26):
     """A powder heap sitting on y, centred on x; striped when it holds more than one powder."""
     out = []
     n = len(letters)
-    clip = f"heap{abs(hash((round(x), round(y), letters))) % 10**8}"
+    clip = f"heap{round(x)}_{round(y)}_{letters}"
     path = f"M{x - w:.1f},{y:.1f} C{x - w * 0.55:.1f},{y - h * 1.25:.1f} {x + w * 0.55:.1f},{y - h * 1.25:.1f} {x + w:.1f},{y:.1f} Z"
     out.append(f'<clipPath id="{clip}"><path d="{path}"/></clipPath>')
     for i, L in enumerate(letters):
@@ -211,7 +211,7 @@ def v3() -> None:
     ax0, ax1 = 24.0, 372.0
     cx0 = 455.0
     body.append(text(ax0, 40, "Dosing schedule", size=32, weight=400))
-    body.append(text(cx0 - 10, 40, "Polymer chain it makes", size=32, weight=400))
+    body.append(text(cx0 - 10, 40, "Polymer chain (idealized)", size=32, weight=400))
     for r, (label, doses, seq) in enumerate(rows):
         yb = 172 + r * 140          # axis line
         body.append(text(ax0, yb - 68, label, size=32, weight=700))

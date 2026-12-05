@@ -31,7 +31,7 @@ AUTHORS = [  # (first, last, headshot, mark)
 H_CHEM = ("In a living polymerization,", "the dosing schedule sets the polymer", "so chemists dose by hand, hour by hour")
 H_COST = ("As scientists build autonomous labs,", "powder dispensing is a major bottleneck", "even with large research budgets")
 H_CHAIN = ("We prototyped the doser with an AI agent:", "each prompt in plain words became CAD", "and each result set up the next prompt")
-H_HW = ("Three augers share one beaker and balance,", "so nobody swaps augers by hand", "a design, not yet built")
+H_HW = ("In our design, three augers share", "one beaker and one balance,", "so nobody would swap augers by hand")
 
 CHAIN = [  # (who, headshot, words before, highlighted words, words after, output image, output caption)
     ("Ethan", "ethan", "“…combine ", "2-3 of the existing dispensing setups on a single base", "…”",
@@ -41,6 +41,34 @@ CHAIN = [  # (who, headshot, words before, highlighted words, words after, outpu
     ("Ethan", "ethan", "“…create one of the ", "tripod stand adjustable units", " … in Onshape”",
      "assets/out3_legs.jpg", "Leg units, in Onshape"),
 ]
+
+
+AR = f'fill="none" stroke="{INK}" stroke-width="0.045" stroke-linecap="round" stroke-linejoin="round"'
+AR2 = f'fill="none" stroke="{CLAUDE}" stroke-width="0.045" stroke-linecap="round" stroke-linejoin="round"'
+OVERLAYS = []
+
+
+def overlay(name, left, top, w, h, parts):
+    """Arrows and leader lines as their own SVG over the card (page inches as user units), with a PNG twin
+    made by render_overlays(), so the PowerPoint copy (html_to_pptx.py) keeps them as pictures."""
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{left} {top} {w} {h}" width="{w * 96:.1f}" height="{h * 96:.1f}">'
+           + "".join(parts) + "</svg>\n")
+    (HERE / "assets" / f"{name}.svg").write_text(svg)
+    OVERLAYS.append((name, w, h))
+    return (f'<img class="abs" src="assets/{name}.svg" alt="" style="left:{left}in;top:{top}in;width:{w}in;height:{h}in">')
+
+
+def render_overlays(dpi=200):
+    from playwright.sync_api import sync_playwright
+    import os
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"))
+        for name, w, h in OVERLAYS:
+            pg = b.new_page(viewport={"width": round(w * 96), "height": round(h * 96)}, device_scale_factor=dpi / 96)
+            pg.goto((HERE / "assets" / f"{name}.svg").as_uri())
+            pg.screenshot(path=str(HERE / "assets" / f"{name}.png"), omit_background=True)
+            pg.close()
+        b.close()
 
 
 def heading(h, left, top, width, size=48):
@@ -70,16 +98,16 @@ def chain_card(left, top, w, h):
             f'<img src="{img}" alt="{cap}"><figcaption>{cap}</figcaption></figure>')
         # prompt -> output
         ay = by + oh / 2
-        svg.append(f'<path d="M{px0 + pw + 0.1:.2f},{ay:.2f} L{ox0 - 0.12:.2f},{ay:.2f}" class="ar"/>'
-                   f'<path d="M{ox0 - 0.32:.2f},{ay - 0.16:.2f} L{ox0 - 0.12:.2f},{ay:.2f} L{ox0 - 0.32:.2f},{ay + 0.16:.2f}" class="ar"/>')
+        svg.append(f'<path d="M{px0 + pw + 0.1:.2f},{ay:.2f} L{ox0 - 0.12:.2f},{ay:.2f}" {AR}/>'
+                   f'<path d="M{ox0 - 0.32:.2f},{ay - 0.16:.2f} L{ox0 - 0.12:.2f},{ay:.2f} L{ox0 - 0.32:.2f},{ay + 0.16:.2f}" {AR}/>')
         if i < len(CHAIN) - 1:   # output -> next prompt: down from the image, left, down into the next bubble
             ny = by + row_h + 0.11
             x_out = ox0 + ow * 0.18
             x_in = px0 + pw * 0.62
             ym = by + oh + 0.17
-            svg.append(f'<path d="M{x_out:.2f},{by + oh + 0.04:.2f} L{x_out:.2f},{ym:.2f} L{x_in:.2f},{ym:.2f} L{x_in:.2f},{ny - 0.06:.2f}" class="ar2"/>'
-                       f'<path d="M{x_in - 0.14:.2f},{ny - 0.24:.2f} L{x_in:.2f},{ny - 0.06:.2f} L{x_in + 0.14:.2f},{ny - 0.24:.2f}" class="ar2"/>')
-    out.append(f'<svg class="over" viewBox="0 0 54 36" style="left:0;top:0;width:54in;height:36in">{"".join(svg)}</svg>')
+            svg.append(f'<path d="M{x_out:.2f},{by + oh + 0.04:.2f} L{x_out:.2f},{ym:.2f} L{x_in:.2f},{ym:.2f} L{x_in:.2f},{ny - 0.06:.2f}" {AR2}/>'
+                       f'<path d="M{x_in - 0.14:.2f},{ny - 0.24:.2f} L{x_in:.2f},{ny - 0.06:.2f} L{x_in + 0.14:.2f},{ny - 0.24:.2f}" {AR2}/>')
+    out.append(overlay("overlay_chain", left, top, w, h, svg))
     return "\n".join(out)
 
 
@@ -106,12 +134,12 @@ def hardware_card(left, top, w, h):
         out.append(f'<div class="lab" style="left:{lx:.3f}in;top:{y - 0.30:.3f}in;width:{left + w - lx - 0.2:.3f}in">{html}</div>')
         if pt:
             x1, y1 = ix + pt[0] * iw, iy + pt[1] * ih
-            svg.append(f'<path d="M{lx - 0.12:.3f},{y1:.3f} L{x1:.3f},{y1:.3f}" class="lead"/>'
-                       f'<circle cx="{x1:.3f}" cy="{y1:.3f}" r="0.09" class="dot"/>')
+            svg.append(f'<path d="M{lx - 0.12:.3f},{y1:.3f} L{x1:.3f},{y1:.3f}" fill="none" stroke="#666666" stroke-width="0.03"/>'
+                       f'<circle cx="{x1:.3f}" cy="{y1:.3f}" r="0.09" fill="#666666"/>')
     # the price, set the way the first poster set it ($200 + $1500 (scale))
     out.append(f'<div class="price" style="left:{left + 0.45:.3f}in;top:{iy + ih + 0.18:.3f}in;width:{w - 0.9:.3f}in">'
-               f'<b>$860</b> <span class="q">+ $1500 (scale)</span></div>')
-    out.append(f'<svg class="over" viewBox="0 0 54 36" style="left:0;top:0;width:54in;height:36in">{"".join(svg)}</svg>')
+               f'<b>≈ $860</b> <span class="q">+ $1500 (scale)</span></div>')
+    out.append(overlay("overlay_hardware", left, top, w, h, svg))
     return "\n".join(out)
 
 
@@ -240,7 +268,8 @@ if (!matchMedia('print').matches) {{ addEventListener('resize', fit); fit(); }}
 </html>
 """
     (HERE / "poster.html").write_text(html)
-    print("wrote", HERE / "poster.html")
+    render_overlays()
+    print("wrote", HERE / "poster.html", "and", ", ".join(n for n, _, _ in OVERLAYS))
 
 
 if __name__ == "__main__":
