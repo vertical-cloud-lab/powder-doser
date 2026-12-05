@@ -260,6 +260,21 @@ def video_block(page: str, playlist: str | None) -> str:
     return out
 
 
+QR_DIV = re.compile(r'(<div\b[^>]*\bdata-qr="([^"]+)"[^>]*>)(.*?)(</div>)', re.S)       # as in ../build.py
+
+
+def fill_qr(page: str) -> str:
+    """Draw each QR code into the HTML, as ../build.py does when it prints, so the posters show their codes in a
+    browser too (build.py redraws them the same way)."""
+    import segno
+
+    def sub(m):
+        svg = segno.make(html.unescape(m.group(2)), error="m").svg_inline(scale=10, border=0, omitsize=True,
+                                                                         dark="#000000", light="#ffffff")
+        return m.group(1) + svg + m.group(4)
+    return QR_DIV.sub(sub, page)
+
+
 def main() -> None:
     import argparse
     ap = argparse.ArgumentParser(description="Write the four panel posters and grid_2x2.html.")
@@ -271,7 +286,7 @@ def main() -> None:
     pages = {"poster-landscape-panels.html": poster("a"), "poster-landscape-panels-b.html": poster("b"),
              "poster-portrait-panels.html": poster_portrait("a"), "poster-portrait-panels-b.html": poster_portrait("b")}
     for name, page in pages.items():
-        (POSTER_DIR / name).write_text(video_block(page, playlist))
+        (POSTER_DIR / name).write_text(fill_qr(video_block(page, playlist)))
     (HERE / "grid_2x2.html").write_text(grid_2x2())
     print("wrote ../poster-{landscape,portrait}-panels{,-b}.html and grid_2x2.html",
           {None: "(YouTube placeholder kept)", "": "(no animations block)"}.get(playlist, f"(playlist QR: {playlist})"))
