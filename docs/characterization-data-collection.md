@@ -192,7 +192,7 @@ above — recorded here so it can be reproduced:
   `pymongo` 4.17, `pyserial` 3.5, and `mpremote` 1.28 installed.
 - **Credentials** at `~/.config/powder-doser/env` (mode 600), in
   `export MONGODB_URI='...'` form, holding a **scoped Atlas user**
-  (`readWrite` on `powder_doser` only — not the admin user).
+  (`powder-doser-pi`: `readWrite` on `powder_doser` only).
 - **Verified end-to-end**: a smoke `--upload-file` run executed on the
   Zero itself inserted into `powder_doser.characterization_runs`, which
   also confirms the Atlas network allowlist admits the Zero's egress
