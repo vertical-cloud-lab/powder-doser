@@ -101,7 +101,7 @@ competed, and numbers could read as an order to use the feeds in).
   still says the doser isn't built.
 - **The dosing animation on a tablet** next to P0, looping, until the YouTube playlist exists.
 
-## Seven rubber ducks from Edison
+## Eight rubber ducks from Edison
 
 1. **The plan** ([`edison/rubber-duck-1-plan/`](edison/rubber-duck-1-plan), literature search): which delights carry
    the finding, strips rather than dials, cut the decorative ideas.
@@ -174,6 +174,12 @@ competed, and numbers could read as an order to use the feeds in).
    leader's dot covered its teeth). Its two checks for a person: the board's size and orientation, and a full-size proof (the
    PNGs it saw were 50 ppi previews; the printer gets the vector PDF, where the render is 370 ppi on the fitted
    landscape).
+8. **The render's new fill** ([`edison/rubber-duck-8-render/`](edison/rubber-duck-8-render), 04 Hardware at print
+   size, the render's top at 300 ppi, and the before-and-after crops): **go**, no fixes. At print size no trace of
+   a leader is left; at 300 ppi it found a tiny kink in the highlight on auger B's cap, soft shading where B's tube
+   meets its blue support and one slightly flattened hole on the base, none of which reads as a leader, and no new
+   speckle, jagged edge or wrong colour. The soft pinion spans about 3 mm on paper, but the teeth it lost are 0.34 to
+   0.42 mm apart (about 1.3 arcminutes at 1 m), so it wouldn't stand out: not worth more work.
 
 ## The billboard
 
