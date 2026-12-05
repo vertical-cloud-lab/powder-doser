@@ -101,7 +101,7 @@ competed, and numbers could read as an order to use the feeds in).
   still says the doser isn't built.
 - **The dosing animation on a tablet** next to P0, looping, until the YouTube playlist exists.
 
-## Five rubber ducks from Edison
+## Six rubber ducks from Edison
 
 1. **The plan** ([`edison/rubber-duck-1-plan/`](edison/rubber-duck-1-plan), literature search): which delights carry
    the finding, strips rather than dials, cut the decorative ideas.
@@ -151,6 +151,17 @@ competed, and numbers could read as an order to use the feeds in).
    note, not a source, so the 24 pt exception doesn't cover it), and P0's fine print is a source line only (the
    design's status is at billboard size right beside it); "45 min after the *first* comment", so it can't be read as
    the chemist's; and the proof tiles now take in both of P0's badges and both of P3's leader ends.
+6. **The board** ([`edison/rubber-duck-6-board/`](edison/rubber-duck-6-board), the copies fitted to 40 × 30 and
+   30 × 40 in, and their smallest type at print size, with [its measurements](edison/rubber-duck-6-board/artifact-08-print_fit_measurements.md)):
+   **go for a fitted proof** in either orientation, once the board is known. Keep the 74 % fit (a native 4:3 layout
+   would reach about 78 %, type only 5 % larger) and the 24 pt source lines ("roughly 21 pt" is a target for labels,
+   not a reason to reflow four panels for citations). Against Legge & Bigelow's critical print size (0.2° of
+   x-height), the fitted landscape's labels read comfortably to about 1.2 m, its source lines to about 0.9 m and the
+   billboard to 4.4 m. Made: the faint seams where the plum column met its extension are gone (`fit_board.py` now
+   covers each join), and the status line under the billboard is near-white, 14.2:1 on plum instead of 9.2:1, so the
+   limitation is caught from the aisle on every poster. It measured the QR code's dark modules at 5.8 cm on the fitted
+   landscape and 5.1 cm on the fitted portrait: keep them if a printed proof scans from where people stand, and grow
+   the portrait's first if not.
 
 ## The billboard
 
@@ -161,8 +172,8 @@ yet built or tested"** under it at billboard scale, and its third rubber duck ma
 three-powder doser to run overnight."** That is the B posters' billboard, with "generatively prototyped" left to the
 title and to P4, whose heading names the AI agent; "the night shift" stays as a label in P0, where the moon and the
 sleeping chemist explain it. The billboard is the team's sentence, so the A posters keep it word for word; since the
-fourth rubber duck it has the same status line under it, so A and B differ only in the sentence. Edison's last three
-reviews would print B.
+fourth rubber duck it has the same status line under it, so A and B differ only in the sentence. Edison's third,
+fourth and fifth reviews would print B.
 
 ## Sources
 
@@ -221,8 +232,10 @@ figures, as the earlier session's poster does, and say they're vendor estimates.
   | 30 × 40 in | portrait [B](../poster-portrait-panels-b-30x40.pdf) or [A](../poster-portrait-panels-30x40.pdf) | 83 %, an exact fit | 23 pt | 20 pt | 5.9 cm |
 
   Only the source lines fall under HIYER's 21 pt; draft 2 of Ethan's HIYER poster, at 40 × 30 in, has Figure 4's
-  callout text at 18 pt and Figure 1's small text at 15 pt. The QR code is smaller than the 8 cm that #204's scan test read from about 1 m,
-  so scan the proof from about 70 cm. For a fitted copy, print the proof tiles at the same scale (74 % or 83 %)
+  callout text at 18 pt and Figure 1's small text at 15 pt. Edison's sixth rubber duck would keep it so, and puts
+  comfortable reading of the fitted landscape's labels at about 1.2 m and of its source lines at about 0.9 m. The
+  table's QR column is the code's box with its white margin; the code itself is 5.8 cm (landscape) and 5.1 cm
+  (portrait), smaller than the 8 cm that #204's scan test read from about 1 m, so scan the proof from about 70 cm. For a fitted copy, print the proof tiles at the same scale (74 % or 83 %)
   instead of 100 %. Edison's fourth rubber duck would print landscape B on a wide board and portrait B on a tall one.
   Send the printer the PDF, not the PNG.
 - **Checked on Dec 5, 2026:** every poster's QR code decodes to `https://vertical-cloud-lab.github.io/powder-doser/`,

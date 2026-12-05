@@ -8,13 +8,16 @@
 <style>@page { size: 36in 48in; margin: 0; }</style>
 <style>
 /* the five static panels (panels/): each is a whole card, or the whole key figure */
+/* the design's status under the billboard: near-white, 14.2:1 on plum (was #c9b8c7, 9.2:1), so the limitation is
+   caught from the aisle on a board smaller than the poster (Edison rubber duck 6) */
+:root { --status: #eee6ed; }
 .layout-billboard .billboard .key-figure.panel0 { background: none; padding: 0; border-radius: 0; }
 .key-figure.panel0 .media { display: flex; }
 .key-figure.panel0 img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .card.panel { padding: 0; overflow: hidden; }
 .card.panel > img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .qr-block .url { display: block; font-weight: 700; color: var(--ink); margin-top: 0.08in; }
-.layout-billboard .billboard .status { font-size: calc(60pt * var(--k)); font-weight: 700; color: #c9b8c7; line-height: 1.15;
+.layout-billboard .billboard .status { font-size: calc(60pt * var(--k)); font-weight: 700; color: var(--status); line-height: 1.15;
                                        margin: calc(-0.5in * var(--k)) 0 0; }
 </style>
 
@@ -26,7 +29,7 @@
                                      gap: 0.8in; align-items: center; padding: 0.6in 0.9in 0.6in 1.0in; flex: none; }
 .layout-panels-portrait .billboard .finding { display: flex; flex-direction: column; gap: 0.9in; }
 .layout-panels-portrait .billboard .main-finding { font-size: 100pt; line-height: 1.13; margin: 0; }
-.layout-panels-portrait .billboard .status { font-size: 56pt; font-weight: 700; color: #c9b8c7; line-height: 1.15; margin: -0.55in 0 0; }
+.layout-panels-portrait .billboard .status { font-size: 56pt; font-weight: 700; color: var(--status); line-height: 1.15; margin: -0.55in 0 0; }
 .layout-panels-portrait .billboard .key-figure.panel0 { margin: 0; width: 17.76in; height: 15.59in; }
 .layout-panels-portrait .billboard .key-figure.panel0 img { width: 100%; height: 100%; display: block; }
 .layout-panels-portrait .billboard .qr-block p { color: #fff; max-width: 8in; }

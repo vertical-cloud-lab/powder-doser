@@ -20,12 +20,13 @@ from playwright.sync_api import sync_playwright
 PT = 72.0
 PLUM = (0x31 / 255, 0x09 / 255, 0x2D / 255)          # --plum in ../multidoser.css
 
-QR_JS = """() => { const b = document.querySelector('.qr-block .qr').getBoundingClientRect();
-                return (b.right - b.left) * 0.75; }"""
+QR_JS = """() => { const w = s => { const b = document.querySelector(s).getBoundingClientRect(); return (b.right - b.left) * 0.75; };
+                return [w('.qr-block .qr svg'), w('.qr-block .qr')]; }"""
 
 
-def qr_width(html: pathlib.Path) -> float:
-    """The QR code's printed width in the poster's own pt, measured with print media as build.py prints."""
+def qr_width(html: pathlib.Path) -> list[float]:
+    """The project QR code's printed width in the poster's own pt, measured with print media as build.py prints: the
+    code itself (its dark modules), and its box with the white margin round it."""
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         page = browser.new_page()
@@ -78,14 +79,33 @@ def main() -> None:
         under.x0, under.x1 = 0, bw
     page.draw_rect(under, color=None, fill=PLUM, width=0)
     page.show_pdf_page(pymupdf.Rect(x0, y0, x0 + W * k, y0 + H * k), without_backdrop(src), 0)
+    # The poster's own fills (its white page, then the plum) all end on its edge, and anti-aliasing leaves a lighter
+    # one-pixel seam on screen where the board runs on past it (Edison rubber duck 6). Cover each join with a thin strip
+    # of the colours on both sides of it; the poster has nothing printed that close to its edges (checked here).
+    e = 3.0                                              # pt either side of the join, on the board
+    words = src[0].get_text("words")
+    if y0 > 0.5:
+        assert all(w[1] > 2 * e / k and w[3] < H - 2 * e / k for w in words), "text near the top or bottom edge"
+        for y in (y0, y0 + H * k):                       # side by side, never stacked: stacked fills seam again
+            page.draw_rect(pymupdf.Rect(under.x0, y - e, under.x1, y + e), color=None, fill=PLUM, width=0)
+            for xa, xb in ((0, under.x0), (under.x1, bw)):
+                if xb - xa > 0.01:
+                    page.draw_rect(pymupdf.Rect(xa, y - e, xb, y + e), color=None, fill=(1, 1, 1), width=0)
+    if x0 > 0.5:
+        assert all(w[0] > 2 * e / k and w[2] < W - 2 * e / k for w in words), "text near the left or right edge"
+        for x in (x0, x0 + W * k):
+            page.draw_rect(pymupdf.Rect(x - e, under.y0, x + e, under.y1), color=None, fill=PLUM, width=0)
+            for ya, yb in ((0, under.y0), (under.y1, bh)):
+                if yb - ya > 0.01:
+                    page.draw_rect(pymupdf.Rect(x - e, ya, x + e, yb), color=None, fill=(1, 1, 1), width=0)
     doc.set_metadata({**src.metadata, "title": f"{src.metadata.get('title') or html.stem}, fitted to {sys.argv[2]} in"})
 
     out = html.with_name(f"{html.stem}-{sys.argv[2]}.pdf")
     doc.save(out, garbage=3, deflate=True)
-    qr_in = qr_width(html) * k / PT
+    code, box = (v * k / PT * 2.54 for v in qr_width(html))
     print(f"{out.name}: {bw / PT:g} x {bh / PT:g} in, the poster at {k:.1%} ({W * k / PT:.1f} x {H * k / PT:.1f} in); "
-          f"28 pt labels -> {28 * k:.1f} pt, 24 pt sources -> {24 * k:.1f} pt, QR code {qr_in:.1f} in "
-          f"({qr_in * 2.54:.1f} cm); {out.stat().st_size / 1e6:.1f} MB")
+          f"28 pt labels -> {28 * k:.1f} pt, 24 pt sources -> {24 * k:.1f} pt, QR code {code:.1f} cm "
+          f"({box:.1f} cm with its white margin); {out.stat().st_size / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":

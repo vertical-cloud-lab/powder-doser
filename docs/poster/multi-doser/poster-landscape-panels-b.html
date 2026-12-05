@@ -8,13 +8,16 @@
 <style>@page { size: 54in 36in; margin: 0; }</style>
 <style>
 /* the five static panels (panels/): each is a whole card, or the whole key figure */
+/* the design's status under the billboard: near-white, 14.2:1 on plum (was #c9b8c7, 9.2:1), so the limitation is
+   caught from the aisle on a board smaller than the poster (Edison rubber duck 6) */
+:root { --status: #eee6ed; }
 .layout-billboard .billboard .key-figure.panel0 { background: none; padding: 0; border-radius: 0; }
 .key-figure.panel0 .media { display: flex; }
 .key-figure.panel0 img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .card.panel { padding: 0; overflow: hidden; }
 .card.panel > img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .qr-block .url { display: block; font-weight: 700; color: var(--ink); margin-top: 0.08in; }
-.layout-billboard .billboard .status { font-size: calc(60pt * var(--k)); font-weight: 700; color: #c9b8c7; line-height: 1.15;
+.layout-billboard .billboard .status { font-size: calc(60pt * var(--k)); font-weight: 700; color: var(--status); line-height: 1.15;
                                        margin: calc(-0.5in * var(--k)) 0 0; }
 </style>
 
