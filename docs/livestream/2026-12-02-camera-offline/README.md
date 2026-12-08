@@ -1,9 +1,9 @@
 # The powder-doser livestream was down from 24 Nov to 2 Dec 2026
 
-## Update, 8 Dec 13:45 MST: the camera is streaming, but the doser Pi has been off the tailnet since Sunday
+## Update, 8 Dec 13:50 MST: the camera is streaming, but the doser Pi has been off the tailnet since Sunday
 
 #226 asked at 13:34 MST today why it is "no longer running again". I checked between 13:35 and
-13:45 MST (20:35–20:45 UTC), read-only: the YouTube Data API, YouTube's public thumbnails and
+13:50 MST (20:35–20:50 UTC), read-only: the YouTube Data API, YouTube's public thumbnails and
 channel page, and Tailscale status and ping from the runner.
 
 - **The doser camera was streaming when the question was asked.** Broadcast
@@ -12,8 +12,10 @@ channel page, and Tailscale status and ping from the runner.
   the scheduled 13:00 reboot. Its live thumbnail read 13:34:09 MST and showed the bench as usual
   ([`live_thumbnail_U-xc5Df9T08_1334.jpg`](live_thumbnail_U-xc5Df9T08_1334.jpg)). The next one,
   13:39:09, shows a blue part and someone's sleeve right in front of the lens
-  ([`live_thumbnail_U-xc5Df9T08_1339.jpg`](live_thumbnail_U-xc5Df9T08_1339.jpg)), so someone was
-  at the camera then.
+  ([`live_thumbnail_U-xc5Df9T08_1339.jpg`](live_thumbnail_U-xc5Df9T08_1339.jpg)). At 13:44:09
+  the camera looked up from low down at a blue part under the doser's frame
+  ([`live_thumbnail_U-xc5Df9T08_1344.jpg`](live_thumbnail_U-xc5Df9T08_1344.jpg)). So someone was
+  moving the camera or working right in front of it, and the stream kept sending throughout.
 - **It has streamed without a break since 2 Dec 07:55 MST.** Since then the camera Pi has made
   21 broadcasts, and all of them received video. Each ran until a scheduled boot (05:00, 13:00,
   21:00), and the next went live 20–24 s later. The only unscheduled restart was on Mon 7 Dec: `y7W45bFDXBY` ended at 16:51:24 and
@@ -240,7 +242,7 @@ On the doser Pi (read-only, over Tailscale SSH):
 - [`final_frames.py`](final_frames.py) writes [`final_frames.jpg`](final_frames.jpg) from the CSV:
   the last frame YouTube kept of every `picam-d1pr` broadcast with video since 2 Dec 07:55 MST,
   oldest first, with the camera's clock (MST) at the top of each. Public thumbnails, no token.
-- [`live_thumbnail_U-xc5Df9T08_1334.jpg`](live_thumbnail_U-xc5Df9T08_1334.jpg) and
-  [`live_thumbnail_U-xc5Df9T08_1339.jpg`](live_thumbnail_U-xc5Df9T08_1339.jpg) are YouTube's live
-  thumbnails of the broadcast that was live when the 8 Dec question came in. Their overlays read
-  2026-12-08 13:34:09 and 13:39:09 MST.
+- [`live_thumbnail_U-xc5Df9T08_1334.jpg`](live_thumbnail_U-xc5Df9T08_1334.jpg),
+  [`_1339.jpg`](live_thumbnail_U-xc5Df9T08_1339.jpg) and [`_1344.jpg`](live_thumbnail_U-xc5Df9T08_1344.jpg)
+  are YouTube's live thumbnails of the broadcast that was live when the 8 Dec question came in.
+  Their overlays read 2026-12-08 13:34:09, 13:39:09 and 13:44:09 MST.
