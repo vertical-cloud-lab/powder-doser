@@ -31,7 +31,7 @@ Until the paper is out, please cite the repository:
   title        = {An open-source powder doser for autonomous alloy discovery,
                   designed by engineers and modelled by AI agents},
   author       = {Charles, Sam and Mulberry, Will and Winters, Luke and
-                  Robison, Carl and Erickson, Gage and Baird, Sterling G.},
+                  Baird, Sterling G.},
   year         = {2026},
   note         = {Manuscript in preparation},
   howpublished = {\url{https://github.com/vertical-cloud-lab/powder-doser}}
