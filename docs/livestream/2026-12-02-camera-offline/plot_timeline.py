@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 LAB = ZoneInfo("America/Denver")
-NOW = datetime(2026, 12, 2, 16, 5, tzinfo=timezone.utc)  # when the CSV was fetched
+NOW = datetime(2026, 12, 8, 20, 35, tzinfo=timezone.utc)  # when the CSV was fetched
 START = datetime(2026, 11, 1, 0, 0, tzinfo=LAB)
 RIGHT = NOW.astimezone(LAB) + timedelta(hours=14)  # room for a broadcast that is still live
 

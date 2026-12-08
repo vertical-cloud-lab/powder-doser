@@ -1,5 +1,66 @@
 # The powder-doser livestream was down from 24 Nov to 2 Dec 2026
 
+## Update, 8 Dec 13:45 MST: the camera is streaming, but the doser Pi has been off the tailnet since Sunday
+
+#226 asked at 13:34 MST today why it is "no longer running again". I checked between 13:35 and
+13:45 MST (20:35–20:45 UTC), read-only: the YouTube Data API, YouTube's public thumbnails and
+channel page, and Tailscale status and ping from the runner.
+
+- **The doser camera was streaming when the question was asked.** Broadcast
+  [`U-xc5Df9T08`](https://www.youtube.com/watch?v=U-xc5Df9T08)
+  (*powder doser stream picam-d1pr, 2026-12-08 UTC 20:00*) went live at 13:01:08 MST, right after
+  the scheduled 13:00 reboot. Its live thumbnail read 13:34:09 MST and showed the bench as usual
+  ([`live_thumbnail_U-xc5Df9T08_1334.jpg`](live_thumbnail_U-xc5Df9T08_1334.jpg)). The next one,
+  13:39:09, shows a blue part and someone's sleeve right in front of the lens
+  ([`live_thumbnail_U-xc5Df9T08_1339.jpg`](live_thumbnail_U-xc5Df9T08_1339.jpg)), so someone was
+  at the camera then.
+- **It has streamed without a break since 2 Dec 07:55 MST.** Since then the camera Pi has made
+  21 broadcasts, and all of them received video. Each ran until a scheduled boot (05:00, 13:00,
+  21:00), and the next went live 20–24 s later. The only unscheduled restart was on Mon 7 Dec: `y7W45bFDXBY` ended at 16:51:24 and
+  `iRPxAOrru-I` went live at 16:51:45. The last frame YouTube kept of `y7W45bFDXBY` is from
+  16:32:25, while the other broadcasts' last frames are 1–4 minutes before their end. So video
+  probably stopped for about 15–19 minutes that afternoon, and the restart brought it back.
+  [`final_frames.jpg`](final_frames.jpg) has the last frame of each of the 21 broadcasts. The
+  camera was re-aimed between 04:58 and 12:59 MST on Fri 4 Dec. Since then it frames the doser
+  and the balance's whole display.
+- **Why it can still look offline:**
+  1. **Every scheduled reboot gives the stream a new address.** The camera Pi ends its
+     broadcast and starts a new one, so a tab or link to an earlier broadcast shows the stream as
+     ended. Today's 13:00 reboot ended `cIwW43unNr0` (05:01–13:00) 34 minutes before the question.
+     The links in the earlier comments on #226 (`ItPIEfRKgPk`, `iSGP-Yget4o`) now go to recordings.
+  2. **The channel's Live page opens the atomizer camera.** Both cameras stream to the same
+     channel, and at 13:36 MST `youtube.com/@byu-vcl-hardware-streams/live` resolved to the
+     atomizer's broadcast (`30FIYURiIPc`, *atomizer stream picam-ot2*), not the doser's. Both
+     broadcasts are public, so the doser's is on the channel's Live tab next to it.
+- **What is offline is the doser Pi** (the Zero 2 W that drives the doser, and the one lab Pi on
+  this repo's tailnet).
+  - **Off the tailnet since Sun 6 Dec, 06:18:14 MST.** Tailscale's coordination server last saw
+    it then. At 13:37 MST today, 3 Tailscale pings from the runner got no reply. Its node key has
+    no expiry, so this isn't an expired key.
+  - **The bench itself was fine at that time.** The camera Pi kept streaming without a break all
+    through Sunday morning (`aCVaG3cF-vY`, 05:01–13:00 MST), and its frames from 04:57 and 12:56
+    show the bench unchanged. So the bench's power and Wi-Fi were up. The doser Pi itself lost
+    power, hung, or dropped off the Wi-Fi and didn't come back.
+  - **Nothing on it reboots it on a schedule.** On 2 Dec it had been up since 21 Oct, so it won't
+    recover by itself.
+  - **Its journal held only about a day of logs on 2 Dec.** Power-cycling it will most likely
+    erase whatever it logged on Sunday morning.
+- **Next steps:**
+  1. **At the bench:** check whether the doser Pi has power (its green activity LED). If it does
+     but stays off the network, or if it doesn't, power-cycle it. Within a few minutes it should
+     show up on the tailnet again; comment `@claude` to check it read-only (uptime, under-voltage
+     flags, Wi-Fi, and whatever its journal still has).
+  2. **To watch the doser camera:** open the channel's Live tab and pick *powder doser stream
+     picam-d1pr*, rather than the Live page or an old link. A link that always points to the
+     current doser broadcast would need a change in vertical-cloud-lab/streamingLambda, for
+     example one long-lived broadcast instead of one per boot, or a redirect page.
+  3. **Optional, with sudo on the doser Pi:** make its journal persistent (`Storage=persistent`
+     in `/etc/systemd/journald.conf`) so the next drop-out leaves a trace. I didn't change anything
+     on the Pi.
+
+[`broadcasts.csv`](broadcasts.csv) and [`timeline.png`](timeline.png) are refreshed to 20:35 UTC
+(13:35 MST) on 8 Dec.
+
 ## Update, 2 Dec 09:07 MST: it's back
 
 After the stream was reported fixed on #226, I checked again between 15:56 and 16:07 UTC
@@ -167,7 +228,7 @@ On the doser Pi (read-only, over Tailscale SSH):
 - [`fetch_broadcasts.py`](fetch_broadcasts.py) writes [`broadcasts.csv`](broadcasts.csv): every
   `picam-d1pr` and `picam-ot2` broadcast created since 1 Nov, with YouTube's status and actual
   start and end times (YouTube Data API, public data only).
-  Last run at 16:05 UTC on 2 Dec, after the fix.
+  Last run at 20:35 UTC on 8 Dec.
 - [`plot_timeline.py`](plot_timeline.py) draws [`timeline.png`](timeline.png) from the CSV. Set
   its `NOW` to the time the CSV was fetched.
 - [`last_live_thumbnail_ItPIEfRKgPk.jpg`](last_live_thumbnail_ItPIEfRKgPk.jpg) is YouTube's final
@@ -176,3 +237,10 @@ On the doser Pi (read-only, over Tailscale SSH):
   [`back_live_thumbnail_iSGP-Yget4o_0905.jpg`](back_live_thumbnail_iSGP-Yget4o_0905.jpg) are
   YouTube's live thumbnails of the broadcast after the fix. Their overlays read
   2026-12-02 08:55:26 and 09:05:26 MST.
+- [`final_frames.py`](final_frames.py) writes [`final_frames.jpg`](final_frames.jpg) from the CSV:
+  the last frame YouTube kept of every `picam-d1pr` broadcast with video since 2 Dec 07:55 MST,
+  oldest first, with the camera's clock (MST) at the top of each. Public thumbnails, no token.
+- [`live_thumbnail_U-xc5Df9T08_1334.jpg`](live_thumbnail_U-xc5Df9T08_1334.jpg) and
+  [`live_thumbnail_U-xc5Df9T08_1339.jpg`](live_thumbnail_U-xc5Df9T08_1339.jpg) are YouTube's live
+  thumbnails of the broadcast that was live when the 8 Dec question came in. Their overlays read
+  2026-12-08 13:34:09 and 13:39:09 MST.

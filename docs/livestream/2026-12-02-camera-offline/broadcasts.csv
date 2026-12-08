@@ -166,5 +166,44 @@ picam-d1pr,lcuH3Wnp3QA,"powder doser stream picam-d1pr, 2026-12-01 UTC 12:00",up
 picam-d1pr,SdqW3xzy5Qs,"powder doser stream picam-d1pr, 2026-12-01 UTC 20:00",upcoming,2026-12-01T20:02:49Z,,
 picam-ot2,9h8eRo2aGM4,"atomizer stream picam-ot2, 2026-12-01 UTC 21:33",none,2026-12-01T21:35:04Z,2026-12-01T21:33:29Z,2026-12-02T04:00:54Z
 picam-ot2,1nExxJ_eif0,"atomizer stream picam-ot2, 2026-12-02 UTC 04:00",none,2026-12-02T04:02:55Z,2026-12-02T04:01:23Z,2026-12-02T12:00:54Z
-picam-ot2,GRWbHD9R2zI,"atomizer stream picam-ot2, 2026-12-02 UTC 12:00",live,2026-12-02T12:02:55Z,2026-12-02T12:01:25Z,
-picam-d1pr,iSGP-Yget4o,"powder doser stream picam-d1pr, 2026-12-02 UTC 14:54",live,2026-12-02T14:56:55Z,2026-12-02T14:55:15Z,
+picam-ot2,GRWbHD9R2zI,"atomizer stream picam-ot2, 2026-12-02 UTC 12:00",none,2026-12-02T12:02:55Z,2026-12-02T12:01:25Z,2026-12-02T20:00:54Z
+picam-d1pr,iSGP-Yget4o,"powder doser stream picam-d1pr, 2026-12-02 UTC 14:54",none,2026-12-02T14:56:55Z,2026-12-02T14:55:15Z,2026-12-02T20:00:47Z
+picam-d1pr,UAL4j1yRFjc,"powder doser stream picam-d1pr, 2026-12-02 UTC 20:00",none,2026-12-02T20:02:49Z,2026-12-02T20:01:09Z,2026-12-03T04:00:47Z
+picam-ot2,pWL3MdpD80s,"atomizer stream picam-ot2, 2026-12-02 UTC 20:00",none,2026-12-02T20:02:55Z,2026-12-02T20:01:20Z,2026-12-03T04:00:54Z
+picam-d1pr,bGUI4u8xy70,"powder doser stream picam-d1pr, 2026-12-03 UTC 04:00",none,2026-12-03T04:02:49Z,2026-12-03T04:01:11Z,2026-12-03T12:00:47Z
+picam-ot2,TeoiN3PkGzo,"atomizer stream picam-ot2, 2026-12-03 UTC 04:00",none,2026-12-03T04:02:55Z,2026-12-03T04:01:21Z,2026-12-03T12:00:52Z
+picam-d1pr,yzKADJ0fcWQ,"powder doser stream picam-d1pr, 2026-12-03 UTC 12:00",none,2026-12-03T12:02:48Z,2026-12-03T12:01:10Z,2026-12-03T20:00:47Z
+picam-ot2,ETR0D8GGoiQ,"atomizer stream picam-ot2, 2026-12-03 UTC 12:00",none,2026-12-03T12:02:54Z,2026-12-03T12:01:19Z,2026-12-03T20:00:56Z
+picam-d1pr,d6NTyQBuk8c,"powder doser stream picam-d1pr, 2026-12-03 UTC 20:00",none,2026-12-03T20:02:49Z,2026-12-03T20:01:10Z,2026-12-04T04:00:49Z
+picam-ot2,CMzJhG8EtUI,"atomizer stream picam-ot2, 2026-12-03 UTC 20:00",none,2026-12-03T20:02:59Z,2026-12-03T20:01:27Z,2026-12-04T04:00:54Z
+picam-d1pr,eEXzvEZc8gA,"powder doser stream picam-d1pr, 2026-12-04 UTC 04:00",none,2026-12-04T04:02:50Z,2026-12-04T04:01:10Z,2026-12-04T12:00:48Z
+picam-ot2,FVX0Qjv0HKA,"atomizer stream picam-ot2, 2026-12-04 UTC 04:00",none,2026-12-04T04:02:56Z,2026-12-04T04:01:23Z,2026-12-04T12:00:55Z
+picam-d1pr,EGxI8DdPk-U,"powder doser stream picam-d1pr, 2026-12-04 UTC 12:00",none,2026-12-04T12:02:50Z,2026-12-04T12:01:10Z,2026-12-04T20:00:54Z
+picam-ot2,-JM-GHYLWGk,"atomizer stream picam-ot2, 2026-12-04 UTC 12:00",none,2026-12-04T12:02:56Z,2026-12-04T12:01:26Z,2026-12-04T20:00:53Z
+picam-ot2,of7HpS0V96Q,"atomizer stream picam-ot2, 2026-12-04 UTC 20:00",none,2026-12-04T20:02:54Z,2026-12-04T20:01:22Z,2026-12-05T04:00:54Z
+picam-d1pr,07cuZGiYGtI,"powder doser stream picam-d1pr, 2026-12-04 UTC 20:00",none,2026-12-04T20:02:55Z,2026-12-04T20:01:15Z,2026-12-05T04:00:50Z
+picam-d1pr,S659GGsttRg,"powder doser stream picam-d1pr, 2026-12-05 UTC 04:00",none,2026-12-05T04:02:52Z,2026-12-05T04:01:12Z,2026-12-05T12:00:52Z
+picam-ot2,Oc6eHD4ySr0,"atomizer stream picam-ot2, 2026-12-05 UTC 04:00",none,2026-12-05T04:02:56Z,2026-12-05T04:01:22Z,2026-12-05T12:00:53Z
+picam-d1pr,1jGqfzzdKuI,"powder doser stream picam-d1pr, 2026-12-05 UTC 12:00",none,2026-12-05T12:02:53Z,2026-12-05T12:01:13Z,2026-12-05T20:00:49Z
+picam-ot2,DY02DpAkSgA,"atomizer stream picam-ot2, 2026-12-05 UTC 12:00",none,2026-12-05T12:02:54Z,2026-12-05T12:01:23Z,2026-12-05T20:00:54Z
+picam-d1pr,FpynngwxsbE,"powder doser stream picam-d1pr, 2026-12-05 UTC 20:00",none,2026-12-05T20:02:51Z,2026-12-05T20:01:11Z,2026-12-06T04:00:49Z
+picam-ot2,F43FDqccWCM,"atomizer stream picam-ot2, 2026-12-05 UTC 20:00",none,2026-12-05T20:02:55Z,2026-12-05T20:01:23Z,2026-12-06T04:00:53Z
+picam-d1pr,Cns_ljcnTw0,"powder doser stream picam-d1pr, 2026-12-06 UTC 04:00",none,2026-12-06T04:02:51Z,2026-12-06T04:01:09Z,2026-12-06T12:00:49Z
+picam-ot2,TavnaQIntPg,"atomizer stream picam-ot2, 2026-12-06 UTC 04:00",none,2026-12-06T04:02:54Z,2026-12-06T04:01:20Z,2026-12-06T12:00:53Z
+picam-d1pr,aCVaG3cF-vY,"powder doser stream picam-d1pr, 2026-12-06 UTC 12:00",none,2026-12-06T12:02:50Z,2026-12-06T12:01:10Z,2026-12-06T20:00:50Z
+picam-ot2,PtkjuXgWwPc,"atomizer stream picam-ot2, 2026-12-06 UTC 12:00",none,2026-12-06T12:02:54Z,2026-12-06T12:01:20Z,2026-12-06T20:00:54Z
+picam-d1pr,s8OaI2XfpdY,"powder doser stream picam-d1pr, 2026-12-06 UTC 20:00",none,2026-12-06T20:02:51Z,2026-12-06T20:01:11Z,2026-12-07T04:00:50Z
+picam-ot2,trER88g2b7o,"atomizer stream picam-ot2, 2026-12-06 UTC 20:00",none,2026-12-06T20:02:55Z,2026-12-06T20:01:22Z,2026-12-07T04:00:55Z
+picam-d1pr,myRffgsMl-k,"powder doser stream picam-d1pr, 2026-12-07 UTC 04:00",none,2026-12-07T04:02:52Z,2026-12-07T04:01:12Z,2026-12-07T12:00:49Z
+picam-ot2,MmCkBLdezXA,"atomizer stream picam-ot2, 2026-12-07 UTC 04:00",none,2026-12-07T04:02:56Z,2026-12-07T04:01:26Z,2026-12-07T12:00:53Z
+picam-d1pr,yk9spREQs7c,"powder doser stream picam-d1pr, 2026-12-07 UTC 12:00",none,2026-12-07T12:02:51Z,2026-12-07T12:01:12Z,2026-12-07T20:00:49Z
+picam-ot2,vQ9A8n97RIs,"atomizer stream picam-ot2, 2026-12-07 UTC 12:00",none,2026-12-07T12:02:55Z,2026-12-07T12:01:23Z,2026-12-07T20:00:54Z
+picam-d1pr,y7W45bFDXBY,"powder doser stream picam-d1pr, 2026-12-07 UTC 20:00",none,2026-12-07T20:02:51Z,2026-12-07T20:01:09Z,2026-12-07T23:51:24Z
+picam-ot2,QXr7CUkBCto,"atomizer stream picam-ot2, 2026-12-07 UTC 20:00",none,2026-12-07T20:02:55Z,2026-12-07T20:01:22Z,2026-12-08T04:00:55Z
+picam-d1pr,iRPxAOrru-I,"powder doser stream picam-d1pr, 2026-12-07 UTC 23:51",none,2026-12-07T23:53:26Z,2026-12-07T23:51:45Z,2026-12-08T04:01:02Z
+picam-ot2,T92VhvG357k,"atomizer stream picam-ot2, 2026-12-08 UTC 04:00",none,2026-12-08T04:02:56Z,2026-12-08T04:01:22Z,2026-12-08T12:00:53Z
+picam-d1pr,DVB-zfDwuxU,"powder doser stream picam-d1pr, 2026-12-08 UTC 04:01",none,2026-12-08T04:03:03Z,2026-12-08T04:01:23Z,2026-12-08T12:00:50Z
+picam-d1pr,cIwW43unNr0,"powder doser stream picam-d1pr, 2026-12-08 UTC 12:00",none,2026-12-08T12:02:52Z,2026-12-08T12:01:13Z,2026-12-08T20:00:47Z
+picam-ot2,79ycNNHX0do,"atomizer stream picam-ot2, 2026-12-08 UTC 12:00",none,2026-12-08T12:02:54Z,2026-12-08T12:01:24Z,2026-12-08T20:00:54Z
+picam-d1pr,U-xc5Df9T08,"powder doser stream picam-d1pr, 2026-12-08 UTC 20:00",live,2026-12-08T20:02:48Z,2026-12-08T20:01:08Z,
+picam-ot2,30FIYURiIPc,"atomizer stream picam-ot2, 2026-12-08 UTC 20:00",live,2026-12-08T20:02:55Z,2026-12-08T20:01:21Z,
