@@ -119,9 +119,45 @@ and 600 mm long. The station, from Ethan's 4 Dec assembly ([`envelope.py`](envel
 |---|---|---|
 | Floor | the feet lie on a Ø666 mm circle, inside a 605 × 524 mm rectangle | 1200 × 780 mm (the narrower model) |
 | Height | the legs put the shelf's underside 390 mm up (adjustable from 310 to 400 mm in 10 mm steps). A module at 90° reaches about 674 mm (594–684 mm over the legs' range) | 920 mm |
-| Through the antechamber | not in one piece. The largest pieces, the base (320 × 280 × 52 mm), each leg head (282 × 226 × 64 mm) and the balance (198 × 294 × 315 mm), would each pass | Ø390 × 600 mm |
+| Through the antechamber | not in one piece. It goes in as the [pieces below](#pieces): the base with everything fixed to it (widest span 332 mm), three leg units with their actuators (462 mm, or 397 mm with the legs at their shortest) and three augers (253 mm), plus the balance (198 × 294 × 315 mm). Each would pass | Ø390 × 600 mm |
 
 So the station would stand inside a box that size, but it would go in as pieces and be put together inside.
+
+<a id="pieces"></a>**The pieces, and how big each is** (added 8 Dec, at Ethan's request). Measured by
+[`pieces.py`](pieces.py) ([`pieces.json`](pieces.json)) on Ethan's assembly and parts as they were on 8 Dec
+([`assembly_definition_2026-12-08.json`](assembly_definition_2026-12-08.json)). Since 4 Dec the plates have been
+set level (−0.3°), and three parts have changed, all of them in open items 1–3. Re-measured with `checks.py`
+([`checks_2026-12-08.json`](checks_2026-12-08.json); the open-items table still shows 4 Dec): the U-bracket pocket
+is now 12.5 mm along the pin, which leaves 0.5 mm of play each way; the clevis block's pad is 27 mm long; and the
+base's leg-screw holes have a deeper counterbore, but still no countersink.
+The *widest span* is the largest distance between any two points on a piece. The *smallest opening* is the
+narrowest round bore the piece would pass through, turned the best way, with the length it then needs along the
+bore.
+
+![The three pieces, dimensioned, all at one scale](media/glovebox_pieces.png)
+
+| Piece | How many | Box (mm) | Widest span (mm) | Smallest opening |
+|---|---|---|---|---|
+| **A. The base and everything fixed to it,** plates level: the plates on their hinges, the rear and tap brackets, the solenoids, the steppers and pinions, the clevis blocks | 1 | 326.8 × 298.5 × 72.6 | **331.7**, from the outer corner of one arm to the far stepper, which sits 51 mm higher | Ø294, 319 mm long: on edge, its 327 mm side along the bore, tipped 9° |
+| The base alone, for comparison | | 320.5 × 280.2 × 52.3 | **320.5**, between the outer corners of two arms | Ø280, 321 mm long |
+| **B. A leg unit with its actuator:** the head, tube, foot, height pin, U-bracket and P16-200, legs at 390 mm | 3 | 64.0 × 239.8 × 392.9 | 462.0, from the top of the head's inner end to the bottom of the foot's outer edge | Ø220, 455 mm long: lengthwise, tipped 26° |
+| B with the legs at their shortest, 310 mm | | 64.0 × 239.8 × 312.9 | 396.8 | Ø211, 390 mm long |
+| B with the height pin out, and the tube and foot passed in separately | | 64.0 × 238.1 × 284.6 | 366.9 | Ø205, 360 mm long |
+| **C. An auger with its cap** | 3 | 46 × 252 × 46 (46 across its gear; the tube and the cap are under 30 mm) | 253.2 | Ø46, 252 mm long |
+
+- **A sets the size.** With the plates level, two of the steppers stand outside the base's box, one by 6 mm and the
+  other by 18 mm, so A's widest span is 331.7 mm where the base's own is 320.5 mm. The diagonal of A's box is
+  longer (449 mm), but nothing on the piece reaches across it: the tri-star doesn't fill its box's corners.
+- **Folding the plates up doesn't help.** At 90° A's widest span drops back to the base's 320.5 mm, but the piece
+  stands 177 mm tall and needs a Ø303 opening. Level is the way to carry it. With no actuators to hold them, the
+  plates swing on their hinges, so strap them down for the trip.
+- **B** is drawn with the actuator where it sits when its plate is level, the rod 5.8 mm out. Once its rod end is
+  unpinned from the clevis block, the actuator swings freely on its rear pin, so tie it along the leg.
+- **What goes in loose:** the 3 clevis pins and their nuts, and the 12 M4 leg screws and their nuts. Cables, the
+  electronics box and the power supply aren't in the CAD yet.
+- **Against the example UNILAB antechamber (Ø390 × 600 mm),** every piece passes, and A has the least room: it
+  needs Ø294 of the 390. An antechamber's tray sits low in the bore and takes some of that room, so measure
+  Philip's with its tray in (question 2).
 
 **What a glovebox would limit**
 1. **Assembly in gloves.** The legs have to come off the base to go through the antechamber. So at least the
@@ -308,9 +344,12 @@ wanted wouldn't open: GitLab's handbook page on async work, and ASQ's page on FM
 | [`review_media.py`](review_media.py) | The exploded views, the explode animation and `model.json`, from Ethan's assembly of 4 Dec |
 | [`checks.py`](checks.py), [`checks.json`](checks.json) | Re-measures open items 1–3 (leg-screw holes, U-bracket pocket, clevis block) on the 4 Dec STL exports |
 | [`envelope.py`](envelope.py), [`envelope.json`](envelope.json) | The station's size for the glovebox question: the floor it covers, its height and the legs' setting, from the 4 Dec assembly, the leg unit's STL and #204's stand study, next to an example glovebox |
+| [`pieces.py`](pieces.py), [`pieces.json`](pieces.json) | The pieces the station would go into a glovebox as (the base with everything fixed to it, a leg unit with its actuator, an auger): each one's box, widest span and smallest round opening, and [`media/glovebox_pieces.png`](media/glovebox_pieces.png), from the 8 Dec assembly and parts |
+| [`checks_2026-12-08.json`](checks_2026-12-08.json) | `checks.py`'s output on the 8 Dec parts (`checks.json` is 4 Dec's) |
 | [`bom.py`](bom.py) | `BOM.md`, `bom.csv` and `media/bom_cost.png`, from `model.json` and the 1 Dec prices |
 | [`make_video.py`](make_video.py), [`video/`](video/) | The narrated video: its script (`video/script.json`), the slides, the narration (Kokoro, a local text-to-speech model) and the cut |
 | [`assembly_definition_2026-12-04.json`](assembly_definition_2026-12-04.json) | Ethan's assembly as the Onshape API returned it on 4 Dec |
+| [`assembly_definition_2026-12-08.json`](assembly_definition_2026-12-08.json) | The same on 8 Dec: plates level, the table top and the scale suppressed |
 | [`model.json`](model.json) | What was drawn: every part and its count, the tilt, the API calls, the printed parts' volumes against 1 Dec |
 | [`media/`](media/) | The images and clips above |
 
@@ -320,5 +359,6 @@ python ../p16_actuonix.py                   # once: Actuonix's STEP (not committ
 xvfb-run -a python review_media.py          # about 10 min; 28 requests on the Onshape key if /tmp/render_cache is cold
 python bom.py                               # a few seconds, no CAD
 python envelope.py                          # a second, no CAD
+xvfb-run -a python pieces.py                # about a minute; 24 requests on the Onshape key if /tmp/render_cache is cold
 python make_video.py                        # needs kokoro (pip install kokoro soundfile) and ffmpeg
 ```

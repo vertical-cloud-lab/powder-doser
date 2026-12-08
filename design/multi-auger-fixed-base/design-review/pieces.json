@@ -1,0 +1,466 @@
+{
+ "assembly": "assembly_definition_2026-12-08.json",
+ "tilt_in_assembly_deg": [
+  -0.28,
+  -0.28,
+  -0.28
+ ],
+ "leg_setting_in_assembly_mm": 390.0,
+ "onshape": {
+  "stl_exports": 0,
+  "http_requests": 0,
+  "note": "0 when /tmp/render_cache is warm; plus 1 call for the assembly definition"
+ },
+ "example_antechamber_mm": {
+  "diameter": 390.0,
+  "length": 600.0
+ },
+ "loose": [
+  "clevis_pin",
+  "clevis_nut",
+  "leg_screw",
+  "leg_nut"
+ ],
+ "A_base_group_plates_0": {
+  "box_mm": {
+   "x": 326.8,
+   "y": 298.5,
+   "z": 72.6
+  },
+  "box_from_mm": {
+   "x": [
+    -160.2,
+    166.5
+   ],
+   "y": [
+    -124.5,
+    174.0
+   ],
+   "z": [
+    -14.7,
+    57.8
+   ]
+  },
+  "widest_span_mm": 331.7,
+  "widest_span_between": [
+   {
+    "part": "base",
+    "at_mm": [
+     -160.2,
+     -68.3,
+     -6.0
+    ]
+   },
+   {
+    "part": "stepper",
+    "at_mm": [
+     166.5,
+     -43.2,
+     45.3
+    ]
+   }
+  ],
+  "narrowest_bore_mm": {
+   "diameter": 293.8,
+   "length_along_bore": 318.7,
+   "bore_axis_in_piece": [
+    0.985,
+    0.056,
+    -0.161
+   ]
+  },
+  "fits_example_antechamber": true,
+  "parts": [
+   "base",
+   "cb_nut",
+   "clevis block",
+   "clevis-block screw",
+   "hinge screw",
+   "mounting plate",
+   "pinion",
+   "rear bracket",
+   "solenoid",
+   "stepper",
+   "tap bracket"
+  ],
+  "plates_deg": 0.0
+ },
+ "A_base_group_plates_90": {
+  "box_mm": {
+   "x": 320.5,
+   "y": 280.2,
+   "z": 177.1
+  },
+  "box_from_mm": {
+   "x": [
+    -160.2,
+    160.2
+   ],
+   "y": [
+    -106.2,
+    174.0
+   ],
+   "z": [
+    -6.0,
+    171.1
+   ]
+  },
+  "widest_span_mm": 320.5,
+  "widest_span_between": [
+   {
+    "part": "base",
+    "at_mm": [
+     -160.2,
+     -68.3,
+     -6.0
+    ]
+   },
+   {
+    "part": "base",
+    "at_mm": [
+     160.2,
+     -68.3,
+     -0.0
+    ]
+   }
+  ],
+  "narrowest_bore_mm": {
+   "diameter": 303.3,
+   "length_along_bore": 320.5,
+   "bore_axis_in_piece": [
+    -0.506,
+    0.863,
+    -0.016
+   ]
+  },
+  "fits_example_antechamber": true,
+  "parts": [
+   "base",
+   "cb_nut",
+   "clevis block",
+   "clevis-block screw",
+   "hinge screw",
+   "mounting plate",
+   "pinion",
+   "rear bracket",
+   "solenoid",
+   "stepper",
+   "tap bracket"
+  ],
+  "plates_deg": 90.0
+ },
+ "base_alone": {
+  "box_mm": {
+   "x": 320.5,
+   "y": 280.2,
+   "z": 52.3
+  },
+  "box_from_mm": {
+   "x": [
+    -160.2,
+    160.2
+   ],
+   "y": [
+    -106.2,
+    174.0
+   ],
+   "z": [
+    -6.0,
+    46.3
+   ]
+  },
+  "widest_span_mm": 320.5,
+  "widest_span_between": [
+   {
+    "part": "base",
+    "at_mm": [
+     -160.2,
+     -68.3,
+     -6.0
+    ]
+   },
+   {
+    "part": "base",
+    "at_mm": [
+     160.2,
+     -68.3,
+     -0.0
+    ]
+   }
+  ],
+  "narrowest_bore_mm": {
+   "diameter": 280.3,
+   "length_along_bore": 320.5,
+   "bore_axis_in_piece": [
+    0.5,
+    0.866,
+    -0.0
+   ]
+  },
+  "fits_example_antechamber": true,
+  "parts": [
+   "base"
+  ]
+ },
+ "B_leg_unit_with_actuator_390": {
+  "box_mm": {
+   "x_across": 64.0,
+   "y_outward": 239.8,
+   "z_up": 392.9
+  },
+  "box_from_mm": {
+   "x_across": [
+    -32.0,
+    32.0
+   ],
+   "y_outward": [
+    92.0,
+    331.8
+   ],
+   "z_up": [
+    -390.0,
+    2.9
+   ]
+  },
+  "widest_span_mm": 462.0,
+  "widest_span_between": [
+   {
+    "part": "leg head",
+    "at_mm": [
+     -32.0,
+     92.0,
+     0.0
+    ]
+   },
+   {
+    "part": "foot",
+    "at_mm": [
+     30.0,
+     331.8,
+     -390.0
+    ]
+   }
+  ],
+  "narrowest_bore_mm": {
+   "diameter": 219.8,
+   "length_along_bore": 455.4,
+   "bore_axis_in_piece": [
+    0.0,
+    -0.434,
+    0.901
+   ]
+  },
+  "fits_example_antechamber": true,
+  "parts": [
+   "U-bracket",
+   "U-bracket nut",
+   "U-bracket screw",
+   "actuator housing",
+   "actuator rod",
+   "foot",
+   "foot nut",
+   "foot screw",
+   "height pin",
+   "leg head",
+   "leg tube",
+   "rear pin",
+   "rear-pin nut",
+   "wing nut"
+  ],
+  "leg_setting_mm": 390
+ },
+ "B_leg_unit_with_actuator_310": {
+  "box_mm": {
+   "x_across": 64.0,
+   "y_outward": 239.8,
+   "z_up": 312.9
+  },
+  "box_from_mm": {
+   "x_across": [
+    -32.0,
+    32.0
+   ],
+   "y_outward": [
+    92.0,
+    331.8
+   ],
+   "z_up": [
+    -310.0,
+    2.9
+   ]
+  },
+  "widest_span_mm": 396.8,
+  "widest_span_between": [
+   {
+    "part": "leg head",
+    "at_mm": [
+     -32.0,
+     92.0,
+     0.0
+    ]
+   },
+   {
+    "part": "foot",
+    "at_mm": [
+     30.0,
+     331.8,
+     -310.0
+    ]
+   }
+  ],
+  "narrowest_bore_mm": {
+   "diameter": 210.7,
+   "length_along_bore": 389.6,
+   "bore_axis_in_piece": [
+    0.0,
+    -0.522,
+    0.853
+   ]
+  },
+  "fits_example_antechamber": true,
+  "parts": [
+   "U-bracket",
+   "U-bracket nut",
+   "U-bracket screw",
+   "actuator housing",
+   "actuator rod",
+   "foot",
+   "foot nut",
+   "foot screw",
+   "height pin",
+   "leg head",
+   "leg tube",
+   "rear pin",
+   "rear-pin nut",
+   "wing nut"
+  ],
+  "leg_setting_mm": 310
+ },
+ "B_head_with_actuator_no_tube": {
+  "box_mm": {
+   "x_across": 64.0,
+   "y_outward": 238.1,
+   "z_up": 284.6
+  },
+  "box_from_mm": {
+   "x_across": [
+    -32.0,
+    32.0
+   ],
+   "y_outward": [
+    92.0,
+    330.1
+   ],
+   "z_up": [
+    -281.8,
+    2.9
+   ]
+  },
+  "widest_span_mm": 366.9,
+  "widest_span_between": [
+   {
+    "part": "leg head",
+    "at_mm": [
+     -32.0,
+     92.0,
+     0.0
+    ]
+   },
+   {
+    "part": "leg head",
+    "at_mm": [
+     32.0,
+     318.1,
+     -281.8
+    ]
+   }
+  ],
+  "narrowest_bore_mm": {
+   "diameter": 205.2,
+   "length_along_bore": 360.2,
+   "bore_axis_in_piece": [
+    0.0,
+    -0.566,
+    0.825
+   ]
+  },
+  "fits_example_antechamber": true,
+  "parts": [
+   "U-bracket",
+   "U-bracket nut",
+   "U-bracket screw",
+   "actuator housing",
+   "actuator rod",
+   "height pin",
+   "leg head",
+   "rear pin",
+   "rear-pin nut",
+   "wing nut"
+  ]
+ },
+ "B_actuator": {
+  "rod_out_mm": 5.8,
+  "note": "swung on its rear pin to where it sits with its module level; unpinned at the clevis, it swings freely, so tie it to the leg"
+ },
+ "C_auger_with_cap": {
+  "box_mm": {
+   "x": 46.0,
+   "y_along_auger": 252.0,
+   "z": 46.0
+  },
+  "box_from_mm": {
+   "x": [
+    -23.0,
+    23.0
+   ],
+   "y_along_auger": [
+    -10.0,
+    242.0
+   ],
+   "z": [
+    -23.0,
+    23.0
+   ]
+  },
+  "widest_span_mm": 253.2,
+  "widest_span_between": [
+   {
+    "part": "auger cap",
+    "at_mm": [
+     -8.2,
+     242.0,
+     9.4
+    ]
+   },
+   {
+    "part": "auger",
+    "at_mm": [
+     8.3,
+     -10.0,
+     -9.3
+    ]
+   }
+  ],
+  "narrowest_bore_mm": {
+   "diameter": 46.0,
+   "length_along_bore": 252.0,
+   "bore_axis_in_piece": [
+    -0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  "fits_example_antechamber": true,
+  "parts": [
+   "auger",
+   "auger cap"
+  ]
+ },
+ "figure": {
+  "file": "media/glovebox_pieces.png",
+  "size_px": [
+   2856,
+   2752
+  ]
+ }
+}
