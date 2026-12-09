@@ -14,7 +14,8 @@ Portrait, 36 x 48 in: the first poster's portrait arrangement (powder-doser-post
 across the top, the same wide card, two cards below, the footer (again no title row). The band is taller here
 because it carries the pictograph beside the billboard, so the page is 2 in taller.
 Headings use the first poster's three-line style: plain, bold, grey, 48 pt.
-HIYER's size: fit_hiyer.py scales the portrait to the template's slide turned upright, 20 x 26.67 in.
+HIYER's size (26.7 x 20 in, 4:3): poster-4x3.html is the landscape laid out in that shape at 9/5 of its size, 48.06 x 36 in,
+and fit_hiyer.py scales it onto the slide (fit_hiyer.py --portrait does the same for the portrait, upright).
 Provenance (who said what, where each number and picture comes from) is in SOURCES.md, not on the poster.
 """
 from __future__ import annotations
@@ -228,35 +229,37 @@ def dosing_steps(out, ix, iy, iw, ih):
     return svg
 
 
-def footer(left=22.75, right=51.47, top=30.6):
-    """QR code and address at the left, headshots with names in the middle, the logos at the right."""
+def footer(left=22.75, right=51.47, top=30.6, ps=2.15, lw=5.72, affil_w=None):
+    """QR code and address at the left, headshots with names in the middle, the logos at the right. ps is the
+    headshots' side, lw the VCL logo's width (BYU's scales with it), affil_w the affiliation line's box (default: the
+    width of the names), all in inches."""
     out = []
     qx, qy, qs = left, top + 0.15, 2.75
     out.append(f'<img class="abs" src="{QR_ASSET}" alt="QR code: {QR_URL.split("//")[1]}" '
                f'style="left:{qx}in;top:{qy:.3f}in;width:{qs}in;height:{qs}in">')
     out.append(f'<div class="url" style="left:{qx + qs + 0.3:.3f}in;top:{qy + 0.18:.3f}in;width:3.6in">Watch it dose,<br>'
                f'get the CAD:<br><b>vertical-cloud-lab<br>.github.io/<br>powder-doser</b></div>')
-    lw = 5.72                       # VCL logo width; BYU's sits centred under it
+    lk = lw / 5.72                  # VCL logo width (5.72 in on the 54 x 36 in poster); BYU's sits centred under it
     lx = right - lw
     x0, x1 = left + 7.0, lx - 0.6
     tw = (x1 - x0) / len(AUTHORS)
-    ps = 2.15
     for i, (first, last, head, mark) in enumerate(AUTHORS):
         tx = x0 + i * tw
         out.append(f'<img class="head" src="assets/heads/{head}.jpg" alt="{first} {last}" '
                    f'style="left:{tx + (tw - ps) / 2:.3f}in;top:{top}in;width:{ps}in;height:{ps}in">')
         nm = f'<b>{first}</b><br>{last}{mark}'
         out.append(f'<div class="name" style="left:{tx:.3f}in;top:{top + ps + 0.08:.3f}in;width:{tw:.3f}in">{nm}</div>')
-    out.append(f'<div class="affil" style="left:{x0:.3f}in;top:{top + 3.4:.3f}in;width:{x1 - x0:.3f}in">'
-               'Mechanical Engineering, Brigham Young University · *Chemistry, University of Utah</div>')
     ac = (x0 + x1) / 2              # HIYER asks for the program to be acknowledged; same axis as the affiliation
-    out.append(f'<div class="affil" style="left:{ac - 13:.3f}in;top:{top + 3.93:.3f}in;width:26in">'
+    aw = affil_w or (x1 - x0)
+    out.append(f'<div class="affil" style="left:{ac - aw / 2:.3f}in;top:{top + ps + 1.25:.3f}in;width:{aw:.3f}in">'
+               'Mechanical Engineering, Brigham Young University · *Chemistry, University of Utah</div>')
+    out.append(f'<div class="affil" style="left:{ac - 13:.3f}in;top:{top + ps + 1.78:.3f}in;width:26in">'
                'This work was performed within the High Impact BYU Experiential Research (HIYER) program, '
                'BYU Department of Mechanical Engineering.</div>')
     out.append(f'<img class="abs" src="assets/vcl_logo.png" alt="Vertical Cloud Laboratory" '
-               f'style="left:{lx:.3f}in;top:{top + 0.15:.3f}in;width:{lw}in;height:1.551in">')
+               f'style="left:{lx:.3f}in;top:{top + 0.15:.3f}in;width:{lw}in;height:{1.551 * lk:.4g}in">')
     out.append(f'<img class="abs" src="assets/byu_logo.png" alt="Brigham Young University" '
-               f'style="left:{lx + (lw - 3.52) / 2:.3f}in;top:{top + 2.0:.3f}in;width:3.52in;height:1.775in">')
+               f'style="left:{lx + (lw - 3.52 * lk) / 2:.3f}in;top:{top + 0.15 + 1.85 * lk:.3f}in;width:{3.52 * lk:.4g}in;height:{1.775 * lk:.4g}in">')
     return "\n".join(out)
 
 
@@ -273,7 +276,7 @@ def write_qr() -> None:
 
 
 PICTO_ALT = ('A dose of A or B every hour. Two 24-hour strips from 8 AM to 8 AM. By hand, dosing stops after work. '
-             'With the doser, dosing would continue overnight while the chemist sleeps.')
+             'With the doser, dosing can continue overnight while the chemist sleeps.')
 CHEM_ALT = ('Three dosing schedules with the same powders A, B and C: all at once gives a mixed chain; one after another '
             'gives three long blocks; taking turns hourly gives six short blocks')
 COST_ALT = ('Commercial powder dispensers at $75k, $100k and $300k, and a $500 trickler with a $1,500 balance, which jams '
@@ -313,19 +316,22 @@ VIA_TOP = BILL_TOP + BILL_H + VIA_GAP
 PIC_TOP = BILL_TOP + BILL_H + VIA_H + PIC_GAP
 
 
-def top_card(left, top, w, chem_x, cost_x, h=CARD_H):
+def top_card(left, top, w, chem_x, cost_x, h=CARD_H, s=1.0):
     """One white card, chemistry in the left half and the cost comparison in the right half. A card taller than the
     first poster's gets the extra as space: a quarter above the headings, a quarter between them and the drawings,
-    and half under the drawings."""
-    e = (h - CARD_H) / 4
+    and half under the drawings. s < 1 draws both drawings smaller (the 4:3 landscape, which is 6 in narrower); the
+    headings keep their size."""
+    e = (h - (CARD_H - 7.2 * (1 - s))) / 4
+    cw, ch = (13.40, 7.05) if s == 1 else (13.40 * s, 7.05 * s)
+    bw, bh = (14.0, 7.2) if s == 1 else (14.0 * s, 7.2 * s)
     return "\n".join([
         f'<div class="card" style="left:{left}in;top:{top:.4f}in;width:{w:.4f}in;height:{h:.4f}in"></div>',
-        heading(H_CHEM, chem_x + 0.04, top + 0.516 + e, 13.9),
+        heading(H_CHEM, chem_x + 0.04, top + 0.516 + e, 13.9 if s == 1 else 13.9 * s),
         f'<img class="abs" src="../panels/out/chem_v3.svg" alt="{CHEM_ALT}" '
-        f'style="left:{chem_x:.3f}in;top:{top + 3.536 + 2 * e:.3f}in;width:13.40in;height:7.05in">',
-        heading(H_COST, cost_x - 0.15, top + 0.516 + e, 14.56),
+        f'style="left:{chem_x:.3f}in;top:{top + 3.536 + 2 * e:.3f}in;width:{cw:.2f}in;height:{ch:.2f}in">',
+        heading(H_COST, cost_x - 0.15, top + 0.516 + e, 14.56 if s == 1 else 14.56 * s),
         f'<img class="abs" src="../figures/bottleneck_panel.png" alt="{COST_ALT}" '
-        f'style="left:{cost_x:.3f}in;top:{top + 3.586 + 2 * e:.3f}in;width:14.0in;height:7.2in">',
+        f'style="left:{cost_x:.3f}in;top:{top + 3.586 + 2 * e:.3f}in;width:{bw:.1f}in;height:{bh:.1f}in">',
     ])
 
 
@@ -351,6 +357,48 @@ def poster_landscape() -> str:
     body.append(heading(H_HW, 38.51, hy, 13.9))
     body.append(hardware_card(38.51, cy, 12.96, low_h))
     body.append(footer(top=foot))
+    return "\n".join(body)
+
+
+# The landscape in HIYER's shape (Ethan, PR 227, 9 Dec 2026: "Meant landscape" for "scale it down to the dimensions
+# specified by HIYER"). HIYER's template slide is 24,414,163 x 18,288,000 EMU, 26.70 x 20 in, 4:3; the landscape is
+# 3:2. So this is the landscape's layout on a page 9/5 of the slide, 48.06 x 36 in (6 in narrower, same height), and
+# fit_hiyer.py scales it by 5/9 onto the slide, as the portrait was. The 6 in come from a narrower plum column (18 in,
+# billboard 110 pt, pictograph at 92 %), narrower gutters (1.6 in) and the top card's two drawings at 93 %.
+W43 = 24414163 / 914400 * 36 / 20       # 48.06 in
+BILL43_PT, BILL43_LINES = 110, 5
+PLUM43, GUT43 = 18.0, 1.6
+PIC43 = 0.92                            # the pictograph's scale here: its words 32 -> 29 pt (the portrait had 91 %)
+TOP43_S = 0.932                         # the chemistry and cost drawings' scale here
+
+
+def poster_landscape_43() -> str:
+    """48.06 x 36 in: poster C's landscape in HIYER's 4:3 shape (see W43)."""
+    body = []
+    pw, ph = p0_size()
+    pw, ph = pw * PIC43, ph * PIC43
+    bill_h = BILL43_LINES * BILL43_PT * 1.13 / 72
+    gap = PIC_GAP
+    bt = (36 - (bill_h + gap + ph)) / 2
+    body.append(f'<div class="plum" style="left:0;top:0;width:{PLUM43}in;height:36in"></div>')
+    body.append(f'<h1 class="bill" style="left:1.05in;top:{bt:.3f}in;width:{PLUM43 - 1.45:.2f}in;font-size:{BILL43_PT}pt">{BILL}</h1>')
+    body.append(f'<img class="abs" src="{P0_SVG}" alt="{PICTO_ALT}" '
+                f'style="left:{(PLUM43 - pw) / 2:.3f}in;top:{bt + bill_h + gap:.3f}in;width:{pw:.3f}in;height:{ph:.3f}in">')
+    L = PLUM43 + GUT43                   # the cards' left edge
+    R = W43 - GUT43                      # and right edge
+    cw = R - L                           # 26.86 in (28.72 on the 54 x 36 in poster)
+    top, card_h, gap, foot = 1.8, 11.2, 1.25, 30.6
+    hy = top + card_h + gap
+    cy = hy + 2.836
+    low_h = foot - gap - cy
+    s = TOP43_S
+    body.append(top_card(L, top, cw, L + 0.35, L + 0.35 + 13.40 * s + 0.55 + 0.15, h=card_h, s=s))
+    wc, g = 13.0, 1.0                    # chain card, gap; the hardware card takes the rest
+    body.append(heading(H_CHAIN, L - 0.13, hy, wc + 0.4))
+    body.append(chain_card(L, cy, wc, low_h, name="overlay_chain_43", pw=6.3))
+    body.append(heading(H_HW, L + wc + g, hy, cw - wc - g))
+    body.append(hardware_card(L + wc + g, cy, cw - wc - g, low_h, name="overlay_hardware_43"))
+    body.append(footer(L, R, foot, ps=2.0, lw=5.2, affil_w=16.5))
     return "\n".join(body)
 
 
@@ -469,9 +517,11 @@ def main() -> None:
         "Our generatively prototyped three-auger powder dispenser could be the answer to chemists' prayers (multi-doser poster C, landscape, 54 x 36 in)"))
     (HERE / "poster-portrait.html").write_text(page(poster_portrait(), 36, 48,
         "Our generatively prototyped three-auger powder dispenser could be the answer to chemists' prayers (multi-doser poster C, portrait, 36 x 48 in)"))
+    (HERE / "poster-4x3.html").write_text(page(poster_landscape_43(), round(W43, 4), 36,
+        "Our generatively prototyped three-auger powder dispenser could be the answer to chemists' prayers (multi-doser poster C, landscape in HIYER's 4:3 shape, 48.06 x 36 in; fit_hiyer.py makes the 26.7 x 20 in copy)"))
     render_overlays()
     write_qr()
-    print("wrote poster.html, poster-portrait.html,", QR_ASSET, "and", ", ".join(n for n, _, _ in OVERLAYS))
+    print("wrote poster.html, poster-portrait.html, poster-4x3.html,", QR_ASSET, "and", ", ".join(n for n, _, _ in OVERLAYS))
 
 
 if __name__ == "__main__":

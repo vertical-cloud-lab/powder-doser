@@ -398,13 +398,16 @@ P0_C_HEAD = [("For example, a dose of ", 400, "#ffffff"), ("A", 0, A_D), (" or "
 
 
 def p0_pictograph(w_in: float = P0_W_IN, h_in: float | None = P0_H_IN, punchline: bool = True, head=None,
-                  source_line: bool = True, roomy: bool = False) -> str:
+                  source_line: bool = True, roomy: bool = False, doser_tally: str = "would continue overnight") -> str:
     """punchline=False is for a billboard that already says "We designed ... to take the night shift" (Edison rubber
     duck 2's suggestion): the sentence is not repeated, and the strips take the room.
 
     roomy=True is poster C's (landscape-c/): its header (head), no source line, and more room between the header, the
     clock, the row labels and the strips ("Vertical spacing a bit cramped", PR 227, 5 Dec 2026). Each label sits
-    close to what it names and further from the next group; the page is as tall as the drawing needs (h_in=None)."""
+    close to what it names and further from the next group; the page is as tall as the drawing needs (h_in=None).
+
+    doser_tally is the words at the right of the doser's row. Poster C says "can continue overnight" (Ethan, PR 227,
+    9 Dec 2026: "say 'can continue overnight' rather than 'would continue overnight'"); A and B keep "would"."""
     import cartoon as ct
     W0 = w_in * PT_PER_IN
     xa, xb = 84.0, W0 - 84.0
@@ -479,7 +482,7 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float | None = P0_H_IN, punchline
 
     # ---- row 2: with the doser
     ys2 = ys1 + hs + row_gap
-    body.append(row_label(ys2 - lab_dy, "With the doser", "would continue overnight", WARM))
+    body.append(row_label(ys2 - lab_dy, "With the doser", doser_tally, WARM))
     body.append(strip(ys2, hs, "s2"))
     bench2 = ys2 + hs - 80
     body.append(ct.chemist_loading(X(1.2), bench2, 1.0, jar=B_D))
@@ -522,7 +525,8 @@ PANELS = {
     "p0_pictograph.html": p0_pictograph,
     "p0_pictograph_b.html": lambda: p0_pictograph(punchline=False),      # for the alternative billboard (make_poster.py)
     # poster C (landscape-c/make_poster.py): B's strips with its own header, no source line, more room between rows
-    "p0_pictograph_c.html": lambda: p0_pictograph(h_in=None, punchline=False, head=P0_C_HEAD, source_line=False, roomy=True),
+    "p0_pictograph_c.html": lambda: p0_pictograph(h_in=None, punchline=False, head=P0_C_HEAD, source_line=False, roomy=True,
+                                                  doser_tally="can continue overnight"),
     "p1_bottleneck.html": p1_bottleneck,
     "p2_chemistry.html": p2_chemistry,
     "p3_design.html": p3_design,

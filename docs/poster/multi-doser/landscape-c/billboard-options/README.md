@@ -28,7 +28,8 @@ What the meeting said to weigh:
   agents or powder dosing are relevant to them ([17:33]-[17:54], [21:19]).
 - **Honesty.** Options 2 and 4 hedge with "could"; options 1 and 3 state a goal ("to run overnight"). The status line
   "Design only · not yet built or tested" is no longer under the billboard (Sterling on PR 227, 5 Dec 2026: no need for
-  "not built yet"); the pictograph's "would continue overnight" still marks the night run as the design's aim.
+  "not built yet"); the pictograph's "can continue overnight" ("would" until Ethan's change of 9 Dec 2026) marks the night run as
+  something the design is for.
 - **Length.** At 125 pt, options 1 and 3 take three and four lines; options 2 and 4 take five and start higher in the
   column.
 

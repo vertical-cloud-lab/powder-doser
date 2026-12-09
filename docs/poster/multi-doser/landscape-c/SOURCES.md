@@ -121,14 +121,20 @@ also asks for the source of funding, which isn't named yet.
 
 ## HIYER's size
 
-`poster-portrait-hiyer.pdf` (and `.png`, `.pptx`), made by [`fit_hiyer.py`](fit_hiyer.py): Ethan on PR 227 (9 Dec 2026),
-"Take the most recent portrait edition and scale it down to the dimensions specified by HIYER". HIYER's only size is its
-template's slide, 26.7 x 20 in (24,414,163 x 18,288,000 EMU in `../../three-auger/three-auger-poster-draft1.pptx`), which
-"is sized for how it will be printed" (the student, [04:35]). Turned upright, 20 x 26.7 in. The 36 x 48 in portrait has
-the same 3:4 shape to within 0.03 in, so it shrinks by 5/9 with nothing moved. The template's notes say its "Columns are
-13.33" wide", and HIYER's handout asks for about 32 pt text and a 72 pt title "at the intended printing scale" where the
-template asks for 21 pt and 48 pt: both put the print at 150 % of the slide (40 x 30 in, or 30 x 40 in upright).
-`build/check-poster-portrait-hiyer.txt` lists what each type size becomes at both.
+`poster-hiyer.pdf` (and `.png`, `.pptx`), made by [`fit_hiyer.py`](fit_hiyer.py) from `poster-4x3.html`: Ethan on PR
+227 (9 Dec 2026), "Take the most recent portrait edition and scale it down to the dimensions specified by HIYER", then,
+after the portrait was made, "Meant landscape. Fix that." HIYER's only size is its template's slide, 26.7 x 20 in
+(24,414,163 x 18,288,000 EMU in `../../three-auger/three-auger-poster-draft1.pptx`), which "is sized for how it will be
+printed" (the student, [04:35]). The landscape poster is 3:2, the slide 4:3, so `poster-4x3.html` is the landscape laid
+out again at 48.06 x 36 in (9/5 of the slide), which shrinks by 5/9 with nothing moved. The template's notes say its
+"Columns are 13.33" wide", and HIYER's handout asks for about 32 pt text and a 72 pt title "at the intended printing
+scale" where the template asks for 21 pt and 48 pt: both put the print at 150 % of the slide (40 x 30 in).
+`build/check-poster-hiyer.txt` lists what each type size becomes at both. The portrait at HIYER's size
+(`poster-portrait-hiyer.*`, 20 x 26.7 in, made first that day) was removed for this; `fit_hiyer.py --portrait` makes it.
+
+The pictograph's doser row: "can continue overnight", Ethan on PR 227 (9 Dec 2026): "Fix the animated figure in the
+panel to say 'can continue overnight' rather than 'would continue overnight'". Set in `../panels/make_panels.py`
+(`doser_tally`, poster C's pictograph only; posters A and B keep "would").
 
 ## Billboard options
 
