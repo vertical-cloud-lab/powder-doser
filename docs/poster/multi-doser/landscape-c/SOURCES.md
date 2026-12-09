@@ -111,7 +111,9 @@ It opens the project page's three-auger section: the dosing animation, the desig
 the STEP/STL files, the parts list, the poster and its two animations (`docs/index.html`, `#three-auger`; its files are
 listed in `docs/static/SOURCES.md`). Ethan on PR 227 (9 Dec 2026): "the QR links to the current doser paper. Need to
 link to things for the three-auger model." Until 9 Dec it opened the top of the page, the single-auger paper's. The
-section goes live when PR 227 is merged into `main`; until then the code opens the top of the page, as before. The
+section goes live when it is on `main`: [PR 234](https://github.com/vertical-cloud-lab/powder-doser/pull/234) brings
+over just its files from this branch (Ethan on PR 227, 9 Dec 2026: "QR code still opening the paper"), and PR 227 has the
+same files. Until one of them is merged, the code opens the top of the page, the single-auger paper's. The
 label beside it says what you get: "Watch it dose, get the CAD:" and the page's address without the `#three-auger`.
 
 HIYER acknowledgement: the poster review of 2026-12-04 ([58:30], "it wants us to acknowledge the HIYER program") and

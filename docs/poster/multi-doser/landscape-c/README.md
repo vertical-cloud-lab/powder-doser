@@ -120,6 +120,8 @@ text inside the drawings is checked by `build_panels.py` when they are made (28 
    36 × 48 in portrait are still here for other boards.
 4. HIYER's checklist (the student's handout on PR 227) also asks for a caption on every visual, a references section
    and the source of funding. None is on the poster yet.
-5. Scan the QR code from the printed size. It opens the project page's three-auger section only once PR 227 is merged
-   into `main` (the Pages workflow publishes from `main`); before that it opens the top of the page.
+5. Scan the QR code from the printed size. It opens the project page's three-auger section only once that section is
+   on `main` (the Pages workflow publishes from `main`); before that it opens the top of the page, the single-auger
+   paper's. [PR 234](https://github.com/vertical-cloud-lab/powder-doser/pull/234) brings over just the section's files,
+   so merging it is enough; PR 227 has the same files. The printed code doesn't change either way.
 6. Send the poster to BYU print services by Thursday 10 December.
