@@ -26,3 +26,4 @@ abstract: "An open-source powder doser for autonomous alloy discovery, designed 
 repository-code: "https://github.com/vertical-cloud-lab/powder-doser"
 url: "https://vertical-cloud-lab.github.io/powder-doser/"
 license: MIT
+doi: "10.5281/zenodo.25015652"

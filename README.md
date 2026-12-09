@@ -1,5 +1,7 @@
 # Powder doser
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25015652.svg)](https://doi.org/10.5281/zenodo.25015652)
+
 **An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents.**
 
 <p align="center">
@@ -24,16 +26,20 @@ We built this doser at BYU's [Vertical Cloud Lab](https://github.com/vertical-cl
 
 ## Citation
 
-Until the paper is out, please cite the repository:
+Until the paper is out, cite the software archive on Zenodo, [doi:10.5281/zenodo.25015652](https://doi.org/10.5281/zenodo.25015652). It's the concept DOI, which always resolves to the latest release. GitHub's **Cite this repository** button gives the same from [`CITATION.cff`](CITATION.cff).
 
 ```bibtex
-@misc{charles2026powderdoser,
-  title        = {An open-source powder doser for autonomous alloy discovery,
-                  designed by engineers and modelled by AI agents},
-  author       = {Charles, Sam and Mulberry, Will and Winters, Luke and
-                  Robison, Carl and Erickson, Gage and Baird, Sterling G.},
-  year         = {2026},
-  note         = {Manuscript in preparation},
-  howpublished = {\url{https://github.com/vertical-cloud-lab/powder-doser}}
+@software{charles2026powderdoser,
+  title     = {Powder doser: an open-source powder doser for autonomous alloy discovery},
+  author    = {Charles, Sam and
+               Mulberry, Will and
+               Winters, Luke and
+               Robison, Carl and
+               Erickson, Gage and
+               Baird, Sterling G.},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25015652},
+  url       = {https://doi.org/10.5281/zenodo.25015652}
 }
 ```
