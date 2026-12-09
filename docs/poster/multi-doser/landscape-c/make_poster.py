@@ -7,12 +7,14 @@
 Landscape, 54 x 36 in: the first poster's geometry (original/poster.html, from powder-doser-betterposter.pptx):
 plum column 0-20.37 in; one white card across the top row with a heading in each half; two headings and cards
 below; footer with the QR code, the authors' headshots with names, and the logos. The first poster had its starship
-banner above the top card; this one has no title row (Sterling, PR 227, 5 Dec 2026): the billboard is the title, and
-"via generative prototyping" under it says what the title used to, so the cards start 2 in from the top.
+banner above the top card; this one has no title row (Sterling, PR 227, 5 Dec 2026): the billboard is the title, so
+the cards start 2 in from the top. The billboard is the student's "answer to chemists' prayers" line (option 2 of
+billboard-options/), since 9 Dec 2026.
 Portrait, 36 x 48 in: the first poster's portrait arrangement (powder-doser-poster.pptx, 36 x 46 in): a band
 across the top, the same wide card, two cards below, the footer (again no title row). The band is taller here
 because it carries the pictograph beside the billboard, so the page is 2 in taller.
 Headings use the first poster's three-line style: plain, bold, grey, 48 pt.
+HIYER's size: fit_hiyer.py scales the portrait to the template's slide turned upright, 20 x 26.67 in.
 Provenance (who said what, where each number and picture comes from) is in SOURCES.md, not on the poster.
 """
 from __future__ import annotations
@@ -230,10 +232,10 @@ def footer(left=22.75, right=51.47, top=30.6):
     """QR code and address at the left, headshots with names in the middle, the logos at the right."""
     out = []
     qx, qy, qs = left, top + 0.15, 2.75
-    out.append(f'<img class="abs" src="assets/qr_project_page.svg" alt="QR code: vertical-cloud-lab.github.io/powder-doser" '
+    out.append(f'<img class="abs" src="{QR_ASSET}" alt="QR code: {QR_URL.split("//")[1]}" '
                f'style="left:{qx}in;top:{qy:.3f}in;width:{qs}in;height:{qs}in">')
-    out.append(f'<div class="url" style="left:{qx + qs + 0.3:.3f}in;top:{qy + 0.18:.3f}in;width:3.6in">Project page<br>'
-               f'<b>vertical-cloud-lab<br>.github.io/<br>powder-doser</b></div>')
+    out.append(f'<div class="url" style="left:{qx + qs + 0.3:.3f}in;top:{qy + 0.18:.3f}in;width:3.6in">Watch it dose,<br>'
+               f'get the CAD:<br><b>vertical-cloud-lab<br>.github.io/<br>powder-doser</b></div>')
     lw = 5.72                       # VCL logo width; BYU's sits centred under it
     lx = right - lw
     x0, x1 = left + 7.0, lx - 0.6
@@ -258,17 +260,36 @@ def footer(left=22.75, right=51.47, top=30.6):
     return "\n".join(out)
 
 
+def write_qr() -> None:
+    """The footer's QR code for QR_URL, as an SVG for the HTML and PDF and a PNG twin for the PowerPoint copy. No quiet
+    zone of its own: the white footer round it is wider than four modules. Error correction M or better (segno raises
+    it when the code's size allows)."""
+    import segno
+    qr = segno.make(QR_URL, error="m", micro=False)
+    svg = HERE / QR_ASSET
+    qr.save(str(svg), scale=10, border=0, dark="#000")
+    qr.save(str(svg.with_suffix(".png")), scale=20, border=0, dark="#000")
+    print(f"QR code: version {qr.version}, error correction {qr.error}, {qr.symbol_size(border=0)[0]} modules, {QR_URL}")
+
+
 PICTO_ALT = ('A dose of A or B every hour. Two 24-hour strips from 8 AM to 8 AM. By hand, dosing stops after work. '
              'With the doser, dosing would continue overnight while the chemist sleeps.')
 CHEM_ALT = ('Three dosing schedules with the same powders A, B and C: all at once gives a mixed chain; one after another '
             'gives three long blocks; taking turns hourly gives six short blocks')
 COST_ALT = ('Commercial powder dispensers at $75k, $100k and $300k, and a $500 trickler with a $1,500 balance, which jams '
             'on fine powders')
-BILL = ('We designed a <strong>three-powder doser</strong> to <strong class="tw">run overnight</strong>')
-# The billboard's last words, a size down, on a line of their own: what the old title (top right) led with. No title
-# row any more: "Can't that just be removed, and then you add something like 'via generative prototyping' into the
-# left sidebar?" (Sterling, PR 227, 5 Dec 2026).
-VIA = 'via <b>generative prototyping</b>'
+# The billboard: option 2 of billboard-options/, the student's line in the 2026-12-04 review ([32:01]), word for word.
+# Ethan on PR 227 (9 Dec 2026): "change the title to the 'answer to chemist's prayers' option". Until then it was
+# option 1, "We designed a three-powder doser to run overnight", with "via generative prototyping" under it (Sterling,
+# PR 227, 5 Dec 2026, in place of the title). This one says "generatively prototyped" itself, so the via line went.
+NW = '<span class="nw">{}</span>'
+BILL = (f'Our generatively prototyped <strong>{NW.format("three-auger")} powder dispenser</strong> could be '
+        '<strong class="tw">the answer to chemists’ prayers</strong>')
+VIA = None          # 'via <b>generative prototyping</b>' under option 1; a string here puts the line back
+# The QR code: the three-auger section of the project page (Ethan, PR 227, 9 Dec 2026: "the QR links to the current
+# doser paper. Need to link to things for the three-auger model."). The section is docs/index.html's #three-auger.
+QR_URL = "https://vertical-cloud-lab.github.io/powder-doser/#three-auger"
+QR_ASSET = "assets/qr_three_auger.svg"
 CARD_H, LOW_H = 10.8813, 10.5267       # the first poster's card heights (the cards are taller here: no title row)
 P0_SVG = "../panels/out/p0_pictograph_c.svg"
 
@@ -280,15 +301,16 @@ def p0_size() -> tuple[float, float]:
     return float(m.group(1)), float(m.group(2))
 
 
-# Landscape plum column: the billboard, the via line VIA_GAP under its last line, then the pictograph PIC_GAP below
-# that. No status line under the billboard ("no need for 'not built yet'", PR 227, 5 Dec 2026). The three together
-# sit in the middle of the column. A billboard with more lines starts higher (set BILL_LINES), and so does the rest.
-BILL_PT, BILL_LINES = 125, 3
+# Landscape plum column: the billboard, the via line VIA_GAP under its last line (when VIA is set), then the pictograph
+# PIC_GAP below that. No status line under the billboard ("no need for 'not built yet'", PR 227, 5 Dec 2026). They sit
+# together in the middle of the column. A billboard with more lines starts higher (set BILL_LINES), and so does the rest.
+BILL_PT, BILL_LINES = 125, 5            # option 1 took 3 lines; option 2 takes 5 at 18.6 in wide
 VIA_PT, VIA_GAP, PIC_GAP = 80, 0.10, 1.6
-BILL_H, VIA_H = BILL_LINES * BILL_PT * 1.13 / 72, VIA_PT * 1.15 / 72
-BILL_TOP = round((36 - (BILL_H + VIA_GAP + VIA_H + PIC_GAP + p0_size()[1])) / 2, 2)    # 5.86 in for three lines
+BILL_H = BILL_LINES * BILL_PT * 1.13 / 72
+VIA_H = VIA_PT * 1.15 / 72 + VIA_GAP if VIA else 0.0
+BILL_TOP = round((36 - (BILL_H + VIA_H + PIC_GAP + p0_size()[1])) / 2, 2)    # 4.59 in for five lines and no via line
 VIA_TOP = BILL_TOP + BILL_H + VIA_GAP
-PIC_TOP = VIA_TOP + VIA_H + PIC_GAP
+PIC_TOP = BILL_TOP + BILL_H + VIA_H + PIC_GAP
 
 
 def top_card(left, top, w, chem_x, cost_x, h=CARD_H):
@@ -315,7 +337,8 @@ def poster_landscape() -> str:
     pw, ph = p0_size()
     body.append('<div class="plum" style="left:0;top:0;width:20.37in;height:36in"></div>')
     body.append(f'<h1 class="bill" style="left:1.42in;top:{BILL_TOP}in;width:18.6in">{BILL}</h1>')
-    body.append(f'<p class="via" style="left:1.42in;top:{VIA_TOP:.3f}in;width:18.6in">{VIA}</p>')
+    if VIA:
+        body.append(f'<p class="via" style="left:1.42in;top:{VIA_TOP:.3f}in;width:18.6in">{VIA}</p>')
     body.append(f'<img class="abs" src="{P0_SVG}" alt="{PICTO_ALT}" '
                 f'style="left:1.30in;top:{PIC_TOP:.3f}in;width:{pw}in;height:{ph}in">')
     top, card_h, gap, foot = 2.0, 11.6, 1.35, 30.6   # top card; the gap above the lower headings and above the footer
@@ -331,6 +354,9 @@ def poster_landscape() -> str:
     return "\n".join(body)
 
 
+PORTRAIT_BILL = (104, 6)    # (pt, lines) in the band beside the pictograph, 14.0 in wide; option 1 was (104, 3)
+
+
 def poster_portrait() -> str:
     """36 x 48 in, the first poster's portrait arrangement: a plum band across the top (here with the pictograph
     beside the billboard, as the landscape keeps it in the plum column), one wide card with two halves, two cards
@@ -343,13 +369,15 @@ def poster_portrait() -> str:
     band = pic_h + 2 * pad
     body = [f'<div class="plum" style="left:0;top:0;width:36in;height:{band:.3f}in"></div>']
     px = R - pic_w
-    bill_pt = 104
+    bill_pt, bill_lines = PORTRAIT_BILL
     via_pt = round(VIA_PT * bill_pt / BILL_PT)
-    bill_h, via_h = 3 * bill_pt * 1.13 / 72, via_pt * 1.15 / 72
-    by = (band - bill_h - VIA_GAP - via_h) / 2   # the billboard and its via line, centred in the band
+    bill_h = bill_lines * bill_pt * 1.13 / 72
+    via_h = via_pt * 1.15 / 72 + VIA_GAP if VIA else 0.0
+    by = (band - bill_h - via_h) / 2             # the billboard (and its via line, if any), centred in the band
     bw = px - 0.55 - L
     body.append(f'<h1 class="bill" style="left:{L}in;top:{by:.3f}in;width:{bw:.3f}in;font-size:{bill_pt}pt">{BILL}</h1>')
-    body.append(f'<p class="via" style="left:{L}in;top:{by + bill_h + VIA_GAP:.3f}in;width:{bw:.3f}in;font-size:{via_pt}pt">{VIA}</p>')
+    if VIA:
+        body.append(f'<p class="via" style="left:{L}in;top:{by + bill_h + VIA_GAP:.3f}in;width:{bw:.3f}in;font-size:{via_pt}pt">{VIA}</p>')
     body.append(f'<img class="abs" src="{P0_SVG}" alt="{PICTO_ALT}" '
                 f'style="left:{px:.3f}in;top:{pad}in;width:{pic_w:.3f}in;height:{pic_h}in">')
     w1, gap2 = 16.0, 1.2              # chain card, gap; the hardware card takes the rest
@@ -385,7 +413,8 @@ html, body {{ margin: 0; padding: 0; background: #8c8c8c; }}
 .abs {{ position: absolute; object-fit: contain; }}
 .plum {{ background: {PLUM}; }}
 .bill {{ font-size: 125pt; line-height: 1.13; font-weight: 400; color: #fff; }}
-.bill strong {{ font-weight: 900; white-space: nowrap; }}
+.bill strong {{ font-weight: 900; }}
+.bill .nw {{ white-space: nowrap; }}
 .bill .tw {{ color: {YELLOW}; }}
 .via {{ font-size: {VIA_PT}pt; line-height: 1.15; font-weight: 400; color: #fff; white-space: nowrap; }}
 .via b {{ font-weight: 900; }}
@@ -437,11 +466,12 @@ if (!matchMedia('print').matches) {{ addEventListener('resize', fit); fit(); }}
 
 def main() -> None:
     (HERE / "poster.html").write_text(page(poster_landscape(), 54, 36,
-        "We designed a three-powder doser to run overnight via generative prototyping (multi-doser poster C, landscape, 54 x 36 in)"))
+        "Our generatively prototyped three-auger powder dispenser could be the answer to chemists' prayers (multi-doser poster C, landscape, 54 x 36 in)"))
     (HERE / "poster-portrait.html").write_text(page(poster_portrait(), 36, 48,
-        "We designed a three-powder doser to run overnight via generative prototyping (multi-doser poster C, portrait, 36 x 48 in)"))
+        "Our generatively prototyped three-auger powder dispenser could be the answer to chemists' prayers (multi-doser poster C, portrait, 36 x 48 in)"))
     render_overlays()
-    print("wrote poster.html, poster-portrait.html and", ", ".join(n for n, _, _ in OVERLAYS))
+    write_qr()
+    print("wrote poster.html, poster-portrait.html,", QR_ASSET, "and", ", ".join(n for n, _, _ in OVERLAYS))
 
 
 if __name__ == "__main__":

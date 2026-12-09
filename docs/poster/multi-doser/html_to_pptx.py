@@ -2,6 +2,8 @@
 """Make an editable PowerPoint copy of an HTML poster: same size, same places, real text.
 
     python html_to_pptx.py poster-landscape.html            # -> build/poster-landscape.pptx
+    python html_to_pptx.py landscape-c/poster-portrait.html --scale 0.5556 --slide 20x26.6997 \
+        --out landscape-c/poster-portrait-hiyer.pptx         # the same, shrunk onto a smaller slide
 
 Chrome lays the poster out (print media, as build.py does); this script reads where everything
 ended up and rebuilds it in PowerPoint:
@@ -13,6 +15,8 @@ ended up and rebuilds it in PowerPoint:
   - a figure with data-video="file.mp4" becomes a movie that plays in the slide show, with the
     print still as its poster frame.
 Fonts: Lato (PosterSans is Lato renamed); Office's cloud fonts include Lato, Lato Light and Lato Black.
+--scale shrinks (or grows) everything by one factor: places, sizes, type, spacing and lines. --slide sets the slide's
+size in inches, with the poster at its top left (default: the poster's size times the scale).
 
 Needs: pip install playwright python-pptx segno pillow, and Chrome (CHROME=/usr/bin/google-chrome).
 """
@@ -33,7 +37,8 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Emu, Pt
 
-PX = 914400 / 96  # EMU per CSS px
+PX = 914400 / 96  # EMU per CSS px (times --scale)
+SCALE = 1.0       # --scale, for type sizes, spacing and line widths given in pt
 
 COLLECT_JS = r"""
 () => {
@@ -174,7 +179,7 @@ def add_text(slide, it):
         p.alignment = {"center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT, "justify": PP_ALIGN.JUSTIFY}.get(para.get("align"), PP_ALIGN.LEFT)
         p.line_spacing = round(it.get("lineHeight", 1.2) / 1.2, 2)
         if para.get("spaceBefore"):
-            p.space_before = Pt(para["spaceBefore"])
+            p.space_before = Pt(para["spaceBefore"] * SCALE)
         runs = para["runs"]
         # trim leading/trailing spaces of the paragraph
         while runs and not runs[0].get("br") and not runs[0]["t"].strip():
@@ -193,7 +198,7 @@ def add_text(slide, it):
             run = p.add_run()
             run.text = t
             f = run.font
-            f.size = Pt(round(r["size"], 1))
+            f.size = Pt(round(r["size"] * SCALE, 1))
             w = r["weight"]
             f.name = FACE.get(w, "Lato")
             f.bold = w in (600, 700)
@@ -215,7 +220,11 @@ def main():
     ap.add_argument("html")
     ap.add_argument("--out", help="output .pptx (default: build/<name>.pptx)")
     ap.add_argument("--no-video", action="store_true", help="keep the stills only")
+    ap.add_argument("--scale", type=float, default=1.0, help="scale everything by this factor (e.g. 0.5556)")
+    ap.add_argument("--slide", help="slide size in inches, WxH (default: the poster's size times --scale)")
     a = ap.parse_args()
+    global PX, SCALE
+    PX, SCALE = 914400 / 96 * a.scale, a.scale
     src = pathlib.Path(a.html).resolve()
     out = pathlib.Path(a.out).resolve() if a.out else src.parent / "build" / (src.stem + ".pptx")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -235,6 +244,9 @@ def main():
 
     prs = Presentation()
     prs.slide_width, prs.slide_height = Emu(int(data["w"] * PX)), Emu(int(data["h"] * PX))
+    if a.slide:
+        sw, sh = (float(v) for v in a.slide.lower().split("x"))
+        prs.slide_width, prs.slide_height = Emu(round(sw * 914400)), Emu(round(sh * 914400))
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     (r, g, bl), _ = rgba(data["bg"])
     slide.background.fill.solid()
@@ -263,7 +275,7 @@ def main():
                     shp.line.dash_style = MSO_LINE.DASH
             elif it.get("shadow"):
                 shp.line.color.rgb = RGBColor(0xE6, 0xE6, 0xE6)
-                shp.line.width = Pt(1.5)
+                shp.line.width = Pt(1.5 * SCALE)
             else:
                 shp.line.fill.background()
             shp.shadow.inherit = False
@@ -292,7 +304,8 @@ def main():
             slide.shapes.add_picture(str(png), x, y, Emu(int(side * PX)), Emu(int(side * PX)))
         n[k] = n.get(k, 0) + 1
     prs.save(out)
-    print(f"{data['w'] / 96:.1f} x {data['h'] / 96:.1f} in: " + ", ".join(f"{v} {k}" for k, v in n.items()) + f" -> {out}")
+    print(f"{prs.slide_width / 914400:.2f} x {prs.slide_height / 914400:.2f} in (scale {SCALE:g}): "
+          + ", ".join(f"{v} {k}" for k, v in n.items()) + f" -> {out}")
 
 
 if __name__ == "__main__":
