@@ -43,3 +43,11 @@ Until the paper is out, cite the software archive on Zenodo, [doi:10.5281/zenodo
   url       = {https://doi.org/10.5281/zenodo.25015652}
 }
 ```
+
+## Commercial / alternative powder dosing equipment
+
+A survey of commercial powder-dosing instruments (MTI AM-PD6, MTI
+AM-PD16, MTI PF-A, Labman MultiDose, METTLER TOLEDO Chronect XPR) used
+as reference points for this project — including vendor links, public
+specs, a reusable quote-request template, and a quote tracker — is in
+[`docs/alternative-dosing/`](docs/alternative-dosing/README.md).
