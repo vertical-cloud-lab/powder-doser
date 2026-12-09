@@ -87,11 +87,17 @@ gear and red solenoid are in view. Positions are in `dosing_steps()` in `make_po
 
 ## Plum column
 
-Billboard B ("We designed a three-powder doser to run overnight"), from `../poster-landscape-panels-b.html`. Its status
-line ("Design only · not yet built or tested") was dropped on 5 Dec 2026: "no need for 'not built yet'" (Sterling, PR 227).
-"via generative prototyping" under it is Sterling's wording from the same day, in place of the title (Layout, above):
-80 pt in the landscape (67 pt in the portrait, scaled with its 104 pt billboard), "generative prototyping" in the
-billboard's black weight.
+Billboard, since 9 Dec 2026: "Our generatively prototyped **three-auger powder dispenser** could be **the answer to
+chemists' prayers**", option 2 of [`billboard-options/`](billboard-options/README.md): the student's words in the
+2026-12-04 poster review ([32:01]), word for word, with Sterling's "I like that kind of thing" ([32:30]) and "the answer
+to a chemist's prayer" ([46:32]). Ethan on PR 227 (9 Dec 2026): "change the title to the 'answer to chemist's prayers'
+option from earlier on the big panel (the one presented with the 4 choices)". 125 pt on five lines in the landscape,
+104 pt on six in the portrait's band. Bold phrases may wrap; only "three-auger" is kept whole.
+Before it: billboard B ("We designed a three-powder doser to run overnight"), from `../poster-landscape-panels-b.html`,
+with "via generative prototyping" under it (Sterling, PR 227, 5 Dec 2026, in place of the title). Option 2 says
+"generatively prototyped" itself, so the via line went with billboard B (`VIA = None` in `make_poster.py` puts it back
+as a string). Billboard B's status line ("Design only · not yet built or tested") was dropped on 5 Dec 2026: "no need
+for 'not built yet'" (Sterling, PR 227).
 The pictograph is `../panels/p0_pictograph_c.html`, made by `../panels/make_panels.py` (`p0_pictograph(..., roomy=True)`):
 `p0_pictograph_b.html`'s strips with "For example," in place of its "Example schedule, not test data:" lead-in, without
 its grey source line, and with more room between its rows ("Vertical spacing a bit cramped for the bottom left-most
@@ -99,12 +105,30 @@ sidebar figure", same comment). The one-hour wait is Philip's (#117).
 
 ## Footer
 
-QR code: `https://vertical-cloud-lab.github.io/powder-doser/` (version 4, error correction M), black on white.
+QR code: `https://vertical-cloud-lab.github.io/powder-doser/#three-auger` (version 4, error correction M, 33 modules),
+black on white, made by `write_qr()` in `make_poster.py` (`assets/qr_three_auger.svg`, with a PNG twin for PowerPoint).
+It opens the project page's three-auger section: the dosing animation, the design walkthrough, Ethan's Onshape assembly,
+the STEP/STL files, the parts list, the poster and its two animations (`docs/index.html`, `#three-auger`; its files are
+listed in `docs/static/SOURCES.md`). Ethan on PR 227 (9 Dec 2026): "the QR links to the current doser paper. Need to
+link to things for the three-auger model." Until 9 Dec it opened the top of the page, the single-auger paper's. The
+section goes live when PR 227 is merged into `main`; until then the code opens the top of the page, as before. The
+label beside it says what you get: "Watch it dose, get the CAD:" and the page's address without the `#three-auger`.
 
 HIYER acknowledgement: the poster review of 2026-12-04 ([58:30], "it wants us to acknowledge the HIYER program") and
 HIYER's checklist in the student's handout on PR 227 ("Acknowledgements (bottom right)"). Wording from the student's
 HIYER draft (`../../three-auger/three-auger-poster-draft1.pptx`), with its second "within" made a comma. HIYER's checklist
 also asks for the source of funding, which isn't named yet.
+
+## HIYER's size
+
+`poster-portrait-hiyer.pdf` (and `.png`, `.pptx`), made by [`fit_hiyer.py`](fit_hiyer.py): Ethan on PR 227 (9 Dec 2026),
+"Take the most recent portrait edition and scale it down to the dimensions specified by HIYER". HIYER's only size is its
+template's slide, 26.7 x 20 in (24,414,163 x 18,288,000 EMU in `../../three-auger/three-auger-poster-draft1.pptx`), which
+"is sized for how it will be printed" (the student, [04:35]). Turned upright, 20 x 26.7 in. The 36 x 48 in portrait has
+the same 3:4 shape to within 0.03 in, so it shrinks by 5/9 with nothing moved. The template's notes say its "Columns are
+13.33" wide", and HIYER's handout asks for about 32 pt text and a 72 pt title "at the intended printing scale" where the
+template asks for 21 pt and 48 pt: both put the print at 150 % of the slide (40 x 30 in, or 30 x 40 in upright).
+`build/check-poster-portrait-hiyer.txt` lists what each type size becomes at both.
 
 ## Billboard options
 

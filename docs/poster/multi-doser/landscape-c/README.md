@@ -12,6 +12,8 @@ no issue or PR numbers on the poster.
 | [`poster-portrait.pdf`](poster-portrait.pdf) | Portrait, 36 × 48 in, for the printer |
 | [`poster-portrait.png`](poster-portrait.png) | Portrait preview, 2400 px wide |
 | [`poster-portrait.pptx`](poster-portrait.pptx) | Portrait as a one-slide PowerPoint |
+| [`poster-portrait-hiyer.pdf`](poster-portrait-hiyer.pdf) | **The portrait at HIYER's size**, 20 × 26.7 in: HIYER's template slide (26.7 × 20 in) turned upright, the portrait at 5/9 with nothing moved. Made by [`fit_hiyer.py`](fit_hiyer.py) |
+| [`poster-portrait-hiyer.png`](poster-portrait-hiyer.png), [`poster-portrait-hiyer.pptx`](poster-portrait-hiyer.pptx) | Its preview (2400 px wide) and its PowerPoint copy, on a slide of exactly the template's size |
 | [`poster.html`](poster.html), [`poster-portrait.html`](poster-portrait.html) | The sources the others are made from (open in Chrome), both written by [`make_poster.py`](make_poster.py) |
 | [`SOURCES.md`](SOURCES.md) | Where every word, number and picture comes from (what used to be fine print) |
 | [`chemistry-options/`](chemistry-options) | Other ways to draw the top-left chemistry panel, and published figures to borrow ideas from |
@@ -19,17 +21,33 @@ no issue or PR numbers on the poster.
 
 | Place | Panel |
 |---|---|
-| Plum column | Billboard B, "We designed a **three-powder doser** to **run overnight**", then "via **generative prototyping**" a size down, and below them the by-hand vs. doser pictograph without its fine print. The via line replaced the title that sat at the top right until 5 Dec 2026 (Sterling on PR 227: "Can't that just be removed, and then you add something like 'via generative prototyping' into the left sidebar?"); the cards moved up into its room. No status line under the billboard since 5 Dec 2026 (Sterling on PR 227: no need for "not built yet"); the pictograph took its room and has more space between its header, clock, row labels and strips |
+| Plum column | The billboard, "Our generatively prototyped **three-auger powder dispenser** could be **the answer to chemists' prayers**" (option 2 of [`billboard-options/`](billboard-options), the student's line, since 9 Dec 2026: Ethan on PR 227, "change the title to the 'answer to chemist's prayers' option"), and below it the by-hand vs. doser pictograph without its fine print. Until 9 Dec it was billboard B, "We designed a three-powder doser to run overnight", with "via generative prototyping" under it in place of the title that sat at the top right until 5 Dec 2026; option 2 says "generatively prototyped" itself, so the via line went. No status line under the billboard since 5 Dec 2026 (Sterling on PR 227: no need for "not built yet") |
 | Top left | The chemistry: when polymer chains grow dose by dose, the dosing schedule sets the polymer (same powders, three schedules, three chains) |
 | Top right | The cost comparison from the first poster, word for word |
 | Bottom left | Generative prototyping as a chain: three real prompts from the #204 thread, each with what the agent sent back |
 | Bottom right | The three-auger design over one beaker and one balance, with the dosing animation's three steps marked on it (1 Tilt, 2 Rotate, 3 Tap) and its price set like the first poster's ("$860 + $1500 (scale)") |
-| Footer | QR code and address of the project page, the six authors' headshots with names, the VCL and BYU logos, and the HIYER acknowledgement |
+| Footer | QR code for the project page's three-auger section (`vertical-cloud-lab.github.io/powder-doser/#three-auger`, since 9 Dec 2026; it opened the single-auger paper's page before), labelled "Watch it dose, get the CAD:"; the six authors' headshots with names, the VCL and BYU logos, and the HIYER acknowledgement |
 
 The portrait has the same panels, set out like the first poster's portrait version: a plum band across the top (the
-billboard and its via line, with the pictograph beside it at full size), the wide card (chemistry | cost), the prompt
-chain and the hardware side by side, and the footer. Without the title row, the pictograph is back to full size (its
-smallest words 32 pt; it was set at 91 % to keep the band's height while the title row was there).
+billboard, with the pictograph beside it at full size), the wide card (chemistry | cost), the prompt chain and the
+hardware side by side, and the footer. Without the title row, the pictograph is back to full size (its smallest words
+32 pt; it was set at 91 % to keep the band's height while the title row was there).
+
+**At HIYER's size** ([`poster-portrait-hiyer.pdf`](poster-portrait-hiyer.pdf), 20 × 26.7 in), every size is 5/9 of the
+portrait's. HIYER's template notes and handout put its print at 150 % of the slide (30 × 40 in upright); the type then
+prints at 5/6 of the portrait's:
+
+| | 36 × 48 in portrait | HIYER file, 20 × 26.7 in | Printed at 150 %, 30 × 40 in |
+|---|---|---|---|
+| Billboard | 104 pt | 58 pt | 87 pt |
+| Headings | 48 pt | 27 pt | 40 pt |
+| Prompts, names, labels | 32–44 pt | 18–24 pt | 27–37 pt |
+| Smallest live text (QR label, captions, affiliation) | 30 pt | 17 pt | 25 pt |
+| Smallest type in the drawings | 28 pt | 16 pt | 23 pt |
+| QR code | 7.0 cm | 3.9 cm | 5.8 cm |
+
+The PowerPoint copy, rendered in LibreOffice, beside the PDF: [`previews/hiyer-pdf-vs-pptx.jpg`](previews/hiyer-pdf-vs-pptx.jpg). The QR code
+decodes from both.
 
 ## From the 2026-12-04 poster review
 
@@ -74,6 +92,8 @@ python billboard_options.py                        # billboard-options/ (optiona
 python build.py && python build.py poster-portrait.html     # PDFs, PNGs, build/check-*.txt
 (cd .. && python html_to_pptx.py landscape-c/poster.html && python html_to_pptx.py landscape-c/poster-portrait.html)
 cp build/poster.pptx build/poster-portrait.pptx .
+pip install pymupdf zxing-cpp
+python fit_hiyer.py                                # poster-portrait-hiyer.pdf, .png, .pptx; checks the QR code
 ```
 
 `build.py` takes the page size from the HTML and checks the live text (smallest 30 pt in both; nothing off the page). The
@@ -84,11 +104,13 @@ text inside the drawings is checked by `build_panels.py` when they are made (28 
 1. Ask Philip whether he is happy to be listed as an author and to have his question quoted.
 2. Pick the billboard ([`billboard-options/`](billboard-options)) and the chemistry drawing (top left) from
    [`chemistry-options/`](chemistry-options).
-3. Check the board size: the student is asking HIYER for the maximum width and height. The landscape is 54 × 36 in,
-   like the first poster; HIYER's template slide is 26.7 × 20 in, which the meeting thought too small to be the print
-   size. The portrait is 36 × 48 in, 2 in taller than the first poster's portrait (36 × 46 in), because its band also
-   holds the pictograph.
+3. Board size: [`poster-portrait-hiyer.pdf`](poster-portrait-hiyer.pdf) is the portrait at the size of HIYER's
+   template slide, upright (20 × 26.7 in). If HIYER prints it at that size rather than at 150 %, the smallest type is
+   16–17 pt (comfortable from about 0.8 m) and the QR code 3.9 cm (it scans from about half a metre). HIYER's template is landscape; check that it takes a
+   portrait poster. The landscape is 54 × 36 in, like the first poster (a 3:2 shape, so fitting it to 4:3 would need a
+   new layout, not a scale). The portrait is 36 × 48 in.
 4. HIYER's checklist (the student's handout on PR 227) also asks for a caption on every visual, a references section
    and the source of funding. None is on the poster yet.
-5. Scan the QR code from the printed size.
+5. Scan the QR code from the printed size. It opens the project page's three-auger section only once PR 227 is merged
+   into `main` (the Pages workflow publishes from `main`); before that it opens the top of the page.
 6. Send the poster to BYU print services by Thursday 10 December.
