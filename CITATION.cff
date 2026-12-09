@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Powder doser: an open-source powder doser for autonomous alloy discovery"
+authors:
+  - family-names: "Charles"
+    given-names: "Sam"
+    affiliation: "Brigham Young University"
+  - family-names: "Mulberry"
+    given-names: "Will"
+    affiliation: "Brigham Young University"
+  - family-names: "Winters"
+    given-names: "Luke"
+    affiliation: "Brigham Young University"
+  - family-names: "Robison"
+    given-names: "Carl"
+    affiliation: "Brigham Young University"
+  - family-names: "Erickson"
+    given-names: "Gage"
+    affiliation: "Brigham Young University"
+  - family-names: "Baird"
+    given-names: "Sterling G."
+    affiliation: "Brigham Young University"
+    orcid: "https://orcid.org/0000-0002-4491-6876"
+abstract: "An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents."
+repository-code: "https://github.com/vertical-cloud-lab/powder-doser"
+url: "https://vertical-cloud-lab.github.io/powder-doser/"
+license: MIT
