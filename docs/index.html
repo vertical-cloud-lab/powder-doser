@@ -181,6 +181,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3"/><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/></svg>
         <span>Multi-doser</span>
       </a>
+      <a class="button" href="#three-auger">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5V3M9.8 13.3l-5.6 3.2M14.2 13.3l5.6 3.2"/></svg>
+        <span>Three-auger doser</span>
+      </a>
       <a class="button" href="https://www.youtube.com/watch?v=YmvaeqOQAU4&amp;t=514s">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>
         <span>Talk</span>
@@ -485,9 +489,41 @@
     </div>
     <p class="note">For comparison, the single doser's exit is about 85&nbsp;mm over its beaker's rim. Dates are 2026. Every Onshape document is public.</p>
 
-    <h3>Tri-star: three augers on one fixed base</h3>
+    <h3 id="three-auger">The three-auger doser: three powders on one fixed base</h3>
     <div class="prose">
-      <p>The other design keeps every powder in place: three modules on one printed base round a single beaker, so that two or three powders can be dosed into it without anyone changing augers (<a href="https://github.com/vertical-cloud-lab/powder-doser/issues/204">#204</a>, Ethan's request). Each module loses its two servos and tilt gears and is tilted instead by its own linear actuator (<a href="https://github.com/vertical-cloud-lab/powder-doser/issues/202">#202</a>), and Ethan's solenoid bracket (<a href="https://github.com/vertical-cloud-lab/powder-doser/issues/203">#203</a>) takes the place of the tap collar. Without the servos the three hinges fit 32&nbsp;mm from the beaker's axis (with them it would be 66&nbsp;mm), which puts the outlets on a circle 41&nbsp;mm across at 0° and 64&nbsp;mm at 90°. The newest layout, L4 (24 Nov 2026), leans an Actuonix P16-200 25° outward under each module and mounts it on a telescoping leg. The legs stand the base 340&nbsp;mm up, over an A&amp;D HR-100A or HR-250AZ balance (the two share a body), with both of its side doors free. The clevis block that joins each actuator to its plate, and one leg, are already modelled in Onshape.</p>
+      <p>This is the doser on our HIYER poster, <i>Our generatively prototyped three-auger powder dispenser could be the answer to chemists&rsquo; prayers</i> (BYU, December 2026), also called the tri-star. Three augers stay loaded over one beaker on one balance, so a schedule of doses could run on its own, overnight included, with no one swapping augers. So far it is a design, in CAD.</p>
+    </div>
+    <figure class="clip">
+      <video class="lazy" muted loop playsinline preload="none" poster="static/images/tristar_dosing.jpg" width="1280" height="720" aria-label="The three-auger doser doses: each module tilts its auger over the beaker, turns it and taps it, modules A, B and C in turn, then all three together">
+        <source src="static/videos/tristar_dosing.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>How it would dose.</b> Each module tilts its auger over the beaker with a linear actuator, turns it with a stepper motor to feed the powder, and taps it with a solenoid: A, B and C in turn, then all three together. An animation of the CAD of 30 Nov 2026 (35&nbsp;s, no sound); the powders are coloured only to tell them apart.</figcaption>
+    </figure>
+    <div class="grid">
+      <div class="card"><h4><a href="https://www.youtube.com/watch?v=9ysUNEglHQ8">Design walkthrough</a></h4><p>A narrated tour of the design: its parts, a dose, the fit over the balance and the cost (7&nbsp;min, YouTube).</p></div>
+      <div class="card"><h4><a href="https://cad.onshape.com/documents/1f033c26f75115eeb9473763/w/f0fa8221606a7f39e935b1b3/e/5ed1dab79c1b9c5a9089b3d0">CAD in Onshape</a></h4><p>Ethan&rsquo;s assembly, to view in the browser. STEP and STL files are in the <a href="https://github.com/vertical-cloud-lab/powder-doser/tree/06a77e4/design/multi-auger-fixed-base">design folder</a>.</p></div>
+      <div class="card"><h4><a href="https://github.com/vertical-cloud-lab/powder-doser/blob/06a77e4/design/multi-auger-fixed-base/design-review/BOM.md">Parts list</a></h4><p>$861 for one station, without the balance. Exploded views and open questions are in the <a href="https://github.com/vertical-cloud-lab/powder-doser/blob/06a77e4/design/multi-auger-fixed-base/design-review/README.md">pre-read</a> for the 8&nbsp;Dec 2026 design review.</p></div>
+      <div class="card"><h4><a href="https://github.com/vertical-cloud-lab/powder-doser/tree/ab42e7b/docs/poster/multi-doser/landscape-c">The poster</a></h4><p>PDF and PowerPoint, landscape and portrait, with the scripts that make them.</p></div>
+    </div>
+    <div class="prose">
+      <p>A polymer chemist in the University of Utah&rsquo;s Lessard Lab asked for that kind of schedule: monomers dosed one after another, an hour apart, to build block copolymers (<a href="https://github.com/vertical-cloud-lab/powder-doser/issues/117">#117</a>). We designed the doser with an AI agent, from prompts in plain words (<a href="https://github.com/vertical-cloud-lab/powder-doser/issues/204">#204</a>). The poster&rsquo;s two animations tell both stories.</p>
+    </div>
+    <div class="clips">
+      <figure>
+        <video class="lazy" muted loop playsinline preload="none" poster="static/images/three_auger_dosing_schedule.jpg" width="1920" height="1080" aria-label="Why dose powder on a schedule: the chemist's request, a dose every hour by hand until the end of the day, and the doser carrying on through the night">
+          <source src="static/videos/three_auger_dosing_schedule.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>Why dose on a schedule.</b> The request in the chemist&rsquo;s own words, then the doses over a day: by hand they stop when the chemist goes home; the doser could carry on through the night. The dose sizes are illustrative (73&nbsp;s).</figcaption>
+      </figure>
+      <figure>
+        <video class="lazy" muted loop playsinline preload="none" poster="static/images/three_auger_prompt_to_outcome.jpg" width="1920" height="1080" aria-label="From the first prompt to the design: the comments in the design thread, what the AI agent did after each, and a clock with the real times">
+          <source src="static/videos/three_auger_prompt_to_outcome.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>From the first prompt to the design.</b> The design thread, comment by comment: what each prompt asked for, what the AI agent (Claude) sent back, and when, on a clock with the thread&rsquo;s real times (80&nbsp;s).</figcaption>
+      </figure>
+    </div>
+    <div class="prose">
+      <p>This design keeps every powder in place: three modules on one printed base round a single beaker, so that two or three powders can be dosed into it without anyone changing augers (<a href="https://github.com/vertical-cloud-lab/powder-doser/issues/204">#204</a>, Ethan's request). Each module loses its two servos and tilt gears and is tilted instead by its own linear actuator (<a href="https://github.com/vertical-cloud-lab/powder-doser/issues/202">#202</a>), and Ethan's solenoid bracket (<a href="https://github.com/vertical-cloud-lab/powder-doser/issues/203">#203</a>) takes the place of the tap collar. Without the servos the three hinges fit 32&nbsp;mm from the beaker's axis (with them it would be 66&nbsp;mm), which puts the outlets on a circle 41&nbsp;mm across at 0° and 64&nbsp;mm at 90°. The newest layout, L4 (24 Nov 2026), leans an Actuonix P16-200 25° outward under each module and mounts it on a telescoping leg. The legs stand the base 340&nbsp;mm up, over an A&amp;D HR-100A or HR-250AZ balance (the two share a body), with both of its side doors free. The clevis block that joins each actuator to its plate, and one leg, are already modelled in Onshape.</p>
     </div>
     <figure class="clip">
       <video class="lazy" muted loop playsinline preload="none" poster="static/images/tristar_tilts.jpg" width="1280" height="720" aria-label="The tri-star: each of the three modules tilts in turn, all three reach 90 degrees together, then a view from above">
