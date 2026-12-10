@@ -3,6 +3,7 @@
     python build.py poster-4x3.html          # first: the 48.06 x 36 in PDF and build/runs-poster-4x3.json
     python fit_hiyer.py                      # -> poster-hiyer.pdf, .png, .pptx and build/check-poster-hiyer.txt
     python fit_hiyer.py --portrait           # the same from poster-portrait.pdf (36 x 48 in) -> poster-portrait-hiyer.*
+    python fit_hiyer.py --src poster-4x3-flow-words --out options/flow-words/poster-hiyer   # a variant (make_options.py)
 
 Asked for on PR 227 (Ethan, 9 Dec 2026): "Take the most recent portrait edition and scale it down to the dimensions
 specified by HIYER", then "Meant landscape. Fix that." HIYER gave no size other than its template, whose slide "is
@@ -47,8 +48,14 @@ LAYOUTS = {   # source stem -> (output stem, slide (w, h) in EMU, the drawings' 
 
 
 def main() -> None:
-    src_stem = "poster-portrait" if "--portrait" in sys.argv[1:] else "poster-4x3"
-    STEM, slide, fig_k, src_name = LAYOUTS[src_stem]
+    args = sys.argv[1:]
+    src_stem = "poster-portrait" if "--portrait" in args else "poster-4x3"
+    if "--src" in args:              # a variant of the 4:3 landscape, made by make_options.py
+        src_stem = args[args.index("--src") + 1]
+    STEM, slide, fig_k, src_name = LAYOUTS.get(src_stem, ("",) + LAYOUTS["poster-4x3"][1:])
+    if "--out" in args:
+        STEM = args[args.index("--out") + 1]
+        (HERE / STEM).parent.mkdir(parents=True, exist_ok=True)
     W_IN, H_IN = (v / 914400 for v in slide)
     src = pymupdf.open(HERE / f"{src_stem}.pdf")
     W, H = src[0].rect.width, src[0].rect.height
@@ -98,7 +105,7 @@ def main() -> None:
     lines.append("  QR OK" if ok else f"  ERROR: QR code should decode to {mp.QR_URL}")
     report = "\n".join(lines)
     (HERE / "build").mkdir(exist_ok=True)
-    (HERE / "build" / f"check-{STEM}.txt").write_text(report + "\n")
+    (HERE / "build" / f"check-{STEM.replace('/', '-')}.txt").write_text(report + "\n")
     print(report)
     if not ok:
         sys.exit(1)

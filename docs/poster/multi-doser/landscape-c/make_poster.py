@@ -281,8 +281,15 @@ PICTO_ALT = ('A dose of A or B every hour. Two 24-hour strips from 8 AM to 8 AM.
              'With the doser, dosing can continue overnight while the chemist sleeps.')
 CHEM_ALT = ('Three dosing schedules with the same powders A, B and C: all at once gives a mixed chain; one after another '
             'gives three long blocks; taking turns hourly gives six short blocks')
-COST_ALT = ('Commercial powder dispensers at $75k, $100k and $300k, and a $500 trickler with a $1,500 balance, which jams '
-            'on fine powders')
+COST_ALT = ('One commercial powder dispenser, a Mettler Toledo Quantos at $75k, and the jammed tube of a $500 trickler '
+            '(Autotrickler v4), which needs a $1,500 balance and jams on fine powders')
+# The cost figure: since 10 Dec 2026 one market comparison with bigger pictures (Ethan, PR 227: "focus on only a few of
+# the most relevant pictures in it so that they can be bigger (maybe only one market comparison)"): layout b of
+# make_cost_focus.py, two pictures cut unchanged from the first poster's figure (the Quantos with its "$75k", and the
+# trickler's jammed tube with "Jamming (fine powders)"), with the figure's "$500 + $1500 (scale)" on the tube. Until
+# then the whole figure, word for word (Sterling, 5 Dec 2026): COST_IMG = "../figures/bottleneck_panel.png" puts it
+# back. Layouts a, c and d are the other options (options/cost-*).
+COST_IMG = "../panels/out/cost_focus_b.svg"
 # The billboard: Ethan on PR 227 (10 Dec 2026): "Change the title again from 'could be an answer to
 # chemists' prayers' to 'could allow chemists to go home at night'". The ending is Sterling's line from PR 227
 # (4 Dec 2026, 21:54 UTC, written during the poster review): "Our generatively prototyped multi-doser for powders
@@ -347,7 +354,7 @@ def top_card(left, top, w, chem_x, cost_x, h=CARD_H, s=1.0):
         f'<img class="abs" src="../panels/out/chem_v3.svg" alt="{CHEM_ALT}" '
         f'style="left:{chem_x:.3f}in;top:{top + 3.536 + 2 * e:.3f}in;width:{cw:.2f}in;height:{ch:.2f}in">',
         heading(H_COST, cost_x - 0.15, top + 0.516 + e, 14.56 if s == 1 else 14.56 * s),
-        f'<img class="abs" src="../figures/bottleneck_panel.png" alt="{COST_ALT}" '
+        f'<img class="abs" src="{COST_IMG}" alt="{COST_ALT}" '
         f'style="left:{cost_x:.3f}in;top:{top + 3.586 + 2 * e:.3f}in;width:{bw:.1f}in;height:{bh:.1f}in">',
     ])
 
@@ -383,10 +390,50 @@ def poster_landscape() -> str:
 # fit_hiyer.py scales it by 5/9 onto the slide, as the portrait was. The 6 in come from a narrower plum column (18 in,
 # billboard 110 pt, pictograph at 92 %), narrower gutters (1.6 in) and the top card's two drawings at 93 %.
 W43 = 24414163 / 914400 * 36 / 20       # 48.06 in
+# Ways to lead the eye through the four panels (Ethan, PR 227, 10 Dec 2026: "I received some feedback that the flow
+# between the four panels can be hard to follow"). Empty on the poster; make_options.py sets them for options/flow-*:
+# "arrows" draws plum arrows from heading to heading in reading order (chemistry -> cost, down and back to the prompt
+# chain, -> hardware); "kickers" puts a short question over each heading (KICKERS).
+FLOW: tuple = ()
+KICKERS = ("Why dose on a schedule?", "Why not just buy one?", "How we designed it", "What we designed")
 BILL43_PT, BILL43_LINES = 110, 5
 PLUM43, GUT43 = 18.0, 1.6
 PIC43 = 0.92                            # the pictograph's scale here: its words 32 -> 29 pt (the portrait had 91 %)
 TOP43_S = 0.932                         # the chemistry and cost drawings' scale here
+
+
+def flow_aids(L, R, ht, chem_x, cost_x, card_bottom, hy, chain_x, hw_x, name, pt=48) -> str:
+    """The flow options (FLOW): arrows from heading to heading and/or a question over each heading. ht is the top
+    headings' top, hy the lower headings' top; *_x the four headings' left edges (page inches)."""
+    from svgkit_shim import text_width
+    out = []
+    line = pt * 1.33 / 72                                    # a heading line's height (in)
+    bold_mid = lambda top: top + 1.5 * line + 0.03           # the middle of a heading's bold line
+    if "arrows" in FLOW:
+        st = f'fill="none" stroke="{PLUM}" stroke-width="0.075" stroke-linecap="round" stroke-linejoin="round"'
+        svg = []
+        # chemistry -> cost: in the gap after the chemistry heading's bold line
+        x0 = chem_x + text_width(H_CHEM[1], pt, 700) / 72 + 0.35
+        x1 = cost_x - 0.40
+        y = bold_mid(ht)
+        svg.append(f'<path d="M{x0:.3f},{y:.3f} L{x1 - 0.2:.3f},{y:.3f}" {st}/>' + arrowhead((x1, y), (1, 0), 0.32, 0.17))
+        # cost -> prompt chain: from under the cost figure, along the gap between the rows, down onto the chain heading
+        xs, ya, yb = cost_x + 6.5, card_bottom + 0.14, card_bottom + (hy - card_bottom) * 0.45
+        xe, ye = chain_x + 0.30, hy - 0.10
+        r = 0.3
+        svg.append(f'<path d="M{xs:.3f},{ya:.3f} L{xs:.3f},{yb - r:.3f} Q{xs:.3f},{yb:.3f} {xs - r:.3f},{yb:.3f} '
+                   f'L{xe + r:.3f},{yb:.3f} Q{xe:.3f},{yb:.3f} {xe:.3f},{yb + r:.3f} L{xe:.3f},{ye - 0.2:.3f}" {st}/>'
+                   + arrowhead((xe, ye), (0, 1), 0.32, 0.17))
+        # prompt chain -> hardware: in the gap after the chain heading's bold line
+        x0 = chain_x + max(text_width(H_CHAIN[1], pt, 700), text_width(H_CHAIN[0], pt, 400) - 0.6 * 72) / 72 + 0.35
+        x1 = hw_x - 0.25
+        y = bold_mid(hy)
+        svg.append(f'<path d="M{x0:.3f},{y:.3f} L{x1 - 0.2:.3f},{y:.3f}" {st}/>' + arrowhead((x1, y), (1, 0), 0.32, 0.17))
+        out.append(overlay(name, L - 0.5, ht, R - L + 0.5, hy + 2.2 - ht, svg))
+    if "kickers" in FLOW:
+        for (x, y), k in zip(((chem_x, ht - 0.62), (cost_x, ht - 0.62), (chain_x, hy - 0.66), (hw_x, hy - 0.66)), KICKERS):
+            out.append(f'<div class="kick" style="left:{x:.3f}in;top:{y:.3f}in">{k}</div>')
+    return "\n".join(out)
 
 
 def poster_landscape_43() -> str:
@@ -415,6 +462,10 @@ def poster_landscape_43() -> str:
     body.append(chain_card(L, cy, wc, low_h, name="overlay_chain_43", pw=6.3))
     body.append(heading(H_HW, L + wc + g, hy, cw - wc - g))
     body.append(hardware_card(L + wc + g, cy, cw - wc - g, low_h, name="overlay_hardware_43"))
+    if FLOW:
+        e = (card_h - (CARD_H - 7.2 * (1 - s))) / 4
+        body.append(flow_aids(L, R, top + 0.516 + e, L + 0.39, L + 0.35 + 13.40 * s + 0.55, top + card_h, hy,
+                              L - 0.13, L + wc + g, name="overlay_flow_43"))
     body.append(footer(L, R, foot, ps=2.0, lw=5.2, affil_w=16.5))
     return "\n".join(body)
 
@@ -497,6 +548,7 @@ html, body {{ margin: 0; padding: 0; background: #8c8c8c; }}
 .out figcaption {{ position: absolute; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.92); font-size: 30pt; white-space: nowrap;
                    font-weight: 700; line-height: 1.2; padding: 0.06in 0.16in 0.1in; }}
 .lab {{ font-size: 36pt; line-height: 1.2; white-space: nowrap; }}
+.kick {{ font-size: 32pt; line-height: 1.2; font-weight: 900; color: {PLUM}; white-space: nowrap; }}
 .price {{ font-size: 44pt; line-height: 1.2; }}
 .url {{ font-size: 30pt; line-height: 1.2; }}
 .head {{ object-fit: cover; }}

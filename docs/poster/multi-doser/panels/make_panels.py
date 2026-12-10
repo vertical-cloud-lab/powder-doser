@@ -398,7 +398,8 @@ P0_C_HEAD = [("For example, a dose of ", 400, "#ffffff"), ("A", 0, A_D), (" or "
 
 
 def p0_pictograph(w_in: float = P0_W_IN, h_in: float | None = P0_H_IN, punchline: bool = True, head=None,
-                  source_line: bool = True, roomy: bool = False, doser_tally: str = "would continue overnight") -> str:
+                  source_line: bool = True, roomy: bool = False, doser_tally: str = "would continue overnight",
+                  bright: bool = False) -> str:
     """punchline=False is for a billboard that already says "We designed ... to take the night shift" (Edison rubber
     duck 2's suggestion): the sentence is not repeated, and the strips take the room.
 
@@ -407,8 +408,13 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float | None = P0_H_IN, punchline
     close to what it names and further from the next group; the page is as tall as the drawing needs (h_in=None).
 
     doser_tally is the words at the right of the doser's row. Poster C says "can continue overnight" (Ethan, PR 227,
-    9 Dec 2026: "say 'can continue overnight' rather than 'would continue overnight'"); A and B keep "would"."""
+    9 Dec 2026: "say 'can continue overnight' rather than 'would continue overnight'"); A and B keep "would".
+
+    bright=True sets the words that were lavender grey (#c9b8c7: the times, "gone home", "loads the powders", the z's)
+    in white, for poster C (Ethan, PR 227, 10 Dec 2026: "make any text on the graphic that is gray and not high
+    contrast a higher contrast color like yellow or white"; it prints small). Yellow stays for the doser's words."""
     import cartoon as ct
+    soft = "w" if bright else "w2"                # the secondary words: white on poster C, lavender grey on A and B
     W0 = w_in * PT_PER_IN
     xa, xb = 84.0, W0 - 84.0
     sx = (xb - xa) / 24
@@ -441,7 +447,7 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float | None = P0_H_IN, punchline
     body.append(ct.sun(X(LAB_END / 2), clock_y, 18))
     body.append(ct.moon(X((LAB_END + 24) / 2), clock_y, 22, WARM, PLUM))
     for h, lab in ((0, "8 AM"), (4, "12 PM"), (8, "4 PM"), (12, "8 PM"), (16, "12 AM"), (20, "4 AM"), (24, "8 AM")):
-        body.append(f'<text x="{X(h):.1f}" y="{axis_y}" class="lab w2" text-anchor="middle">{lab}</text>')
+        body.append(f'<text x="{X(h):.1f}" y="{axis_y}" class="lab {soft}" text-anchor="middle">{lab}</text>')
 
     def strip(ys: float, hs: float, cid: str) -> str:
         x0, x1 = X(0) - 34, X(24) + 34
@@ -459,9 +465,9 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float | None = P0_H_IN, punchline
 
     def home_asleep(cx: float, floor: float) -> str:
         return (ct.house(cx, floor, 176, 128) + ct.sleeper_in_bed(cx + 2, floor - 8, 0.6)
-                + f'<text x="{cx - 22:.1f}" y="{floor - 92:.1f}" class="lab w2 t28">z</text>'
-                + f'<text x="{cx - 4:.1f}" y="{floor - 112:.1f}" class="lab w2">z</text>'
-                + f'<text x="{cx + 16:.1f}" y="{floor - 134:.1f}" class="lab w2">z</text>')
+                + f'<text x="{cx - 22:.1f}" y="{floor - 92:.1f}" class="lab {soft} t28">z</text>'
+                + f'<text x="{cx - 4:.1f}" y="{floor - 112:.1f}" class="lab {soft}">z</text>'
+                + f'<text x="{cx + 16:.1f}" y="{floor - 134:.1f}" class="lab {soft}">z</text>')
 
     # ---- row 1: by hand
     body.append(row_label(ys1 - lab_dy, "By hand", "stops after work"))
@@ -471,7 +477,7 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float | None = P0_H_IN, punchline
     body.append(ct.balance(X(2.2) + 178, bench1))
     body.append(ct.flask(X(7.6), bench1, 1.0, liquid="#8f7a8c", bands=(A_D, B_D, A_D)))
     # (roomy: the words keep their place beside the drawings, which stand on the bench)
-    body.append(rich(X(13.6), (bench1 - 118) if roomy else (ys1 + 102), "gone home:\nno doses until 8 AM", cls="lab w2",
+    body.append(rich(X(13.6), (bench1 - 118) if roomy else (ys1 + 102), "gone home:\nno doses until 8 AM", cls=f"lab {soft}",
                      anchor="middle", line_h=40))
     body.append(home_asleep(X(20.4), bench1))
     rail1 = ys1 + hs - 36
@@ -487,7 +493,7 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float | None = P0_H_IN, punchline
     bench2 = ys2 + hs - 80
     body.append(ct.chemist_loading(X(1.2), bench2, 1.0, jar=B_D))
     body.append(icon_tristar(X(4.6) - 104, bench2 - 153, 1.3, colors=(A_D, B_D, C_D), ink="#e8dfe7", glass="#6d4a69"))
-    body.append(rich(X(7.9), (bench2 - 128) if roomy else (ys2 + 92), "loads the\npowders", cls="lab w2", anchor="middle",
+    body.append(rich(X(7.9), (bench2 - 128) if roomy else (ys2 + 92), "loads the\npowders", cls=f"lab {soft}", anchor="middle",
                      line_h=40))
     # the night shift: the doser keeps going on its own
     body.append(icon_tristar(X(13.6) - 104, bench2 - 153, 1.3, colors=(A_D, B_D, C_D), ink="#e8dfe7", glass="#6d4a69"))
@@ -526,7 +532,7 @@ PANELS = {
     "p0_pictograph_b.html": lambda: p0_pictograph(punchline=False),      # for the alternative billboard (make_poster.py)
     # poster C (landscape-c/make_poster.py): B's strips with its own header, no source line, more room between rows
     "p0_pictograph_c.html": lambda: p0_pictograph(h_in=None, punchline=False, head=P0_C_HEAD, source_line=False, roomy=True,
-                                                  doser_tally="can continue overnight"),
+                                                  doser_tally="can continue overnight", bright=True),
     "p1_bottleneck.html": p1_bottleneck,
     "p2_chemistry.html": p2_chemistry,
     "p3_design.html": p3_design,
