@@ -8,8 +8,8 @@ Landscape, 54 x 36 in: the first poster's geometry (original/poster.html, from p
 plum column 0-20.37 in; one white card across the top row with a heading in each half; two headings and cards
 below; footer with the QR code, the authors' headshots with names, and the logos. The first poster had its starship
 banner above the top card; this one has no title row (Sterling, PR 227, 5 Dec 2026): the billboard is the title, so
-the cards start 2 in from the top. The billboard is the student's "answer to chemists' prayers" line (option 2 of
-billboard-options/), since 9 Dec 2026, with "an answer" in place of "the answer" since 10 Dec 2026.
+the cards start 2 in from the top. The billboard ends "could allow chemists to go home at night" since 10 Dec 2026
+(Ethan; Sterling's line, option 4 of billboard-options/); before that, "could be an answer to chemists' prayers".
 Portrait, 36 x 48 in: the first poster's portrait arrangement (powder-doser-poster.pptx, 36 x 46 in): a band
 across the top, the same wide card, two cards below, the footer (again no title row). The band is taller here
 because it carries the pictograph beside the billboard, so the page is 2 in taller.
@@ -283,15 +283,21 @@ CHEM_ALT = ('Three dosing schedules with the same powders A, B and C: all at onc
             'gives three long blocks; taking turns hourly gives six short blocks')
 COST_ALT = ('Commercial powder dispensers at $75k, $100k and $300k, and a $500 trickler with a $1,500 balance, which jams '
             'on fine powders')
-# The billboard: option 2 of billboard-options/, the student's line in the 2026-12-04 review ([32:01]), word for word.
-# Ethan on PR 227 (9 Dec 2026): "change the title to the 'answer to chemist's prayers' option". Until then it was
-# option 1, "We designed a three-powder doser to run overnight", with "via generative prototyping" under it (Sterling,
-# PR 227, 5 Dec 2026, in place of the title). This one says "generatively prototyped" itself, so the via line went.
-# Ethan on PR 227 (10 Dec 2026): "Edit title on the panel to 'an answer to chemists' prayers' rather than 'the answer
-# the chemists' prayers'".
+# The billboard: Ethan on PR 227 (10 Dec 2026): "Change the title again from 'could be an answer to
+# chemists' prayers' to 'could allow chemists to go home at night'". The ending is Sterling's line from PR 227
+# (4 Dec 2026, 21:54 UTC, written during the poster review): "Our generatively prototyped multi-doser for powders
+# allows chemists to go home at night" (option 4 of billboard-options/ has it as "could let chemists go home at night").
+# Before: option 2, the student's line in the 2026-12-04 review ([32:01]), from 9 Dec 2026 (Ethan: "change the title to
+# the 'answer to chemist's prayers' option"), with "an answer" in place of "the answer" on 10 Dec 2026 ("could be
+# an answer to chemists' prayers"). Until 9 Dec it was option 1, "We designed a three-powder doser to run overnight",
+# with "via generative prototyping" under it (Sterling, PR 227, 5 Dec 2026, in place of the title). This one says
+# "generatively prototyped" itself, so there is no via line.
+# The no-break spaces keep "could allow chemists" and "to go home at night" whole, so every layout breaks between them:
+# "…powder dispenser / could allow chemists / to go home at night" (5 lines in both landscapes, 6 in the portrait, as
+# before). Without them the landscape broke "could / allow" and "go / home".
 NW = '<span class="nw">{}</span>'
-BILL = (f'Our generatively prototyped <strong>{NW.format("three-auger")} powder dispenser</strong> could be '
-        '<strong class="tw">an&nbsp;answer to chemists’ prayers</strong>')   # "an" kept with "answer" (the portrait broke after "an")
+BILL = (f'Our generatively prototyped <strong>{NW.format("three-auger")} powder dispenser</strong> could&nbsp;allow&nbsp;'
+        '<strong class="tw">chemists to&nbsp;go&nbsp;home&nbsp;at&nbsp;night</strong>')
 VIA = None          # 'via <b>generative prototyping</b>' under option 1; a string here puts the line back
 # The QR code: #204's dosing animation on the lab's YouTube channel (Ethan, PR 227, 10 Dec 2026: "push the dosing
 # animation from #204 to the lab YouTube page and make the QR code on the poster link to it"). It is
@@ -525,11 +531,11 @@ if (!matchMedia('print').matches) {{ addEventListener('resize', fit); fit(); }}
 
 def main() -> None:
     (HERE / "poster.html").write_text(page(poster_landscape(), 54, 36,
-        "Our generatively prototyped three-auger powder dispenser could be an answer to chemists' prayers (multi-doser poster C, landscape, 54 x 36 in)"))
+        "Our generatively prototyped three-auger powder dispenser could allow chemists to go home at night (multi-doser poster C, landscape, 54 x 36 in)"))
     (HERE / "poster-portrait.html").write_text(page(poster_portrait(), 36, 48,
-        "Our generatively prototyped three-auger powder dispenser could be an answer to chemists' prayers (multi-doser poster C, portrait, 36 x 48 in)"))
+        "Our generatively prototyped three-auger powder dispenser could allow chemists to go home at night (multi-doser poster C, portrait, 36 x 48 in)"))
     (HERE / "poster-4x3.html").write_text(page(poster_landscape_43(), round(W43, 4), 36,
-        "Our generatively prototyped three-auger powder dispenser could be an answer to chemists' prayers (multi-doser poster C, landscape in HIYER's 4:3 shape, 48.06 x 36 in; fit_hiyer.py makes the 26.7 x 20 in copy)"))
+        "Our generatively prototyped three-auger powder dispenser could allow chemists to go home at night (multi-doser poster C, landscape in HIYER's 4:3 shape, 48.06 x 36 in; fit_hiyer.py makes the 26.7 x 20 in copy)"))
     render_overlays()
     write_qr()
     print("wrote poster.html, poster-portrait.html, poster-4x3.html,", QR_ASSET, "and", ", ".join(n for n, _, _ in OVERLAYS))

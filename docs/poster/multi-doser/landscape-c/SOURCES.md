@@ -93,17 +93,23 @@ gear and red solenoid are in view. Positions are in `dosing_steps()` in `make_po
 
 ## Plum column
 
-Billboard, since 9 Dec 2026: "Our generatively prototyped **three-auger powder dispenser** could be **an answer to
-chemists' prayers**", option 2 of [`billboard-options/`](billboard-options/README.md): the student's words in the
-2026-12-04 poster review ([32:01]), word for word, with Sterling's "I like that kind of thing" ([32:30]) and "the answer
-to a chemist's prayer" ([46:32]). Ethan on PR 227 (9 Dec 2026): "change the title to the 'answer to chemist's prayers'
-option from earlier on the big panel (the one presented with the 4 choices)". "An answer" in place of the student's "the
-answer" since 10 Dec 2026: Ethan on PR 227, "Edit title on the panel to 'an answer to chemists' prayers' rather than
-'the answer the chemists' prayers'". 125 pt on five lines in the landscape, 104 pt on six in the portrait's band. Bold
-phrases may wrap; "three-auger" and "an answer" are kept whole (the portrait broke after "an" without that).
-Before it: billboard B ("We designed a three-powder doser to run overnight"), from `../poster-landscape-panels-b.html`,
-with "via generative prototyping" under it (Sterling, PR 227, 5 Dec 2026, in place of the title). Option 2 says
-"generatively prototyped" itself, so the via line went with billboard B (`VIA = None` in `make_poster.py` puts it back
+Billboard, since 10 Dec 2026: "Our generatively prototyped **three-auger powder dispenser** could allow **chemists to
+go home at night**". Ethan on PR 227 (10 Dec 2026): "Change the title again from 'could be an answer to chemists'
+prayers' to 'could allow chemists to go home at night'". The ending is Sterling's line, written on PR 227 during the
+2026-12-04 poster review (21:54 UTC): "Our generatively prototyped multi-doser for powders allows chemists to go home at
+night" (option 4 of [`billboard-options/`](billboard-options/README.md) has it as "could let chemists go home at night");
+the start is option 2's. 125 pt on five lines in the landscape, 110 pt on five in the 4:3 layout behind the HIYER file,
+104 pt on six in the portrait's band. No-break spaces keep "could allow chemists" and "to go home at night" whole, so
+every layout breaks between them; without them the landscape broke "could / allow" and "go / home". "three-auger" is
+kept whole too.
+From 9 to 10 Dec 2026: "…could be **an answer to chemists' prayers**", option 2, the student's words in the poster
+review ([32:01]), with Sterling's "I like that kind of thing" ([32:30]) and "the answer to a chemist's prayer"
+([46:32]); Ethan on PR 227 (9 Dec 2026): "change the title to the 'answer to chemist's prayers' option from earlier on
+the big panel (the one presented with the 4 choices)", then (10 Dec 2026) "'an answer to chemists' prayers' rather than
+'the answer the chemists' prayers'".
+Before 9 Dec 2026: billboard B ("We designed a three-powder doser to run overnight"), from `../poster-landscape-panels-b.html`,
+with "via generative prototyping" under it (Sterling, PR 227, 5 Dec 2026, in place of the title). Options 2 and 4
+say "generatively prototyped" themselves, so the via line went with billboard B (`VIA = None` in `make_poster.py` puts it back
 as a string). Billboard B's status line ("Design only · not yet built or tested") was dropped on 5 Dec 2026: "no need
 for 'not built yet'" (Sterling, PR 227).
 The pictograph is `../panels/p0_pictograph_c.html`, made by `../panels/make_panels.py` (`p0_pictograph(..., roomy=True)`):

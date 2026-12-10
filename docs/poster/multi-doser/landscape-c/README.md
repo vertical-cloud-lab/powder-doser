@@ -21,7 +21,7 @@ no issue or PR numbers on the poster.
 
 | Place | Panel |
 |---|---|
-| Plum column | The billboard, "Our generatively prototyped **three-auger powder dispenser** could be **an answer to chemists' prayers**" (option 2 of [`billboard-options/`](billboard-options), the student's line, since 9 Dec 2026: Ethan on PR 227, "change the title to the 'answer to chemist's prayers' option"; "an answer" in place of "the answer" since 10 Dec 2026, Ethan on PR 227), and below it the by-hand vs. doser pictograph without its fine print. Its doser row says "can continue overnight" (Ethan on PR 227, 9 Dec 2026; it said "would" before). Until 9 Dec it was billboard B, "We designed a three-powder doser to run overnight", with "via generative prototyping" under it in place of the title that sat at the top right until 5 Dec 2026; option 2 says "generatively prototyped" itself, so the via line went. No status line under the billboard since 5 Dec 2026 (Sterling on PR 227: no need for "not built yet") |
+| Plum column | The billboard, "Our generatively prototyped **three-auger powder dispenser** could allow **chemists to go home at night**" (since 10 Dec 2026, Ethan on PR 227: "Change the title again from 'could be an answer to chemists' prayers' to 'could allow chemists to go home at night'"; the ending is Sterling's line from the 2026-12-04 review, option 4 of [`billboard-options/`](billboard-options)), and below it the by-hand vs. doser pictograph without its fine print. Its doser row says "can continue overnight" (Ethan on PR 227, 9 Dec 2026; it said "would" before). From 9 to 10 Dec the billboard ended "could be an answer to chemists' prayers" (option 2, the student's line). Until 9 Dec it was billboard B, "We designed a three-powder doser to run overnight", with "via generative prototyping" under it in place of the title that sat at the top right until 5 Dec 2026; the billboards since say "generatively prototyped" themselves, so the via line went. No status line under the billboard since 5 Dec 2026 (Sterling on PR 227: no need for "not built yet") |
 | Top left | The chemistry: when polymer chains grow dose by dose, the dosing schedule sets the polymer (same powders, three schedules, three chains) |
 | Top right | The cost comparison from the first poster, word for word |
 | Bottom left | Generative prototyping as a chain: three real prompts from the #204 thread, each with what the agent sent back |
@@ -67,11 +67,11 @@ the meeting differs from Philip's own comments on the chemistry, Philip's words 
 
 | Point (time in the recording) | Poster C |
 |---|---|
-| A message, not a description ([14:21], [17:21]) | The billboard is one full sentence, but none of the meeting's candidates. They are set side by side in [`billboard-options/`](billboard-options), for the student and Sterling to pick |
+| A message, not a description ([14:21], [17:21]) | The billboard is one full sentence. Since 10 Dec 2026 it ends with Sterling's line from the meeting, "could allow chemists to go home at night" (Ethan on PR 227). The meeting's candidates are set side by side in [`billboard-options/`](billboard-options) |
 | Lean on the chemistry ([16:07], [24:42], [1:01:56]) | Chemistry top left, the pictograph in the plum column, Philip's question in the prompt chain, his affiliation in the footer. Left out on purpose, going with Philip: continuous dosing every few seconds (he asked for a wait between doses, "dose once, then wait an hour, then dose the other") and the glove box as a must ("We can do it in the glovebox or outside!", #117) |
 | Audience: mostly mechanical engineers, little jargon ([21:19]-[23:12]) | About 220 words of live text. Changed in that round: "In a living polymerization," became "When polymer chains grow dose by dose,". The title, and with it "self-driving chemistry labs", is gone since 5 Dec 2026 |
 | Flow: chemistry, by hand vs. automated, "why didn't you just buy one?", labelled render ([24:42], [36:21], [40:15]-[41:07], [47:10]-[47:52]) | In the places the 01:35 comment set: chemistry top left, cost top right (word for word), labelled render bottom right, the by-hand vs. doser pictograph in the plum column |
-| Generative prototyping, not generative CAD ([19:20]-[19:59]) | The billboard ends "via generative prototyping" (in place of the title, which led with it); the chain heading says "We prototyped the doser with an AI agent". The three outputs shown are CAD |
+| Generative prototyping, not generative CAD ([19:20]-[19:59]) | The billboard says "generatively prototyped" (since 9 Dec 2026; from 5 to 9 Dec it ended "via generative prototyping", in place of the title, which led with it); the chain heading says "We prototyped the doser with an AI agent". The three outputs shown are CAD |
 | The student's role through prompts ([27:22], [30:09]-[31:36]) | Bottom left: three real prompts, two of them the student's, shortened with ellipses, each with what came back, drawn for presenting rather than as GitHub screenshots |
 | Animations first, then static figures ([43:11]) | The pictograph and the prompt chain are stills of the two animations in [`../animations/`](../animations). The YouTube playlist and its QR code aren't made yet |
 | Show the animation's stages as a still ([03:00]) | Added in this round: the doser's own animation (tri-star dosing, from #204) wasn't on C; its three steps, 1 Tilt, 2 Rotate, 3 Tap, are now marked on the render |
@@ -112,8 +112,8 @@ text inside the drawings is checked by `build_panels.py` when they are made (28 
 ## Before printing
 
 1. Ask Philip whether he is happy to be listed as an author and to have his question quoted.
-2. Pick the billboard ([`billboard-options/`](billboard-options)) and the chemistry drawing (top left) from
-   [`chemistry-options/`](chemistry-options).
+2. The billboard is Ethan's choice of 10 Dec 2026 (`BILL` in [`make_poster.py`](make_poster.py)); the chemistry
+   drawing (top left) is v3, with the others in [`chemistry-options/`](chemistry-options).
 3. Board size: [`poster-hiyer.pdf`](poster-hiyer.pdf) is the landscape at the size of HIYER's template slide
    (26.7 × 20 in). If HIYER prints it at that size rather than at 150 %, the smallest type is 14–17 pt (comfortable
    from about 0.7–0.8 m) and the QR code 3.9 cm (it scans from about half a metre). The 54 × 36 in landscape and the
