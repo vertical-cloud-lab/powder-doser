@@ -1,0 +1,438 @@
+{
+ "url": "https://vertical-cloud-lab.github.io/powder-doser/static/videos/tristar_dosing.mp4",
+ "what": "Scanning opens only the tri-star dosing animation, in the phone's own video player.",
+ "qr": {
+  "version": 5,
+  "error_correction": "M",
+  "modules": 37,
+  "quiet_zone_modules": 4,
+  "characters": 82
+ },
+ "video": {
+  "repo_path": "docs/static/videos/tristar_dosing.mp4",
+  "sha256": "eca665aec6f524a6dc618721ad3caefff25bbed43910ab3b9a380b7d46b78d27",
+  "bytes": 982383,
+  "source": {
+   "branch": "claude/issue-204-20261201-0406",
+   "commit": "71486e8",
+   "path": "design/multi-auger-fixed-base/renders/dosing_animation.mp4",
+   "made_by": "design/multi-auger-fixed-base/animate_dosing.py"
+  }
+ },
+ "decodes": [
+  {
+   "file": "qr_dosing_animation.png",
+   "zbar": "https://vertical-cloud-lab.github.io/powder-doser/static/videos/tristar_dosing.mp4",
+   "opencv": "https://vertical-cloud-lab.github.io/powder-doser/static/videos/tristar_dosing.mp4",
+   "ok": true
+  },
+  {
+   "file": "qr_dosing_animation.svg",
+   "zbar": "https://vertical-cloud-lab.github.io/powder-doser/static/videos/tristar_dosing.mp4",
+   "opencv": "https://vertical-cloud-lab.github.io/powder-doser/static/videos/tristar_dosing.mp4",
+   "ok": true
+  },
+  {
+   "file": "qr_tile.png",
+   "zbar": "https://vertical-cloud-lab.github.io/powder-doser/static/videos/tristar_dosing.mp4",
+   "opencv": "https://vertical-cloud-lab.github.io/powder-doser/static/videos/tristar_dosing.mp4",
+   "ok": true,
+   "width_in": 8.4,
+   "height_in": 4.64,
+   "code_with_quiet_zone_in": 3.0
+  }
+ ],
+ "scan_test": {
+  "camera": "1920 px wide frame, 66 deg horizontal field of view",
+  "trials_per_cell": 8,
+  "sizes_cm_without_quiet_zone": [
+   2.5,
+   3.0,
+   4.0,
+   5.0,
+   6.0,
+   8.0,
+   10.0
+  ],
+  "distances_m": [
+   0.3,
+   0.5,
+   0.75,
+   1.0,
+   1.25,
+   1.5,
+   2.0,
+   2.5,
+   3.0
+  ],
+  "reads": {
+   "2.5": {
+    "0.3": {
+     "zbar": 8,
+     "opencv": 6,
+     "trials": 8
+    },
+    "0.5": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "0.75": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "1.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "1.25": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "1.5": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "2.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "2.5": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "3.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    }
+   },
+   "3.0": {
+    "0.3": {
+     "zbar": 8,
+     "opencv": 7,
+     "trials": 8
+    },
+    "0.5": {
+     "zbar": 2,
+     "opencv": 0,
+     "trials": 8
+    },
+    "0.75": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "1.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "1.25": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "1.5": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "2.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "2.5": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "3.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    }
+   },
+   "4.0": {
+    "0.3": {
+     "zbar": 8,
+     "opencv": 8,
+     "trials": 8
+    },
+    "0.5": {
+     "zbar": 8,
+     "opencv": 6,
+     "trials": 8
+    },
+    "0.75": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "1.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "1.25": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "1.5": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "2.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "2.5": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "3.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    }
+   },
+   "5.0": {
+    "0.3": {
+     "zbar": 8,
+     "opencv": 8,
+     "trials": 8
+    },
+    "0.5": {
+     "zbar": 8,
+     "opencv": 7,
+     "trials": 8
+    },
+    "0.75": {
+     "zbar": 8,
+     "opencv": 2,
+     "trials": 8
+    },
+    "1.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "1.25": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "1.5": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "2.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "2.5": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "3.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    }
+   },
+   "6.0": {
+    "0.3": {
+     "zbar": 8,
+     "opencv": 8,
+     "trials": 8
+    },
+    "0.5": {
+     "zbar": 8,
+     "opencv": 8,
+     "trials": 8
+    },
+    "0.75": {
+     "zbar": 8,
+     "opencv": 6,
+     "trials": 8
+    },
+    "1.0": {
+     "zbar": 2,
+     "opencv": 0,
+     "trials": 8
+    },
+    "1.25": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "1.5": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "2.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "2.5": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "3.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    }
+   },
+   "8.0": {
+    "0.3": {
+     "zbar": 8,
+     "opencv": 8,
+     "trials": 8
+    },
+    "0.5": {
+     "zbar": 8,
+     "opencv": 8,
+     "trials": 8
+    },
+    "0.75": {
+     "zbar": 8,
+     "opencv": 7,
+     "trials": 8
+    },
+    "1.0": {
+     "zbar": 8,
+     "opencv": 6,
+     "trials": 8
+    },
+    "1.25": {
+     "zbar": 7,
+     "opencv": 0,
+     "trials": 8
+    },
+    "1.5": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "2.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "2.5": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "3.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    }
+   },
+   "10.0": {
+    "0.3": {
+     "zbar": 8,
+     "opencv": 7,
+     "trials": 8
+    },
+    "0.5": {
+     "zbar": 8,
+     "opencv": 8,
+     "trials": 8
+    },
+    "0.75": {
+     "zbar": 8,
+     "opencv": 8,
+     "trials": 8
+    },
+    "1.0": {
+     "zbar": 8,
+     "opencv": 8,
+     "trials": 8
+    },
+    "1.25": {
+     "zbar": 8,
+     "opencv": 7,
+     "trials": 8
+    },
+    "1.5": {
+     "zbar": 8,
+     "opencv": 2,
+     "trials": 8
+    },
+    "2.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "2.5": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    },
+    "3.0": {
+     "zbar": 0,
+     "opencv": 0,
+     "trials": 8
+    }
+   }
+  },
+  "reliable_share": 0.875,
+  "reads_reliably_out_to_m": {
+   "2.5": {
+    "zbar_m": 0.3,
+    "opencv_m": 0.0,
+    "module_mm": 0.68
+   },
+   "3.0": {
+    "zbar_m": 0.3,
+    "opencv_m": 0.3,
+    "module_mm": 0.81
+   },
+   "4.0": {
+    "zbar_m": 0.5,
+    "opencv_m": 0.3,
+    "module_mm": 1.08
+   },
+   "5.0": {
+    "zbar_m": 0.75,
+    "opencv_m": 0.5,
+    "module_mm": 1.35
+   },
+   "6.0": {
+    "zbar_m": 0.75,
+    "opencv_m": 0.5,
+    "module_mm": 1.62
+   },
+   "8.0": {
+    "zbar_m": 1.25,
+    "opencv_m": 0.75,
+    "module_mm": 2.16
+   },
+   "10.0": {
+    "zbar_m": 1.5,
+    "opencv_m": 1.25,
+    "module_mm": 2.7
+   }
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "size_in": [
+  14.59,
+  6.44
+ ],
+ "size_px": [
+  4378,
+  1932
+ ],
+ "prices_usd": {
+  "Mettler Toledo Quantos": 75000,
+  "Today's BYU VCL dispenser, 1 auger": 1700,
+  "New 3-auger model": 2360
+ },
+ "per_powder_loaded_usd": {
+  "Mettler Toledo Quantos": 75000,
+  "Today's BYU VCL dispenser, 1 auger": 1700,
+  "New 3-auger model": 786.67
+ },
+ "powders_loaded": {
+  "Mettler Toledo Quantos": 1,
+  "Today's BYU VCL dispenser, 1 auger": 1,
+  "New 3-auger model": 3
+ },
+ "swaps_per_three_powder_blend": {
+  "Mettler Toledo Quantos": 2,
+  "Today's BYU VCL dispenser, 1 auger": 2,
+  "New 3-auger model": 0
+ },
+ "hands_on_steps_for_blends": {
+  "blends": 10,
+  "steps": {
+   "Mettler Toledo Quantos": 30,
+   "Today's BYU VCL dispenser, 1 auger": 30,
+   "New 3-auger model": 10
+  }
+ },
+ "arrows": [
+  {
+   "step": "Mettler Toledo Quantos -> Today's BYU VCL dispenser, 1 auger",
+   "says": [
+    "1/44 the price",
+    "open source, 3D printed"
+   ],
+   "from_in": 2.63,
+   "to_in": 4.856,
+   "y_in": 2.51
+  },
+  {
+   "step": "Today's BYU VCL dispenser, 1 auger -> New 3-auger model",
+   "says": [
+    "No auger swaps",
+    "⅓ the hands-on steps*",
+    "for $660 more"
+   ],
+   "from_in": 8.936,
+   "to_in": 11.161,
+   "y_in": 2.51
+  }
+ ],
+ "ratios": {
+  "quantos_to_today": 44.1,
+  "quantos_to_new": 31.8,
+  "steps_new_to_today": 0.333
+ },
+ "extra_usd_new_over_today": 660,
+ "footnote": "* 10 three-powder blends, one at a time: 10 beakers on the balance, instead of 10 beakers and 20 auger swaps (counted, not timed).",
+ "layout_check": {
+  "text_overlaps": [],
+  "text_off_page": [],
+  "text_on_images": [],
+  "arrow_gap_in": 2.556,
+  "widest_callout_in": 2.116
+ },
+ "file": "doser_comparison.png",
+ "images": {
+  "quantos": {
+   "source": "docs/poster/powder-doser-poster.pdf",
+   "pdf_xref": 20,
+   "bbox_match_err_pt": 0.82,
+   "size_px": [
+    298,
+    600
+   ]
+  },
+  "today": {
+   "source": "docs/videos/2026-09-30-al4047-claude-dose/al4047_claude_dose_slide.mp4 at ed26df4, 17.0 s, crop (0, 390, 870, 1080)",
+   "file": "photo_today_1auger.jpg",
+   "size_px": [
+    870,
+    690
+   ]
+  },
+  "new": {
+   "source": "tristar_render.png",
+   "size_px": [
+    2006,
+    2270
+   ]
+  }
+ }
+}
