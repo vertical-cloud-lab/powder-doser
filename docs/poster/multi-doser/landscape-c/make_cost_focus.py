@@ -14,8 +14,11 @@ first poster's own: "$75k" and the Mettler Toledo logo on the Quantos, "$300k" o
 and "Jamming (fine powders)" on the trickler's photos. The one line set here, "$500 + $1500 (scale)", is the same
 words as the figure's. The pictures keep their aspect ratios.
 
-  a  Quantos $75k | Autotrickler v4 and its jammed tube side by side, $500 + $1500 (scale) under them
-  b  (on the poster) Quantos $75k | the jammed tube alone, biggest, with $500 + $1500 (scale) on it
+  a  (on the poster since 10 Dec 2026) Quantos $75k | Autotrickler v4 and its jammed tube side by side, $500 + $1500
+     (scale) under them; with a "Rotation-only" band across the foot of the Autotrickler photo (Ethan, PR 227: "For the
+     cost comparison, go with option a and add the note about rotation only for the autotrickler"), the first figure's
+     own words for that trickler, set like the photo's "Autotrickler v4" band (white on a dark band) with a turning arrow
+  b  (on the poster for a day) Quantos $75k | the jammed tube alone, biggest, with $500 + $1500 (scale) on it
   c  Quantos $75k | the Autotrickler alone, with the price and "Jamming (fine powders)" as words
   d  CHRONECT XPR $300k (the dearest) | Autotrickler v4 and its jammed tube, $500 + $1500 (scale)
 Each page is 14.0 x 7.2 in, the slot the whole figure had on the 54 x 36 in poster (make_poster.top_card).
@@ -68,8 +71,27 @@ def price(x, y, size=56, anchor="start"):
             f'<tspan>$500</tspan><tspan style="fill:{GREY}"> + $1500 (scale)</tspan></text>')
 
 
-def layout_a(size, big="quantos"):
-    """big | trickler + jammed tube side by side, the price under them."""
+def rotation_band(x, y, w, h=56.0, size=31):
+    """'Rotation-only' (the first figure's note on the Autotrickler) on a dark band across the foot of its photo, after
+    a white turning arrow: the same look as the photo's own 'Autotrickler v4' band."""
+    import math
+    cx, cy, r = x + 12 + 13, y + h / 2, 12.5
+    a0, a1 = math.radians(-70), math.radians(230)
+    pts = [(cx + r * math.cos(a0 + (a1 - a0) * k / 30), cy + r * math.sin(a0 + (a1 - a0) * k / 30)) for k in range(31)]
+    tx, ty = pts[-1]
+    d = (-math.sin(a1), math.cos(a1))
+    n = (-d[1], d[0])
+    return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="#000000" fill-opacity="0.58"/>'
+            '<path d="M' + " L".join(f"{px:.1f},{py:.1f}" for px, py in pts) + '" fill="none" stroke="#ffffff" '
+            'stroke-width="4.5" stroke-linecap="round"/>'
+            f'<path d="M{tx + 9 * d[0]:.1f},{ty + 9 * d[1]:.1f} L{tx - 3 * d[0] + 8 * n[0]:.1f},{ty - 3 * d[1] + 8 * n[1]:.1f} '
+            f'L{tx - 3 * d[0] - 8 * n[0]:.1f},{ty - 3 * d[1] - 8 * n[1]:.1f} Z" fill="#ffffff"/>'
+            f'<text x="{cx + r + 11:.1f}" y="{cy + size * 0.36:.1f}" font-size="{size}" style="fill:#ffffff">Rotation-only</text>')
+
+
+def layout_a(size, big="quantos", rotation=False):
+    """big | trickler + jammed tube side by side, the price under them. rotation=True adds the 'Rotation-only' band on
+    the trickler's photo (poster C, since 10 Dec 2026)."""
     body = []
     if big == "quantos":      # tall: the full height at the left
         s, wq = img(big, 0, 0, H, size)
@@ -85,6 +107,8 @@ def layout_a(size, big="quantos"):
     y0 = (H - hp - 96) / 2
     s, wt = img("trickler", x0, y0, hp, size)
     body.append(s)
+    if rotation:
+        body.append(rotation_band(x0, y0 + hp - 56, wt * 0.985))   # the crop's last few px are the figure's white
     s, _ = img("jamming", x0 + wt + gap, y0, hp, size)
     body.append(s)
     body.append(price(x0 + 6, y0 + hp + 76))
@@ -125,8 +149,8 @@ def layout_c(size):
 
 
 LAYOUTS = {
-    "a": ("One market comparison: a Mettler Toledo Quantos at $75k, and the Autotrickler v4 and its jammed tube at "
-          "$500 + $1500 (scale)", lambda size: layout_a(size)),
+    "a": ("One market comparison: a Mettler Toledo Quantos at $75k, and the Autotrickler v4 (rotation only) and its "
+          "jammed tube at $500 + $1500 (scale)", lambda size: layout_a(size, rotation=True)),
     "b": ("A Mettler Toledo Quantos at $75k, and the Autotrickler's jammed tube with fine powder at $500 + $1500 (scale)",
           layout_b),
     "c": ("A Mettler Toledo Quantos at $75k, and the Autotrickler v4 at $500 + $1500 (scale), which jams on fine powders",

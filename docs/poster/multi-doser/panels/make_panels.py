@@ -87,9 +87,15 @@ def icon_quantos(x, y, s=1.0):
             "</g>")
 
 
-def icon_tristar(x, y, s=1.0, colors=(A, B, C), ink="#3d3d3d", glass=GLASS):
-    """The tri-star doser, flat: three auger tubes (one per powder) over a beaker on a balance."""
+def icon_tristar(x, y, s=1.0, colors=(A, B, C), ink="#3d3d3d", glass=GLASS, hoppers=False):
+    """The tri-star doser, flat: three auger tubes (one per powder) over a beaker on a balance. hoppers=True puts an
+    open funnel on each tube's upper end, with its powder in it (poster C's pictograph, where the chemist fills one)."""
     a, b, c = colors
+    hop = ""
+    if hoppers:
+        for (ex, ey), col in (((30, 18), a), ((80, 8), b), ((130, 18), c)):
+            hop += (f'<path d="M{ex - 12},{ey - 14} L{ex + 12},{ey - 14} L{ex + 5},{ey + 1} L{ex - 5},{ey + 1} Z" fill="{ink}"/>'
+                    f'<path d="M{ex - 8.5},{ey - 9} L{ex + 8.5},{ey - 9} L{ex + 4},{ey - 1} L{ex - 4},{ey - 1} Z" fill="{col}"/>')
     return (f'<g transform="translate({x:.1f},{y:.1f}) scale({s})" aria-label="three-auger doser">'
             f'<rect x="40" y="104" width="80" height="14" rx="4" fill="{GREY_FILL}"/>'
             f'<path d="M64,74 L96,74 L93,104 L67,104 Z" fill="{glass}" stroke="{ink}" stroke-width="2.5"/>'
@@ -99,7 +105,7 @@ def icon_tristar(x, y, s=1.0, colors=(A, B, C), ink="#3d3d3d", glass=GLASS):
             f'<path d="M74,52 L30,18" stroke="{a}" stroke-width="13" stroke-linecap="round"/>'
             f'<path d="M86,52 L130,18" stroke="{c}" stroke-width="13" stroke-linecap="round"/>'
             f'<circle cx="80" cy="56" r="7" fill="{ink}"/>'
-            "</g>")
+            + hop + "</g>")
 
 
 ICONS = {"chronect": icon_chronect, "mti": icon_mti, "quantos": icon_quantos, "ours": icon_tristar}
@@ -399,7 +405,7 @@ P0_C_HEAD = [("For example, a dose of ", 400, "#ffffff"), ("A", 0, A_D), (" or "
 
 def p0_pictograph(w_in: float = P0_W_IN, h_in: float | None = P0_H_IN, punchline: bool = True, head=None,
                   source_line: bool = True, roomy: bool = False, doser_tally: str = "would continue overnight",
-                  bright: bool = False) -> str:
+                  bright: bool = False, scenes: str = "ab") -> str:
     """punchline=False is for a billboard that already says "We designed ... to take the night shift" (Edison rubber
     duck 2's suggestion): the sentence is not repeated, and the strips take the room.
 
@@ -412,7 +418,15 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float | None = P0_H_IN, punchline
 
     bright=True sets the words that were lavender grey (#c9b8c7: the times, "gone home", "loads the powders", the z's)
     in white, for poster C (Ethan, PR 227, 10 Dec 2026: "make any text on the graphic that is gray and not high
-    contrast a higher contrast color like yellow or white"; it prints small). Yellow stays for the doser's words."""
+    contrast a higher contrast color like yellow or white"; it prints small). Yellow stays for the doser's words.
+
+    scenes="c" is poster C's redrawn day scenes (Ethan, PR 227, 10 Dec 2026: "Keep the original graphic for the left
+    panel but do some work on the two images of the chemist working (dosing by hand and loading the augers)"). By hand:
+    the chemist tips a spatula of A into the flask, grains falling into its mouth, with jars of A and B on the bench and
+    a wall clock with a looping arrow (again every hour). With the doser: the chemist pours a jar of A into the hopper
+    on A's auger, the stream of grains landing in it, with the jars of B and C waiting on the bench; the doser has a
+    hopper on each auger here and at night. The figures are cartoon.chemist_dosing and cartoon.chemist_pouring.
+    Everything else (strips, dots, words, night side) is as before."""
     import cartoon as ct
     soft = "w" if bright else "w2"                # the secondary words: white on poster C, lavender grey on A and B
     W0 = w_in * PT_PER_IN
@@ -473,9 +487,18 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float | None = P0_H_IN, punchline
     body.append(row_label(ys1 - lab_dy, "By hand", "stops after work"))
     body.append(strip(ys1, hs, "s1"))
     bench1 = ys1 + hs - 80
-    body.append(ct.chemist_at_bench(X(2.2), bench1, 1.0, reach=118, spatula_powder=A_D))
-    body.append(ct.balance(X(2.2) + 178, bench1))
-    body.append(ct.flask(X(7.6), bench1, 1.0, liquid="#8f7a8c", bands=(A_D, B_D, A_D)))
+    cs = 1.05                                     # scenes="c": the chemists' scale
+    if scenes == "c":
+        cx1 = 150.0                               # the flask's mouth under the spatula's tip (cartoon.chemist_dosing)
+        body.append(ct.flask(cx1 + 172 * cs, bench1, 1.0, liquid="#8f7a8c", bands=(A_D, B_D, A_D)))
+        body.append(ct.chemist_dosing(cx1, bench1, cs, powder=A_D))
+        body.append(ct.jar(422, bench1, 1.0, powder=A_D))
+        body.append(ct.jar(458, bench1, 1.0, powder=B_D))
+        body.append(ct.wall_clock(497, ys1 + 78, 29))
+    else:
+        body.append(ct.chemist_at_bench(X(2.2), bench1, 1.0, reach=118, spatula_powder=A_D))
+        body.append(ct.balance(X(2.2) + 178, bench1))
+        body.append(ct.flask(X(7.6), bench1, 1.0, liquid="#8f7a8c", bands=(A_D, B_D, A_D)))
     # (roomy: the words keep their place beside the drawings, which stand on the bench)
     body.append(rich(X(13.6), (bench1 - 118) if roomy else (ys1 + 102), "gone home:\nno doses until 8 AM", cls=f"lab {soft}",
                      anchor="middle", line_h=40))
@@ -491,12 +514,24 @@ def p0_pictograph(w_in: float = P0_W_IN, h_in: float | None = P0_H_IN, punchline
     body.append(row_label(ys2 - lab_dy, "With the doser", doser_tally, WARM))
     body.append(strip(ys2, hs, "s2"))
     bench2 = ys2 + hs - 80
-    body.append(ct.chemist_loading(X(1.2), bench2, 1.0, jar=B_D))
-    body.append(icon_tristar(X(4.6) - 104, bench2 - 153, 1.3, colors=(A_D, B_D, C_D), ink="#e8dfe7", glass="#6d4a69"))
-    body.append(rich(X(7.9), (bench2 - 128) if roomy else (ys2 + 92), "loads the\npowders", cls=f"lab {soft}", anchor="middle",
-                     line_h=40))
+    if scenes == "c":
+        S, cx2 = 1.25, 112.0                      # the doser's scale; the chemist, so the stream lands in A's hopper
+        ix2 = cx2 + 118 * cs - 30 * S
+        body.append(icon_tristar(ix2, bench2 - 118 * S, S, colors=(A_D, B_D, C_D), ink="#e8dfe7", glass="#6d4a69",
+                                 hoppers=True))
+        body.append(ct.chemist_pouring(cx2, bench2, cs, jar=A_D))
+        body.append(ct.jar(434, bench2, 1.0, powder=B_D))
+        body.append(ct.jar(472, bench2, 1.0, powder=C_D))
+        body.append(rich(X(8.1), bench2 - 128, "loads the\npowders", cls=f"lab {soft}", anchor="middle", line_h=40))
+        night_icon = (X(13.6) - 80 * S, bench2 - 118 * S, S)
+    else:
+        body.append(ct.chemist_loading(X(1.2), bench2, 1.0, jar=B_D))
+        body.append(icon_tristar(X(4.6) - 104, bench2 - 153, 1.3, colors=(A_D, B_D, C_D), ink="#e8dfe7", glass="#6d4a69"))
+        body.append(rich(X(7.9), (bench2 - 128) if roomy else (ys2 + 92), "loads the\npowders", cls=f"lab {soft}", anchor="middle",
+                         line_h=40))
+        night_icon = (X(13.6) - 104, bench2 - 153, 1.3)
     # the night shift: the doser keeps going on its own
-    body.append(icon_tristar(X(13.6) - 104, bench2 - 153, 1.3, colors=(A_D, B_D, C_D), ink="#e8dfe7", glass="#6d4a69"))
+    body.append(icon_tristar(*night_icon, colors=(A_D, B_D, C_D), ink="#e8dfe7", glass="#6d4a69", hoppers=scenes == "c"))
     for k, (dx, dy) in enumerate(((0, 0), (-5, 12), (4, 22))):      # a dose falling into the beaker
         body.append(f'<circle cx="{X(13.6) + dx:.1f}" cy="{bench2 - 70 + dy:.1f}" r="3.6" fill="{B_D}"/>')
     body.append(f'<text x="{X(13.6):.1f}" y="{ys2 + night_dy:.1f}" class="labb" text-anchor="middle" style="fill:{WARM}">the night shift</text>')
@@ -532,7 +567,7 @@ PANELS = {
     "p0_pictograph_b.html": lambda: p0_pictograph(punchline=False),      # for the alternative billboard (make_poster.py)
     # poster C (landscape-c/make_poster.py): B's strips with its own header, no source line, more room between rows
     "p0_pictograph_c.html": lambda: p0_pictograph(h_in=None, punchline=False, head=P0_C_HEAD, source_line=False, roomy=True,
-                                                  doser_tally="can continue overnight", bright=True),
+                                                  doser_tally="can continue overnight", bright=True, scenes="c"),
     "p1_bottleneck.html": p1_bottleneck,
     "p2_chemistry.html": p2_chemistry,
     "p3_design.html": p3_design,

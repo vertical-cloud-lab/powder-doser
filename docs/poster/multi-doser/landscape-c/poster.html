@@ -34,6 +34,13 @@ html, body { margin: 0; padding: 0; background: #8c8c8c; }
 .prompt .who img { width: 0.72in; height: 0.72in; border-radius: 50%; object-fit: cover; }
 .prompt p { margin: 0; font-size: 32pt; line-height: 1.28; }
 .prompt mark { background: #fff1a8; color: inherit; padding: 0 0.04in; }
+.prompt.big .who { font-size: 32pt; }
+.prompt.big .who img { width: 0.8in; height: 0.8in; }
+.prompt.big p { font-size: 36pt; }
+.out.big figcaption { font-size: 32pt; }
+.bridge { line-height: 1.2; color: #31092d; white-space: nowrap; }
+.bridge b { font-weight: 900; }
+.ack { line-height: 1.25; color: #fff; white-space: nowrap; }
 .out { margin: 0; border-radius: 0.14in; overflow: hidden; background: #fff; }
 .out img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .out figcaption { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.92); font-size: 30pt; white-space: nowrap;
@@ -50,51 +57,53 @@ html, body { margin: 0; padding: 0; background: #8c8c8c; }
 <body>
 <main class="poster-page">
 <div class="plum" style="left:0;top:0;width:20.37in;height:36in"></div>
-<h1 class="bill" style="left:1.42in;top:4.59in;width:18.6in">Our generatively prototyped <strong><span class="nw">three-auger</span> powder dispenser</strong> could&nbsp;allow&nbsp;<strong class="tw">chemists to&nbsp;go&nbsp;home&nbsp;at&nbsp;night</strong></h1>
-<img class="abs" src="../panels/out/p0_pictograph_c.svg" alt="A dose of A or B every hour. Two 24-hour strips from 8 AM to 8 AM. By hand, dosing stops after work. With the doser, dosing can continue overnight while the chemist sleeps." style="left:1.30in;top:15.999in;width:17.76in;height:15.417in">
-<div class="card" style="left:22.75in;top:2.0000in;width:28.7165in;height:11.6000in"></div>
-<div class="hd" style="left:23.14in;top:2.695675in;width:13.9in;font-size:48pt"><span>When polymer chains grow dose by dose,</span><br><b>the dosing schedule sets the polymer</b><br><span class="q">so chemists dose by hand, hour by hour</span></div>
-<img class="abs" src="../panels/out/chem_v3.svg" alt="Three dosing schedules with the same powders A, B and C: all at once gives a mixed chain; one after another gives three long blocks; taking turns hourly gives six short blocks" style="left:23.100in;top:5.895in;width:13.40in;height:7.05in">
-<div class="hd" style="left:36.9in;top:2.695675in;width:14.56in;font-size:48pt"><span>As scientists build autonomous labs,</span><br><b>powder dispensing is a major bottleneck</b><br><span class="q">even with large research budgets</span></div>
-<img class="abs" src="../panels/out/cost_focus_b.svg" alt="One commercial powder dispenser, a Mettler Toledo Quantos at $75k, and the jammed tube of a $500 trickler (Autotrickler v4), which needs a $1,500 balance and jams on fine powders" style="left:37.050in;top:5.945in;width:14.0in;height:7.2in">
-<div class="hd" style="left:22.62in;top:14.95in;width:14.2in;font-size:48pt"><span>We prototyped the doser with an AI agent:</span><br><b>each prompt in plain words became CAD</b><br><span class="q">and each result set up the next prompt</span></div>
-<div class="card" style="left:22.75in;top:17.786in;width:13.2917in;height:11.464in"></div>
-<div class="prompt" style="left:23.080in;top:18.116in;width:6.45in"><div class="who"><img src="assets/heads/ethan_round.png" alt=""><span>Ethan</span></div><p>“…combine <mark>2-3 of the existing dispensing setups on a single base</mark>…”</p></div>
-<figure class="out" style="left:30.300in;top:18.116in;width:5.412in;height:3.2880000000000003in"><img src="assets/out1_concept.jpg" alt="Tri-star, 45 min later"><figcaption>Tri-star, 45 min later</figcaption></figure>
-<div class="prompt" style="left:23.080in;top:21.754in;width:6.45in"><div class="who"><img src="assets/heads/philip_round.png" alt=""><span>Philip (chemist)</span></div><p>“<mark>what clearance under the doser would be possible?</mark>”</p></div>
-<figure class="out" style="left:30.300in;top:21.754in;width:5.412in;height:3.2880000000000003in"><img src="assets/out2_clearance.jpg" alt="Room under it, on a stand"><figcaption>Room under it, on a stand</figcaption></figure>
-<div class="prompt" style="left:23.080in;top:25.392in;width:6.45in"><div class="who"><img src="assets/heads/ethan_round.png" alt=""><span>Ethan</span></div><p>“…create one of the <mark>tripod stand adjustable units</mark> … in Onshape”</p></div>
-<figure class="out" style="left:30.300in;top:25.392in;width:5.412in;height:3.2880000000000003in"><img src="assets/out3_legs.jpg" alt="Leg units, in Onshape"><figcaption>Leg units, in Onshape</figcaption></figure>
-<img class="abs" src="assets/overlay_chain.svg" alt="" style="left:22.75in;top:17.785999999999998in;width:13.2917in;height:11.464000000000002in">
-<div class="hd" style="left:38.51in;top:14.95in;width:13.9in;font-size:48pt"><span>In our design, three augers share</span><br><b>one beaker and one balance,</b><br><span class="q">so nobody would swap augers by hand</span></div>
-<div class="card" style="left:38.51in;top:17.786in;width:12.96in;height:11.464in"></div>
-<img class="abs" src="../panels/assets/tristar_balance_clean.jpg" alt="Design render of the three-auger doser over one beaker on one balance" style="left:38.710in;top:18.507in;width:8.510in;height:8.946in">
-<div class="lab step" style="left:46.901in;top:20.461in"><b>Tilt</b></div>
-<div class="lab step" style="left:40.229in;top:18.565in"><b>Rotate</b></div>
-<div class="lab step" style="left:43.948in;top:19.218in"><b>Tap</b></div>
-<div class="lab" style="left:47.570in;top:19.101in;width:3.700in"><b>Three augers,</b><br>one per powder</div>
-<div class="lab" style="left:47.570in;top:22.096in;width:3.700in">into <b>one beaker</b></div>
-<div class="lab" style="left:47.570in;top:25.169in;width:3.700in">on <b>one balance</b></div>
-<div class="price" style="left:38.960in;top:27.632in;width:12.060in"><b>≈ $860</b> <span class="q">+ $1500 (scale)</span></div>
-<img class="abs" src="assets/overlay_hardware.svg" alt="" style="left:38.51in;top:17.785999999999998in;width:12.96in;height:11.464000000000002in">
-<img class="abs" src="assets/qr_dosing_video.svg" alt="QR code: youtu.be/1LzWxOoK2m8" style="left:22.75in;top:30.750in;width:2.75in;height:2.75in">
-<div class="url" style="left:25.800in;top:30.930in;width:3.6in">Scan to watch<br>it dose. More:<br><b>vertical-cloud-lab<br>.github.io/<br>powder-doser</b></div>
-<img class="head" src="assets/heads/ethan.jpg" alt="Ethan Webster" style="left:29.958in;top:30.6in;width:2.15in;height:2.15in">
-<div class="name" style="left:29.750in;top:32.830in;width:2.567in"><b>Ethan</b><br>Webster¹</div>
-<img class="head" src="assets/heads/sam.jpg" alt="Sam Charles" style="left:32.525in;top:30.6in;width:2.15in;height:2.15in">
-<div class="name" style="left:32.317in;top:32.830in;width:2.567in"><b>Sam</b><br>Charles¹</div>
-<img class="head" src="assets/heads/will.jpg" alt="William Mulberry" style="left:35.092in;top:30.6in;width:2.15in;height:2.15in">
-<div class="name" style="left:34.883in;top:32.830in;width:2.567in"><b>William</b><br>Mulberry¹</div>
-<img class="head" src="assets/heads/brandon.jpg" alt="Brandon Munk" style="left:37.658in;top:30.6in;width:2.15in;height:2.15in">
-<div class="name" style="left:37.450in;top:32.830in;width:2.567in"><b>Brandon</b><br>Munk¹</div>
-<img class="head" src="assets/heads/philip.jpg" alt="Philip Lampkin" style="left:40.225in;top:30.6in;width:2.15in;height:2.15in">
-<div class="name" style="left:40.017in;top:32.830in;width:2.567in"><b>Philip</b><br>Lampkin²</div>
-<img class="head" src="assets/heads/sterling.jpg" alt="Sterling Baird" style="left:42.792in;top:30.6in;width:2.15in;height:2.15in">
-<div class="name" style="left:42.583in;top:32.830in;width:2.567in"><b>Sterling</b><br>Baird¹</div>
-<div class="affil" style="left:29.750in;top:34.000in;width:15.400in">¹Mechanical Engineering, Brigham Young University · ²Chemistry, University of Utah</div>
-<div class="affil" style="left:24.450in;top:34.530in;width:26in">This work was performed within the High Impact BYU Experiential Research (HIYER) program, BYU Department of Mechanical Engineering.</div>
-<img class="abs" src="assets/vcl_logo.png" alt="Vertical Cloud Laboratory" style="left:45.750in;top:30.750in;width:5.72in;height:1.551in">
-<img class="abs" src="assets/byu_logo.png" alt="Brigham Young University" style="left:46.850in;top:32.600in;width:3.52in;height:1.775in">
+<h1 class="bill" style="left:1.42in;top:3.282in;width:18.6in">Our generatively prototyped <strong><span class="nw">three-auger</span> powder dispenser</strong> could&nbsp;allow&nbsp;<strong class="tw">chemists to&nbsp;go&nbsp;home&nbsp;at&nbsp;night</strong></h1>
+<img class="abs" src="../panels/out/p0_pictograph_c.svg" alt="A dose of A or B every hour. Two 24-hour strips from 8 AM to 8 AM. By hand, dosing stops after work. With the doser, dosing can continue overnight while the chemist sleeps." style="left:1.30in;top:14.691in;width:17.76in;height:15.417in">
+<div class="ack" style="left:1.420in;top:33.990in;width:18.170in;font-size:29pt">This work was performed within the High Impact BYU Experiential Research (HIYER) program, BYU<br>Department of Mechanical Engineering.<br>We thank Taylor Sparks (University of Utah).</div>
+<div class="card" style="left:21.4in;top:0.9000in;width:31.7000in;height:13.5925in"></div>
+<div class="hd" style="left:21.79in;top:1.4in;width:15.4429in;font-size:48pt"><span>When polymer chains grow dose by dose,</span><br><b>the dosing schedule sets the polymer</b><br><span class="q">so chemists dose by hand, hour by hour</span></div>
+<img class="abs" src="../panels/out/chem_v3.svg" alt="Three dosing schedules with the same powders A, B and C: all at once gives a mixed chain; one after another gives three long blocks; taking turns hourly gives six short blocks" style="left:21.750in;top:4.460in;width:14.89in;height:7.83in">
+<div class="hd" style="left:37.0374in;top:1.4in;width:16.17616in;font-size:48pt"><span>As scientists build autonomous labs,</span><br><b>powder dispensing is a major bottleneck</b><br><span class="q">even with large research budgets</span></div>
+<img class="abs" src="../panels/out/cost_focus_a.svg" alt="One commercial powder dispenser, a Mettler Toledo Quantos at $75k, and a $500 trickler (Autotrickler v4, rotation only) with its jammed tube: it needs a $1,500 balance and jams on fine powders" style="left:37.187in;top:4.516in;width:15.55in;height:8.00in">
+<div class="bridge" style="left:21.790in;top:12.593in;font-size:40pt">These doses are powders, so to automate them,<br>a lab needs a <b>powder doser</b></div>
+<img class="abs" src="assets/overlay_bridge.svg" alt="" style="left:28.573888888888888in;top:12.53475in;width:10.902621074210735in;height:1.3778000000000006in">
+<div class="hd" style="left:21.27in;top:15.342533333333334in;width:15.0in;font-size:48pt"><span>We prototyped the doser with an AI agent:</span><br><b>each prompt in plain words became CAD</b><br><span class="q">and each result set up the next prompt</span></div>
+<div class="card" style="left:21.4in;top:18.179in;width:14.6in;height:13.486in"></div>
+<div class="prompt big" style="left:21.730in;top:18.509in;width:7.0in"><div class="who"><img src="assets/heads/ethan_round.png" alt=""><span>Ethan</span></div><p>“…combine <mark>2-3 of the existing dispensing setups on a single base</mark>…”</p></div>
+<figure class="out big" style="left:29.500in;top:18.509in;width:6.170in;height:3.96197037037037in"><img src="assets/out1_concept.jpg" alt="Tri-star, 45 min later"><figcaption>Tri-star, 45 min later</figcaption></figure>
+<div class="prompt big" style="left:21.730in;top:22.821in;width:7.0in"><div class="who"><img src="assets/heads/philip_round.png" alt=""><span>Philip (chemist)</span></div><p>“<mark>what clearance under the doser would be possible?</mark>”</p></div>
+<figure class="out big" style="left:29.500in;top:22.821in;width:6.170in;height:3.96197037037037in"><img src="assets/out2_clearance.jpg" alt="Room under it, on a stand"><figcaption>Room under it, on a stand</figcaption></figure>
+<div class="prompt big" style="left:21.730in;top:27.132in;width:7.0in"><div class="who"><img src="assets/heads/ethan_round.png" alt=""><span>Ethan</span></div><p>“…create one of the <mark>tripod stand adjustable units</mark> … in Onshape”</p></div>
+<figure class="out big" style="left:29.500in;top:27.132in;width:6.170in;height:3.96197037037037in"><img src="assets/out3_legs.jpg" alt="Leg units, in Onshape"><figcaption>Leg units, in Onshape</figcaption></figure>
+<img class="abs" src="assets/overlay_chain.svg" alt="" style="left:21.4in;top:18.178533333333334in;width:14.6in;height:13.485911111111111in">
+<div class="hd" style="left:37.1in;top:15.342533333333334in;width:16.0in;font-size:48pt"><span>In our design, three augers share</span><br><b>one beaker and one balance,</b><br><span class="q">so nobody would swap augers by hand</span></div>
+<div class="card" style="left:37.1in;top:18.179in;width:16.0in;height:13.486in"></div>
+<img class="abs" src="../panels/assets/tristar_balance_clean.jpg" alt="Design render of the three-auger doser over one beaker on one balance" style="left:37.300in;top:18.479in;width:11.234in;height:11.809in">
+<div class="lab step" style="left:47.921in;top:21.154in"><b>Tilt</b></div>
+<div class="lab step" style="left:39.113in;top:18.651in"><b>Rotate</b></div>
+<div class="lab step" style="left:44.022in;top:19.513in"><b>Tap</b></div>
+<div class="lab" style="left:48.884in;top:19.359in;width:4.016in"><b>Three augers,</b><br>one per powder</div>
+<div class="lab" style="left:48.884in;top:23.313in;width:4.016in">into <b>one beaker</b></div>
+<div class="lab" style="left:48.884in;top:27.369in;width:4.016in">on <b>one balance</b></div>
+<div class="price" style="left:37.550in;top:30.467in;width:15.100in;font-size:48pt"><b>≈ $860</b> <span class="q">+ $1500 (scale)</span></div>
+<img class="abs" src="assets/overlay_hardware.svg" alt="" style="left:37.1in;top:18.178533333333334in;width:16.0in;height:13.485911111111111in">
+<img class="abs" src="assets/qr_dosing_video.svg" alt="QR code: youtu.be/1LzWxOoK2m8" style="left:21.4in;top:32.214in;width:2.5in;height:2.5in">
+<div class="url" style="left:24.200in;top:32.214in;width:3.6in">Scan to watch<br>it dose. More:<br><b>vertical-cloud-lab<br>.github.io/<br>powder-doser</b></div>
+<img class="head" src="assets/heads/ethan.jpg" alt="Ethan Webster" style="left:28.921in;top:32.214444444444446in;width:1.7in;height:1.7in">
+<div class="name" style="left:28.150in;top:33.994in;width:3.242in;font-size:29pt"><b>Ethan</b><br>Webster¹</div>
+<img class="head" src="assets/heads/sam.jpg" alt="Sam Charles" style="left:32.163in;top:32.214444444444446in;width:1.7in;height:1.7in">
+<div class="name" style="left:31.392in;top:33.994in;width:3.242in;font-size:29pt"><b>Sam</b><br>Charles¹</div>
+<img class="head" src="assets/heads/will.jpg" alt="William Mulberry" style="left:35.404in;top:32.214444444444446in;width:1.7in;height:1.7in">
+<div class="name" style="left:34.633in;top:33.994in;width:3.242in;font-size:29pt"><b>William</b><br>Mulberry¹</div>
+<img class="head" src="assets/heads/brandon.jpg" alt="Brandon Munk" style="left:38.646in;top:32.214444444444446in;width:1.7in;height:1.7in">
+<div class="name" style="left:37.875in;top:33.994in;width:3.242in;font-size:29pt"><b>Brandon</b><br>Munk¹</div>
+<img class="head" src="assets/heads/philip.jpg" alt="Philip Lampkin" style="left:41.888in;top:32.214444444444446in;width:1.7in;height:1.7in">
+<div class="name" style="left:41.117in;top:33.994in;width:3.242in;font-size:29pt"><b>Philip</b><br>Lampkin²</div>
+<img class="head" src="assets/heads/sterling.jpg" alt="Sterling Baird" style="left:45.129in;top:32.214444444444446in;width:1.7in;height:1.7in">
+<div class="name" style="left:44.358in;top:33.994in;width:3.242in;font-size:29pt"><b>Sterling</b><br>Baird¹</div>
+<div class="affil" style="left:28.875in;top:35.017in;width:18.000in;font-size:29pt">¹Mechanical Engineering, Brigham Young University · ²Chemistry, University of Utah</div>
+<img class="abs" src="assets/vcl_logo.png" alt="Vertical Cloud Laboratory" style="left:48.200in;top:32.214in;width:4.9in;height:1.329in">
+<img class="abs" src="assets/byu_logo.png" alt="Brigham Young University" style="left:49.142in;top:33.799in;width:3.015in;height:1.521in">
 </main>
 <script>
 // fit the poster to the window on screen; printing uses the real size
