@@ -294,7 +294,8 @@ def plum_ack(x, y_bottom, w, pt=29) -> str:
     the student's draft had it, and Taylor Sparks (Ethan, PR 227, 10 Dec 2026: "Add Taylor Sparks to the
     acknowledgements (not authors)")."""
     from svgkit_shim import text_width
-    words, lines, cur = (ACK + " ").split(" ")[:-1], [], ""
+    unit = "BYU Department of Mechanical Engineering."    # kept on one line
+    words, lines, cur = ACK.replace(unit, unit.replace(" ", "\u00a0")).split(" "), [], ""
     for wd in words:                                     # wrap ACK to the box, then THANKS on its own line
         t = (cur + " " + wd).strip()
         if text_width(t, pt, 400) / 72 > w and cur:
@@ -623,7 +624,7 @@ def poster_portrait() -> str:
     body.append(chain_card(L, cy, w1, low_h, name="overlay_chain_portrait", pw=8.5))
     body.append(heading(H_HW, x2, hb, R - x2))
     body.append(hardware_card(x2, cy, R - x2, low_h, name="overlay_hardware_portrait"))
-    body.append(footer(L, R, foot, ps=ps, qs=2.5, lw=5.2, compact=True, ack=True))
+    body.append(footer(L, R, foot, ps=ps, qs=2.5, lw=4.6, compact=True, ack=True))   # logos clear of the acknowledgements
     return "\n".join(body)
 
 
