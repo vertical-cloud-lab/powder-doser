@@ -57,7 +57,7 @@ short "Chemistry, University of Utah" matches the BYU entry; with "Department of
   chain ends stay active between doses, which is the case Philip describes.
 - The other options for this panel, and published figures for inspiration, are in [`chemistry-options/`](chemistry-options).
 
-## Top right: the cost comparison (word for word from the first poster)
+## Top right: the cost comparison (from the first poster)
 
 Heading and figure as on the portrait version of the first poster (`powder-doser-poster.pptx`, public at
 [`docs/static/powder-doser-poster.pdf`](../../../static/powder-doser-poster.pdf)): "As scientists build autonomous labs,
@@ -65,6 +65,14 @@ Heading and figure as on the portrait version of the first poster (`powder-doser
 [`../figures/bottleneck_panel.png`](../figures/bottleneck_panel.png), that slide's bottleneck figure rendered at 200 dpi
 (Mettler Toledo Quantos $75k, MTI $100k, CHRONECT XPR $300k, Autotrickler v4 $500 + $1500 scale; the vendor
 pictures and prices are the first poster's).
+
+Since 10 Dec 2026 the figure is cut down to one market comparison (Ethan on PR 227: "This will be printed very small,
+so also adjust the cost comparison figure to focus on only a few of the most relevant pictures in it so that they can be
+bigger (maybe only one market comparison)"): layout b of [`make_cost_focus.py`](make_cost_focus.py), two pictures cut
+unchanged from `../figures/bottleneck_panel.png` ([`assets/cost/`](assets/cost)): the Quantos with the figure's own
+"$75k" and the Mettler Toledo logo, and the Autotrickler v4's jammed tube with its own "Jamming (fine powders)". The one
+line set again is the figure's "$500 + $1500 (scale)", same words. The heading is unchanged. The other layouts, and the
+whole figure, are in [`options/`](options/README.md#the-cost-figure-costpng).
 
 ## Bottom left: the prompts and what came back (issue #204)
 
