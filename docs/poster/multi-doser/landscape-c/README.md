@@ -21,12 +21,12 @@ no issue or PR numbers on the poster.
 
 | Place | Panel |
 |---|---|
-| Plum column | The billboard, "Our generatively prototyped **three-auger powder dispenser** could be **the answer to chemists' prayers**" (option 2 of [`billboard-options/`](billboard-options), the student's line, since 9 Dec 2026: Ethan on PR 227, "change the title to the 'answer to chemist's prayers' option"), and below it the by-hand vs. doser pictograph without its fine print. Its doser row says "can continue overnight" (Ethan on PR 227, 9 Dec 2026; it said "would" before). Until 9 Dec it was billboard B, "We designed a three-powder doser to run overnight", with "via generative prototyping" under it in place of the title that sat at the top right until 5 Dec 2026; option 2 says "generatively prototyped" itself, so the via line went. No status line under the billboard since 5 Dec 2026 (Sterling on PR 227: no need for "not built yet") |
+| Plum column | The billboard, "Our generatively prototyped **three-auger powder dispenser** could be **an answer to chemists' prayers**" (option 2 of [`billboard-options/`](billboard-options), the student's line, since 9 Dec 2026: Ethan on PR 227, "change the title to the 'answer to chemist's prayers' option"; "an answer" in place of "the answer" since 10 Dec 2026, Ethan on PR 227), and below it the by-hand vs. doser pictograph without its fine print. Its doser row says "can continue overnight" (Ethan on PR 227, 9 Dec 2026; it said "would" before). Until 9 Dec it was billboard B, "We designed a three-powder doser to run overnight", with "via generative prototyping" under it in place of the title that sat at the top right until 5 Dec 2026; option 2 says "generatively prototyped" itself, so the via line went. No status line under the billboard since 5 Dec 2026 (Sterling on PR 227: no need for "not built yet") |
 | Top left | The chemistry: when polymer chains grow dose by dose, the dosing schedule sets the polymer (same powders, three schedules, three chains) |
 | Top right | The cost comparison from the first poster, word for word |
 | Bottom left | Generative prototyping as a chain: three real prompts from the #204 thread, each with what the agent sent back |
 | Bottom right | The three-auger design over one beaker and one balance, with the dosing animation's three steps marked on it (1 Tilt, 2 Rotate, 3 Tap) and its price set like the first poster's ("$860 + $1500 (scale)") |
-| Footer | QR code for the project page's three-auger section (`vertical-cloud-lab.github.io/powder-doser/#three-auger`, since 9 Dec 2026; it opened the single-auger paper's page before), labelled "Watch it dose, get the CAD:"; the six authors' headshots with names, the VCL and BYU logos, and the HIYER acknowledgement |
+| Footer | QR code for #204's dosing animation on the lab's YouTube channel ([`youtu.be/1LzWxOoK2m8`](https://youtu.be/1LzWxOoK2m8), 35 s, since 10 Dec 2026, Ethan on PR 227; from 9 Dec it opened the project page's three-auger section, and before that the single-auger paper's page), labelled "Scan to watch it dose. More:" over the project page's address; the six authors' headshots with names, numbered affiliations (¹ BYU Mechanical Engineering, ² University of Utah Chemistry; Philip had an asterisk until 10 Dec 2026), the VCL and BYU logos, and the HIYER acknowledgement |
 
 The portrait has the same panels, set out like the first poster's portrait version: a plum band across the top (the
 billboard, with the pictograph beside it at full size), the wide card (chemistry | cost), the prompt chain and the
@@ -120,8 +120,8 @@ text inside the drawings is checked by `build_panels.py` when they are made (28 
    36 × 48 in portrait are still here for other boards.
 4. HIYER's checklist (the student's handout on PR 227) also asks for a caption on every visual, a references section
    and the source of funding. None is on the poster yet.
-5. Scan the QR code from the printed size. It opens the project page's three-auger section only once that section is
-   on `main` (the Pages workflow publishes from `main`); before that it opens the top of the page, the single-auger
-   paper's. [PR 234](https://github.com/vertical-cloud-lab/powder-doser/pull/234) brings over just the section's files,
-   so merging it is enough; PR 227 has the same files. The printed code doesn't change either way.
+5. Scan the QR code from the printed size. It opens the dosing animation on YouTube, which is live now, so it no
+   longer waits on a merge. The video's description links the project page's three-auger section, which goes live
+   once [PR 234](https://github.com/vertical-cloud-lab/powder-doser/pull/234) (or PR 227) is merged; until then that
+   link opens the top of the page, the single-auger paper's.
 6. Send the poster to BYU print services by Thursday 10 December.

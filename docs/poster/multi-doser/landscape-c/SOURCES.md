@@ -34,6 +34,12 @@ Ethan Webster, Sam Charles, William Mulberry, Brandon Munk, Sterling Baird: Etha
 PR 227 (4 Dec 2026). His affiliation: postdoctoral research associate in the Lessard group, Department of Chemistry,
 University of Utah ([group page](https://www.chemistry.utah.edu/lessard-research-group/the-people/); his GitHub
 profile also says University of Utah). **Ask Philip before printing** whether he is happy to be an author and to be quoted.
+Affiliations are numbered, as in a paper's byline: ¹ after the five BYU authors, ² after Philip, and
+"¹Mechanical Engineering, Brigham Young University · ²Chemistry, University of Utah" under the names (`AUTHORS` and
+`AFFILS` in `make_poster.py`), since 10 Dec 2026. Before that only Philip had a mark, an asterisk, which on an author's
+name usually means the corresponding author (Ethan asked on PR 227, 10 Dec 2026, whether it was the standard way). The
+short "Chemistry, University of Utah" matches the BYU entry; with "Department of" in both, the line is 21 in long at
+30 pt and runs into the BYU logo on the 4:3 layout.
 
 ## Top left: the chemistry
 
@@ -87,12 +93,14 @@ gear and red solenoid are in view. Positions are in `dosing_steps()` in `make_po
 
 ## Plum column
 
-Billboard, since 9 Dec 2026: "Our generatively prototyped **three-auger powder dispenser** could be **the answer to
+Billboard, since 9 Dec 2026: "Our generatively prototyped **three-auger powder dispenser** could be **an answer to
 chemists' prayers**", option 2 of [`billboard-options/`](billboard-options/README.md): the student's words in the
 2026-12-04 poster review ([32:01]), word for word, with Sterling's "I like that kind of thing" ([32:30]) and "the answer
 to a chemist's prayer" ([46:32]). Ethan on PR 227 (9 Dec 2026): "change the title to the 'answer to chemist's prayers'
-option from earlier on the big panel (the one presented with the 4 choices)". 125 pt on five lines in the landscape,
-104 pt on six in the portrait's band. Bold phrases may wrap; only "three-auger" is kept whole.
+option from earlier on the big panel (the one presented with the 4 choices)". "An answer" in place of the student's "the
+answer" since 10 Dec 2026: Ethan on PR 227, "Edit title on the panel to 'an answer to chemists' prayers' rather than
+'the answer the chemists' prayers'". 125 pt on five lines in the landscape, 104 pt on six in the portrait's band. Bold
+phrases may wrap; "three-auger" and "an answer" are kept whole (the portrait broke after "an" without that).
 Before it: billboard B ("We designed a three-powder doser to run overnight"), from `../poster-landscape-panels-b.html`,
 with "via generative prototyping" under it (Sterling, PR 227, 5 Dec 2026, in place of the title). Option 2 says
 "generatively prototyped" itself, so the via line went with billboard B (`VIA = None` in `make_poster.py` puts it back
@@ -105,16 +113,21 @@ sidebar figure", same comment). The one-hour wait is Philip's (#117).
 
 ## Footer
 
-QR code: `https://vertical-cloud-lab.github.io/powder-doser/#three-auger` (version 4, error correction M, 33 modules),
-black on white, made by `write_qr()` in `make_poster.py` (`assets/qr_three_auger.svg`, with a PNG twin for PowerPoint).
-It opens the project page's three-auger section: the dosing animation, the design walkthrough, Ethan's Onshape assembly,
-the STEP/STL files, the parts list, the poster and its two animations (`docs/index.html`, `#three-auger`; its files are
-listed in `docs/static/SOURCES.md`). Ethan on PR 227 (9 Dec 2026): "the QR links to the current doser paper. Need to
-link to things for the three-auger model." Until 9 Dec it opened the top of the page, the single-auger paper's. The
-section goes live when it is on `main`: [PR 234](https://github.com/vertical-cloud-lab/powder-doser/pull/234) brings
-over just its files from this branch (Ethan on PR 227, 9 Dec 2026: "QR code still opening the paper"), and PR 227 has the
-same files. Until one of them is merged, the code opens the top of the page, the single-auger paper's. The
-label beside it says what you get: "Watch it dose, get the CAD:" and the page's address without the `#three-auger`.
+QR code, since 10 Dec 2026: `https://youtu.be/1LzWxOoK2m8` (version 3, error correction Q, 29 modules), black on
+white, made by `write_qr()` in `make_poster.py` (`assets/qr_dosing_video.svg`, with a PNG twin for PowerPoint). It opens
+#204's dosing animation on the lab's YouTube channel, "Three-auger powder dispenser: how it doses (CAD animation, BYU
+Vertical Cloud Lab)", 35 s, uploaded public (subscribers not notified) on 10 Dec 2026 from
+`docs/static/videos/tristar_dosing.mp4`, byte for byte. Ethan on PR 227 (10 Dec 2026): "push the dosing animation from
+#204 to the lab YouTube page and make the QR code on the poster link to it." The video's description explains the three
+steps and links the project page's three-auger section (`#three-auger`) and the repository; the upload token can't edit
+it afterwards, so keep that section's id. The label beside the code says what the scan gives, then the project page's
+address for the rest: "Scan to watch it dose. More: vertical-cloud-lab.github.io/powder-doser".
+From 9 to 10 Dec the code opened the project page's three-auger section
+(`https://vertical-cloud-lab.github.io/powder-doser/#three-auger`, version 4, 33 modules), labelled "Watch it dose, get
+the CAD:" (Ethan on PR 227, 9 Dec 2026: "the QR links to the current doser paper. Need to link to things for the
+three-auger model."); that section is live only once it is on `main`
+([PR 234](https://github.com/vertical-cloud-lab/powder-doser/pull/234) or PR 227). Before 9 Dec it opened the top of the
+page, the single-auger paper's.
 
 HIYER acknowledgement: the poster review of 2026-12-04 ([58:30], "it wants us to acknowledge the HIYER program") and
 HIYER's checklist in the student's handout on PR 227 ("Acknowledgements (bottom right)"). Wording from the student's
