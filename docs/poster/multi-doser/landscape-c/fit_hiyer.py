@@ -39,8 +39,8 @@ from fit_board import without_backdrop  # noqa: E402  (paints the browser's grey
 
 PT = 72.0
 SLIDE_EMU = (24414163, 18288000)                  # HIYER's template slide, 26.7 x 20 in
-QR_IN = 2.5                                       # the QR code's side on the full-size posters (make_poster.footer's qs;
-                                                  # 2.75 in until 10 Dec 2026, when the footer was made compact)
+QR_IN = 2.75                                      # the QR code's side on the full-size posters (make_poster.footer's qs;
+                                                  # 2.5 in for a few minutes on 10 Dec 2026, while the footer was compact)
 FIGURE_MIN_PT = 28                                # the smallest type inside the drawings (../panels/build_panels.py)
 LAYOUTS = {   # source stem -> (output stem, slide (w, h) in EMU, the drawings' smallest scale on that poster, its size)
     "poster-4x3": ("poster-hiyer", SLIDE_EMU, min(mp.PIC43, mp.TOP43_S), "48.06 x 36 in landscape (4:3)"),

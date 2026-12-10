@@ -39,7 +39,8 @@ AUTHORS = [  # (first, last, headshot, affiliation mark: AFFILS' superscript num
 AFFILS = "¹Mechanical Engineering, Brigham Young University · ²Chemistry, University of Utah"
 # Acknowledgements: the HIYER program, in the wording of the student's draft (2026-12-04 review, [58:30]), and since
 # 10 Dec 2026 Taylor Sparks (Ethan on PR 227: "Add Taylor Sparks to the acknowledgements (not authors)"). On the
-# landscapes they sit at the foot of the plum column (plum_ack), on the portrait at the foot of the footer.
+# landscapes they sit at the foot of the plum column (plum_ack), on the portrait at the foot of the plum band under the
+# billboard, so the footer keeps its full size (Ethan on PR 227, 10 Dec 2026: "Don't make the footer smaller").
 ACK = ("This work was performed within the High Impact BYU Experiential Research (HIYER) program, "
        "BYU Department of Mechanical Engineering.")
 THANKS = "We thank Taylor Sparks (University of Utah)."
@@ -133,15 +134,46 @@ def chain_card(left, top, w, h, name="overlay_chain", pw=6.45, big=False):
     return "\n".join(out)
 
 
-def hardware_card(left, top, w, h, name="overlay_hardware", price_pt=44):
+# The render on the hardware card. Since 10 Dec 2026 (Ethan on PR 227, 23:40 UTC: "Don't make the footer smaller, just
+# make the other things bigger") it is cut at the empty white strips either side of it, and its labels' column is as
+# wide as the widest label, not a fixed 3.7 in. The card is limited by its width (the labels sit at the render's right),
+# so both let the render print bigger. write_render_crop() makes RENDER from the cleaned render (2188 x 2300 px) by
+# cutting RENDER_CUT px off its left and right; the floor and the legs stay whole. Positions on it (badges, dosing
+# steps, leader lines) stay fractions of the whole render.
+RENDER_SRC = HERE.parent / "panels" / "assets" / "tristar_balance_clean.jpg"
+RENDER_PX = (2188, 2300)
+RENDER_CUT = (77, 83)
+RENDER = "assets/tristar_balance_crop.jpg"
+LAB_PT = 40                                            # the labels at the render's right and the step names (.lab) on the
+                                                       # landscapes: 36 pt until 10 Dec 2026, when the card's spare height
+                                                       # went to them; the portrait's smaller render keeps 36 pt
+
+
+def write_render_crop() -> None:
+    from PIL import Image
+    im = Image.open(RENDER_SRC)
+    assert im.size == RENDER_PX, im.size
+    im.crop((RENDER_CUT[0], 0, RENDER_PX[0] - RENDER_CUT[1], RENDER_PX[1])).save(HERE / RENDER, quality=92)
+
+
+def hardware_card(left, top, w, h, name="overlay_hardware", price_pt=44, lab_pt=LAB_PT):
+    from svgkit_shim import text_width
     out = [f'<div class="card" style="left:{left}in;top:{top:.3f}in;width:{w}in;height:{h:.3f}in"></div>']
-    # the render takes the card's height above the price (8.85 in at LOW_H) as long as the labels keep 3.7 in at
-    # the right; any height left over goes above and below it
-    ih = min(h - 1.677, (w - 4.45) * 2300 / 2188)
-    iw = ih * 2188 / 2300
-    ix, iy = left + 0.2, top + 0.3 + (h - 1.677 - ih) / 2
-    out.append(f'<img class="abs" src="../panels/assets/tristar_balance_clean.jpg" alt="Design render of the three-auger doser '
-               f'over one beaker on one balance" style="left:{ix:.3f}in;top:{iy:.3f}in;width:{iw:.3f}in;height:{ih:.3f}in">')
+    # the render (cut, see RENDER) takes the card's width beside the labels' column, as long as it fits the card's height
+    # above the price; any height left over goes above it and under the price
+    lab_w = max(text_width("Three augers,", lab_pt, 700), text_width("one per powder", lab_pt, 400),
+                text_width("into ", lab_pt, 400) + text_width("one beaker", lab_pt, 700),
+                text_width("on ", lab_pt, 400) + text_width("one balance", lab_pt, 700)) / 72 + 0.1
+    (W0, H0), (c0, c1) = RENDER_PX, RENDER_CUT
+    k = (W0 - c0 - c1) / W0                               # the cut render's share of the whole render's width
+    pad, gap = 0.2, 0.4                                   # the card's inset; render to labels
+    foot = 0.18 + price_pt * 1.2 / 72 + 0.46              # under the render: the price and the card's foot
+    ih = min(h - 0.3 - foot, (w - 2 * pad - gap - lab_w) / k * H0 / W0)
+    iw = ih * W0 / H0                                     # the whole render's width: positions below are fractions of it
+    vx, vw = left + pad, iw * k                           # the cut render as drawn
+    ix, iy = vx - iw * c0 / W0, top + 0.3 + (h - 0.3 - foot - ih) / 2
+    out.append(f'<img class="abs" src="{RENDER}" alt="Design render of the three-auger doser '
+               f'over one beaker on one balance" style="left:{vx:.3f}in;top:{iy:.3f}in;width:{vw:.3f}in;height:{ih:.3f}in">')
     # badges at the auger tips (fractions of the render, from panels/p3_design.html)
     svg = []
     for L, fx, fy, col in (("A", 0.4845, 0.038, "#ec4647"), ("B", 0.1503, 0.1251, "#257de0"), ("C", 0.8381, 0.0819, "#00b894")):
@@ -149,8 +181,9 @@ def hardware_card(left, top, w, h, name="overlay_hardware", price_pt=44):
         svg.append(f'<circle cx="{cx:.3f}" cy="{cy:.3f}" r="0.305" fill="#ffffff" stroke="{col}" stroke-width="0.11"/>'
                    f'<text x="{cx:.3f}" y="{cy + 0.165:.3f}" text-anchor="middle" font-family="Lato, PosterSans, Arial, sans-serif" '
                    f'font-weight="900" font-size="0.47" fill="#191919">{L}</text>')
-    svg += dosing_steps(out, ix, iy, iw, ih)
-    lx = left + iw + 0.55
+    svg += dosing_steps(out, ix, iy, iw, ih, lab_pt)
+    lx = left + w - pad - lab_w                           # the labels flush right (vx + vw + gap when the width limits the
+                                                          # render; further right when its height does, clear of 1 Tilt)
     labels = [
         (0.10, '<b>Three augers,</b><br>one per powder', None),
         (0.4348, 'into <b>one beaker</b>', (0.5018, 0.4348)),
@@ -158,7 +191,8 @@ def hardware_card(left, top, w, h, name="overlay_hardware", price_pt=44):
     ]
     for fy, html, pt in labels:
         y = iy + fy * ih
-        out.append(f'<div class="lab" style="left:{lx:.3f}in;top:{y - 0.30:.3f}in;width:{left + w - lx - 0.2:.3f}in">{html}</div>')
+        out.append(f'<div class="lab" style="left:{lx:.3f}in;top:{y - lab_pt * 0.6 / 72:.3f}in;width:{lab_w:.3f}in;'
+                   f'font-size:{lab_pt}pt">{html}</div>')
         if pt:
             x1, y1 = ix + pt[0] * iw, iy + pt[1] * ih
             svg.append(f'<path d="M{lx - 0.12:.3f},{y1:.3f} L{x1:.3f},{y1:.3f}" fill="none" stroke="#666666" stroke-width="0.03"/>'
@@ -185,7 +219,7 @@ def unit(dx, dy):
     return dx / n, dy / n
 
 
-def dosing_steps(out, ix, iy, iw, ih):
+def dosing_steps(out, ix, iy, iw, ih, lab_pt=LAB_PT):
     """The dosing animation's three steps (1 Tilt, 2 Rotate, 3 Tap), drawn on the render for readers who won't watch
     it, the way the first poster labelled its doser (Rotation, Tapping, Tilt): a plum arrow at each motion, a numbered
     plum disc and the step's name beside it. Tilt is shown on C, whose tube end and actuator are in view; Rotate and Tap
@@ -234,7 +268,8 @@ def dosing_steps(out, ix, iy, iw, ih):
         svg.append(f'<circle cx="{x0 + r:.3f}" cy="{yc:.3f}" r="{r}" fill="{PLUM}"/>'
                    f'<text x="{x0 + r:.3f}" y="{yc + 0.125:.3f}" text-anchor="middle" font-family="Lato, PosterSans, Arial, sans-serif" '
                    f'font-weight="900" font-size="0.36" fill="#ffffff">{num}</text>')
-        out.append(f'<div class="lab step" style="left:{x0 + 2 * r + 0.1:.3f}in;top:{yc - 0.30:.3f}in"><b>{word}</b></div>')
+        out.append(f'<div class="lab step" style="left:{x0 + 2 * r + 0.1:.3f}in;top:{yc - lab_pt * 0.6 / 72:.3f}in;'
+                   f'font-size:{lab_pt}pt"><b>{word}</b></div>')
         if lead:
             p0, p1 = at(lead[0], lead[1]), at(lead[2], lead[3])
             svg.append(f'<path d="M{p0[0]:.3f},{p0[1]:.3f} L{p1[0]:.3f},{p1[1]:.3f}" fill="none" stroke="#666666" stroke-width="0.03"/>')
@@ -244,11 +279,13 @@ def dosing_steps(out, ix, iy, iw, ih):
 def footer(left=22.75, right=51.47, top=30.6, ps=2.15, lw=5.72, affil_w=None, qs=2.75, compact=False, ack=True):
     """QR code and address at the left, headshots with names in the middle, the logos at the right. ps is the
     headshots' side, lw the VCL logo's width (BYU's scales with it), affil_w the affiliation line's box (default: the
-    width of the names), qs the QR code's side, all in inches.
-    compact=True (every layout since 10 Dec 2026; Ethan on PR 227: "more concerned about the 4 panels than the authors
-    and such below"): the names and the affiliation line at 29 pt, the affiliations right under the names, the QR code
-    and logos level with the headshots' tops. ack=False leaves the acknowledgements out of the footer: the landscapes
-    set them at the foot of the plum column instead (plum_ack)."""
+    width of the names), qs the QR code's side, all in inches. Every layout uses the full-size footer: names 32 pt,
+    affiliations 30 pt, QR code 2.75 in, headshots 2.0 in (4:3) or 2.15 in, the logos as before. compact=True (names
+    and affiliations 29 pt, the affiliations right under the names, the QR code and logos level with the headshots'
+    tops) was on every layout for a few minutes on 10 Dec 2026, with smaller headshots, QR code and logos, until Ethan
+    wrote on PR 227 (23:40 UTC): "Don't make the footer smaller, just make the other things bigger". ack=False leaves
+    the acknowledgements out of the footer (every layout): the landscapes set them at the foot of the plum column and
+    the portrait at the foot of its plum band (plum_ack)."""
     out = []
     qx, qy = left, top + (0.0 if compact else 0.15)
     out.append(f'<img class="abs" src="{QR_ASSET}" alt="QR code: {QR_URL.split("//")[1]}" '
@@ -270,8 +307,8 @@ def footer(left=22.75, right=51.47, top=30.6, ps=2.15, lw=5.72, affil_w=None, qs
     ay = top + ps + 0.08 + 2 * name_pt * 1.12 / 72 + 0.12 if compact else top + ps + 1.25
     out.append(f'<div class="affil" style="left:{ac - aw / 2:.3f}in;top:{ay:.3f}in;width:{aw:.3f}in;font-size:{29 if compact else 30}pt">'
                f'{AFFILS}</div>')
-    if ack:
-        for k, line in enumerate((ACK, THANKS) if compact else (ACK + " " + THANKS,)):
+    if ack:                         # two lines: the HIYER line alone is 25.4 in wide at 30 pt
+        for k, line in enumerate((ACK, THANKS)):
             out.append(f'<div class="affil" style="left:{ac - 14:.3f}in;top:{ay + (0.47 if compact else 0.53) * (k + 1):.3f}in;'
                        f'width:28in;font-size:{29 if compact else 30}pt">{line}</div>')
     ly = top + (0.0 if compact else 0.15)
@@ -282,17 +319,19 @@ def footer(left=22.75, right=51.47, top=30.6, ps=2.15, lw=5.72, affil_w=None, qs
     return "\n".join(out)
 
 
-def footer_h(ps, compact=True, ack=False):
-    """The footer's height (in) from the headshots' top to the last line's foot."""
-    name_pt = 29 if compact else 32
-    h = ps + 0.08 + 2 * name_pt * 1.12 / 72 + 0.12 + 29 * 1.2 / 72
-    return h + (2 * 0.47 if ack else 0.0)
+def footer_h(ps, compact=False, ack=False):
+    """The footer's height (in) from the headshots' top to the last line's foot (the QR code and logos end above it)."""
+    if compact:
+        h = ps + 0.08 + 2 * 29 * 1.12 / 72 + 0.12 + 29 * 1.2 / 72
+        return h + (2 * 0.47 if ack else 0.0)
+    h = ps + 1.25 + 30 * 1.2 / 72              # the affiliation line, 1.25 in under the headshots (the names between)
+    return h + (2 * 0.53 if ack else 0.0)
 
 
-def plum_ack(x, y_bottom, w, pt=29) -> str:
+def plum_ack(x, y_bottom, w, pt=30) -> str:
     """The acknowledgements at the foot of the plum column, in white, ending at y_bottom (in): the HIYER program, as
     the student's draft had it, and Taylor Sparks (Ethan, PR 227, 10 Dec 2026: "Add Taylor Sparks to the
-    acknowledgements (not authors)")."""
+    acknowledgements (not authors)"). 30 pt, the size the HIYER line had in the footer (29 pt for a few minutes)."""
     from svgkit_shim import text_width
     unit = "BYU Department of Mechanical Engineering."    # kept on one line
     words, lines, cur = ACK.replace(unit, unit.replace(" ", "\u00a0")).split(" "), [], ""
@@ -449,13 +488,14 @@ def poster_landscape() -> str:
     """54 x 36 in, the first poster's landscape geometry: plum column at the left, cards at the right. No title row:
     the cards start at the top. Since 10 Dec 2026 (Ethan on PR 227: "see what can be done to maximize the size of
     things on the 4 panel area"): narrower margins (0.9 in at the right, 1.03 in after the plum column), the top
-    drawings at 111 % to fill the wider card, the bridge under the chemistry, a compact footer, and the
-    acknowledgements at the foot of the plum column."""
+    drawings at 111 % to fill the wider card, the bridge under the chemistry, the acknowledgements at the foot of the
+    plum column, and the footer at its full size ("Don't make the footer smaller, just make the other things bigger"),
+    with 0.75 in between the rows, 0.5 in above the footer and the render cut at its empty sides (RENDER)."""
     body = []
     pw, ph = p0_size()
     plum_w = 20.37
     body.append(f'<div class="plum" style="left:0;top:0;width:{plum_w}in;height:36in"></div>')
-    L, R, top, gap, ps = 21.4, 53.1, 0.9, 0.85, 1.7
+    L, R, top, gap, ps = 21.4, 53.1, 0.9, 0.75, 2.15
     foot = 35.5 - footer_h(ps)                        # the footer's last line ends 0.5 in above the page's foot
     ack = plum_ack(1.42, 35.5, plum_w - 2.6)
     ack_top = float(ack.split("top:")[1].split("in")[0])
@@ -473,13 +513,13 @@ def poster_landscape() -> str:
     body.append(top_card(L, top, cw, chem_x, chem_x + 13.40 * s + 0.55, h=card_h, s=s))
     hy = top + card_h + gap                           # lower headings; their cards 2.836 in below, as on the first poster
     cy = hy + 2.836
-    low_h = foot - 0.55 - cy
+    low_h = foot - 0.5 - cy
     wc, g = 14.6, 1.1                                 # chain card, gap; the hardware card takes the rest
     body.append(heading(H_CHAIN, L - 0.13, hy, wc + 0.4))
     body.append(chain_card(L, cy, wc, low_h, pw=7.0, big=True))
     body.append(heading(H_HW, L + wc + g, hy, cw - wc - g))
     body.append(hardware_card(L + wc + g, cy, cw - wc - g, low_h, price_pt=48))
-    body.append(footer(L, R, foot, ps=ps, lw=4.9, affil_w=18.0, qs=2.5, compact=True, ack=False))
+    body.append(footer(L, R, foot, ps=ps, lw=5.72, qs=2.75, ack=False))
     return "\n".join(body)
 
 
@@ -538,12 +578,15 @@ def flow_aids(L, R, ht, chem_x, cost_x, card_bottom, hy, chain_x, hw_x, name, pt
 def poster_landscape_43() -> str:
     """48.06 x 36 in: poster C's landscape in HIYER's 4:3 shape (see W43). Since 10 Dec 2026 (Ethan on PR 227: "see
     what can be done to maximize the size of things on the 4 panel area so that it is more readable (more concerned
-    about the 4 panels than the authors and such below)"): the cards start 0.85 in from the top instead of 1.8 in,
-    reach 0.75 in from the right edge instead of 1.6 in and start 0.9 in after the plum column instead of 1.6 in; the
-    footer is compact (headshots 1.55 in instead of 2.0, names and affiliations 28 pt, QR code 2.5 in) with the
-    acknowledgements moved to the foot of the plum column. So the cards are 28.4 in wide instead of 26.9, the top
-    drawings print at 99 % instead of 93 %, the lower cards are 14.5 in tall instead of 12.3, the prompts are 36 pt
-    instead of 32, the agent's pictures 4.3 in tall instead of 3.6, and the render 10.2 in tall instead of 8.8."""
+    about the 4 panels than the authors and such below)"), then "Don't make the footer smaller, just make the other
+    things bigger": the cards start 0.75 in from the top instead of 1.8 in, reach 0.75 in from the right edge instead
+    of 1.6 in and start 0.9 in after the plum column instead of 1.6 in; the rows are 0.75 in apart instead of 1.25 in
+    and the footer 0.5 in under them; the acknowledgements moved to the foot of the plum column; the footer keeps its
+    full size (headshots 2.0 in, names 32 pt, affiliations 30 pt, QR code 2.75 in, logos 5.2 in) and ends 0.5 in
+    above the page's foot instead of 1.1 in. So the cards are 28.4 in wide instead of 26.9, the top drawings print at
+    99 % instead of 93 %, the lower cards are 14.2 in tall instead of 12.3, the prompts are 36 pt instead of 32,
+    the agent's pictures 4.2 in tall instead of 3.6, the render, cut at its empty sides, 10.6 in tall instead of 8.8,
+    and its labels 40 pt instead of 36."""
     body = []
     pw, ph = p0_size()
     pw, ph = pw * PIC43, ph * PIC43
@@ -560,7 +603,7 @@ def poster_landscape_43() -> str:
     L = PLUM43 + GUT43                   # the cards' left edge
     R = W43 - GUT43R                     # and right edge
     cw = R - L                           # 28.41 in (26.86 until 10 Dec 2026)
-    top, gap, ps = 0.85, 0.85, 1.55
+    top, gap, ps = 0.75, 0.75, 2.0
     foot = 35.5 - footer_h(ps)
     s = TOP43_S
     card_h = top_card_h(s)
@@ -569,7 +612,7 @@ def poster_landscape_43() -> str:
     body.append(top_card(L, top, cw, chem_x, cost_x, h=card_h, s=s, name="overlay_bridge_43"))
     hy = top + card_h + gap
     cy = hy + 2.836
-    low_h = foot - 0.55 - cy
+    low_h = foot - 0.5 - cy
     wc, g = 13.4, 0.9                    # chain card, gap; the hardware card takes the rest
     body.append(heading(H_CHAIN, L - 0.13, hy, wc + 0.4))
     body.append(chain_card(L, cy, wc, low_h, name="overlay_chain_43", pw=6.3, big=True))
@@ -579,7 +622,7 @@ def poster_landscape_43() -> str:
         e = max(0.0, (card_h - top_card_h(s)) / 4)
         body.append(flow_aids(L, R, top + 0.5 + e, chem_x + 0.04, cost_x - 0.15, top + card_h, hy,
                               L - 0.13, L + wc + g, name="overlay_flow_43"))
-    body.append(footer(L, R, foot, ps=ps, lw=4.6, affil_w=16.5, qs=2.5, compact=True, ack=False))
+    body.append(footer(L, R, foot, ps=ps, lw=5.2, affil_w=16.5, qs=2.75, ack=False))
     return "\n".join(body)
 
 
@@ -589,8 +632,9 @@ PORTRAIT_BILL = (104, 6)    # (pt, lines) in the band beside the pictograph, 14.
 def poster_portrait() -> str:
     """36 x 48 in, the first poster's portrait arrangement: a plum band across the top (here with the pictograph
     beside the billboard, as the landscape keeps it in the plum column), one wide card with two halves (and, since
-    10 Dec 2026, the bridge under the chemistry), two cards below, and the footer, compact since 10 Dec 2026 with the
-    acknowledgements as its last two lines (the band has no room for them)."""
+    10 Dec 2026, the bridge under the chemistry), two cards below, and the footer at its full size. The
+    acknowledgements sit at the foot of the band under the billboard, as they sit at the foot of the landscapes' plum
+    column (for a few minutes on 10 Dec 2026 they were the footer's last two lines, with the footer made smaller)."""
     L, R = 1.84, 34.16
     cw = R - L
     pic_w, pic_h = p0_size()          # full size, as in the landscape (its smallest words 32 pt)
@@ -602,17 +646,20 @@ def poster_portrait() -> str:
     via_pt = round(VIA_PT * bill_pt / BILL_PT)
     bill_h = bill_lines * bill_pt * 1.13 / 72
     via_h = via_pt * 1.15 / 72 + VIA_GAP if VIA else 0.0
-    by = (band - bill_h - via_h) / 2             # the billboard (and its via line, if any), centred in the band
     bw = px - 0.55 - L
+    ack = plum_ack(L, band - 0.45, bw - 0.4)     # the acknowledgements at the band's foot, under the billboard
+    ack_top = float(ack.split("top:")[1].split("in")[0])
+    by = (ack_top - 0.5 - bill_h - via_h) / 2    # the billboard (and its via line, if any), centred above them
     body.append(f'<h1 class="bill" style="left:{L}in;top:{by:.3f}in;width:{bw:.3f}in;font-size:{bill_pt}pt">{BILL}</h1>')
     if VIA:
         body.append(f'<p class="via" style="left:{L}in;top:{by + bill_h + VIA_GAP:.3f}in;width:{bw:.3f}in;font-size:{via_pt}pt">{VIA}</p>')
     body.append(f'<img class="abs" src="{P0_SVG}" alt="{PICTO_ALT}" '
                 f'style="left:{px:.3f}in;top:{pad}in;width:{pic_w:.3f}in;height:{pic_h}in">')
+    body.append(ack)
     w1, gap2 = 16.0, 1.2              # chain card, gap; the hardware card takes the rest
     x2 = L + w1 + gap2
-    ps = 1.6
-    foot = 47.5 - footer_h(ps, ack=True)
+    ps = 2.15
+    foot = 47.5 - footer_h(ps)
     T, row_gap = band + 0.55, 0.55
     card_h = top_card_h(1.0)
     hb = T + card_h + row_gap
@@ -623,8 +670,8 @@ def poster_portrait() -> str:
     body.append(heading(H_CHAIN, L - 0.13, hb, w1))
     body.append(chain_card(L, cy, w1, low_h, name="overlay_chain_portrait", pw=8.5))
     body.append(heading(H_HW, x2, hb, R - x2))
-    body.append(hardware_card(x2, cy, R - x2, low_h, name="overlay_hardware_portrait"))
-    body.append(footer(L, R, foot, ps=ps, qs=2.5, lw=4.6, compact=True, ack=True))   # logos clear of the acknowledgements
+    body.append(hardware_card(x2, cy, R - x2, low_h, name="overlay_hardware_portrait", lab_pt=36))
+    body.append(footer(L, R, foot, ps=ps, qs=2.75, lw=5.72, ack=False))
     return "\n".join(body)
 
 
@@ -669,7 +716,7 @@ html, body {{ margin: 0; padding: 0; background: #8c8c8c; }}
 .out img {{ width: 100%; height: 100%; object-fit: contain; display: block; }}
 .out figcaption {{ position: absolute; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.92); font-size: 30pt; white-space: nowrap;
                    font-weight: 700; line-height: 1.2; padding: 0.06in 0.16in 0.1in; }}
-.lab {{ font-size: 36pt; line-height: 1.2; white-space: nowrap; }}
+.lab {{ font-size: {LAB_PT}pt; line-height: 1.2; white-space: nowrap; }}
 .kick {{ font-size: 32pt; line-height: 1.2; font-weight: 900; color: {PLUM}; white-space: nowrap; }}
 .price {{ font-size: 44pt; line-height: 1.2; }}
 .url {{ font-size: 30pt; line-height: 1.2; }}
@@ -704,6 +751,7 @@ if (!matchMedia('print').matches) {{ addEventListener('resize', fit); fit(); }}
 
 
 def main() -> None:
+    write_render_crop()
     (HERE / "poster.html").write_text(page(poster_landscape(), 54, 36,
         "Our generatively prototyped three-auger powder dispenser could allow chemists to go home at night (multi-doser poster C, landscape, 54 x 36 in)"))
     (HERE / "poster-portrait.html").write_text(page(poster_portrait(), 36, 48,
