@@ -68,11 +68,24 @@ pictures and prices are the first poster's).
 
 Since 10 Dec 2026 the figure is cut down to one market comparison (Ethan on PR 227: "This will be printed very small,
 so also adjust the cost comparison figure to focus on only a few of the most relevant pictures in it so that they can be
-bigger (maybe only one market comparison)"): layout b of [`make_cost_focus.py`](make_cost_focus.py), two pictures cut
-unchanged from `../figures/bottleneck_panel.png` ([`assets/cost/`](assets/cost)): the Quantos with the figure's own
-"$75k" and the Mettler Toledo logo, and the Autotrickler v4's jammed tube with its own "Jamming (fine powders)". The one
-line set again is the figure's "$500 + $1500 (scale)", same words. The heading is unchanged. The other layouts, and the
-whole figure, are in [`options/`](options/README.md#the-cost-figure-costpng).
+bigger (maybe only one market comparison)"). Since the second round that day it is layout a of
+[`make_cost_focus.py`](make_cost_focus.py) (Ethan on PR 227: "For the cost comparison, go with option a and add the
+note about rotation only for the autotrickler"): three pictures cut unchanged from `../figures/bottleneck_panel.png`
+([`assets/cost/`](assets/cost)): the Quantos with the figure's own "$75k" and the Mettler Toledo logo, the Autotrickler
+v4 photo with its own "Autotrickler v4" band, and its jammed tube with its own "Jamming (fine powders)". Set again: the
+figure's "$500 + $1500 (scale)" under the two photos, and the figure's "Rotation-only" (its label on the auger picture
+next to the Autotrickler, left out to keep the photos big) on a dark band across the foot of the Autotrickler photo,
+white, 31 pt, after a turning arrow, like the photo's own top band. For a day before that the poster had layout b (the
+Quantos and the jammed tube alone). The heading is unchanged. The other layouts, and the whole figure, are in
+[`options/`](options/README.md#the-cost-figure-costpng).
+
+**The link from the chemistry** (since 10 Dec 2026, Ethan on PR 227: "try something to connect the two top panels that
+demonstrates how we arrived at powder dosers as a solution for the chemistry problem"): under the chemistry drawing, in
+plum, 40 pt, "These doses are powders, so to automate them, / a lab needs a **powder doser**", and a plum arrow from it,
+along under the drawings and up to the Quantos, the commercial powder doser the cost figure starts with. The reasoning is
+the project's: Philip's monomers are solids dosed by mass (0.25 to 5 g a dose, #117; his glovebox trial used a solid
+norbornene monomer), so doing his schedule without a person means dispensing powder on a timer. `BRIDGE` in
+`make_poster.py` (None takes it off).
 
 ## Bottom left: the prompts and what came back (issue #204)
 
@@ -124,6 +137,11 @@ The pictograph is `../panels/p0_pictograph_c.html`, made by `../panels/make_pane
 `p0_pictograph_b.html`'s strips with "For example," in place of its "Example schedule, not test data:" lead-in, without
 its grey source line, and with more room between its rows ("Vertical spacing a bit cramped for the bottom left-most
 sidebar figure", same comment). The one-hour wait is Philip's (#117).
+Its two day scenes were redrawn on 10 Dec 2026 (Ethan on PR 227: "Keep the original graphic for the left panel but do
+some work on the two images of the chemist working (dosing by hand and loading the augers)"): `scenes="c"` in
+`p0_pictograph`, with the figures `chemist_dosing` and `chemist_pouring` and the props `jar` and `wall_clock` in
+`../panels/cartoon.py`, all drawn for the poster. The doser icon has a hopper on each auger there (`icon_tristar(...,
+hoppers=True)`). Posters A and B keep the first drawings.
 
 ## Footer
 
@@ -142,6 +160,14 @@ the CAD:" (Ethan on PR 227, 9 Dec 2026: "the QR links to the current doser paper
 three-auger model."); that section is live only once it is on `main`
 ([PR 234](https://github.com/vertical-cloud-lab/powder-doser/pull/234) or PR 227). Before 9 Dec it opened the top of the
 page, the single-auger paper's.
+
+Compact since 10 Dec 2026 (Ethan on PR 227: "see what can be done to maximize the size of things on the 4 panel area so
+that it is more readable (more concerned about the 4 panels than the authors and such below)"): smaller headshots, names
+and affiliations at 29 pt, a 2.5 in QR code (2.75 in before), and on the landscapes the acknowledgements at the foot of
+the plum column, in white, instead of under the affiliations.
+
+Taylor Sparks, in the acknowledgements since 10 Dec 2026: Ethan on PR 227, "Add Taylor Sparks to the acknowledgements
+(not authors)". The line says only "We thank Taylor Sparks (University of Utah)."; what for is Ethan's to add.
 
 HIYER acknowledgement: the poster review of 2026-12-04 ([58:30], "it wants us to acknowledge the HIYER program") and
 HIYER's checklist in the student's handout on PR 227 ("Acknowledgements (bottom right)"). Wording from the student's

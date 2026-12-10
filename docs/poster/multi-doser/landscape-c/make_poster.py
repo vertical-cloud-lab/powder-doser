@@ -541,8 +541,8 @@ def poster_landscape_43() -> str:
     reach 0.75 in from the right edge instead of 1.6 in and start 0.9 in after the plum column instead of 1.6 in; the
     footer is compact (headshots 1.55 in instead of 2.0, names and affiliations 28 pt, QR code 2.5 in) with the
     acknowledgements moved to the foot of the plum column. So the cards are 28.4 in wide instead of 26.9, the top
-    drawings print at 99 % instead of 93 %, the lower cards are 14.6 in tall instead of 12.3, the prompts are 36 pt
-    instead of 32, and the render is 10.1 in tall instead of 8.8."""
+    drawings print at 99 % instead of 93 %, the lower cards are 14.5 in tall instead of 12.3, the prompts are 36 pt
+    instead of 32, the agent's pictures 4.3 in tall instead of 3.6, and the render 10.2 in tall instead of 8.8."""
     body = []
     pw, ph = p0_size()
     pw, ph = pw * PIC43, ph * PIC43

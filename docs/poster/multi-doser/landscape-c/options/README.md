@@ -1,5 +1,7 @@
 # Poster C: options for the pictograph, the cost figure and the flow between the panels
 
+> **Since the second round on 10 Dec 2026** the poster has moved on from these: Ethan kept the pictograph on the poster (with its two chemist scenes redrawn), chose cost layout **a** with a "Rotation-only" note on the Autotrickler, and asked for bigger panels and a link between the two top panels. The files here were made before that, so they show cost layout b, the first chemists and the old margins. See [`../README.md`](../README.md).
+
 Asked for on PR 227 by Ethan (10 Dec 2026): "On the left panel make any text on the graphic that is gray and not high
 contrast a higher contrast color like yellow or white. Also provide some other options for that graphic. This will be
 printed very small, so also adjust the cost comparison figure to focus on only a few of the most relevant pictures in it

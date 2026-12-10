@@ -17,17 +17,17 @@ no issue or PR numbers on the poster.
 | [`poster.html`](poster.html), [`poster-portrait.html`](poster-portrait.html) | The sources the others are made from (open in Chrome), both written by [`make_poster.py`](make_poster.py) |
 | [`SOURCES.md`](SOURCES.md) | Where every word, number and picture comes from (what used to be fine print) |
 | [`chemistry-options/`](chemistry-options) | Other ways to draw the top-left chemistry panel, and published figures to borrow ideas from |
-| [`options/`](options) | **Options from 10 Dec 2026** (Ethan on PR 227): three other pictographs, four other cost layouts, and four ways to make the four panels flow (linking words, arrows, a question over each heading), each in the HIYER file; the flow options as PDFs ready to print. Made by [`make_options.py`](make_options.py) ([README](options/README.md)) |
+| [`options/`](options) | **Options from 10 Dec 2026, first round** (Ethan on PR 227; made before the second round, so they show cost layout b, the old chemists and the old margins): three other pictographs, four other cost layouts, and four ways to make the four panels flow (linking words, arrows, a question over each heading), each in the HIYER file; the flow options as PDFs ready to print. Made by [`make_options.py`](make_options.py) ([README](options/README.md)) |
 | [`billboard-options/`](billboard-options) | The billboards said in the 2026-12-04 poster review, set side by side in the plum column (made by [`billboard_options.py`](billboard_options.py)) |
 
 | Place | Panel |
 |---|---|
-| Plum column | The billboard, "Our generatively prototyped **three-auger powder dispenser** could allow **chemists to go home at night**" (since 10 Dec 2026, Ethan on PR 227: "Change the title again from 'could be an answer to chemists' prayers' to 'could allow chemists to go home at night'"; the ending is Sterling's line from the 2026-12-04 review, option 4 of [`billboard-options/`](billboard-options)), and below it the by-hand vs. doser pictograph without its fine print. Its doser row says "can continue overnight" (Ethan on PR 227, 9 Dec 2026; it said "would" before). Since 10 Dec 2026 its secondary words (the times, "gone home: no doses until 8 AM", "loads the powders", the z's) are white instead of lavender grey, for printing small (Ethan on PR 227: "make any text on the graphic that is gray and not high contrast a higher contrast color like yellow or white"); other pictographs are in [`options/`](options/README.md#the-pictograph-pictographpng). From 9 to 10 Dec the billboard ended "could be an answer to chemists' prayers" (option 2, the student's line). Until 9 Dec it was billboard B, "We designed a three-powder doser to run overnight", with "via generative prototyping" under it in place of the title that sat at the top right until 5 Dec 2026; the billboards since say "generatively prototyped" themselves, so the via line went. No status line under the billboard since 5 Dec 2026 (Sterling on PR 227: no need for "not built yet") |
-| Top left | The chemistry: when polymer chains grow dose by dose, the dosing schedule sets the polymer (same powders, three schedules, three chains) |
-| Top right | The cost comparison: the first poster's heading word for word, and since 10 Dec 2026 one market comparison from its figure, so the pictures print bigger (Ethan on PR 227: "focus on only a few of the most relevant pictures in it so that they can be bigger (maybe only one market comparison)"): the Mettler Toledo Quantos ($75k) and the $500 trickler's jammed tube ("Jamming (fine powders)", "$500 + $1500 (scale)"), both cut unchanged from that figure (layout b of [`make_cost_focus.py`](make_cost_focus.py)). Until then the whole figure, word for word, as Sterling asked on 5 Dec 2026; it and layouts a, c and d are in [`options/`](options/README.md#the-cost-figure-costpng) |
+| Plum column | The billboard, "Our generatively prototyped **three-auger powder dispenser** could allow **chemists to go home at night**" (since 10 Dec 2026, Ethan on PR 227: "Change the title again from 'could be an answer to chemists' prayers' to 'could allow chemists to go home at night'"; the ending is Sterling's line from the 2026-12-04 review, option 4 of [`billboard-options/`](billboard-options)), and below it the by-hand vs. doser pictograph without its fine print. Its doser row says "can continue overnight" (Ethan on PR 227, 9 Dec 2026; it said "would" before). Since 10 Dec 2026 its secondary words (the times, "gone home: no doses until 8 AM", "loads the powders", the z's) are white instead of lavender grey, for printing small (Ethan on PR 227: "make any text on the graphic that is gray and not high contrast a higher contrast color like yellow or white"); other pictographs are in [`options/`](options/README.md#the-pictograph-pictographpng). From 9 to 10 Dec the billboard ended "could be an answer to chemists' prayers" (option 2, the student's line). Until 9 Dec it was billboard B, "We designed a three-powder doser to run overnight", with "via generative prototyping" under it in place of the title that sat at the top right until 5 Dec 2026; the billboards since say "generatively prototyped" themselves, so the via line went. No status line under the billboard since 5 Dec 2026 (Sterling on PR 227: no need for "not built yet"). Since the second round on 10 Dec 2026, the pictograph's two day scenes are redrawn (Ethan on PR 227: "Keep the original graphic for the left panel but do some work on the two images of the chemist working (dosing by hand and loading the augers)"): by hand, the chemist tips a spatula of A into the flask, the grains falling into its mouth, with jars of A and B on the bench and a wall clock with a looping arrow (again every hour); with the doser, the chemist pours a jar of A into the hopper on A's auger, with the jars of B and C waiting, and the doser has a hopper on each auger, day and night. The figure is new too: in profile, with safety glasses, a smile on the face rather than on the chin, outlined sleeves and blue gloves (`cartoon.chemist_dosing`, `cartoon.chemist_pouring`; before and after: [`previews/chemists-before-after.png`](previews/chemists-before-after.png)). The landscapes also put the acknowledgements at the foot of the plum column, in white (below) |
+| Top left | The chemistry: when polymer chains grow dose by dose, the dosing schedule sets the polymer (same powders, three schedules, three chains). Under the drawing since 10 Dec 2026, the link to the cost panel (Ethan on PR 227: "try something to connect the two top panels that demonstrates how we arrived at powder dosers as a solution for the chemistry problem"): "These doses are powders, so to automate them, / a lab needs a **powder doser**" in plum, with a plum arrow from it to the cost figure's Quantos, a commercial powder doser. It reads into the cost heading, "powder dispensing is a major bottleneck". `BRIDGE` in [`make_poster.py`](make_poster.py) |
+| Top right | The cost comparison: the first poster's heading word for word, and one market comparison from its figure (Ethan on PR 227, 10 Dec 2026). Since the second round that day, layout a ("For the cost comparison, go with option a and add the note about rotation only for the autotrickler"): the Mettler Toledo Quantos ($75k), then the Autotrickler v4 photo beside its jammed tube, with "$500 + $1500 (scale)" under the two, and the first figure's "Rotation-only" on a dark band across the foot of the Autotrickler photo, with a turning arrow, set like the photo's own "Autotrickler v4" band. All three pictures are cut unchanged from the first poster's figure ([`make_cost_focus.py`](make_cost_focus.py)). For a day before that, layout b (the Quantos and the jammed tube alone); until then the whole figure, word for word, as Sterling asked on 5 Dec 2026. The whole figure and layouts b, c and d are in [`options/`](options/README.md#the-cost-figure-costpng) |
 | Bottom left | Generative prototyping as a chain: three real prompts from the #204 thread, each with what the agent sent back |
 | Bottom right | The three-auger design over one beaker and one balance, with the dosing animation's three steps marked on it (1 Tilt, 2 Rotate, 3 Tap) and its price set like the first poster's ("$860 + $1500 (scale)") |
-| Footer | QR code for #204's dosing animation on the lab's YouTube channel ([`youtu.be/1LzWxOoK2m8`](https://youtu.be/1LzWxOoK2m8), 35 s, since 10 Dec 2026, Ethan on PR 227; from 9 Dec it opened the project page's three-auger section, and before that the single-auger paper's page), labelled "Scan to watch it dose. More:" over the project page's address; the six authors' headshots with names, numbered affiliations (¹ BYU Mechanical Engineering, ² University of Utah Chemistry; Philip had an asterisk until 10 Dec 2026), the VCL and BYU logos, and the HIYER acknowledgement |
+| Footer | QR code for #204's dosing animation on the lab's YouTube channel ([`youtu.be/1LzWxOoK2m8`](https://youtu.be/1LzWxOoK2m8), 35 s, since 10 Dec 2026, Ethan on PR 227; from 9 Dec it opened the project page's three-auger section, and before that the single-auger paper's page), labelled "Scan to watch it dose. More:" over the project page's address; the six authors' headshots with names, numbered affiliations (¹ BYU Mechanical Engineering, ² University of Utah Chemistry; Philip had an asterisk until 10 Dec 2026), the VCL and BYU logos, and the HIYER acknowledgement. Compact since 10 Dec 2026 (Ethan on PR 227: "more concerned about the 4 panels than the authors and such below"): headshots 1.55 in on the HIYER layout (2.0 before), names and affiliations at 29 pt, the QR code 2.5 in (2.75 before), and the acknowledgements, now with "We thank Taylor Sparks (University of Utah)." ("Add Taylor Sparks to the acknowledgements (not authors)"), moved to the foot of the plum column on the landscapes; on the portrait they are the footer's last two lines |
 
 The portrait has the same panels, set out like the first poster's portrait version: a plum band across the top (the
 billboard, with the pictograph beside it at full size), the wide card (chemistry | cost), the prompt chain and the
@@ -38,10 +38,21 @@ hardware side by side, and the footer. Without the title row, the pictograph is 
 portrait at HIYER's size on 9 Dec 2026, then wrote "Meant landscape. Fix that." The landscape is 3:2 and the slide 4:3,
 so [`make_poster.py`](make_poster.py) lays the landscape out again in the slide's shape at 9/5 of its size, 48.06 × 36 in
 ([`poster-4x3.html`](poster-4x3.html)), and [`fit_hiyer.py`](fit_hiyer.py) shrinks that by 5/9 onto the slide, as it did
-the portrait. Same panels and words in the same places; the 6 in it is narrower than the 54 × 36 in landscape come from:
-- the plum column, 18 in instead of 20.4 in: the billboard at 110 pt instead of 125 pt (still five lines), the pictograph at 92 % (its words 29 pt instead of 32 pt);
-- the gutters either side of the cards, 1.6 in instead of 2.4 and 2.5 in;
-- the top card's two drawings at 93 % (chemistry and the cost figure; the headings keep 48 pt), the chain card's prompts 6.3 in wide instead of 6.45 in, and smaller headshots (2.0 in) and logos in the footer.
+the portrait. Same panels and words in the same places; the 6 in it is narrower than the 54 × 36 in landscape come
+from the plum column, 18 in instead of 20.4 in: the billboard at 110 pt instead of 125 pt (still five lines), the
+pictograph at 92 % (its words 29 pt instead of 32 pt).
+
+**Bigger panels** (since 10 Dec 2026; Ethan on PR 227: "see what can be done to maximize the size of things on the 4
+panel area so that it is more readable (more concerned about the 4 panels than the authors and such below)"). On the
+48.06 × 36 in layout behind the HIYER file:
+- the cards start 0.85 in from the top (1.8 in before), 0.9 in after the plum column (1.6 in) and end 0.75 in from the right edge (1.6 in), so they are 28.4 in wide instead of 26.9 in;
+- the top card's chemistry and cost drawings are at 99 % (93 % before), and the card is taller to hold the link between them;
+- the footer is compact: headshots 1.55 in (2.0 in), names and affiliations at 29 pt (32 and 30 pt), the QR code 2.5 in (2.75 in), the logos 4.6 in wide (5.2 in), and the acknowledgements moved to the foot of the plum column;
+- so the lower cards are 14.5 in tall instead of 12.3 in: the prompts are 36 pt (32 pt before) with 32 pt captions (30 pt), the agent's three pictures 4.3 in tall (3.6 in), the render 10.2 in tall (8.8 in) and the price 48 pt (44 pt); the top drawings are 13.3 in wide (12.5 in).
+
+The 54 × 36 in landscape got the same treatment (cards from 21.4 to 53.1 in, top drawings at 111 %), and the portrait
+the compact footer and the link between the top panels. Before and after at HIYER's size:
+[`previews/bigger-panels-before-after.png`](previews/bigger-panels-before-after.png).
 
 HIYER's template notes and handout put its print at 150 % of the slide (40 × 30 in):
 
@@ -49,10 +60,15 @@ HIYER's template notes and handout put its print at 150 % of the slide (40 × 30
 |---|---|---|---|
 | Billboard | 110 pt | 61 pt | 92 pt |
 | Headings | 48 pt | 27 pt | 40 pt |
-| Prompts, names, labels | 32–44 pt | 18–24 pt | 27–37 pt |
-| Smallest live text (QR label, captions, affiliation) | 30 pt | 17 pt | 25 pt |
-| Smallest type in the drawings | 26 pt | 14 pt | 22 pt |
-| QR code | 7.0 cm | 3.9 cm | 5.8 cm |
+| Link between the top panels, price | 40 pt, 48 pt | 22 pt, 27 pt | 33 pt, 40 pt |
+| Prompts, labels | 36 pt | 20 pt | 30 pt |
+| Captions, QR label | 30–32 pt | 17–18 pt | 25–27 pt |
+| Smallest live text (names, affiliations, acknowledgements) | 29 pt | 16 pt | 24 pt |
+| Smallest type in the drawings (the pictograph at 92 %) | 26 pt | 14 pt | 22 pt |
+| QR code | 6.4 cm | 3.5 cm | 5.3 cm |
+
+Until 10 Dec 2026 the prompts and names were 32 pt, the smallest live text 30 pt and the QR code 7.0 cm (3.9 cm in the
+HIYER file).
 
 The PowerPoint copy, rendered in LibreOffice, beside the PDF: [`previews/hiyer-pdf-vs-pptx.jpg`](previews/hiyer-pdf-vs-pptx.jpg). The QR code
 decodes from both. The portrait at HIYER's size (20 × 26.7 in, upright) is no longer in the folder; `python fit_hiyer.py
@@ -109,17 +125,20 @@ python fit_hiyer.py                                # poster-hiyer.pdf, .png, .pp
 # python fit_hiyer.py --portrait                   # the portrait at HIYER's size, upright (poster-portrait-hiyer.*)
 ```
 
-`build.py` takes the page size from the HTML and checks the live text (smallest 30 pt in both; nothing off the page). The
+`build.py` takes the page size from the HTML and checks the live text (smallest 29 pt in all three since 10 Dec 2026,
+the footer and acknowledgements; nothing off the page). The
 text inside the drawings is checked by `build_panels.py` when they are made (28 pt or more).
 
 ## Before printing
 
-1. Ask Philip whether he is happy to be listed as an author and to have his question quoted.
+1. Ask Philip whether he is happy to be listed as an author and to have his question quoted, and Taylor Sparks
+   whether the thanks is worded as he'd like (it says only "We thank Taylor Sparks (University of Utah)": `THANKS` in
+   [`make_poster.py`](make_poster.py)).
 2. The billboard is Ethan's choice of 10 Dec 2026 (`BILL` in [`make_poster.py`](make_poster.py)); the chemistry
    drawing (top left) is v3, with the others in [`chemistry-options/`](chemistry-options).
 3. Board size: [`poster-hiyer.pdf`](poster-hiyer.pdf) is the landscape at the size of HIYER's template slide
-   (26.7 × 20 in). If HIYER prints it at that size rather than at 150 %, the smallest type is 14–17 pt (comfortable
-   from about 0.7–0.8 m) and the QR code 3.9 cm (it scans from about half a metre). The 54 × 36 in landscape and the
+   (26.7 × 20 in). If HIYER prints it at that size rather than at 150 %, the smallest type is 14–16 pt (comfortable
+   from about 0.7 m) and the QR code 3.5 cm (it scans from about 40 cm). The 54 × 36 in landscape and the
    36 × 48 in portrait are still here for other boards.
 4. HIYER's checklist (the student's handout on PR 227) also asks for a caption on every visual, a references section
    and the source of funding. None is on the poster yet.
