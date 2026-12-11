@@ -27,7 +27,7 @@ no issue or PR numbers on the poster.
 | Top right | The cost comparison: the first poster's heading word for word, and one market comparison from its figure (Ethan on PR 227, 10 Dec 2026). Since the second round that day, layout a ("For the cost comparison, go with option a and add the note about rotation only for the autotrickler"): the Mettler Toledo Quantos ($75k), then the Autotrickler v4 photo beside its jammed tube, with "$500 + $1500 (scale)" under the two, and the first figure's "Rotation-only" on a dark band across the foot of the Autotrickler photo, with a turning arrow, set like the photo's own "Autotrickler v4" band. All three pictures are cut unchanged from the first poster's figure ([`make_cost_focus.py`](make_cost_focus.py)). For a day before that, layout b (the Quantos and the jammed tube alone); until then the whole figure, word for word, as Sterling asked on 5 Dec 2026. The whole figure and layouts b, c and d are in [`options/`](options/README.md#the-cost-figure-costpng) |
 | Bottom left | Generative prototyping as a chain: three real prompts from the #204 thread, each with what the agent sent back |
 | Bottom right | The three-auger design over one beaker and one balance, with the dosing animation's three steps marked on it (1 Tilt, 2 Rotate, 3 Tap) and its price set like the first poster's ("$860 + $1500 (scale)") |
-| Footer | QR code for #204's dosing animation on the lab's YouTube channel ([`youtu.be/1LzWxOoK2m8`](https://youtu.be/1LzWxOoK2m8), 35 s, since 10 Dec 2026, Ethan on PR 227; from 9 Dec it opened the project page's three-auger section, and before that the single-auger paper's page), labelled "Scan to watch it dose. More:" over the project page's address; the six authors' headshots with names, numbered affiliations (¹ BYU Mechanical Engineering, ² University of Utah Chemistry; Philip had an asterisk until 10 Dec 2026), the VCL and BYU logos, and the HIYER acknowledgement. Compact since 10 Dec 2026 (Ethan on PR 227: "more concerned about the 4 panels than the authors and such below"): headshots 1.55 in on the HIYER layout (2.0 before), names and affiliations at 29 pt, the QR code 2.5 in (2.75 before), and the acknowledgements, now with "We thank Taylor Sparks (University of Utah)." ("Add Taylor Sparks to the acknowledgements (not authors)"), moved to the foot of the plum column on the landscapes; on the portrait they are the footer's last two lines |
+| Footer | QR code for #204's dosing animation on the lab's YouTube channel ([`youtu.be/1LzWxOoK2m8`](https://youtu.be/1LzWxOoK2m8), 35 s, since 10 Dec 2026, Ethan on PR 227; from 9 Dec it opened the project page's three-auger section, and before that the single-auger paper's page), labelled "Scan to watch it dose. More:" over the project page's address; the six authors' headshots with names, numbered affiliations (¹ BYU Mechanical Engineering, ² University of Utah Chemistry; Philip had an asterisk until 10 Dec 2026), the VCL and BYU logos, and the HIYER acknowledgement. At its full size: headshots 2.0 in on the HIYER layout (2.15 in on the full-size posters), names 32 pt, affiliations 30 pt, the QR code 2.75 in (Ethan on PR 227, 10 Dec 2026, 23:40 UTC: "Don't make the footer smaller, just make the other things bigger"; for a few minutes that day it was compact: headshots 1.55 in, names and affiliations 29 pt, QR code 2.5 in). The acknowledgements, now with "We thank Taylor Sparks (University of Utah)." ("Add Taylor Sparks to the acknowledgements (not authors)"), are out of the footer at 30 pt: at the foot of the plum column on the landscapes, and at the foot of the plum band, under the billboard, on the portrait |
 
 The portrait has the same panels, set out like the first poster's portrait version: a plum band across the top (the
 billboard, with the pictograph beside it at full size), the wide card (chemistry | cost), the prompt chain and the
@@ -45,30 +45,36 @@ pictograph at 92 % (its words 29 pt instead of 32 pt).
 **Bigger panels** (since 10 Dec 2026; Ethan on PR 227: "see what can be done to maximize the size of things on the 4
 panel area so that it is more readable (more concerned about the 4 panels than the authors and such below)"). On the
 48.06 × 36 in layout behind the HIYER file:
-- the cards start 0.85 in from the top (1.8 in before), 0.9 in after the plum column (1.6 in) and end 0.75 in from the right edge (1.6 in), so they are 28.4 in wide instead of 26.9 in;
+- the cards start 0.75 in from the top (1.8 in before), 0.9 in after the plum column (1.6 in) and end 0.75 in from the right edge (1.6 in), so they are 28.4 in wide instead of 26.9 in;
 - the top card's chemistry and cost drawings are at 99 % (93 % before), and the card is taller to hold the link between them;
-- the footer is compact: headshots 1.55 in (2.0 in), names and affiliations at 29 pt (32 and 30 pt), the QR code 2.5 in (2.75 in), the logos 4.6 in wide (5.2 in), and the acknowledgements moved to the foot of the plum column;
-- so the lower cards are 14.5 in tall instead of 12.3 in: the prompts are 36 pt (32 pt before) with 32 pt captions (30 pt), the agent's three pictures 4.3 in tall (3.6 in), the render 10.2 in tall (8.8 in) and the price 48 pt (44 pt); the top drawings are 13.3 in wide (12.5 in).
+- the rows are 0.75 in apart (1.25 in), the footer starts 0.5 in under the lower cards (1.25 in) and ends 0.5 in above the page's foot (1.1 in), and the acknowledgements moved to the foot of the plum column;
+- the footer keeps its full size: headshots 2.0 in, names 32 pt, affiliations 30 pt, the QR code 2.75 in, the logos 5.2 in wide. Ethan, 23:40 UTC: "Don't make the footer smaller, just make the other things bigger". For a few minutes it was compact (headshots 1.55 in, names and affiliations 29 pt, QR code 2.5 in, logos 4.6 in): [`298bfc3`](https://github.com/vertical-cloud-lab/powder-doser/commit/298bfc3) to [`0170816`](https://github.com/vertical-cloud-lab/powder-doser/commit/0170816);
+- so the lower cards are 14.2 in tall instead of 12.3 in: the prompts are 36 pt (32 pt before) with 32 pt captions (30 pt), the agent's three pictures 4.2 in tall (3.6 in) and the price 48 pt (44 pt); the top drawings are 13.3 in wide (12.5 in);
+- the render is cut at the empty white strips either side of it ([`assets/tristar_balance_crop.jpg`](assets/tristar_balance_crop.jpg), made by `write_render_crop()`), and its labels' column is only as wide as its widest label, so the render is 10.6 in tall (8.8 in) and its labels and step names are 40 pt (36 pt). The labels sit flush right in the card.
 
-The 54 × 36 in landscape got the same treatment (cards from 21.4 to 53.1 in, top drawings at 111 %), and the portrait
-the compact footer and the link between the top panels. Before and after at HIYER's size:
-[`previews/bigger-panels-before-after.png`](previews/bigger-panels-before-after.png).
+The 54 × 36 in landscape got the same treatment (cards from 21.4 to 53.1 in, top drawings at 111 %, the full footer
+with 2.15 in headshots, the cut render with 40 pt labels). The portrait got the link between the top panels, the full
+footer and the cut render (its labels stay 36 pt: its render is smaller, and at 40 pt "Rotate" would crowd auger A's
+turning arrow), with the acknowledgements at the foot of its plum band, under the billboard. Before and after at
+HIYER's size: [`previews/full-footer-before-after.png`](previews/full-footer-before-after.png) (23:09, the compact
+footer at 23:45, and now) and [`previews/bigger-panels-before-after.png`](previews/bigger-panels-before-after.png)
+(23:09 and 23:45 only).
 
 HIYER's template notes and handout put its print at 150 % of the slide (40 × 30 in):
 
 | | 48.06 × 36 in (poster-4x3.html) | HIYER file, 26.7 × 20 in | Printed at 150 %, 40 × 30 in |
 |---|---|---|---|
 | Billboard | 110 pt | 61 pt | 92 pt |
-| Headings | 48 pt | 27 pt | 40 pt |
-| Link between the top panels, price | 40 pt, 48 pt | 22 pt, 27 pt | 33 pt, 40 pt |
-| Prompts, labels | 36 pt | 20 pt | 30 pt |
-| Captions, QR label | 30–32 pt | 17–18 pt | 25–27 pt |
-| Smallest live text (names, affiliations, acknowledgements) | 29 pt | 16 pt | 24 pt |
+| Headings, price | 48 pt | 27 pt | 40 pt |
+| Link between the top panels, labels on the render | 40 pt | 22 pt | 33 pt |
+| Prompts | 36 pt | 20 pt | 30 pt |
+| Captions, names | 32 pt | 18 pt | 27 pt |
+| Smallest live text (QR label, affiliations, acknowledgements) | 30 pt | 17 pt | 25 pt |
 | Smallest type in the drawings (the pictograph at 92 %) | 26 pt | 14 pt | 22 pt |
-| QR code | 6.4 cm | 3.5 cm | 5.3 cm |
+| QR code | 7.0 cm | 3.9 cm | 5.8 cm |
 
-Until 10 Dec 2026 the prompts and names were 32 pt, the smallest live text 30 pt and the QR code 7.0 cm (3.9 cm in the
-HIYER file).
+Until 10 Dec 2026 the prompts were 32 pt and the labels on the render 36 pt. While the footer was compact (a few
+minutes that day) the names and affiliations were 29 pt (16 pt in the HIYER file) and the QR code 6.4 cm (3.5 cm).
 
 The PowerPoint copy, rendered in LibreOffice, beside the PDF: [`previews/hiyer-pdf-vs-pptx.jpg`](previews/hiyer-pdf-vs-pptx.jpg). The QR code
 decodes from both. The portrait at HIYER's size (20 × 26.7 in, upright) is no longer in the folder; `python fit_hiyer.py
@@ -125,8 +131,8 @@ python fit_hiyer.py                                # poster-hiyer.pdf, .png, .pp
 # python fit_hiyer.py --portrait                   # the portrait at HIYER's size, upright (poster-portrait-hiyer.*)
 ```
 
-`build.py` takes the page size from the HTML and checks the live text (smallest 29 pt in all three since 10 Dec 2026,
-the footer and acknowledgements; nothing off the page). The
+`build.py` takes the page size from the HTML and checks the live text (smallest 30 pt in all three: the QR label,
+affiliations and acknowledgements; nothing off the page). The
 text inside the drawings is checked by `build_panels.py` when they are made (28 pt or more).
 
 ## Before printing

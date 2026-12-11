@@ -101,6 +101,9 @@ norbornene monomer), so doing his schedule without a person means dispensing pow
 
 Render: `../panels/assets/tristar_balance_clean.jpg`, the #204 poster render (`three-auger/figures/tristar_labeled_balance.png`,
 1 Dec 2026) with its callouts painted out (`../panels/clean_render.py`). A/B/C badge positions from `../panels/p3_design.html`.
+On the posters since 10 Dec 2026 it is [`assets/tristar_balance_crop.jpg`](assets/tristar_balance_crop.jpg): that render
+with 77 px cut from its left and 83 px from its right, white beyond the floor and the legs (`write_render_crop()` in
+`make_poster.py`), so it prints bigger in the same card (Ethan on PR 227: "just make the other things bigger").
 Price: $860 of parts (`../../three-auger/figures/cost.json`, priced 1 Dec 2026) and the same $1,500 balance as the first
 poster, set the way the first poster set "$200 + $1500 (scale)".
 
@@ -161,10 +164,14 @@ three-auger model."); that section is live only once it is on `main`
 ([PR 234](https://github.com/vertical-cloud-lab/powder-doser/pull/234) or PR 227). Before 9 Dec it opened the top of the
 page, the single-auger paper's.
 
-Compact since 10 Dec 2026 (Ethan on PR 227: "see what can be done to maximize the size of things on the 4 panel area so
-that it is more readable (more concerned about the 4 panels than the authors and such below)"): smaller headshots, names
-and affiliations at 29 pt, a 2.5 in QR code (2.75 in before), and on the landscapes the acknowledgements at the foot of
-the plum column, in white, instead of under the affiliations.
+Full size: headshots 2.0 in on the HIYER layout (2.15 in on the full-size posters), names 32 pt, affiliations 30 pt, a
+2.75 in QR code and the logos as before. Ethan on PR 227 (10 Dec 2026, 23:40 UTC): "Don't make the footer smaller, just
+make the other things bigger." For a few minutes before that it was compact (smaller headshots, names and affiliations at
+29 pt, a 2.5 in QR code), after "see what can be done to maximize the size of things on the 4 panel area so that it is
+more readable (more concerned about the 4 panels than the authors and such below)". The acknowledgements stay out of the
+footer, in white at 30 pt: at the foot of the plum column on the landscapes, and at the foot of the plum band, under the
+billboard, on the portrait. HIYER's checklist asks for them at the bottom right; under the affiliations they would take
+two more lines from the panels.
 
 Taylor Sparks, in the acknowledgements since 10 Dec 2026: Ethan on PR 227, "Add Taylor Sparks to the acknowledgements
 (not authors)". The line says only "We thank Taylor Sparks (University of Utah)."; what for is Ethan's to add.
