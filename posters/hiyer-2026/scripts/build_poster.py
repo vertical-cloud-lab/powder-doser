@@ -110,10 +110,11 @@ def picture(path, x, y, w=None, h=None, border=None, name=None):
     return pic, w, h
 
 
-def arrow(x, y, w, h, color=ROYAL, shape=MSO_SHAPE.RIGHT_ARROW, shaft=0.5, head=0.55, name=None):
-    sh = box(x, y, w, h, color, shape=shape, name=name)
-    sh.adjustments[0] = shaft          # shaft thickness, as a share of the arrow's height
-    sh.adjustments[1] = head * h / w if shape == MSO_SHAPE.RIGHT_ARROW else head
+def arrow(x, y, w, h, head, color=ROYAL, shaft=0.5, name=None):
+    """Right-pointing block arrow; head = length of the arrowhead in inches."""
+    sh = box(x, y, w, h, color, shape=MSO_SHAPE.RIGHT_ARROW, name=name)
+    sh.adjustments[0] = shaft              # shaft thickness, as a share of the arrow's height
+    sh.adjustments[1] = head / min(w, h)   # OOXML measures the head against the shorter side
     return sh
 
 
@@ -231,7 +232,7 @@ def step(i, title, body, photo, photo_cap):
 
 # step 1: atomizer
 x, y0 = step(0, 'Make the Powder: The Atomizer',
-             ['**Aluminum rods filled with other metals** are melted into **liquid metal.** The liquid **drips onto '
+             ['**Aluminum rods filled with other metals** (weighed out by our robotic powder doser) are melted into **liquid metal.** The liquid **drips onto '
               'a plate that vibrates 40,000 times a second,** which shakes it apart into tiny droplets. They '
               '**cool into round grains of new metal powder** before they land.'],
              'atomizer_machine.jpg', 'Our ultrasonic atomizer at BYU')
@@ -247,7 +248,7 @@ for k, (f, lab) in enumerate(frames):
     text(fx - 0.3, fy + fh + 0.12, fw + 0.6, 1.0, [t1, t2], 24, INK, bold_color=NAVY, align=PP_ALIGN.CENTER,
          after=0, line=1.0, name=f'atomizer frame {k + 1} label')
     if k < 2:
-        arrow(fx + fw + 0.12, fy + fh / 2 - 0.55, 0.81, 1.1, name=f'atomizer arrow {k + 1}')
+        arrow(fx + fw + 0.12, fy + fh / 2 - 0.55, 0.81, 1.1, 0.5, name=f'atomizer arrow {k + 1}')
 callout(x + 0.45, R2y + R2h - 0.45 - 1.15, SW - 0.9, 1.15,
         'Each grain is **smaller than a grain of salt.**', 'fact 1')
 
@@ -279,7 +280,7 @@ text(rx - 0.4, ry + rb + 0.1, rb + 0.8, 0.8, 'Space-program testing', 28, NAVY, 
      name='rocket label')
 ax0 = x + 0.45 + sw_ + 0.2
 ax1 = rx - 0.25
-arrow(ax0, ry + rb / 2 - 0.75, ax1 - ax0, 1.5, name='to space arrow')
+arrow(ax0, ry + rb / 2 - 0.75, ax1 - ax0, 1.5, 1.0, shaft=0.46, name='to space arrow')
 text(ax0 - 0.2, ry + rb / 2 - 0.75 - 1.15, ax1 - ax0 + 0.4, 1.05, ['**Best**', '**alloys**'], 26, NAVY,
      align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.BOTTOM, after=0, line=0.95, name='to space label')
 callout(x + 0.45, R2y + R2h - 0.45 - 1.15, SW - 0.9, 1.15,
@@ -289,7 +290,7 @@ callout(x + 0.45, R2y + R2h - 0.45 - 1.15, SW - 0.9, 1.15,
 for k in range(2):
     gx = xs[k] + SW
     lab = ['powder', 'parts'][k]
-    arrow(gx + 0.17, R2y + R2h / 2 - 1.0, 1.16, 2.0, name=f'step arrow {k + 1}')
+    arrow(gx + 0.17, R2y + R2h / 2 - 1.0, 1.16, 2.0, 0.8, name=f'step arrow {k + 1}')
     text(gx - 0.1, R2y + R2h / 2 - 1.75, 1.7, 0.6, lab, 24, NAVY, bold=True, align=PP_ALIGN.CENTER,
          name=f'step arrow {k + 1} label')
 

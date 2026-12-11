@@ -68,7 +68,8 @@ def powder_bed():
             jx, jy = rnd.uniform(-1.2, 1.2), rnd.uniform(-1.0, 1.0)
             cx, cy = x + jx, y + jy
             fused = TOP <= cy <= TOP + LAYER and 615 <= cx <= LX + 10
-            if not in_part(cx, cy, r * 0.8) and not fused:
+            top_layer = cy < TOP + LAYER          # the fresh layer lies over everything, parts included
+            if (top_layer or not in_part(cx, cy, r * 0.8)) and not fused:
                 shade = rnd.choice(['#C9D2DD', '#BFC9D5', '#D3DBE4', '#B6C1CE'])
                 circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{shade}" stroke="#8D9AAA" stroke-width="1"/>')
             x += 2 * r0
