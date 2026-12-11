@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import make_poster as mp  # noqa: E402
 
-# the chain heading as it was on 10 Dec 2026, when these options were made (it says "a dispensing solution" since 11 Dec)
+# the chain heading as it was on 10 Dec 2026, when these options were made (it says "a powder dispensing solution" since 11 Dec)
 LINK_CHAIN = ("So we prototyped a doser with an AI agent:", "each prompt in plain words became CAD",
               "and each result set up the next prompt")
 LINK_HW = ("Our design: three augers share", mp.H_HW[1], mp.H_HW[2])

@@ -40,25 +40,31 @@ AFFILS = "¹Mechanical Engineering, Brigham Young University · ²Chemistry, Uni
 # Acknowledgements: the HIYER program, in the wording of the student's draft (2026-12-04 review, [58:30]), and since
 # 10 Dec 2026 Taylor Sparks (Ethan on PR 227: "Add Taylor Sparks to the acknowledgements (not authors)"), with his
 # department since 11 Dec 2026 ("Taylor Sparks works in materials science and engineering at the University of Utah.
-# Include his department."; set like the authors' affiliations). On the landscapes they sit at the foot of the plum
-# column (plum_ack), on the portrait at the foot of the plum band under the billboard, so the footer keeps its full size
-# (Ethan on PR 227, 10 Dec 2026: "Don't make the footer smaller"). Since 11 Dec 2026 the HIYER file also comes with
-# them in the footer instead, as its last two lines under the affiliations (poster-hiyer-ack-footer.*, from
-# poster_landscape_43(ack_footer=True); Ethan: "Try a version with the acknowledgements in the footer as well ... Let me
-# compare them both").
+# Include his department.") and, later that day, in Ethan's own words: 'Change the one for Taylor Sparks to say
+# something like, " We thank Taylor Sparks (University of Utah, Materials Science and Engineering) for his support and
+# collaboration."' (until then "We thank Taylor Sparks (Materials Science and Engineering, University of Utah).").
+# Where they go: the footer's last two lines, centred under the affiliations, on every layout since 11 Dec 2026 (Ethan
+# on PR 227, after comparing the two HIYER versions: "Leave acknowledgements at the the bottom on the right. I like that
+# better."). From 10 to 11 Dec 2026 they sat at the foot of the plum column on the landscapes and at the foot of the
+# plum band on the portrait (plum_ack), which ack_footer=False on each layout puts back.
 ACK = ("This work was performed within the High Impact BYU Experiential Research (HIYER) program, "
        "BYU Department of Mechanical Engineering.")
-THANKS = "We thank Taylor Sparks (Materials Science and Engineering, University of Utah)."
+THANKS = ("We thank Taylor Sparks (University of Utah, Materials Science and Engineering) "
+          "for his support and collaboration.")
 
 # headings: (plain, bold, grey), the first poster's pattern; the cost one is word for word its own
 H_CHEM = ("When polymer chains grow dose by dose,", "the dosing schedule sets the polymer", "so chemists dose by hand, hour by hour")
 H_COST = ("As scientists build autonomous labs,", "powder dispensing is a major bottleneck", "even with large research budgets")
-# The chain's heading says "a dispensing solution" since 11 Dec 2026 (Ethan on PR 227: "Change the sentence above the
-# third panel to say 'prototyped a dispensing solution' rather than 'prototyped the doser'"). At 48 pt "We prototyped
-# a dispensing solution with an AI agent:" is 15.8 in long, wider than the chain's column (14.0 in in the HIYER layout),
-# so "with an AI agent:" starts the bold line, and "in plain words" went to keep that line in the column. Until then:
-# ("We prototyped the doser with an AI agent:", "each prompt in plain words became CAD", "and each result set up the next prompt").
-H_CHAIN = ("We prototyped a dispensing solution", "with an AI agent: each prompt became CAD", "and each result set up the next prompt")
+# The chain's heading says "a powder dispensing solution" since 11 Dec 2026 (Ethan on PR 227: "Change the sentence above
+# the third panel to say 'prototyped a dispensing solution' rather than 'prototyped the doser'", then later that day
+# "change the third panel sentence to 'powder dispensing solution' instead of just 'dispensing solution'"). At 48 pt
+# "We prototyped a dispensing solution with an AI agent:" is 15.8 in long, wider than the chain's column (14.0 in in the
+# HIYER layout), so "with an AI agent:" starts the bold line, and "in plain words" went to keep that line in the column.
+# "We prototyped a powder dispensing solution" is 13.1 in, inside the heading's 13.4 in box on the HIYER layout. Until
+# then: ("We prototyped the doser with an AI agent:", "each prompt in plain words became CAD", "and each result set up
+# the next prompt").
+H_CHAIN = ("We prototyped a powder dispensing solution", "with an AI agent: each prompt became CAD",
+           "and each result set up the next prompt")
 H_HW = ("In our design, three augers share", "one beaker and one balance,", "so nobody would swap augers by hand")
 
 CHAIN = [  # (who, headshot, words before, highlighted words, words after, output image, output caption)
@@ -293,9 +299,9 @@ def footer(left=22.75, right=51.47, top=30.6, ps=2.15, lw=5.72, affil_w=None, qs
     affiliations 30 pt, QR code 2.75 in, headshots 2.0 in (4:3) or 2.15 in, the logos as before. compact=True (names
     and affiliations 29 pt, the affiliations right under the names, the QR code and logos level with the headshots'
     tops) was on every layout for a few minutes on 10 Dec 2026, with smaller headshots, QR code and logos, until Ethan
-    wrote on PR 227 (23:40 UTC): "Don't make the footer smaller, just make the other things bigger". ack=False leaves
-    the acknowledgements out of the footer (every layout): the landscapes set them at the foot of the plum column and
-    the portrait at the foot of its plum band (plum_ack)."""
+    wrote on PR 227 (23:40 UTC): "Don't make the footer smaller, just make the other things bigger". ack=True (every
+    layout since 11 Dec 2026) sets the acknowledgements as the footer's last two lines, centred under the affiliations;
+    ack=False leaves them out, for the layouts that set them in the plum column or band instead (plum_ack)."""
     out = []
     qx, qy = left, top + (0.0 if compact else 0.15)
     out.append(f'<img class="abs" src="{QR_ASSET}" alt="QR code: {QR_URL.split("//")[1]}" '
@@ -341,9 +347,10 @@ def footer_h(ps, compact=False, ack=False):
 def plum_ack(x, y_bottom, w, pt=30) -> str:
     """The acknowledgements at the foot of the plum column, in white, ending at y_bottom (in): the HIYER program, as
     the student's draft had it, and Taylor Sparks (Ethan, PR 227, 10 Dec 2026: "Add Taylor Sparks to the
-    acknowledgements (not authors)"). 30 pt, the size the HIYER line had in the footer (29 pt for a few minutes)."""
+    acknowledgements (not authors)"). 30 pt, the size the HIYER line had in the footer (29 pt for a few minutes).
+    Used from 10 to 11 Dec 2026; since then the acknowledgements are in the footer (ack_footer=False brings this back)."""
     from svgkit_shim import text_width
-    keep = ("BYU Department of Mechanical Engineering.", "University of Utah).")    # each kept on one line
+    keep = ("BYU Department of Mechanical Engineering.", "Materials Science and Engineering)")    # each kept on one line
     lines = []
     for para in (ACK, THANKS):                           # wrap each to the box, THANKS starting a new line
         for k in keep:
@@ -501,29 +508,34 @@ def top_card(left, top, w, chem_x, cost_x, h=CARD_H, s=1.0, name="overlay_bridge
     return "\n".join(out)
 
 
-def poster_landscape() -> str:
+def poster_landscape(ack_footer: bool = True) -> str:
     """54 x 36 in, the first poster's landscape geometry: plum column at the left, cards at the right. No title row:
     the cards start at the top. Since 10 Dec 2026 (Ethan on PR 227: "see what can be done to maximize the size of
     things on the 4 panel area"): narrower margins (0.9 in at the right, 1.03 in after the plum column), the top
-    drawings at 111 % to fill the wider card, the acknowledgements at the foot of the plum column, and the footer at
-    its full size ("Don't make the footer smaller, just make the other things bigger"),
-    with 0.75 in between the rows, 0.5 in above the footer and the render cut at its empty sides (RENDER). The bridge
-    under the chemistry was there on 10 Dec 2026 only (BRIDGE)."""
+    drawings at 111 % to fill the wider card, and the footer at its full size ("Don't make the footer smaller, just
+    make the other things bigger"), with 0.75 in between the rows, 0.5 in above the footer and the render cut at its
+    empty sides (RENDER). The bridge under the chemistry was there on 10 Dec 2026 only (BRIDGE). The acknowledgements
+    are the footer's last two lines since 11 Dec 2026 (ack_footer, as on the HIYER file); from 10 to 11 Dec they sat at
+    the foot of the plum column (ack_footer=False)."""
     body = []
     pw, ph = p0_size()
     plum_w = 20.37
     body.append(f'<div class="plum" style="left:0;top:0;width:{plum_w}in;height:36in"></div>')
     L, R, top, gap, ps = 21.4, 53.1, 0.9, 0.75, 2.15
-    foot = 35.5 - footer_h(ps)                        # the footer's last line ends 0.5 in above the page's foot
-    ack = plum_ack(1.42, 35.5, plum_w - 2.6)
-    ack_top = float(ack.split("top:")[1].split("in")[0])
-    bt = max(0.9, (ack_top - 0.6 - (BILL_H + VIA_H + PIC_GAP + ph)) / 2)
+    foot = 35.5 - footer_h(ps, ack=ack_footer)        # the footer's last line ends 0.5 in above the page's foot
+    if ack_footer:                                    # the billboard and the pictograph, centred in the column's height
+        ack, bt = "", max(0.9, (36 - (BILL_H + VIA_H + PIC_GAP + ph)) / 2)
+    else:                                             # centred above the acknowledgements at the column's foot
+        ack = plum_ack(1.42, 35.5, plum_w - 2.6)
+        ack_top = float(ack.split("top:")[1].split("in")[0])
+        bt = max(0.9, (ack_top - 0.6 - (BILL_H + VIA_H + PIC_GAP + ph)) / 2)
     body.append(f'<h1 class="bill" style="left:1.42in;top:{bt:.3f}in;width:18.6in">{BILL}</h1>')
     if VIA:
         body.append(f'<p class="via" style="left:1.42in;top:{bt + BILL_H + VIA_GAP:.3f}in;width:18.6in">{VIA}</p>')
     body.append(f'<img class="abs" src="{P0_SVG}" alt="{PICTO_ALT}" '
                 f'style="left:1.30in;top:{bt + BILL_H + VIA_H + PIC_GAP:.3f}in;width:{pw}in;height:{ph}in">')
-    body.append(ack)
+    if ack:
+        body.append(ack)
     cw = R - L
     s = round((cw - 1.25) / 27.4, 3)                  # both drawings across the card: 0.35 in either side, 0.55 between
     card_h = top_card_h(s)
@@ -537,7 +549,7 @@ def poster_landscape() -> str:
     body.append(chain_card(L, cy, wc, low_h, pw=7.0, big=True))
     body.append(heading(H_HW, L + wc + g, hy, cw - wc - g))
     body.append(hardware_card(L + wc + g, cy, cw - wc - g, low_h, price_pt=48))
-    body.append(footer(L, R, foot, ps=ps, lw=5.72, qs=2.75, ack=False))
+    body.append(footer(L, R, foot, ps=ps, lw=5.72, qs=2.75, ack=ack_footer))
     return "\n".join(body)
 
 
@@ -593,7 +605,7 @@ def flow_aids(L, R, ht, chem_x, cost_x, card_bottom, hy, chain_x, hw_x, name, pt
     return "\n".join(out)
 
 
-def poster_landscape_43(ack_footer: bool = False) -> str:
+def poster_landscape_43(ack_footer: bool = True) -> str:
     """48.06 x 36 in: poster C's landscape in HIYER's 4:3 shape (see W43). Since 10 Dec 2026 (Ethan on PR 227: "see
     what can be done to maximize the size of things on the 4 panel area so that it is more readable (more concerned
     about the 4 panels than the authors and such below)"), then "Don't make the footer smaller, just make the other
@@ -607,14 +619,16 @@ def poster_landscape_43(ack_footer: bool = False) -> str:
     and its labels 40 pt instead of 36. Since 11 Dec 2026 the bridge under the chemistry is gone (BRIDGE), so the
     top card is 1.58 in shorter and the lower cards that much taller.
 
-    ack_footer=True (since 11 Dec 2026, Ethan on PR 227: "Try a version with the acknowledgements in the footer as
-    well (you can make other things just a little smaller again if needed). Let me compare them both."): the
-    acknowledgements are the footer's last two lines, centred under the affiliations as the HIYER line was until
-    10 Dec 2026, and the plum column has the billboard and pictograph alone, centred in its height. Nothing else gets
-    smaller: the footer keeps its full size and is 1.06 in taller, which comes out of the lower cards (still 0.5 in
-    taller than on 10 Dec 2026, with the bridge gone). Its overlays are named *_43f, so both versions build side by side."""
+    ack_footer=True, the print file since 11 Dec 2026 (Ethan on PR 227: "Try a version with the acknowledgements in
+    the footer as well (you can make other things just a little smaller again if needed). Let me compare them both.",
+    then "Leave acknowledgements at the the bottom on the right. I like that better."): the acknowledgements are the
+    footer's last two lines, centred under the affiliations as the HIYER line was until 10 Dec 2026, and the plum
+    column has the billboard and pictograph alone, centred in its height. Nothing else gets smaller: the footer keeps
+    its full size and is 1.06 in taller, which comes out of the lower cards (still 0.5 in taller than on 10 Dec 2026,
+    with the bridge gone). ack_footer=False puts them at the foot of the plum column, as poster-hiyer.pdf had them for
+    a day; its overlays are named *_43p, so it builds beside the print file without overwriting its overlays."""
     body = []
-    sfx = "_43f" if ack_footer else "_43"
+    sfx = "_43" if ack_footer else "_43p"
     pw, ph = p0_size()
     pw, ph = pw * PIC43, ph * PIC43
     bill_h = BILL43_LINES * BILL43_PT * 1.13 / 72
@@ -664,12 +678,12 @@ def poster_landscape_43(ack_footer: bool = False) -> str:
 PORTRAIT_BILL = (104, 6)    # (pt, lines) in the band beside the pictograph, 14.0 in wide; option 1 was (104, 3)
 
 
-def poster_portrait() -> str:
+def poster_portrait(ack_footer: bool = True) -> str:
     """36 x 48 in, the first poster's portrait arrangement: a plum band across the top (here with the pictograph
     beside the billboard, as the landscape keeps it in the plum column), one wide card with two halves (with the
-    bridge under the chemistry on 10 Dec 2026 only), two cards below, and the footer at its full size. The
-    acknowledgements sit at the foot of the band under the billboard, as they sit at the foot of the landscapes' plum
-    column (for a few minutes on 10 Dec 2026 they were the footer's last two lines, with the footer made smaller)."""
+    bridge under the chemistry on 10 Dec 2026 only), two cards below, and the footer at its full size. Since 11 Dec
+    2026 the acknowledgements are the footer's last two lines, as on the landscapes (ack_footer), and the billboard is
+    centred in the band; from 10 to 11 Dec they sat at the foot of the band under the billboard (ack_footer=False)."""
     L, R = 1.84, 34.16
     cw = R - L
     pic_w, pic_h = p0_size()          # full size, as in the landscape (its smallest words 32 pt)
@@ -682,19 +696,23 @@ def poster_portrait() -> str:
     bill_h = bill_lines * bill_pt * 1.13 / 72
     via_h = via_pt * 1.15 / 72 + VIA_GAP if VIA else 0.0
     bw = px - 0.55 - L
-    ack = plum_ack(L, band - 0.45, bw - 0.4)     # the acknowledgements at the band's foot, under the billboard
-    ack_top = float(ack.split("top:")[1].split("in")[0])
-    by = (ack_top - 0.5 - bill_h - via_h) / 2    # the billboard (and its via line, if any), centred above them
+    if ack_footer:                               # the billboard (and its via line, if any), centred in the band
+        ack, by = "", (band - bill_h - via_h) / 2
+    else:                                        # the acknowledgements at the band's foot, the billboard centred above
+        ack = plum_ack(L, band - 0.45, bw - 0.4)
+        ack_top = float(ack.split("top:")[1].split("in")[0])
+        by = (ack_top - 0.5 - bill_h - via_h) / 2
     body.append(f'<h1 class="bill" style="left:{L}in;top:{by:.3f}in;width:{bw:.3f}in;font-size:{bill_pt}pt">{BILL}</h1>')
     if VIA:
         body.append(f'<p class="via" style="left:{L}in;top:{by + bill_h + VIA_GAP:.3f}in;width:{bw:.3f}in;font-size:{via_pt}pt">{VIA}</p>')
     body.append(f'<img class="abs" src="{P0_SVG}" alt="{PICTO_ALT}" '
                 f'style="left:{px:.3f}in;top:{pad}in;width:{pic_w:.3f}in;height:{pic_h}in">')
-    body.append(ack)
+    if ack:
+        body.append(ack)
     w1, gap2 = 16.0, 1.2              # chain card, gap; the hardware card takes the rest
     x2 = L + w1 + gap2
     ps = 2.15
-    foot = 47.5 - footer_h(ps)
+    foot = 47.5 - footer_h(ps, ack=ack_footer)
     T, row_gap = band + 0.55, 0.55
     card_h = top_card_h(1.0)
     hb = T + card_h + row_gap
@@ -706,7 +724,7 @@ def poster_portrait() -> str:
     body.append(chain_card(L, cy, w1, low_h, name="overlay_chain_portrait", pw=8.5))
     body.append(heading(H_HW, x2, hb, R - x2))
     body.append(hardware_card(x2, cy, R - x2, low_h, name="overlay_hardware_portrait", lab_pt=36))
-    body.append(footer(L, R, foot, ps=ps, qs=2.75, lw=5.72, ack=False))
+    body.append(footer(L, R, foot, ps=ps, qs=2.75, lw=5.72, ack=ack_footer))
     return "\n".join(body)
 
 
@@ -793,11 +811,9 @@ def main() -> None:
         "Our generatively prototyped three-auger powder dispenser could allow chemists to go home at night (multi-doser poster C, portrait, 36 x 48 in)"))
     (HERE / "poster-4x3.html").write_text(page(poster_landscape_43(), round(W43, 4), 36,
         "Our generatively prototyped three-auger powder dispenser could allow chemists to go home at night (multi-doser poster C, landscape in HIYER's 4:3 shape, 48.06 x 36 in; fit_hiyer.py makes the 26.7 x 20 in copy)"))
-    (HERE / "poster-4x3-ack-footer.html").write_text(page(poster_landscape_43(ack_footer=True), round(W43, 4), 36,
-        "Our generatively prototyped three-auger powder dispenser could allow chemists to go home at night (multi-doser poster C, landscape in HIYER's 4:3 shape, 48.06 x 36 in, acknowledgements in the footer; fit_hiyer.py --src poster-4x3-ack-footer makes the 26.7 x 20 in copy)"))
     render_overlays()
     write_qr()
-    print("wrote poster.html, poster-portrait.html, poster-4x3.html, poster-4x3-ack-footer.html,", QR_ASSET, "and",
+    print("wrote poster.html, poster-portrait.html, poster-4x3.html,", QR_ASSET, "and",
           ", ".join(n for n, _, _ in OVERLAYS))
 
 
