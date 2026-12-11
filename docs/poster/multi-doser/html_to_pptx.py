@@ -112,7 +112,7 @@ COLLECT_JS = r"""
       out.push({kind: 'box', ...r, fill: 'rgba(0,0,0,0)', line: cs.borderTopColor, lineW: parseFloat(cs.borderTopWidth), dash: true, radius: 0});
     } else if (el !== page && cs.backgroundColor && !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor) && !(el.matches('span, b, strong, i, em, s') && cs.display === 'inline')) {
       out.push({kind: 'box', ...r, fill: cs.backgroundColor, radius: parseFloat(cs.borderTopLeftRadius) || 0,
-                shadow: cs.boxShadow && cs.boxShadow !== 'none'});
+                shadow: cs.boxShadow && cs.boxShadow !== 'none' ? cs.boxShadow : null});
     }
     // a left rule (the quote's accent bar) becomes a thin box of its own
     const bl = parseFloat(cs.borderLeftWidth) || 0;
@@ -154,6 +154,39 @@ def rgba(s):
     if not m:
         return (0, 0, 0), 1.0
     return tuple(int(float(m.group(i))) for i in (1, 2, 3)), float(m.group(4)) if m.group(4) else 1.0
+
+
+def outer_shadow(shp, css):
+    """Give a shape the CSS box-shadow css (Chrome's computed form, "rgba(0, 0, 0, 0.25) 8.5px 8.5px 76px 0px"; the
+    first shadow if there are several) as a PowerPoint outer shadow: the blur radius as blurRad, the offset as a
+    distance and a direction, the colour and its alpha. The first powder-doser poster's cards had that shadow in
+    PowerPoint (original/poster.pptx: blurRad 723900 EMU, dist 114300, dir 2700000, black at 10 %), and
+    original/pptx_to_html.py turned it into the box-shadow these posters use the same way round. Returns False (and
+    adds nothing) for an inset shadow or one it can't read."""
+    import math
+    from lxml import etree
+    first = re.split(r",(?![^()]*\))", css)[0]
+    if "inset" in first:
+        return False
+    col = re.search(r"rgba?\([^)]*\)", first)
+    nums = [float(v) for v in re.findall(r"(-?[\d.]+)px", re.sub(r"rgba?\([^)]*\)", "", first))]
+    if len(nums) < 2:
+        return False
+    dx, dy, blur = nums[0], nums[1], nums[2] if len(nums) > 2 else 0.0
+    (r, g, b), alpha = rgba(col.group(0)) if col else ((0, 0, 0), 1.0)
+    A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+    shp.shadow.inherit = False                       # adds an empty <a:effectLst/> in its place in spPr
+    eff = shp._element.spPr.find(A + "effectLst")
+    sh = etree.SubElement(eff, A + "outerShdw")
+    sh.set("blurRad", str(int(round(blur * PX))))
+    sh.set("dist", str(int(round(math.hypot(dx, dy) * PX))))
+    sh.set("dir", str(int(round(math.degrees(math.atan2(dy, dx)) % 360 * 60000))))
+    sh.set("algn", "tl")
+    sh.set("rotWithShape", "0")
+    clr = etree.SubElement(sh, A + "srgbClr")
+    clr.set("val", "%02X%02X%02X" % (r, g, b))
+    etree.SubElement(clr, A + "alpha").set("val", str(int(round(alpha * 100000))))
+    return True
 
 
 def local_path(url, base):
@@ -273,12 +306,18 @@ def main():
                 if it.get("dash"):
                     from pptx.enum.dml import MSO_LINE
                     shp.line.dash_style = MSO_LINE.DASH
-            elif it.get("shadow"):
-                shp.line.color.rgb = RGBColor(0xE6, 0xE6, 0xE6)
-                shp.line.width = Pt(1.5 * SCALE)
             else:
                 shp.line.fill.background()
-            shp.shadow.inherit = False
+            # the box-shadow as a PowerPoint shadow (until 11 Dec 2026 a thin light grey outline stood in for it);
+            # anything else gets no shadow, rather than the theme's
+            if not (it.get("shadow") and outer_shadow(shp, it["shadow"])):
+                shp.shadow.inherit = False
+            # and no reference to the theme's effects either, as on the first poster's shapes (effectRef idx 0):
+            # PowerPoint lets the empty effect list above override the theme's shadow, but LibreOffice drew it anyway,
+            # a small dark shadow under the prompt bubbles
+            ref = shp._element.find(".//{http://schemas.openxmlformats.org/drawingml/2006/main}effectRef")
+            if ref is not None:
+                ref.set("idx", "0")
             shp.text_frame.text = ""
         elif k == "text":
             add_text(slide, it)

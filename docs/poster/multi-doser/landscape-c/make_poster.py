@@ -25,6 +25,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PLUM, YELLOW, INK, GREY = "#31092d", "#fbe2a3", "#000000", "#808080"
 CLAUDE = "#d9653b"
+# The four white cards' shadow: the first poster's own (its cards' PowerPoint shadow, original/poster.pptx: blur
+# 723,900 EMU = 0.79 in, 0.125 in away at 45 degrees, so 0.0884 in right and down, black), at 25 % black instead of its
+# 10 % since 11 Dec 2026 (Ethan on PR 227: "make the panels pop with the shading like the current doser-poster"). At
+# 10 % the shadow was the first poster's exactly, but in the HIYER file it is drawn at 5/9 with everything else and
+# barely showed, and the PowerPoint copies had a thin light grey outline instead (../html_to_pptx.py now gives them the
+# same shadow as a PowerPoint shadow). At 25 % it is about 14 % grey at the card's edge (about 5 % before) and fades
+# out over the same distance, about 0.8 in. Before and after: previews/card-shadow-before-after.png.
+CARD_SHADOW = "0.0884in 0.0884in 0.7917in rgba(0,0,0,0.25)"
 
 AUTHORS = [  # (first, last, headshot, affiliation mark: AFFILS' superscript number)
     ("Ethan", "Webster", "ethan", "¹"),
@@ -764,7 +772,7 @@ html, body {{ margin: 0; padding: 0; background: #8c8c8c; }}
 .bill .tw {{ color: {YELLOW}; }}
 .via {{ font-size: {VIA_PT}pt; line-height: 1.15; font-weight: 400; color: #fff; white-space: nowrap; }}
 .via b {{ font-weight: 900; }}
-.card {{ background: #fff; box-shadow: 0.0884in 0.0884in 0.7917in rgba(0,0,0,0.10); }}
+.card {{ background: #fff; box-shadow: {CARD_SHADOW}; }}
 .hd {{ line-height: 1.33; color: {INK}; white-space: nowrap; }}
 .hd b {{ font-weight: 700; }}
 .q {{ color: {GREY}; }}
