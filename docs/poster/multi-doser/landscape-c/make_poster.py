@@ -38,17 +38,27 @@ AUTHORS = [  # (first, last, headshot, affiliation mark: AFFILS' superscript num
 # author's name usually means the corresponding author (Ethan asked on PR 227 whether it was the standard way).
 AFFILS = "¹Mechanical Engineering, Brigham Young University · ²Chemistry, University of Utah"
 # Acknowledgements: the HIYER program, in the wording of the student's draft (2026-12-04 review, [58:30]), and since
-# 10 Dec 2026 Taylor Sparks (Ethan on PR 227: "Add Taylor Sparks to the acknowledgements (not authors)"). On the
-# landscapes they sit at the foot of the plum column (plum_ack), on the portrait at the foot of the plum band under the
-# billboard, so the footer keeps its full size (Ethan on PR 227, 10 Dec 2026: "Don't make the footer smaller").
+# 10 Dec 2026 Taylor Sparks (Ethan on PR 227: "Add Taylor Sparks to the acknowledgements (not authors)"), with his
+# department since 11 Dec 2026 ("Taylor Sparks works in materials science and engineering at the University of Utah.
+# Include his department."; set like the authors' affiliations). On the landscapes they sit at the foot of the plum
+# column (plum_ack), on the portrait at the foot of the plum band under the billboard, so the footer keeps its full size
+# (Ethan on PR 227, 10 Dec 2026: "Don't make the footer smaller"). Since 11 Dec 2026 the HIYER file also comes with
+# them in the footer instead, as its last two lines under the affiliations (poster-hiyer-ack-footer.*, from
+# poster_landscape_43(ack_footer=True); Ethan: "Try a version with the acknowledgements in the footer as well ... Let me
+# compare them both").
 ACK = ("This work was performed within the High Impact BYU Experiential Research (HIYER) program, "
        "BYU Department of Mechanical Engineering.")
-THANKS = "We thank Taylor Sparks (University of Utah)."
+THANKS = "We thank Taylor Sparks (Materials Science and Engineering, University of Utah)."
 
 # headings: (plain, bold, grey), the first poster's pattern; the cost one is word for word its own
 H_CHEM = ("When polymer chains grow dose by dose,", "the dosing schedule sets the polymer", "so chemists dose by hand, hour by hour")
 H_COST = ("As scientists build autonomous labs,", "powder dispensing is a major bottleneck", "even with large research budgets")
-H_CHAIN = ("We prototyped the doser with an AI agent:", "each prompt in plain words became CAD", "and each result set up the next prompt")
+# The chain's heading says "a dispensing solution" since 11 Dec 2026 (Ethan on PR 227: "Change the sentence above the
+# third panel to say 'prototyped a dispensing solution' rather than 'prototyped the doser'"). At 48 pt "We prototyped
+# a dispensing solution with an AI agent:" is 15.8 in long, wider than the chain's column (14.0 in in the HIYER layout),
+# so "with an AI agent:" starts the bold line, and "in plain words" went to keep that line in the column. Until then:
+# ("We prototyped the doser with an AI agent:", "each prompt in plain words became CAD", "and each result set up the next prompt").
+H_CHAIN = ("We prototyped a dispensing solution", "with an AI agent: each prompt became CAD", "and each result set up the next prompt")
 H_HW = ("In our design, three augers share", "one beaker and one balance,", "so nobody would swap augers by hand")
 
 CHAIN = [  # (who, headshot, words before, highlighted words, words after, output image, output caption)
@@ -333,16 +343,20 @@ def plum_ack(x, y_bottom, w, pt=30) -> str:
     the student's draft had it, and Taylor Sparks (Ethan, PR 227, 10 Dec 2026: "Add Taylor Sparks to the
     acknowledgements (not authors)"). 30 pt, the size the HIYER line had in the footer (29 pt for a few minutes)."""
     from svgkit_shim import text_width
-    unit = "BYU Department of Mechanical Engineering."    # kept on one line
-    words, lines, cur = ACK.replace(unit, unit.replace(" ", "\u00a0")).split(" "), [], ""
-    for wd in words:                                     # wrap ACK to the box, then THANKS on its own line
-        t = (cur + " " + wd).strip()
-        if text_width(t, pt, 400) / 72 > w and cur:
-            lines.append(cur)
-            cur = wd
-        else:
-            cur = t
-    lines += [cur, THANKS]
+    keep = ("BYU Department of Mechanical Engineering.", "University of Utah).")    # each kept on one line
+    lines = []
+    for para in (ACK, THANKS):                           # wrap each to the box, THANKS starting a new line
+        for k in keep:
+            para = para.replace(k, k.replace(" ", "\u00a0"))
+        cur = ""
+        for wd in para.split(" "):
+            t = (cur + " " + wd).strip()
+            if text_width(t, pt, 400) / 72 > w and cur:
+                lines.append(cur)
+                cur = wd
+            else:
+                cur = t
+        lines.append(cur)
     lh = pt * 1.25 / 72
     top = y_bottom - len(lines) * lh
     return (f'<div class="ack" style="left:{x:.3f}in;top:{top:.3f}in;width:{w + 0.4:.3f}in;font-size:{pt}pt">'
@@ -432,8 +446,11 @@ PIC_TOP = BILL_TOP + BILL_H + VIA_H + PIC_GAP
 # demonstrates how we arrived at powder dosers as a solution for the chemistry problem"): two lines in plum under the
 # chemistry drawing, then a plum arrow along under the drawings and up into the cost figure's first picture, a commercial
 # powder doser (the Quantos). Read in order: the doses are powders -> automating them needs a powder doser -> the cost
-# panel's heading, "powder dispensing is a major bottleneck". BRIDGE = None takes it off.
-BRIDGE = ("These doses are powders, so to automate them,", "a lab needs a <b>powder doser</b>")
+# panel's heading, "powder dispensing is a major bottleneck". BRIDGE = None takes it off, and has since 11 Dec 2026
+# (Ethan on PR 227: "Remove the sentence below the first panel and the arrow to the second one. Better without it."):
+# the top card is 1.58 in shorter without it, and the lower cards that much taller. Setting the tuple again puts the
+# lines and the arrow back.
+BRIDGE = None       # was ("These doses are powders, so to automate them,", "a lab needs a <b>powder doser</b>")
 BRIDGE_PT = 40
 BRIDGE_H = 0.3 + 2 * BRIDGE_PT * 1.2 / 72 + 0.1        # gap above, two lines, a little under them (in)
 QUANTOS_W = 640 / 1355 * 7.2                           # the Quantos picture's width in the cost figure (layouts a, b, c)
@@ -488,9 +505,10 @@ def poster_landscape() -> str:
     """54 x 36 in, the first poster's landscape geometry: plum column at the left, cards at the right. No title row:
     the cards start at the top. Since 10 Dec 2026 (Ethan on PR 227: "see what can be done to maximize the size of
     things on the 4 panel area"): narrower margins (0.9 in at the right, 1.03 in after the plum column), the top
-    drawings at 111 % to fill the wider card, the bridge under the chemistry, the acknowledgements at the foot of the
-    plum column, and the footer at its full size ("Don't make the footer smaller, just make the other things bigger"),
-    with 0.75 in between the rows, 0.5 in above the footer and the render cut at its empty sides (RENDER)."""
+    drawings at 111 % to fill the wider card, the acknowledgements at the foot of the plum column, and the footer at
+    its full size ("Don't make the footer smaller, just make the other things bigger"),
+    with 0.75 in between the rows, 0.5 in above the footer and the render cut at its empty sides (RENDER). The bridge
+    under the chemistry was there on 10 Dec 2026 only (BRIDGE)."""
     body = []
     pw, ph = p0_size()
     plum_w = 20.37
@@ -575,7 +593,7 @@ def flow_aids(L, R, ht, chem_x, cost_x, card_bottom, hy, chain_x, hw_x, name, pt
     return "\n".join(out)
 
 
-def poster_landscape_43() -> str:
+def poster_landscape_43(ack_footer: bool = False) -> str:
     """48.06 x 36 in: poster C's landscape in HIYER's 4:3 shape (see W43). Since 10 Dec 2026 (Ethan on PR 227: "see
     what can be done to maximize the size of things on the 4 panel area so that it is more readable (more concerned
     about the 4 panels than the authors and such below)"), then "Don't make the footer smaller, just make the other
@@ -586,43 +604,60 @@ def poster_landscape_43() -> str:
     above the page's foot instead of 1.1 in. So the cards are 28.4 in wide instead of 26.9, the top drawings print at
     99 % instead of 93 %, the lower cards are 14.2 in tall instead of 12.3, the prompts are 36 pt instead of 32,
     the agent's pictures 4.2 in tall instead of 3.6, the render, cut at its empty sides, 10.6 in tall instead of 8.8,
-    and its labels 40 pt instead of 36."""
+    and its labels 40 pt instead of 36. Since 11 Dec 2026 the bridge under the chemistry is gone (BRIDGE), so the
+    top card is 1.58 in shorter and the lower cards that much taller.
+
+    ack_footer=True (since 11 Dec 2026, Ethan on PR 227: "Try a version with the acknowledgements in the footer as
+    well (you can make other things just a little smaller again if needed). Let me compare them both."): the
+    acknowledgements are the footer's last two lines, centred under the affiliations as the HIYER line was until
+    10 Dec 2026, and the plum column has the billboard and pictograph alone, centred in its height. Nothing else gets
+    smaller: the footer keeps its full size and is 1.06 in taller, which comes out of the lower cards (still 0.5 in
+    taller than on 10 Dec 2026, with the bridge gone). Its overlays are named *_43f, so both versions build side by side."""
     body = []
+    sfx = "_43f" if ack_footer else "_43"
     pw, ph = p0_size()
     pw, ph = pw * PIC43, ph * PIC43
     bill_h = BILL43_LINES * BILL43_PT * 1.13 / 72
     gap = PIC_GAP
-    ack = plum_ack(1.05, 35.5, PLUM43 - 1.9)
-    ack_top = float(ack.split("top:")[1].split("in")[0])
-    bt = max(0.9, (ack_top - 0.6 - (bill_h + gap + ph)) / 2)
+    if ack_footer:                       # the billboard and the pictograph, centred in the column's height
+        ack, bt = "", max(0.9, (36 - (bill_h + gap + ph)) / 2)
+    else:                                # centred above the acknowledgements at the column's foot
+        ack = plum_ack(1.05, 35.5, PLUM43 - 1.9)
+        ack_top = float(ack.split("top:")[1].split("in")[0])
+        bt = max(0.9, (ack_top - 0.6 - (bill_h + gap + ph)) / 2)
     body.append(f'<div class="plum" style="left:0;top:0;width:{PLUM43}in;height:36in"></div>')
     body.append(f'<h1 class="bill" style="left:1.05in;top:{bt:.3f}in;width:{PLUM43 - 1.45:.2f}in;font-size:{BILL43_PT}pt">{BILL}</h1>')
     body.append(f'<img class="abs" src="{P0_SVG}" alt="{PICTO_ALT}" '
                 f'style="left:{(PLUM43 - pw) / 2:.3f}in;top:{bt + bill_h + gap:.3f}in;width:{pw:.3f}in;height:{ph:.3f}in">')
-    body.append(ack)
+    if ack:
+        body.append(ack)
     L = PLUM43 + GUT43                   # the cards' left edge
     R = W43 - GUT43R                     # and right edge
     cw = R - L                           # 28.41 in (26.86 until 10 Dec 2026)
     top, gap, ps = 0.75, 0.75, 2.0
-    foot = 35.5 - footer_h(ps)
+    foot = 35.5 - footer_h(ps, ack=ack_footer)
     s = TOP43_S
     card_h = top_card_h(s)
     chem_x = L + 0.35
     cost_x = chem_x + 13.40 * s + 0.55
-    body.append(top_card(L, top, cw, chem_x, cost_x, h=card_h, s=s, name="overlay_bridge_43"))
+    body.append(top_card(L, top, cw, chem_x, cost_x, h=card_h, s=s, name="overlay_bridge" + sfx))
     hy = top + card_h + gap
     cy = hy + 2.836
     low_h = foot - 0.5 - cy
-    wc, g = 13.4, 0.9                    # chain card, gap; the hardware card takes the rest
+    # chain card, gap; the hardware card takes the rest. Since 11 Dec 2026 the chain card is 13.0 in wide (13.4 before):
+    # with the bridge gone the lower cards are taller, the render is limited by its card's width and two of the agent's
+    # three pictures by their height, so the 0.4 in moved to the hardware card makes the render 11.1 in tall instead of
+    # 10.6, and the taller rows still make those two pictures bigger (the prompts keep their 6.3 in and their line breaks)
+    wc, g = 13.0, 0.9
     body.append(heading(H_CHAIN, L - 0.13, hy, wc + 0.4))
-    body.append(chain_card(L, cy, wc, low_h, name="overlay_chain_43", pw=6.3, big=True))
+    body.append(chain_card(L, cy, wc, low_h, name="overlay_chain" + sfx, pw=6.3, big=True))
     body.append(heading(H_HW, L + wc + g, hy, cw - wc - g))
-    body.append(hardware_card(L + wc + g, cy, cw - wc - g, low_h, name="overlay_hardware_43", price_pt=48))
+    body.append(hardware_card(L + wc + g, cy, cw - wc - g, low_h, name="overlay_hardware" + sfx, price_pt=48))
     if FLOW:
         e = max(0.0, (card_h - top_card_h(s)) / 4)
         body.append(flow_aids(L, R, top + 0.5 + e, chem_x + 0.04, cost_x - 0.15, top + card_h, hy,
-                              L - 0.13, L + wc + g, name="overlay_flow_43"))
-    body.append(footer(L, R, foot, ps=ps, lw=5.2, affil_w=16.5, qs=2.75, ack=False))
+                              L - 0.13, L + wc + g, name="overlay_flow" + sfx))
+    body.append(footer(L, R, foot, ps=ps, lw=5.2, affil_w=16.5, qs=2.75, ack=ack_footer))
     return "\n".join(body)
 
 
@@ -631,8 +666,8 @@ PORTRAIT_BILL = (104, 6)    # (pt, lines) in the band beside the pictograph, 14.
 
 def poster_portrait() -> str:
     """36 x 48 in, the first poster's portrait arrangement: a plum band across the top (here with the pictograph
-    beside the billboard, as the landscape keeps it in the plum column), one wide card with two halves (and, since
-    10 Dec 2026, the bridge under the chemistry), two cards below, and the footer at its full size. The
+    beside the billboard, as the landscape keeps it in the plum column), one wide card with two halves (with the
+    bridge under the chemistry on 10 Dec 2026 only), two cards below, and the footer at its full size. The
     acknowledgements sit at the foot of the band under the billboard, as they sit at the foot of the landscapes' plum
     column (for a few minutes on 10 Dec 2026 they were the footer's last two lines, with the footer made smaller)."""
     L, R = 1.84, 34.16
@@ -758,9 +793,12 @@ def main() -> None:
         "Our generatively prototyped three-auger powder dispenser could allow chemists to go home at night (multi-doser poster C, portrait, 36 x 48 in)"))
     (HERE / "poster-4x3.html").write_text(page(poster_landscape_43(), round(W43, 4), 36,
         "Our generatively prototyped three-auger powder dispenser could allow chemists to go home at night (multi-doser poster C, landscape in HIYER's 4:3 shape, 48.06 x 36 in; fit_hiyer.py makes the 26.7 x 20 in copy)"))
+    (HERE / "poster-4x3-ack-footer.html").write_text(page(poster_landscape_43(ack_footer=True), round(W43, 4), 36,
+        "Our generatively prototyped three-auger powder dispenser could allow chemists to go home at night (multi-doser poster C, landscape in HIYER's 4:3 shape, 48.06 x 36 in, acknowledgements in the footer; fit_hiyer.py --src poster-4x3-ack-footer makes the 26.7 x 20 in copy)"))
     render_overlays()
     write_qr()
-    print("wrote poster.html, poster-portrait.html, poster-4x3.html,", QR_ASSET, "and", ", ".join(n for n, _, _ in OVERLAYS))
+    print("wrote poster.html, poster-portrait.html, poster-4x3.html, poster-4x3-ack-footer.html,", QR_ASSET, "and",
+          ", ".join(n for n, _, _ in OVERLAYS))
 
 
 if __name__ == "__main__":
