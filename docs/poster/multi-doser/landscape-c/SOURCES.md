@@ -91,12 +91,14 @@ norbornene monomer), so doing his schedule without a person means dispensing pow
 
 ## Bottom left: the prompts and what came back (issue #204)
 
-Heading: "We prototyped a dispensing solution / **with an AI agent: each prompt became CAD** / and each result set up
-the next prompt", since 11 Dec 2026 (Ethan on PR 227: "Change the sentence above the third panel to say 'prototyped a
-dispensing solution' rather than 'prototyped the doser'"). "We prototyped a dispensing solution with an AI agent:" is
-15.8 in long at 48 pt, wider than the chain's column (14.0 in on the HIYER layout), so "with an AI agent:" starts the
-bold line and "in plain words" went. Before: "We prototyped the doser with an AI agent: / **each prompt in plain words
-became CAD** / and each result set up the next prompt".
+Heading: "We prototyped a powder dispensing solution / **with an AI agent: each prompt became CAD** / and each result
+set up the next prompt", since 11 Dec 2026 (Ethan on PR 227: "Change the sentence above the third panel to say
+'prototyped a dispensing solution' rather than 'prototyped the doser'", then "change the third panel sentence to
+'powder dispensing solution' instead of just 'dispensing solution'"). "We prototyped a dispensing solution with an AI
+agent:" is 15.8 in long at 48 pt, wider than the chain's column (14.0 in on the HIYER layout), so "with an AI agent:"
+starts the bold line and "in plain words" went; "We prototyped a powder dispensing solution" is 13.1 in. Before: "We
+prototyped the doser with an AI agent: / **each prompt in plain words became CAD** / and each result set up the next
+prompt".
 
 | Prompt | Who, when | What came back | Picture |
 |---|---|---|---|
@@ -177,22 +179,28 @@ Full size: headshots 2.0 in on the HIYER layout (2.15 in on the full-size poster
 2.75 in QR code and the logos as before. Ethan on PR 227 (10 Dec 2026, 23:40 UTC): "Don't make the footer smaller, just
 make the other things bigger." For a few minutes before that it was compact (smaller headshots, names and affiliations at
 29 pt, a 2.5 in QR code), after "see what can be done to maximize the size of things on the 4 panel area so that it is
-more readable (more concerned about the 4 panels than the authors and such below)". The acknowledgements stay out of the
-footer, in white at 30 pt: at the foot of the plum column on the landscapes, and at the foot of the plum band, under the
-billboard, on the portrait. HIYER's checklist asks for them at the bottom right.
+more readable (more concerned about the 4 panels than the authors and such below)". From 10 to 11 Dec 2026 the
+acknowledgements stayed out of the footer, in white at 30 pt: at the foot of the plum column on the landscapes, and at
+the foot of the plum band, under the billboard, on the portrait. HIYER's checklist asks for them at the bottom right.
 
-Since 11 Dec 2026 the HIYER file also comes with the acknowledgements in the footer, `poster-hiyer-ack-footer.*` (Ethan
-on PR 227: "Try a version with the acknowledgements in the footer as well (you can make other things just a little
-smaller again if needed). Let me compare them both."): the footer's last two lines, 30 pt, centred under the
-affiliations as the HIYER line was until 10 Dec 2026, with the plum column holding the billboard and pictograph alone.
-The footer keeps its full size and is 1.06 in taller; with the bridge gone (above) nothing else had to get smaller. Side
-by side: [`previews/ack-plum-vs-footer.png`](previews/ack-plum-vs-footer.png).
+On 11 Dec 2026 the HIYER file came in two versions, the second with the acknowledgements in the footer (Ethan on PR
+227: "Try a version with the acknowledgements in the footer as well (you can make other things just a little smaller
+again if needed). Let me compare them both."): the footer's last two lines, 30 pt, centred under the affiliations as
+the HIYER line was until 10 Dec 2026, with the plum column holding the billboard and pictograph alone. The footer keeps
+its full size and is 1.06 in taller; with the bridge gone (above) nothing else had to get smaller. Side by side:
+[`previews/ack-plum-vs-footer.png`](previews/ack-plum-vs-footer.png). Ethan chose it the same day: "Leave
+acknowledgements at the the bottom on the right. I like that better." So every layout has them in the footer since
+then (`ack_footer` in `make_poster.py`; False puts them back in the plum column or band), and `poster-hiyer.*` is that
+version; the plum-column copy is gone.
 
 Taylor Sparks, in the acknowledgements since 10 Dec 2026: Ethan on PR 227, "Add Taylor Sparks to the acknowledgements
 (not authors)". With his department since 11 Dec 2026 ("Taylor Sparks works in materials science and engineering at the
-University of Utah. Include his department."), set like the authors' affiliations: "We thank Taylor Sparks (Materials
-Science and Engineering, University of Utah)." It doesn't say what for; that is Ethan's to add (`THANKS` in
-`make_poster.py`).
+University of Utah. Include his department."), first set like the authors' affiliations: "We thank Taylor Sparks
+(Materials Science and Engineering, University of Utah)." Since later that day, in Ethan's words ('Change the one for
+Taylor Sparks to say something like, " We thank Taylor Sparks (University of Utah, Materials Science and Engineering)
+for his support and collaboration."'): "We thank Taylor Sparks (University of Utah, Materials Science and Engineering)
+for his support and collaboration." The university comes first here, the department first in the authors'
+affiliations; `THANKS` in `make_poster.py` holds the wording.
 
 HIYER acknowledgement: the poster review of 2026-12-04 ([58:30], "it wants us to acknowledge the HIYER program") and
 HIYER's checklist in the student's handout on PR 227 ("Acknowledgements (bottom right)"). Wording from the student's
