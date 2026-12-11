@@ -111,6 +111,26 @@ def heading(h, left, top, width, size=48):
             f'<span>{a}</span><br><b>{b}</b><br><span class="q">{c}</span></div>')
 
 
+# The orange arrows from each of the agent's results to the next prompt. Since 11 Dec 2026 (Ethan on PR 227: "Fix the
+# arrows between prompts in panel three such that the little arrow v doesn't intersect the horizontal arrow line (do
+# something to make it cleaner looking without changing spacing a lot)") each leaves its picture's left side at the
+# caption, runs left under the prompt it answers, turns down at one rounded corner and ends on the next prompt's top,
+# with a v the size of the black arrows'. Until then it ran down from the picture's foot, left along the 0.35 in gap
+# between the rows and down again, so its last leg (0.12 in) was shorter than its v (0.18 in) and the v's arms crossed
+# the line. Nothing on the card moved: each prompt bubble ends 0.6 to 1.3 in above its picture's foot (on all three
+# layouts), so the line, LINK_UP above that foot, clears the bubble it runs under by 0.27 in or more.
+LINK_UP = 0.36          # how far above the picture's foot the arrow leaves it (in): level with the caption's words
+
+
+def chain_link(x0, x1, y0, y1, r=0.15):
+    """The orange arrow from a result to the next prompt: from the picture's left edge x0 at height y0, left to x1,
+    a rounded corner of radius r, and down to the next prompt bubble's top y1, ending in a v (page inches)."""
+    tip = y1 - 0.03
+    return (f'<path d="M{x0 - 0.04:.3f},{y0:.3f} L{x1 + r:.3f},{y0:.3f} Q{x1:.3f},{y0:.3f} {x1:.3f},{y0 + r:.3f} '
+            f'L{x1:.3f},{tip:.3f}" {AR2}/>'
+            f'<path d="M{x1 - 0.16:.3f},{tip - 0.2:.3f} L{x1:.3f},{tip:.3f} L{x1 + 0.16:.3f},{tip - 0.2:.3f}" {AR2}/>')
+
+
 def chain_card(left, top, w, h, name="overlay_chain", pw=6.45, big=False):
     """big=True: the prompts at 36 pt and the captions at 32 pt (the 4:3 landscape since 10 Dec 2026, whose taller
     card has the room; 32 and 30 pt elsewhere)."""
@@ -139,13 +159,8 @@ def chain_card(left, top, w, h, name="overlay_chain", pw=6.45, big=False):
         ay = by + oh / 2
         svg.append(f'<path d="M{px0 + pw + 0.1:.2f},{ay:.2f} L{ox0 - 0.12:.2f},{ay:.2f}" {AR}/>'
                    f'<path d="M{ox0 - 0.32:.2f},{ay - 0.16:.2f} L{ox0 - 0.12:.2f},{ay:.2f} L{ox0 - 0.32:.2f},{ay + 0.16:.2f}" {AR}/>')
-        if i < len(CHAIN) - 1:   # output -> next prompt: down from the image, left, down into the next bubble
-            ny = by + row_h + 0.11
-            x_out = ox0 + ow * 0.18
-            x_in = px0 + pw * 0.62
-            ym = by + oh + 0.17
-            svg.append(f'<path d="M{x_out:.2f},{by + oh + 0.04:.2f} L{x_out:.2f},{ym:.2f} L{x_in:.2f},{ym:.2f} L{x_in:.2f},{ny - 0.06:.2f}" {AR2}/>'
-                       f'<path d="M{x_in - 0.14:.2f},{ny - 0.24:.2f} L{x_in:.2f},{ny - 0.06:.2f} L{x_in + 0.14:.2f},{ny - 0.24:.2f}" {AR2}/>')
+        if i < len(CHAIN) - 1:   # output -> next prompt
+            svg.append(chain_link(ox0, px0 + pw * 0.62, by + oh - LINK_UP, by + row_h + 0.11))
     out.append(overlay(name, left, top, w, h, svg))
     return "\n".join(out)
 

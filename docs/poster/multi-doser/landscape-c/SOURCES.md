@@ -108,6 +108,16 @@ prompt".
 
 "45 min later" is the first run's 44 min 46 s. The agent is Claude (Claude Code GitHub Action).
 
+Arrows: black from each prompt to what came back, orange (Claude's colour, like the pictures' frames) from each result
+to the next prompt. Since 11 Dec 2026 (Ethan on PR 227: "Fix the arrows between prompts in panel three such that the
+little arrow v doesn't intersect the horizontal arrow line (do something to make it cleaner looking without changing
+spacing a lot)") each orange arrow leaves its picture's left side level with the caption, runs left under the prompt it
+answers, turns down at one rounded corner and ends on the next prompt with a v the size of the black arrows' v
+(`chain_link()` in `make_poster.py`). Before, it ran down from the picture's foot, left along the 0.35 in gap between
+the rows and down again; that last leg was 0.12 in, shorter than its 0.18 in v, so the v's arms crossed the line.
+Nothing else on the card moved. Before and after at HIYER's size:
+[`previews/chain-arrows-before-after.png`](previews/chain-arrows-before-after.png).
+
 ## Bottom right: the hardware
 
 Render: `../panels/assets/tristar_balance_clean.jpg`, the #204 poster render (`three-auger/figures/tristar_labeled_balance.png`,
