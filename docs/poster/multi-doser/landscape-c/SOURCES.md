@@ -79,15 +79,24 @@ white, 31 pt, after a turning arrow, like the photo's own top band. For a day be
 Quantos and the jammed tube alone). The heading is unchanged. The other layouts, and the whole figure, are in
 [`options/`](options/README.md#the-cost-figure-costpng).
 
-**The link from the chemistry** (since 10 Dec 2026, Ethan on PR 227: "try something to connect the two top panels that
-demonstrates how we arrived at powder dosers as a solution for the chemistry problem"): under the chemistry drawing, in
+**The link from the chemistry** (10 Dec 2026 only; removed on 11 Dec 2026, Ethan on PR 227: "Remove the sentence below
+the first panel and the arrow to the second one. Better without it."). It had been added that day ("try something to
+connect the two top panels that demonstrates how we arrived at powder dosers as a solution for the chemistry
+problem"): under the chemistry drawing, in
 plum, 40 pt, "These doses are powders, so to automate them, / a lab needs a **powder doser**", and a plum arrow from it,
 along under the drawings and up to the Quantos, the commercial powder doser the cost figure starts with. The reasoning is
 the project's: Philip's monomers are solids dosed by mass (0.25 to 5 g a dose, #117; his glovebox trial used a solid
 norbornene monomer), so doing his schedule without a person means dispensing powder on a timer. `BRIDGE` in
-`make_poster.py` (None takes it off).
+`make_poster.py` (None since 11 Dec 2026; the old tuple, in the comment beside it, puts it back).
 
 ## Bottom left: the prompts and what came back (issue #204)
+
+Heading: "We prototyped a dispensing solution / **with an AI agent: each prompt became CAD** / and each result set up
+the next prompt", since 11 Dec 2026 (Ethan on PR 227: "Change the sentence above the third panel to say 'prototyped a
+dispensing solution' rather than 'prototyped the doser'"). "We prototyped a dispensing solution with an AI agent:" is
+15.8 in long at 48 pt, wider than the chain's column (14.0 in on the HIYER layout), so "with an AI agent:" starts the
+bold line and "in plain words" went. Before: "We prototyped the doser with an AI agent: / **each prompt in plain words
+became CAD** / and each result set up the next prompt".
 
 | Prompt | Who, when | What came back | Picture |
 |---|---|---|---|
@@ -170,11 +179,20 @@ make the other things bigger." For a few minutes before that it was compact (sma
 29 pt, a 2.5 in QR code), after "see what can be done to maximize the size of things on the 4 panel area so that it is
 more readable (more concerned about the 4 panels than the authors and such below)". The acknowledgements stay out of the
 footer, in white at 30 pt: at the foot of the plum column on the landscapes, and at the foot of the plum band, under the
-billboard, on the portrait. HIYER's checklist asks for them at the bottom right; under the affiliations they would take
-two more lines from the panels.
+billboard, on the portrait. HIYER's checklist asks for them at the bottom right.
+
+Since 11 Dec 2026 the HIYER file also comes with the acknowledgements in the footer, `poster-hiyer-ack-footer.*` (Ethan
+on PR 227: "Try a version with the acknowledgements in the footer as well (you can make other things just a little
+smaller again if needed). Let me compare them both."): the footer's last two lines, 30 pt, centred under the
+affiliations as the HIYER line was until 10 Dec 2026, with the plum column holding the billboard and pictograph alone.
+The footer keeps its full size and is 1.06 in taller; with the bridge gone (above) nothing else had to get smaller. Side
+by side: [`previews/ack-plum-vs-footer.png`](previews/ack-plum-vs-footer.png).
 
 Taylor Sparks, in the acknowledgements since 10 Dec 2026: Ethan on PR 227, "Add Taylor Sparks to the acknowledgements
-(not authors)". The line says only "We thank Taylor Sparks (University of Utah)."; what for is Ethan's to add.
+(not authors)". With his department since 11 Dec 2026 ("Taylor Sparks works in materials science and engineering at the
+University of Utah. Include his department."), set like the authors' affiliations: "We thank Taylor Sparks (Materials
+Science and Engineering, University of Utah)." It doesn't say what for; that is Ethan's to add (`THANKS` in
+`make_poster.py`).
 
 HIYER acknowledgement: the poster review of 2026-12-04 ([58:30], "it wants us to acknowledge the HIYER program") and
 HIYER's checklist in the student's handout on PR 227 ("Acknowledgements (bottom right)"). Wording from the student's
