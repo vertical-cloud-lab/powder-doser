@@ -1,0 +1,13 @@
+{
+  "task_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+  "job": "job-futurehouse-data-analysis-crow-high",
+  "files": [
+    "poster_landscape_A_54x36in.png",
+    "poster_landscape_B_54x36in.png",
+    "poster_portrait_A_36x48in.png",
+    "poster_portrait_B_36x48in.png",
+    "poster_text.md",
+    "proof_tiles_landscape_B_60dpi.png"
+  ],
+  "submitted_utc": "2026-12-05T00:08:54Z"
+}

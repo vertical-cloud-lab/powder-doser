@@ -1,0 +1,85 @@
+{
+  "data": [
+    {
+      "id": 31984240,
+      "data_storage_id": "95d88649-f6c3-47ca-9355-c026a7633760",
+      "operation": "create",
+      "actor_id": "cc128d4f-7757-4a6c-a74f-9c556f9dc4f0",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T22:32:39.694399Z",
+      "data_storage": {
+        "name": "pqa:docs:cc128d4f-7757-4a6c-a74f-9c556f9dc4f0",
+        "description": null,
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "7491ba2c16bd",
+        "parent_id": null,
+        "dataset_id": "2d314e0d-1a2b-4099-8016-620c6ed47e27",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "95d88649-f6c3-47ca-9355-c026a7633760",
+        "path": "7491ba2c16bd",
+        "created_at": "2026-12-04T22:32:39.614428Z",
+        "modified_at": "2026-12-04T22:32:43.036661Z",
+        "tags": null,
+        "file_path": "/tmp/tmp_aamsh4s.pkl",
+        "metadata": {
+          "size": 120213641
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31983979,
+      "data_storage_id": "183a2183-54f1-459a-acfa-25d5fe0da91a",
+      "operation": "create",
+      "actor_id": "cc128d4f-7757-4a6c-a74f-9c556f9dc4f0",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T22:30:21.693622Z",
+      "data_storage": {
+        "name": "Programmed Polymerization Dosing References",
+        "description": "Peer-reviewed examples showing how sequential, continuous, or temporally programmed delivery controls polymer sequence, composition gradients, and molecular-weight distributions, with supporting evidence on solid-dosing and manual-workflow limitations. Unverified schedules and delivery methods are explicitly flagged.",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "29073987ec55",
+        "parent_id": null,
+        "dataset_id": "87decaf3-ef8d-4f49-924c-f9ae5f46d22e",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "183a2183-54f1-459a-acfa-25d5fe0da91a",
+        "path": "29073987ec55",
+        "created_at": "2026-12-04T22:30:21.652773Z",
+        "modified_at": "2026-12-04T22:30:21.652773Z",
+        "tags": null,
+        "file_path": null,
+        "metadata": {
+          "session_id": "cc128d4f-7757-4a6c-a74f-9c556f9dc4f0",
+          "artifact_id": "77a978a8-6381-4c34-98c0-7917f09f7440",
+          "state_artifact_id": "artifact-00",
+          "artifact_type": "table",
+          "artifact_title": "Programmed Polymerization Dosing References",
+          "artifact_caption": "Peer-reviewed examples showing how sequential, continuous, or temporally programmed delivery controls polymer sequence, composition gradients, and molecular-weight distributions, with supporting evidence on solid-dosing and manual-workflow limitations. Unverified schedules and delivery methods are explicitly flagged."
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    }
+  ]
+}
