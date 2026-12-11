@@ -12,6 +12,15 @@ Kept here so the poster itself carries no issue numbers, dates or source lines.
   Poster C has no title row above the cards (since 5 Dec 2026, below), so they start higher and are taller: the top card
   at (22.75, 2.0) in, 11.6 in tall; the lower headings at 14.95 in and the lower cards at 17.79 in, 11.46 in tall; the
   footer where it was (30.6 in). Same widths and x positions as the first poster.
+- **Card shadow**: the first poster's own, in its size and direction (in its PowerPoint file, `original/poster.pptx`,
+  each white card has an outer shadow of blur 723,900 EMU = 0.79 in, 114,300 EMU = 0.125 in away at 45°, black at
+  10 %), but at **25 % black** since 11 Dec 2026 (Ethan on PR 227: "make the panels pop with the shading like the
+  current doser-poster"): `CARD_SHADOW` in `make_poster.py`, `0.0884in 0.0884in 0.7917in rgba(0,0,0,0.25)`. Until then
+  poster C had the first poster's 10 %, which in the HIYER file (drawn at 5/9 with everything else) barely showed
+  (about 5 % grey at a card's edge; now about 14 %), and its PowerPoint copies had a thin light grey outline in place of
+  the shadow. `../html_to_pptx.py` now writes the shadow into them as a PowerPoint outer shadow (in the HIYER copy,
+  blur 0.44 in and 0.07 in away, 5/9 of the full-size posters'). Before and after:
+  [`previews/card-shadow-before-after.png`](previews/card-shadow-before-after.png).
 - **Portrait geometry**: the first poster's portrait version (`powder-doser-poster.pptx`, 36 × 46 in, public at
   [`docs/static/powder-doser-poster.pdf`](../../../static/powder-doser-poster.pdf)): a band across the top with the
   billboard, a title row, one wide card from 1.84 in with a heading in each half, two cards below, the footer with QR code,

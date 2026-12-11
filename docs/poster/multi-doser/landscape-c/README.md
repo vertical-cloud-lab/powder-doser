@@ -17,7 +17,7 @@ no issue or PR numbers on the poster.
 | [`poster.html`](poster.html), [`poster-portrait.html`](poster-portrait.html) | The sources the others are made from (open in Chrome), both written by [`make_poster.py`](make_poster.py) |
 | [`SOURCES.md`](SOURCES.md) | Where every word, number and picture comes from (what used to be fine print) |
 | [`chemistry-options/`](chemistry-options) | Other ways to draw the top-left chemistry panel, and published figures to borrow ideas from |
-| [`options/`](options) | **Options from 10 Dec 2026, first round** (Ethan on PR 227; made before the second round, so they show cost layout b, the old chemists and the old margins): three other pictographs, four other cost layouts, and four ways to make the four panels flow (linking words, arrows, a question over each heading), each in the HIYER file; the flow options as PDFs ready to print. Made by [`make_options.py`](make_options.py) ([README](options/README.md)) |
+| [`options/`](options) | **Options from 10 Dec 2026, first round** (Ethan on PR 227; made before the second round, so they show cost layout b, the old chemists, the old margins and the old, fainter card shadow): three other pictographs, four other cost layouts, and four ways to make the four panels flow (linking words, arrows, a question over each heading), each in the HIYER file; the flow options as PDFs ready to print. Made by [`make_options.py`](make_options.py) ([README](options/README.md)) |
 | [`billboard-options/`](billboard-options) | The billboards said in the 2026-12-04 poster review, set side by side in the plum column (made by [`billboard_options.py`](billboard_options.py)) |
 
 | Place | Panel |
@@ -33,6 +33,15 @@ The portrait has the same panels, set out like the first poster's portrait versi
 billboard, with the pictograph beside it at full size), the wide card (chemistry | cost), the prompt chain and the
 hardware side by side, and the footer. Without the title row, the pictograph is back to full size (its smallest words
 32 pt; it was set at 91 % to keep the band's height while the title row was there).
+
+**The cards' shadow** (since 11 Dec 2026; Ethan on PR 227: "make the panels pop with the shading like the current
+doser-poster"). The three white cards that hold the four panels have the first poster's shadow, in its size and
+direction (0.79 in blur, 0.125 in down and to the right), at 25 % black instead of its 10 % (`CARD_SHADOW` in
+[`make_poster.py`](make_poster.py)). At 10 % it barely showed in the HIYER file, where it is drawn at 5/9 with
+everything else, and the PowerPoint copies had a thin light grey outline in its place. They now have the same shadow as
+a PowerPoint shadow ([`../html_to_pptx.py`](../html_to_pptx.py)). Nothing moved: every pixel that changed got darker,
+by at most 22 of 255 levels. Before and after at HIYER's size:
+[`previews/card-shadow-before-after.png`](previews/card-shadow-before-after.png).
 
 **At HIYER's size** ([`poster-hiyer.pdf`](poster-hiyer.pdf), 26.7 × 20 in, the template's slide). Ethan asked for the
 portrait at HIYER's size on 9 Dec 2026, then wrote "Meant landscape. Fix that." The landscape is 3:2 and the slide 4:3,
@@ -79,7 +88,7 @@ Until 10 Dec 2026 the prompts were 32 pt and the labels on the render 36 pt. Whi
 minutes that day) the names and affiliations were 29 pt (16 pt in the HIYER file) and the QR code 6.4 cm (3.5 cm).
 
 The PowerPoint copy, rendered in LibreOffice, beside the PDF: [`previews/hiyer-pdf-vs-pptx.jpg`](previews/hiyer-pdf-vs-pptx.jpg). The QR code
-decodes from both. The portrait at HIYER's size (20 × 26.7 in, upright) is no longer in the folder; `python fit_hiyer.py
+decodes from both, and the cards have the same shadow in both (since 11 Dec 2026, above). The portrait at HIYER's size (20 × 26.7 in, upright) is no longer in the folder; `python fit_hiyer.py
 --portrait` makes it again.
 
 ## From the 2026-12-04 poster review
