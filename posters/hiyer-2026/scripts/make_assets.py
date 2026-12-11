@@ -2,6 +2,7 @@
 #
 #   python scripts/make_assets.py            # fetch the pinned sources with `gh`, crop them, render the drawings
 #   python scripts/make_assets.py --offline  # reuse the sources already in /tmp/hiyer-src
+#   python scripts/make_assets.py powder drawings   # only these steps (photos, powder, logos, qr, drawings)
 #
 # Photos come from the lab's other public repositories, pinned to the commits in SOURCES below. The drawings
 # (powder bed, stress test, rocket badge) are SVG files in ../svg/, rendered to PNG with headless Chrome.
@@ -67,29 +68,6 @@ def photos():
     fr = Image.open(SRC / 'dal_firstrun.jpg').convert('RGB').crop((70, 40, 760, 700))
     save_jpg(upscale(fr, 2), 'atomizer_machine.jpg')
 
-    # The powder: the full-resolution SEM frame, cut to the same portrait shape as the two frames above, with a
-    # 100 um scale bar sized from the 200 um bar digital-alloy-lab drew on its 1200 px copy.
-    b = np.array(Image.open(SRC / 'powder_sem_bar.jpg').convert('L'))
-    rows = [y for y in range(700, 801) if (b[y, 1000:1200] > 240).sum() > 80]
-    bar = b[rows[len(rows) // 2], 1000:1200] > 240
-    um_per_px_1200 = 200 / bar.sum()
-    um_per_px = um_per_px_1200 * 1200 / 1800
-    sem = Image.open(SRC / 'sem_200x.png').convert('RGB')
-    w = round(1170 * 420 / 596)
-    sem = sem.crop((300, 15, 300 + w, 15 + 1170))
-    d = ImageDraw.Draw(sem)
-    L = round(100 / um_per_px)
-    x1, y1 = sem.width - 60, sem.height - 70
-    font = ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', 46)
-    tw = d.textlength('100 µm', font=font)
-    half = max(L, tw) / 2 + 26                      # the box fits whichever is wider, the bar or its label
-    xc = x1 - L / 2
-    d.rounded_rectangle((xc - half, y1 - 92, xc + half, y1 + 36), 14, fill=(0, 0, 0))
-    d.rectangle((x1 - L, y1, x1, y1 + 14), fill='white')
-    d.text((xc, y1 - 16), '100 µm', font=font, fill='white', anchor='ms')
-    save_jpg(upscale(sem, 1.25), 'atom_powder.jpg')
-    print(f'SEM: {um_per_px:.3f} um/px, 100 um bar = {L} px')
-
     # The powder doser (this repo's project page teaser, 30 Sep 2026): the fixed camera's half of the frame, the doser
     # over the balance, above the clip's speed mark.
     REPO = HERE.parent.parent
@@ -112,6 +90,35 @@ def photos():
         x1, y1 = xs.max() + 10, ys.max() + 10
         cb.paste(orig.crop((790, Y0, 790 + x1, Y0 + y1)), (0, 0))
     save_jpg(upscale(cb, 1.6), 'coupons_broken.jpg')
+
+
+def powder():
+    # The powder: the full-resolution SEM frame, cut to the same portrait shape as the two atomizer frames, with a
+    # 100 um scale bar sized from the 200 um bar digital-alloy-lab drew on its 1200 px copy. The bar and its label sit
+    # in a black band along the bottom; the label is 32 pt on the poster, where build_poster.py prints this frame
+    # FRAME_IN wide (its `fw`).
+    FRAME_IN = 3.73
+    b = np.array(Image.open(SRC / 'powder_sem_bar.jpg').convert('L'))
+    rows = [y for y in range(700, 801) if (b[y, 1000:1200] > 240).sum() > 80]
+    bar = b[rows[len(rows) // 2], 1000:1200] > 240
+    um_per_px_1200 = 200 / bar.sum()
+    um_per_px = um_per_px_1200 * 1200 / 1800
+    sem = Image.open(SRC / 'sem_200x.png').convert('RGB')
+    w = round(1170 * 420 / 596)
+    sem = sem.crop((300, 15, 300 + w, 15 + 1170))
+    d = ImageDraw.Draw(sem)
+    L = round(100 / um_per_px)
+    size = round(32 / 72 * sem.width / FRAME_IN)    # 32 pt, in pixels of this crop
+    font = ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', size)
+    band = round(size * 1.6)
+    yc = sem.height - band / 2
+    d.rectangle((0, sem.height - band, sem.width, sem.height), fill=(0, 0, 0))
+    x_text = sem.width - round(size * 0.35) - d.textlength('100 µm', font=font)
+    d.text((x_text, yc), '100 µm', font=font, fill='white', anchor='lm')
+    x_bar = x_text - round(size * 0.35)
+    d.rectangle((x_bar - L, yc - 8, x_bar, yc + 8), fill='white')
+    save_jpg(upscale(sem, 1.25), 'atom_powder.jpg')
+    print(f'SEM: {um_per_px:.3f} um/px, 100 um bar = {L} px, label {size} px')
 
 
 def logos():
@@ -151,5 +158,5 @@ if __name__ == '__main__':
     if '--offline' not in sys.argv:
         fetch()
     only = [a for a in sys.argv[1:] if not a.startswith('--')]
-    for step in (only or ['photos', 'logos', 'qr', 'drawings']):
+    for step in (only or ['photos', 'powder', 'logos', 'qr', 'drawings']):
         globals()[step]()

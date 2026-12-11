@@ -9,6 +9,14 @@ A 48 × 36 in poster for HIYER (High Impact BYU Experiential Research) on the BY
 - **[`HIYER_poster_Vertical_Cloud_Lab.pdf`](HIYER_poster_Vertical_Cloud_Lab.pdf)**: the same slide as a print-ready
   48 × 36 in PDF.
 
+**Type sizes** ([asked for on the issue](https://github.com/vertical-cloud-lab/powder-doser/issues/236)): the title
+is 72 pt and every small word is 32 pt: body text, bullets, captions, labels, the facts at the bottom of each step
+and the footer. Headings sit between the two: the subtitle, card titles and step numbers are 44 pt, and the
+presenter's name and "Tests running now" 40 pt. The words drawn into the pictures print at 32 pt too: the powder-bed
+and stress-test drawings are placed at their natural size, and the "100 µm" scale bar is sized for its frame.
+[`scripts/build_poster.py`](scripts/build_poster.py) lists the sizes it used and checks that every text box's words
+fit it.
+
 ![Poster preview](preview.png)
 
 *The preview and the PDF are the .pptx itself, drawn by LibreOffice ([`scripts/render.sh`](scripts/render.sh)) with
@@ -20,7 +28,7 @@ way. Open the .pptx to check before printing.*
 The order asked for in the issue:
 
 1. **Title band:** HIYER logo, "The BYU Vertical Cloud Lab", the subtitle "A lab that runs itself, inventing new metals
-   for space", the presenter, and the BYU Mechanical Engineering logo.
+   for space", the presenter (Paul Andersen), and the BYU Mechanical Engineering logo.
 2. **What Is the Vertical Cloud Lab?** A lab designed to run automatically, without the scientist needing to be there,
    with a render of the lab.
 3. **Our Goal: New Metals for Space**, with the tests running now and a photo of the lab's robotic powder doser.
@@ -31,10 +39,13 @@ The order asked for in the issue:
       parts, and a photo of printed test bars on the build plate.
    3. **Shear and stress tests:** a drawing of a bar being pulled until it breaks, an arrow to a rocket badge for
       space-program testing, and a photo of the lab's bars after their pull tests.
+5. **Footer:** the professors (Sam Charles, Will Mulberry, Luke Winters and Sterling Baird) in the bottom left corner,
+   thanks, and the Vertical Cloud Lab logo with a link and QR code to the lab's website.
 
 ## Before printing
 
-- **Author line.** Only Paul Andersen's name is on it. Add teammates or a mentor in the title band if HIYER wants them.
+- **Names.** Paul Andersen is the presenter (title band), and the professors are Sam Charles, Will Mulberry, Luke
+  Winters and Sterling Baird (bottom left). Check the spelling and order, and add any teammates HIYER wants listed.
 - **Size.** It's 48 × 36 in, as asked. Another HIYER poster this term
   ([digital-wetlab #99](https://github.com/vertical-cloud-lab/digital-wetlab/issues/99)) was made 26.7 × 20 in, which
   its README calls the size the class sets. Check which one HIYER wants. Both are 4:3, so this one prints at
@@ -75,6 +86,7 @@ photos), Google Chrome (to draw the SVGs) and LibreOffice (to render the preview
 ```
 python scripts/draw_figures.py     # svg/*.svg
 python scripts/make_assets.py      # assets/: fetches and crops the photos, renders the drawings, makes the QR code
+                                   #   (or name steps: photos, powder, logos, qr, drawings)
 python scripts/build_poster.py     # HIYER_poster_Vertical_Cloud_Lab.pptx
 scripts/render.sh                  # HIYER_poster_Vertical_Cloud_Lab.pdf and preview.png
 ```

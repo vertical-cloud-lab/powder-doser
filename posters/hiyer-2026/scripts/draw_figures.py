@@ -2,7 +2,8 @@
 #   powder_bed.svg   - a laser powder-bed printer in cross-section: powder fused into solid parts, layer by layer
 #   stress_test.svg  - a printed test bar pulled in a pair of grips until it breaks
 #   rocket_badge.svg - the "space program" symbol
-# Units: 100 viewBox units = 1 inch on the poster, so a 24 pt label is 33 units tall.
+# Units: 100 viewBox units = 1 inch on the poster, and build_poster.py places each drawing at that natural size, so a
+# label PT (44.4 units) tall prints at 32 pt, the size of all the poster's small text.
 import math, pathlib, random
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'svg'
@@ -10,6 +11,7 @@ OUT.mkdir(exist_ok=True)
 NAVY, ROYAL, INK = '#002E5D', '#0062B8', '#1B2A3A'
 FONT = "font-family=\"Arial, 'Liberation Sans', Helvetica, sans-serif\""
 DPI = 300
+PT = 32 / 72 * 100          # a 32 pt label, in viewBox units
 
 
 def svg(w, h, body, defs=''):
@@ -17,10 +19,10 @@ def svg(w, h, body, defs=''):
             f'viewBox="0 0 {w} {h}"><defs>{defs}</defs>{body}</svg>\n')
 
 
-def label(x, y, text, size=33, anchor='start', weight='normal', fill=INK):
+def label(x, y, text, size=PT, anchor='start', weight='normal', fill=INK):
     lines = text.split('\n')
-    tsp = ''.join(f'<tspan x="{x}" dy="{0 if i == 0 else size * 1.15}">{t}</tspan>' for i, t in enumerate(lines))
-    return f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" font-weight="{weight}" fill="{fill}" {FONT}>{tsp}</text>'
+    tsp = ''.join(f'<tspan x="{x}" dy="{0 if i == 0 else round(size * 1.15, 1)}">{t}</tspan>' for i, t in enumerate(lines))
+    return f'<text x="{x}" y="{y}" font-size="{size:.1f}" text-anchor="{anchor}" font-weight="{weight}" fill="{fill}" {FONT}>{tsp}</text>'
 
 
 def leader(x1, y1, x2, y2):
@@ -30,9 +32,13 @@ def leader(x1, y1, x2, y2):
 
 # ------------------------------------------------------------------ powder bed
 def powder_bed():
-    W, H = 1340, 680
+    # The machine is drawn in its own coordinates and scaled into the middle of the canvas (S, TX, TY), so the labels
+    # around it can be full size (32 pt on the poster) and the whole drawing still fits the width of a card.
+    W, H = 1330, 612            # canvas: 13.3 x 6.12 in on the poster
+    S, TX, TY = 0.92, 66, -12.24
     X0, X1 = 330, 1090          # inside of the build cylinder
     TOP, PLATE = 300, 560       # powder surface, top of the build plate
+    BASE = 640                  # bottom of the walls and the piston
     LAYER = 9
     LX = 745                    # where the laser meets the powder
     rnd = random.Random(7)
@@ -104,16 +110,16 @@ def powder_bed():
         <path d="M0,0 L10,5 L0,10 z" fill="{ROYAL}"/></marker>'''
     b = []
     # machine floor either side of the build cylinder, cylinder walls, plate and piston
-    b.append(f'<rect x="40" y="{TOP}" width="{X0 - 30 - 40}" height="34" fill="url(#wall)"/>')
-    b.append(f'<rect x="{X1 + 30}" y="{TOP}" width="{W - 40 - X1 - 30}" height="34" fill="url(#wall)"/>')
-    b.append(f'<rect x="{X0 - 30}" y="{TOP}" width="30" height="{H - TOP - 40}" fill="url(#wall)"/>')
-    b.append(f'<rect x="{X1}" y="{TOP}" width="30" height="{H - TOP - 40}" fill="url(#wall)"/>')
+    b.append(f'<rect x="190" y="{TOP}" width="{X0 - 30 - 190}" height="34" fill="url(#wall)"/>')
+    b.append(f'<rect x="{X1 + 30}" y="{TOP}" width="40" height="34" fill="url(#wall)"/>')
+    b.append(f'<rect x="{X0 - 30}" y="{TOP}" width="30" height="{BASE - TOP}" fill="url(#wall)"/>')
+    b.append(f'<rect x="{X1}" y="{TOP}" width="30" height="{BASE - TOP}" fill="url(#wall)"/>')
     b.append(f'<rect x="{X0}" y="{TOP}" width="{X1 - X0}" height="{PLATE - TOP}" fill="#E6EBF1"/>')
     b += circles
     b.append(f'<g>{"".join(f"<polygon points=\"{poly(p)}\" fill=\"url(#metal)\" stroke=\"#4E5D6E\" stroke-width=\"2.5\"/>" for p in parts)}</g>')
     b.append(f'<g clip-path="url(#partsclip)">{layer_lines}</g>')
     b.append(f'<rect x="{X0}" y="{PLATE}" width="{X1 - X0}" height="26" fill="#56677A" stroke="#3B4B5E" stroke-width="2"/>')
-    b.append(f'<rect x="{(X0 + X1) / 2 - 32}" y="{PLATE + 26}" width="64" height="{H - PLATE - 26 - 40}" fill="#6B7A8C"/>')
+    b.append(f'<rect x="{(X0 + X1) / 2 - 32}" y="{PLATE + 26}" width="64" height="{BASE - PLATE - 26}" fill="#6B7A8C"/>')
     b += mound
     # fused track cooling behind the laser, melt pool, sparks
     b.append(f'<rect x="615" y="{TOP}" width="{LX - 615 + 8}" height="{LAYER}" fill="url(#track)"/>')
@@ -132,22 +138,23 @@ def powder_bed():
         x0, y0 = LX + 2 + 10 * math.cos(a), TOP + 2 + 6 * math.sin(a)
         b.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x0 + L * math.cos(a):.1f}" y2="{y0 + L * math.sin(a):.1f}" '
                  f'stroke="#FFD24D" stroke-width="3" stroke-linecap="round"/>')
-    b.append(f'<rect x="{LX - 78}" y="22" width="180" height="82" rx="10" fill="{NAVY}"/>')
+    b.append(f'<rect x="{LX - 108}" y="22" width="240" height="82" rx="10" fill="{NAVY}"/>')
     b.append(f'<path d="M{LX - 10},104 L{LX + 34},104 L{LX + 24},122 L{LX},122 Z" fill="{ROYAL}"/>')
-    b.append(label(LX + 12, 76, 'LASER', 34, 'middle', 'bold', '#FFFFFF'))
-    # labels
-    b.append(label(250, 148, 'Recoater spreads a\nthin new layer of powder', 30))
-    b.append(label(890, 120, 'Laser melts the powder\ninto solid metal', 30))
-    b.append(leader(886, 150, LX + 20, 236))
-    b.append(label(1140, 400, 'Loose\npowder', 30))
-    b.append(leader(1136, 392, 1062, 392))
-    b.append(label(1140, 506, 'Solid\nmetal parts', 30))
-    b.append(leader(1136, 498, 1000, 498))
-    b.append(label(60, 470, 'Build plate\nlowers one\nlayer at a time', 30))
-    b.append(f'<line x1="{(X0 + X1) / 2 + 60}" y1="{PLATE + 46}" x2="{(X0 + X1) / 2 + 60}" y2="{H - 18}" stroke="{ROYAL}" stroke-width="9" marker-end="url(#ah)"/>')
-    b.append(f'<line x1="{(X0 + X1) / 2 - 60}" y1="{PLATE + 46}" x2="{(X0 + X1) / 2 - 60}" y2="{H - 18}" stroke="{ROYAL}" stroke-width="9" marker-end="url(#ah)"/>')
-    b.append(leader(250, 500, X0 + 6, PLATE + 12))
-    (OUT / 'powder_bed.svg').write_text(svg(W, H, ''.join(b), defs))
+    b.append(label(LX + 12, 79, 'LASER', PT / S, 'middle', 'bold', '#FFFFFF'))   # 32 pt once scaled
+    for dx in (-60, 60):   # the plate steps down
+        b.append(f'<line x1="{(X0 + X1) / 2 + dx}" y1="{PLATE + 46}" x2="{(X0 + X1) / 2 + dx}" y2="650" stroke="{ROYAL}" '
+                 f'stroke-width="9" marker-end="url(#ah)"/>')
+
+    # labels, at full size outside the scaled machine. m() takes a point on the machine to the canvas.
+    def m(x, y):
+        return round(TX + S * x, 1), round(TY + S * y, 1)
+    t = [label(12, 62, 'Blade spreads a\nthin layer of powder'), leader(322, 128, *m(278, 226)),
+         label(900, 52, 'Laser melts powder\ninto solid metal'), leader(896, 122, *m(LX + 10, TOP - 10)),
+         label(1148, 340, 'Loose\npowder'), leader(1140, 326.7, *m(1062, 368.4)),
+         label(1148, 455, 'Solid\nmetal\nparts'), leader(1140, 441.7, *m(985, 493.4)),
+         label(12, 426, 'Build plate\nlowers one\nlayer at a time'), leader(298, 515, *m(X0 + 8, PLATE + 13))]
+    body = f'<g transform="translate({TX} {TY}) scale({S})">{"".join(b)}</g>{"".join(t)}'
+    (OUT / 'powder_bed.svg').write_text(svg(W, H, body, defs))
 
 
 # ------------------------------------------------------------------ stress test
@@ -201,12 +208,12 @@ def stress_test():
         for k, (dx, dy) in enumerate(((30, -26), (40, 0), (30, 26))):
             b.append(f'<line x1="{cx + s * (nw + 12)}" y1="{yn + dy * 0.35}" x2="{cx + s * (nw + 12 + dx * 0.9)}" y2="{yn + dy}" '
                      f'stroke="#E4572E" stroke-width="4" stroke-linecap="round"/>')
-    b.append(label(cx + 100, 70, 'PULL', 46, 'start', 'bold', ROYAL))
-    b.append(label(cx + 100, H - 34, 'PULL', 46, 'start', 'bold', ROYAL))
-    b.append(label(cx - 92, yn - 12, 'Bar', 38, 'end', 'normal'))
-    b.append(label(cx - 92, yn + 32, 'stretches', 38, 'end', 'normal'))
-    b.append(label(cx + 92, yn - 12, 'and', 38, 'start', 'normal'))
-    b.append(label(cx + 92, yn + 32, 'breaks', 38, 'start', 'bold', '#C2410C'))
+    b.append(label(cx + 100, 68, 'PULL', PT, 'start', 'bold', ROYAL))
+    b.append(label(cx + 100, H - 36, 'PULL', PT, 'start', 'bold', ROYAL))
+    b.append(label(cx - 92, yn - 14, 'Bar', PT, 'end'))
+    b.append(label(cx - 92, yn + 37, 'stretches', PT, 'end'))
+    b.append(label(cx + 92, yn - 14, 'and', PT, 'start'))
+    b.append(label(cx + 92, yn + 37, 'breaks', PT, 'start', 'bold', '#C2410C'))
     (OUT / 'stress_test.svg').write_text(svg(W, H, ''.join(b), defs))
 
 
