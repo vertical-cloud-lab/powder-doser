@@ -122,8 +122,8 @@ commercial instruments are more accurate, a cost gap of two orders of magnitude 
   ([#117](https://github.com/vertical-cloud-lab/powder-doser/issues/117#issuecomment-5074182337)).
 - **Another lab wants copies.** After that trial, Philip wrote that "the Lessard lab would like to build a few!"
   (same comment). That is the open-hardware why, in one line.
-- **Philip's monomer doses fit what it already does well.** He asked for 0.25–5 g per dose. Most of that range is
-  where the doser does best (the 1–2 g results above). The 0.5–3 mg initiator doses he asked about first are far
+- **Philip's monomer doses fit what it already does well.** Philip asked for 0.25–5 g per dose. Most of that range is
+  where the doser does best (the 1–2 g results above). The 0.5–3 mg initiator doses Philip asked about first are far
   below the smallest doses it has been tested on (50 mg).
 - **Calibration can run unattended.** Bayesian optimization found settings that dosed 0.5 g of salt in a median of
   78 s with a median error of 1.8 mg, against 245 s and 4.6 mg for settings the team tuned by hand
@@ -171,8 +171,8 @@ commercial instruments are more accurate, a cost gap of two orders of magnitude 
 
 ## Before you use these
 
-- Philip's chemistry is described here as he wrote it on #117. Check the hourly schedule and the glovebox with him
-  before presenting it as his group's plan. Poster C's `SOURCES.md` also says to ask him before printing whether he
-  is happy to be an author and to be quoted.
+- Philip's chemistry is described here as written on #117. Check the hourly schedule and the glovebox with Philip
+  before presenting them as the Lessard group's plan. Poster C's `SOURCES.md` also says to ask Philip, before
+  printing, about being an author and being quoted.
 - The vendor prices are ballparks from May 2026, as posted in #32. Sterling asked that the quotes themselves not be
   posted.
