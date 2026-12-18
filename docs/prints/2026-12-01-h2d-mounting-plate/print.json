@@ -1,0 +1,289 @@
+{
+ "request": {
+  "pr": "https://github.com/vertical-cloud-lab/powder-doser/pull/200#issuecomment-7320015299",
+  "by": "brandonmunk",
+  "text": "@claude-print Print a mounting plate on the H2D. The model has been updated with insets on the arms for the nuts for the hinge bolts, make sure the newest version is the one being printed.",
+  "requested_utc": "2026-12-01T17:53:38Z",
+  "run": "https://github.com/vertical-cloud-lab/powder-doser/actions/runs/46708434493",
+  "job_started_utc": "2026-12-01T17:56:26Z",
+  "tracking_comment": "https://github.com/vertical-cloud-lab/powder-doser/pull/200#issuecomment-7320112906",
+  "change_of_printer": {
+   "reply": "https://github.com/vertical-cloud-lab/powder-doser/pull/200#issuecomment-7320850209",
+   "by": "brandonmunk",
+   "utc": "2026-12-01T18:22:48Z",
+   "text": "I cleared Thumbelina's plate, print on that printer.",
+   "why": "the H2D's plate was full: someone's job h2d-corrosion-all-petg paused at layer 29/450; the run offered the A1 minis at 18:08:03"
+  }
+ },
+ "studio": {
+  "version": "02.08.02.61 (AppImage) on the runner, Xvfb :99",
+  "login": "password, then the first authenticator code from bambu-totp (Login/Register 18:00:29, code confirmed 18:01:05, logged in by 18:01:12); no e-mailed code",
+  "selected_at_login": "Thumbelina, the A1 Mini (the account's last-selected printer); the H2D selected by hand at about 18:01:49",
+  "refresh_pressed": false
+ },
+ "h2d": {
+  "name": "BYU VCL H2D - Théoden",
+  "frame": {
+   "utc": "18:01:55",
+   "file": "h2d-frame-20261201T180155Z.png",
+   "kind": "Studio Printer Preview still",
+   "posted_utc": "18:03:54",
+   "commit": "ee25248",
+   "mean_luma": 99,
+   "read": "not empty: white parts of the paused job cover the textured PEI plate"
+  },
+  "state": "someone's job h2d-corrosion-all-petg, 32 %, layer 29/450, paused (resume offered); layer unchanged at 18:05:31, 18:07:25, 18:16:32, 18:19:21, 18:22:23 while the finish estimate slipped 04:18 -> 04:39 UTC; bed 70/70 C, nozzle targets 40 C; not touched",
+  "hms": [
+   "Please clean and lubricate the X-axis linear rail, YZ-axis linear rods, and the extruder lift linear rail.",
+   "Threaded rods need lubrication now."
+  ],
+  "nozzles": {
+   "utc": "18:02:55",
+   "left": "0.4 mm hardened steel, Standard",
+   "right": "0.6 mm hardened steel, TPU High flow",
+   "sides_from": "Studio 'Switch diameter' prompt after Sync info, 18:09:30"
+  },
+  "sent": false
+ },
+ "a1_minis_read_only": {
+  "tinkerbell": "18:06: idle, last job 'Size down (18 mm)' finished, plate empty in the live view, blue PLA on the external spool",
+  "thumbelina": "18:07: idle, last job under_deck_stirrer_v2_x2 finished, its black parts still on the plate; black PLA in A3"
+ },
+ "part": {
+  "onshape_document": "https://cad.onshape.com/documents/53e9cce7f09a50f89c120028/w/d45f5e9d7335aff0b1f1e88d/e/224d71f16476d8c27dc6e3e0",
+  "document_modified_utc": "2026-12-01T17:38:06Z",
+  "element": "Part Studio 1",
+  "microversion": "02734c8f4dd1f49dc126f29b",
+  "microversion_2026_11_13": "2e3da59d43f2034b433fce12",
+  "change": "both hinge-arm nut pockets: hexagon inscribed radius 3.197 / 2.991 mm -> 4.0 mm (8 mm across flats), still cut 3 mm deep; old minus new = 81.5 + 74.9 mm3 at the two pockets only, new minus old = 0",
+  "export": "stl/onshape-export-20261201.json (2 counted calls, 18:05:08-18:05:11 UTC)",
+  "stl": "stl/mounting-plate-as-exported.stl: 108.2 x 149.46 x 54.72 mm, 91.489 cm3, watertight",
+  "oriented": "stl/mounting_plate_gears_flat.stl: -90 deg about Y as on 2026-11-13, 54.72 x 149.46 x 108.2 mm"
+ },
+ "files": {
+  "h2d": {
+   "path": "docs/prints/2026-12-01-h2d-mounting-plate/mounting_plate_H2D_PLA.gcode.3mf",
+   "commit": "423e306",
+   "printer_preset": "Bambu Lab H2D 0.4 nozzle (left nozzle only, filament_maps 1, no prime tower)",
+   "process": "0.20mm Standard @BBL H2D; wall_loops 3; sparse_infill_density 25%; tree(auto) 30 deg, build plate only; auto brim (none made)",
+   "filament": "Bambu PLA Basic @BBL H2D, 220 C",
+   "bed": "Textured PEI Plate, 55 C",
+   "settings_vs_2026_11_17_file": "581 keys, 0 differ",
+   "estimate": "12662 s (3 h 31 min 2 s), 84.79 g, 541 layers, max z 108.2 mm",
+   "plate_gcode_md5": "3e6b61ee8aa0717a65f3233b5b6a7758",
+   "extrusion_extent_mm": {
+    "x": [
+     128.5,
+     225.8
+    ],
+    "y": [
+     83.6,
+     234.7
+    ]
+   },
+   "sent": false
+  },
+  "a1mini": {
+   "path": "docs/prints/2026-12-01-h2d-mounting-plate/mounting_plate_A1mini_PLA.gcode.3mf",
+   "commit": "0806050",
+   "printer_preset": "Bambu Lab A1 mini 0.4 nozzle",
+   "process": "0.20mm Standard @BBL A1M; wall_loops 3; sparse_infill_density 25%; tree(auto) 30 deg, build plate only; auto brim",
+   "filament": "Bambu PLA Basic @BBL A1M, 220 C",
+   "bed": "Textured PEI Plate, 65 C",
+   "settings_vs_2026_11_13_gears_flat_file": "581 keys; differ only in enable_arc_fitting (0 here) and extruder_ams_count, plus different_settings_to_system",
+   "estimate": "3 h 52 min 47 s, 84.85 g, 541 layers, max z 108.2 mm",
+   "plate_gcode_md5": "31c0bb58f10c20d7989b2c548d02e09e",
+   "re_sliced_before_send": false
+  }
+ },
+ "printer": {
+  "name": "Thumbelina, the A1 Mini",
+  "state_before": "idle; last job under_deck_stirrer_v2_x2 100 %, 100/100, Finished; nozzle 21 C, bed 21 C, targets 0",
+  "nozzle_reads": [
+   {
+    "utc": "18:24:53",
+    "nozzle": "0.4 mm stainless steel, Standard"
+   }
+  ],
+  "hms_before": [],
+  "ams": "AMS lite: A1 blue PLA, A2 empty, A3 black PLA, A4 white PETG (all RFID)"
+ },
+ "plate_check": {
+  "frames": [
+   {
+    "utc": "18:24:02",
+    "file": "thumbelina-frame-20261201T182402Z.png",
+    "kind": "Studio live view",
+    "posted_utc": "18:25:50",
+    "commit": "866984c",
+    "mean_luma": 102,
+    "read": "empty textured PEI plate; the stirrer parts were moved to the table left of and behind the bed; a person beside the printer blurred"
+   },
+   {
+    "utc": "18:27:45",
+    "file": "thumbelina-frame-20261201T182745Z.png",
+    "kind": "Studio live view",
+    "plate_mae_vs_first": "3.6 % over the plate surface",
+    "read": "unchanged, empty; the person had stepped away"
+   }
+  ],
+  "plate_type_sliced_for": "Textured PEI Plate"
+ },
+ "go": {
+  "frame": "thumbelina-frame-20261201T182402Z.png, posted 18:25:50",
+  "wait_ended_utc": "18:27:20 (90 s after the post)",
+  "replies": [
+   "brandonmunk 18:22:48: I cleared Thumbelina's plate, print on that printer. (before the frame; the request to use Thumbelina)"
+  ],
+  "thread_checked_utc": [
+   "18:27:22",
+   "18:28:22"
+  ],
+  "second_frame": "18:27:45, plate unchanged, so no new wait"
+ },
+ "sent": true,
+ "send_utc": "2026-12-01T18:28:23Z",
+ "send_options": {
+  "printer": "Thumbelina, the A1 Mini (Bambu Lab A1 mini 0.4mm)",
+  "plate": "PEI (textured)",
+  "filament_mapping": "PLA -> AMS lite A3 (black PLA)",
+  "timelapse": "off",
+  "auto_bed_leveling": "on",
+  "flow_dynamics_calibration": "on",
+  "job_name": "mounting_plate_A1mini_PLA.gcode",
+  "result": "Successfully sent"
+ },
+ "progress_utc": [
+  [
+   "18:28:23",
+   "Send"
+  ],
+  [
+   "18:28:58",
+   "downloading 72 %, bed heating to 65 C"
+  ],
+  [
+   "18:30:04",
+   "changing filament (A3)"
+  ],
+  [
+   "18:36:27",
+   "layer 1"
+  ],
+  [
+   "18:48:42",
+   "layer 15, 8 %"
+  ],
+  [
+   "19:35:18",
+   "layer 91, 27 %"
+  ],
+  [
+   "20:19:06",
+   "layer 184, 46 %"
+  ],
+  [
+   "20:43:53",
+   "layer 298, 57 %"
+  ],
+  [
+   "21:08:03",
+   "layer 375, 68 %"
+  ],
+  [
+   "21:57:21",
+   "layer 482, 89 %"
+  ],
+  [
+   "22:20:59",
+   "layer 541/541"
+  ],
+  [
+   "22:21:54",
+   "bed target 0"
+  ],
+  [
+   "22:22:05",
+   "nozzle target 0"
+  ],
+  [
+   "22:22:17",
+   "100 %, Finished"
+  ]
+ ],
+ "outcome": {
+  "state_at_sign_out": "100 %, layer 541/541, Finished (22:22:17 UTC); heaters off; no HMS",
+  "send_to_finish": "3 h 53 min 54 s (estimate 3 h 52 min 47 s)",
+  "hms_or_dialogs_during_print": "none",
+  "replies_during_print": [],
+  "final_frame": "thumbelina-frame-finished-20261201T222324Z.png (22:23:24): the part whole on the plate, standing on its side with its tree supports",
+  "parts_checked_off_plate": false
+ },
+ "watch": {
+  "how": "watch_studio.py (byu-vcl 49677cf) with a one-minute thread poll added; Device-page OCR every 10 s, frames every 2-4 min; five stretches between GitHub token re-mints",
+  "log": "watch/monitor.jsonl",
+  "last_stretch_exit": "code 20 'hard limit nozL=[649, 0]' at 22:22:51: an OCR misread of the cooling nozzle after the job had finished",
+  "frames_blurred": "the room above and left of the part in every frame; people walking past at layers 491, 502, 518, 541"
+ },
+ "clean_up": {
+  "signed_out_utc": "2026-12-01T22:24:01Z",
+  "studio_closed_and_config_deleted_utc": "2026-12-01T22:24:31Z",
+  "recording": {
+   "file": "recording-cut-20261201.mp4",
+   "length_s": 317.0,
+   "parts": [
+    [
+     "18:01:30",
+     "18:03:30",
+     "4x"
+    ],
+    [
+     "18:03:30",
+     "18:05:20",
+     "16x"
+    ],
+    [
+     "18:05:20",
+     "18:08:00",
+     "4x"
+    ],
+    [
+     "18:08:00",
+     "18:19:00",
+     "12x"
+    ],
+    [
+     "18:19:00",
+     "18:23:30",
+     "16x"
+    ],
+    [
+     "18:23:30",
+     "18:31:00",
+     "4x"
+    ],
+    [
+     "18:31:00",
+     "22:23:35",
+     "timelapse of keyframes with a UTC clock"
+    ]
+   ],
+   "left_out": [
+    "login 18:00:29-18:01:12",
+    "account menu 22:23:44-22:24:05"
+   ],
+   "blurred": "the camera pane's room areas whenever it shows the room",
+   "raw": "deleted on the runner",
+   "uploaded": false,
+   "why_not_uploaded": "no YouTube token in a print run"
+  },
+  "github_token_reminted_utc_approx": [
+   "18:50",
+   "19:38",
+   "20:23",
+   "21:10",
+   "21:59"
+  ],
+  "onshape_counted_calls": 2
+ }
+}
