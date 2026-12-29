@@ -46,6 +46,7 @@ sys.path.insert(0, str(OLD))
 sys.path.insert(0, str(OLD / "data"))
 
 import make_figures as mf  # noqa: E402  (auger cut-away with its anchors)
+from brand_blur import blur_brands  # noqa: E402  (plain blur over logos; issue #239)
 import make_data_figures as m  # noqa: E402
 
 INK, INK2, MUTED = "#0b0b0b", "#52514e", "#b8b6ae"
@@ -59,6 +60,7 @@ plt.rcParams.update({"font.size": 6.0, "font.family": "sans-serif",
 def photo(name: str, box: tuple[int, int, int, int] | None = None,
           rotate: float = 0.0) -> np.ndarray:
     im = ImageOps.exif_transpose(Image.open(PHOTOS / name)).convert("RGB")
+    im = blur_brands(im, name)                  # logos and makers' labels (#239)
     if rotate:
         im = im.rotate(rotate, expand=True, resample=Image.BICUBIC,
                        fillcolor=(255, 255, 255))
@@ -455,7 +457,7 @@ def fig_use_panels() -> None:
         ax.imshow(img, interpolation="lanczos")
         if stem == "use_c_ready":
             # the aluminium cup that stands in the glass beaker (review, 03:49)
-            ax.annotate("Aluminium cup\n(6063?)", xy=(312, 500), xytext=(600, 760),
+            ax.annotate("Aluminium cup", xy=(312, 500), xytext=(600, 760),
                         fontsize=5.6, color=INK, ha="right", va="center",
                         multialignment="left",
                         bbox=dict(fc="white", ec="none", alpha=0.88, pad=1.2),

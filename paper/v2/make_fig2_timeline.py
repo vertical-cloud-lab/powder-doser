@@ -44,6 +44,8 @@ import numpy as np
 from matplotlib.patches import FancyArrowPatch
 from PIL import Image
 
+from brand_blur import blur_brands   # plain blur over logos (issue #239)
+
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "assets" / "timeline"
 FIGS, PREVIEW = HERE / "figures", HERE / "preview"
@@ -77,7 +79,7 @@ def prep(name: str, crop: tuple[float, float, float, float] | None = None) -> np
     if im.mode in ("RGBA", "LA"):               # Onshape exports: transparent
         white = Image.new("RGBA", im.size, (255, 255, 255, 255))   # background
         im = Image.alpha_composite(white, im.convert("RGBA"))
-    im = im.convert("RGB")
+    im = blur_brands(im.convert("RGB"), name)   # logos and makers' labels (#239)
     if crop:                                    # fractional (l, t, r, b)
         w, h = im.size
         im = im.crop((int(crop[0] * w), int(crop[1] * h),
@@ -132,6 +134,10 @@ ENG_ITEMS = [
     ("2026-08-19", "eng_multidoser_sketch.png", None, "Multi-doser\ncarriage", "Sam", "hand drawing"),
     ("2026-08-19", "eng_multidoser_onshape.png", None, "Multi-doser\ncarriages", "Sam", "Onshape"),
     ("2026-09-11", "eng_rig_2026-09-11.jpg", None, "Doser as tested", None, "photo, 11 Sep"),
+    # issue #239: the bench camera's frame of the doser in the stepped-tilt trials
+    # (19 Nov) replaces the empty "Final doser (photo to be taken)" box
+    ("2026-11-19", "eng_rig_2026-11-19.jpg", None, "Doser in the\nstepped-tilt\ntrials", None,
+     "camera, 19 Nov"),
 ]
 # Agent + model band: (row, tool, colour key, start, end, models).  Review of
 # 17 Nov, point 2.3: both Claude Code bars share a row, each with its own label.
@@ -151,7 +157,7 @@ BAND = [
 EVENTS = [("2026-04-22", "2026-04-24", "Hackathon"),
           ("2026-08-04", "2026-09-15", "Tests: 13 powders")]
 
-X0, X1 = D("2026-04-12"), D("2026-11-15")
+X0, X1 = D("2026-04-12"), D("2026-11-24")   # to 24 Nov: the 19 Nov photo (#239)
 AX_L, AX_R = 0.05, 0.985
 
 
@@ -292,7 +298,7 @@ def fig2_timeline() -> None:
 
     # bottom row: the engineers' work
     w2, h2, y_eng = 0.104, 0.235, 0.085
-    n_eng = len(ENG_ITEMS) + 1                  # last slot: final photo
+    n_eng = len(ENG_ITEMS)
     xs = slots(n_eng, AX_L, AX_R, w2)
     eboxes = []
     for (date, name, crop, title, who, tool), x in zip(ENG_ITEMS, xs):
@@ -302,22 +308,12 @@ def fig2_timeline() -> None:
         xl = bb.x0 if (bb.x1 - bb.x0) > 0.5 * w2 else x + 0.004
         stack_label(fig, xl, y_eng - 0.008,
                     [(title, INK, "normal")] + item_label(who, tool, "eng"), above=False)
-    xp = xs[-1]
-    over.add_patch(plt.Rectangle((xp, y_eng), w2, h2, fill=False,
-                                 ls=(0, (2, 2)), lw=0.7, edgecolor=ENG_EDGE))
-    over.text(xp + w2 / 2, y_eng + h2 / 2, "Final doser\n(photo to\nbe taken)",
-              ha="center", va="center", fontsize=4.9, color=INK2, style="italic")
-    stack_label(fig, xp, y_eng - 0.008, [("Final version", INK, "normal"),
-                                          ("photo", MODEL_GREY, "italic")], above=False)
     lo2, hi2 = y_eng + h2 + 0.018, y_axis - 0.045
     levels = np.linspace(lo2, hi2, n_eng)           # leftmost runs lowest
     for (date, *_), bb, lv in zip(ENG_ITEMS, eboxes, levels):
         xd = ax_x(D(date))
         route(over, xd, y_axis - 0.004, (bb.x0 + bb.x1) / 2, bb.y1, lv, ENG_EDGE)
         over.plot(xd, y_axis, "s", ms=2.1, color=ENG_EDGE, zorder=5)
-    xd = ax_x(D("2026-11-05"))
-    route(over, xd, y_axis - 0.004, xp + w2 / 2, y_eng + h2, levels[-1], ENG_EDGE,
-          ls=(0, (2, 2)))
 
     # row labels (rotated, as on the whiteboard)
     fig.text(0.012, y_ai + h / 2, "AI", rotation=90, fontsize=7, fontweight="bold",
