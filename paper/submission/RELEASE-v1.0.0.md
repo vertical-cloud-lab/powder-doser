@@ -47,9 +47,10 @@ The workflow archives only the git tree of the tag. These are cited by the paper
 - the dosing controller and drivers that the merged test protocols import
   (`main_three_phase.py`, `config.py`, `tic.py`, `scale.py`, `drv2605.py`; PRs #100 and #166), the
   AI parts' CAD source (open PR branches), and the Zoo Design Studio transcript (PR #93);
-- the AI session logs (760 MB, assets of the draft release "AI session logs archive"). The
-  workflow does not upload release assets, so they need their own upload, after the credential
-  steps of `SUBMISSION-DECISIONS.md` item 9.
+- not the AI session logs (760 MB, assets of the draft release "AI session logs archive"). Sterling
+  (29 Dec): they go in their own Zenodo record after a review that isn't finished, so they are not
+  part of v1.0.0, and the paper says only that the prompts and replies are public in the GitHub
+  threads. Add that record's DOI to the paper when it exists.
 
 ## Release title
 
@@ -67,5 +68,5 @@ Changes since v0.1.0:
 - Licences: hardware design files CERN-OHL-P-2.0 (LICENSE-HARDWARE.txt), code MIT (LICENSE), data and documentation CC BY 4.0 (LICENSE-DATA.txt). README.md says which files each covers.
 - The manuscript, Supplementary Information and cover letter (paper/), with the scripts and tidy data that rebuild every figure and table (paper/v2/, paper/figures/data/).
 
-Contents: design files and firmware for a single-channel, 3D-printed auger powder doser (under $200 plus an analytical balance); test data for 13 powders; the design log; and the record of the AI agents that modelled its first parts.
+Contents: design files and firmware for a single-channel, 3D-printed auger powder doser (under $200 plus an analytical balance); test data for 13 powders; the design log; and the CAD source of the parts that AI agents modelled first.
 ```

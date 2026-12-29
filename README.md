@@ -79,7 +79,7 @@ Each kind of file has its own license:
 |---|---|---|
 | Hardware design files: the CAD source and exports (CadQuery, OpenSCAD and KCL scripts, STEP and STL files), the KiCad schematics, and the PCB's Gerber files | CERN Open Hardware Licence v2, permissive ([CERN-OHL-P-2.0](https://ohwr.org/cern_ohl_p_v2.txt)) | [`LICENSE-HARDWARE.txt`](LICENSE-HARDWARE.txt) |
 | Code: the firmware, analysis and figure scripts, build scripts and workflows | MIT | [`LICENSE`](LICENSE) |
-| Data and documentation: test records, datasets, the design log, AI prompt and response logs, the manuscript, figures, photographs and videos | Creative Commons Attribution 4.0 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) | [`LICENSE-DATA.txt`](LICENSE-DATA.txt) |
+| Data and documentation: test records, datasets, the design log, the manuscript, figures, photographs and videos | Creative Commons Attribution 4.0 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) | [`LICENSE-DATA.txt`](LICENSE-DATA.txt) |
 
 Third-party files keep their own licenses: the vendor boards and libraries in
 [`hardware/vendor-files/`](hardware/vendor-files/) (each folder has its `LICENSE.txt`) and the

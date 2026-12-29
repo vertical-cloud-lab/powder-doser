@@ -948,16 +948,19 @@ text can be traced to the run it came from.
 \section{AI usage log}
 \label{sec:ailog}
 
-In line with \textit{Digital Discovery}'s guidance on the use of LLMs, all AI
-interactions are preserved publicly in the repository:
+In line with \textit{Digital Discovery}'s guidance on the use of LLMs, the
+prompts and responses exchanged with the AI tools are public, with their dates,
+in the repository's issue and pull-request threads:
 
 \begin{itemize}
 \item \textbf{CAD and code generation:} every coding-agent session is recorded
 as a pull request containing the prompt (issue text and review comments), the
 generated CAD code, rendered views, and the human review thread. The raw
 session logs that GitHub Actions keeps expire after 90 days: those from April to
-early July 2026 had expired by October 2026, and the later logs and the Claude Code
-session transcripts were downloaded then and are part of the archived release.
+early July 2026 had expired by October 2026. The later logs and the Claude Code
+session transcripts were downloaded then; they are not in the repository or its
+release, and will be archived in a separate record once a review of their
+contents is complete.
 Table~\ref{tbl:aitools} lists each AI tool, the months it was used, and the
 models the records name.
 \item \textbf{Design reviews and literature queries:} Edison Scientific query

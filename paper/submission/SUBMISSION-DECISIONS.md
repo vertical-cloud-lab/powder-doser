@@ -197,8 +197,10 @@ return "410 Gone". This session downloaded everything still available: the job l
 log) and all 290 Claude Code session transcripts (`claude-execution-log` artifacts),
 about 760 MB. They are attached to an **unpublished draft release**,
 [AI session logs archive](https://github.com/vertical-cloud-lab/powder-doser/releases/tag/untagged-23140c2b784562c3fbb0),
-which only people with write access can see. The paper now says the April to early-July
-logs expired and the later ones are part of the archived release.
+which only people with write access can see. The paper says the April to early-July logs
+expired, and that the later ones will be archived in a separate record once a review of their
+contents is complete; it no longer says they are in the repository or its release, and it points
+to what is public now, the prompts and replies in the issue and pull-request threads (29 Dec).
 
 **Credentials found.** Job logs are masked, but artifacts are not. A scan of the
 downloads for this repository's secrets found a credential for the test Pi and an old
@@ -216,11 +218,13 @@ downloaded by any signed-in GitHub user until they expire.
 
 **Archive. Choose one.**
 
-- [x] Keep it as a draft until the Zenodo release, then upload the assets there (current)
+- [ ] Keep it as a draft until the Zenodo release, then upload the assets there
 - [ ] Publish the release now (this creates a tag) and include it in the Zenodo release
-- [ ] Other (Notes)
+- [x] Other (Notes)
 
-**Notes:**
+**Notes:** Sterling (29 Dec): the logs go in their own Zenodo record, after a re-scan that isn't
+finished, and are not part of v1.0.0. Until that record's DOI exists, the paper doesn't say the
+logs are in the repository or the release.
 
 ### 10. Files the paper cites that are not on `main`
 
