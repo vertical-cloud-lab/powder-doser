@@ -92,9 +92,11 @@ document per trial with the full time series, and one `"three_phase_tilt_session
 
 - [`hardware/test-module/firmware/three_phase_tilt_trials.py`](../../hardware/test-module/firmware/three_phase_tilt_trials.py)
   runs the trials. It runs from Pico RAM with `mpremote run` and imports the Pico's resident
-  `main_three_phase.py` and `config.py`, which are not in this repo.
+  `main_three_phase.py` and `config.py`. The versions that ran are in the same folder; its
+  `PROVENANCE.md` matches them to the file hashes these session logs record.
 - [`hardware/test-module/firmware/tests/sim_three_phase_tilt_trials.py`](../../hardware/test-module/firmware/tests/sim_three_phase_tilt_trials.py)
-  is a CPython dry run of it against a simulated plant. It needs copies of the Pico's files.
+  is a CPython dry run of it against a simulated plant. It needs copies of the Pico's files;
+  pass `hardware/test-module/firmware/` as its first argument.
 - [`scripts/analyze_tilt_trials.py`](../../scripts/analyze_tilt_trials.py) turns a session log into the
   per-trial CSVs, `trials_summary.csv` and the three figures, and `--upload` writes the MongoDB
   documents.
