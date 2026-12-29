@@ -1,13 +1,26 @@
 {
-  "title": "powder-doser: design files, firmware, test data, design log, and AI interaction history for an open-source auger powder doser",
+  "title": "Powder doser: an open-source powder doser for autonomous alloy discovery",
   "upload_type": "software",
   "version": "1.0.0",
-  "description": "<p>Design files, firmware, test data, design log, and AI prompt and response records for an open-source, 3D-printed, single-channel auger powder doser built from printed parts and off-the-shelf electronics for under $200 (plus an analytical balance). A $6 microcontroller turns, tilts, and taps a printed auger until the balance reads the requested mass. The mechanical parts were first designed with generative AI (LLM coding agents writing CAD code, and a chat-driven CAD tool) under human direction, and later redrawn in Fusion 360.</p><p>The release contains the parametric CAD source (CadQuery, OpenSCAD, KCL), STEP and STL exports, the MicroPython firmware, KiCad schematics, the raw test-protocol records and per-dose record for 13 powders, the analysis and figure scripts, the design log, and the AI prompt and response logs. It accompanies the article \"An open-source, 3D-printed auger powder doser designed with generative artificial intelligence\" (Digital Discovery, submitted).</p>",
+  "description": "<p>Design files, firmware, test data, design log, and AI prompt and response records for an open-source, 3D-printed, single-channel auger powder doser built from printed parts and off-the-shelf electronics for under $200 (plus an analytical balance). A $6 microcontroller turns, tilts, and taps a printed auger until the balance reads the requested mass. The mechanical parts were first modelled by AI agents (LLM coding agents writing CAD code, and a chat-driven CAD tool) under the engineers' direction, and the parts that were built and tested were later redrawn in Fusion 360.</p><p>The release contains the parametric CAD source (CadQuery, OpenSCAD, KCL), STEP and STL exports, the MicroPython firmware, the KiCad schematics and the PCB's Gerber files, the raw test-protocol records and per-dose record for 13 powders, the stepped-tilt and atomizer dose records, the analysis and figure scripts, the design log, and the AI prompt and response logs. It accompanies the article \"An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents\" (submitted to Digital Discovery).</p><p>Licenses: hardware design files CERN-OHL-P-2.0, code MIT, data and documentation CC BY 4.0; README.md in the archive says which files each covers.</p>",
   "creators": [
-    {"name": "Charles, Sam", "affiliation": "Department of Mechanical Engineering, Brigham Young University"},
-    {"name": "Mulberry, Will", "affiliation": "Department of Mechanical Engineering, Brigham Young University"},
-    {"name": "Winters, Luke", "affiliation": "Department of Mechanical Engineering, Brigham Young University"},
-    {"name": "Baird, Sterling G.", "affiliation": "Department of Mechanical Engineering, Brigham Young University; Acceleration Consortium, University of Toronto"}
+    {
+      "name": "Charles, Sam",
+      "affiliation": "Department of Mechanical Engineering, Brigham Young University"
+    },
+    {
+      "name": "Mulberry, Will",
+      "affiliation": "Department of Mechanical Engineering, Brigham Young University"
+    },
+    {
+      "name": "Winters, Luke",
+      "affiliation": "Department of Mechanical Engineering, Brigham Young University"
+    },
+    {
+      "name": "Baird, Sterling G.",
+      "affiliation": "Acceleration Consortium, University of Toronto; Department of Mechanical Engineering, Brigham Young University",
+      "orcid": "0000-0002-4491-6876"
+    }
   ],
   "keywords": [
     "powder dosing",
@@ -21,12 +34,18 @@
     "gravimetric dosing",
     "alloy discovery"
   ],
-  "license": "TODO-licence-not-chosen-see-paper-submission-SUBMISSION-DECISIONS-item-5",
-  "notes": "TODO before publishing: (1) replace the placeholder licence (SUBMISSION-DECISIONS.md item 5: hardware CERN-OHL-*, data CC BY 4.0 or CC0, code MIT); (2) add ORCIDs; (3) delete this notes field.",
+  "license": "cern-ohl-p-2.0",
   "related_identifiers": [
-    {"identifier": "https://github.com/vertical-cloud-lab/powder-doser", "relation": "isSupplementTo", "resource_type": "software", "scheme": "url"}
+    {
+      "identifier": "https://github.com/vertical-cloud-lab/powder-doser",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
   ],
   "communities": [
-    {"identifier": "vcl"}
+    {
+      "identifier": "vcl"
+    }
   ]
 }
