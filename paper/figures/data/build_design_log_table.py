@@ -249,7 +249,7 @@ def build_tex(rows: list[dict]) -> str:
         r"Agent, an AI coding agent; team, team members in Fusion~360 or Onshape. "
         r"W, worked; I, worked with issues; F, failed; S, superseded; N, not built, or printed but "
         r"untested (the multi-doser); S and N entries otherwise have no print on record. "
-        r"Failure types follow Table~2 of the main text; family rows list the main ones. "
+        r"Failure types follow Table~\ref{tbl:aifail}; family rows list the main ones. "
         r"Review, a person inspecting renders, slicer previews, or CAD; test, a print or bench "
         r"test; check, a mesh check or AI design review run by the agent. "
         rf"Revisions made for new requirements ({total['requirement']} entries) are not counted "

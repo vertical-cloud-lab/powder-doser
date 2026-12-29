@@ -477,7 +477,7 @@ def fig_use_panels() -> None:
     axl.imshow(img, interpolation="lanczos")
     bare(axl)
     xt = (w_photo + 0.05) / (w_photo + w_text)
-    star = "*"                  # on the first value only; the caption explains it
+    star = ""                   # no marker: the caption says what the values are
     for (_, pid), name, (px, py) in zip(LINEUP, LINEUP_NAME, LINEUP_XY):
         px, py = px - LINEUP_BOX[0], py - LINEUP_BOX[1]
         yy = 1 - py / hp                        # the auger's height, figure fraction

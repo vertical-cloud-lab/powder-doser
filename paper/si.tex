@@ -351,7 +351,7 @@ System & Mechanism and capacity & Dose range & Stated accuracy & Price & Adaptab
 \midrule
 XPR Automatic Balance, formerly Quantos (METTLER TOLEDO)\cite{MettlerQuantos2026}
  & Dosing head on an analytical balance; one head per substance; up to 30 containers in one run
- & From 4~mg (USP minimum weight); balance capacity up to 320~g
+ & From 4~mg (minimum weight as the United States Pharmacopeia defines it); balance capacity up to 320~g
  & Not stated (readability 2~$\mu$g)
  & No published price. Paid: \$52,442 (2009),\cite{USAspendingQuantos2009} \$72,900 (2012),\cite{USAspendingQB52012} \$43,665 (2014),\cite{USAspendingFDADosing2014} \$78,255 (2021)\cite{USAspendingXPR2021}
  & Closed; maker's dosing heads, 250 doses suggested per head
@@ -372,7 +372,7 @@ CRYSTAL POWDERDOSE (Chemspeed)\cite{ChemspeedPowderdose2026}
  & Purchased \\ \addlinespace
 This work
  & Rotating printed auger that is also the reservoir, tilted by two servos and tapped by a solenoid, on an analytical balance; one auger per powder, swapped by hand
- & Tested at 50~mg to 2~g; designed for tens of milligrams to grams
+ & Tested at 50~mg to 2~g, and at 8~g for atomizer charges; designed for tens of milligrams to grams
  & 1~g within $\pm$5\% on 7 of 13 powders; 2~g of AlSi10Mg: 20 of 20 within $\pm$5\%, 11 within $\pm$1~mg
  & Under \$200, excluding the balance and the circuit board (Table~\ref{tbl:bom})
  & Open (CERN-OHL-P-2.0, MIT); editable parts; a new auger printed for each powder
@@ -729,8 +729,8 @@ that finished within the acceptance limit.}
 \section{Stepped-tilt trials}
 \label{sec:steppedtilt}
 
-The repeated doses of the main text (18--20 November 2026) ran up to 30
-consecutive closed-loop doses per powder, unattended, on a script that wrapped the
+The repeated doses of the main text (18--20 November 2026) ran up to 27
+closed-loop trials (24 completed doses) per powder, unattended, on a script that wrapped the
 microcontroller's own three-phase controller. A team member chose the settings
 in the repository's pull-request thread, and an AI agent wrote the script,
 ran it on the doser over the network, and logged the balance at about 9--10
@@ -763,7 +763,7 @@ same thing in both; the salt in the tube (how full, how packed, and how caked it
 was) had changed.
 
 \paragraph{Results.} Table~\ref{tbl:steppedsupp} lists the trials that did not
-reach their target and the stage in which the completed doses ended. Powder
+reach their target and the phase in which the completed doses ended. Powder
 that kept falling after the fine phase stopped the auger (a median of 28--40~mg
 for the four powders that reached that phase) exceeded the fixed 20~mg
 anticipation, so 43 doses ended in the fine phase at or above the target. The
