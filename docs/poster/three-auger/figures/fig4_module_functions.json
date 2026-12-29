@@ -1,0 +1,82 @@
+{
+ "file": "fig4_module_functions.png",
+ "size_px": [
+  3080,
+  2260
+ ],
+ "source": "tristar_module_functions.png (8575d60)",
+ "crop_source_px": [
+  1380,
+  30,
+  3030,
+  2250
+ ],
+ "shift_px": [
+  20,
+  -30
+ ],
+ "tilt_leader_px_erased": 8847,
+ "title_px": 92,
+ "body_px": 60,
+ "callouts": [
+  {
+   "num": "2",
+   "title": [
+    "Rotate: stepper motor",
+    "and gears"
+   ],
+   "body_lines": 4,
+   "top": 252,
+   "bottom": 794,
+   "end": 553.625,
+   "text_on_model": 0,
+   "leader_y": 410.6,
+   "anchors": [
+    [
+     1858,
+     503
+    ],
+    [
+     1743,
+     587
+    ]
+   ]
+  },
+  {
+   "num": "3",
+   "title": [
+    "Tap: solenoid"
+   ],
+   "body_lines": 4,
+   "top": 838,
+   "bottom": 1273,
+   "end": 691.40625,
+   "text_on_model": 0,
+   "leader_y": 889.6,
+   "anchors": [
+    [
+     1735,
+     992
+    ]
+   ]
+  },
+  {
+   "num": "1",
+   "title": [
+    "Tilt: linear actuator"
+   ],
+   "body_lines": 3,
+   "top": 1330,
+   "bottom": 1687,
+   "end": 917.5,
+   "text_on_model": 0,
+   "leader_y": 1381.5,
+   "anchors": [
+    [
+     2630,
+     1575
+    ]
+   ]
+  }
+ ]
+}

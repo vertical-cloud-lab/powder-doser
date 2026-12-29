@@ -1,0 +1,1114 @@
+{
+  "data": [
+    {
+      "id": 31990760,
+      "data_storage_id": "c88bf5b4-50a9-44e9-a1f6-d79667c73746",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:29:13.514841Z",
+      "data_storage": {
+        "name": "7eb9011d-b98d-40af-b95a-851338320d73.bib",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "328186d3dbae",
+        "parent_id": null,
+        "dataset_id": "943104c9-4187-4f23-bbee-055b8b67d122",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "c88bf5b4-50a9-44e9-a1f6-d79667c73746",
+        "path": "328186d3dbae",
+        "created_at": "2026-12-04T23:29:13.429033Z",
+        "modified_at": "2026-12-04T23:29:15.465304Z",
+        "tags": null,
+        "file_path": "/workspace/citations/default_project/7eb9011d-b98d-40af-b95a-851338320d73.bib",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 5001
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31990757,
+      "data_storage_id": "68467679-f290-4d27-af54-861833c9f1fb",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:29:11.058115Z",
+      "data_storage": {
+        "name": "step004_msg000_img003.png",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "b572281413fe",
+        "parent_id": null,
+        "dataset_id": "b6dca449-d2e6-488d-bc6d-27f0d7d83ac8",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "68467679-f290-4d27-af54-861833c9f1fb",
+        "path": "b572281413fe",
+        "created_at": "2026-12-04T23:29:10.755886Z",
+        "modified_at": "2026-12-04T23:29:13.287424Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step004_msg000_img003.png",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 188875
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31990754,
+      "data_storage_id": "d6c35b5e-fd99-40e8-b0c0-07e935e4d3cf",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:29:08.741241Z",
+      "data_storage": {
+        "name": "step004_msg000_img005.png",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "a75a8b8d6436",
+        "parent_id": null,
+        "dataset_id": "d30e983e-5d39-442b-910f-8b492805d47f",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "d6c35b5e-fd99-40e8-b0c0-07e935e4d3cf",
+        "path": "a75a8b8d6436",
+        "created_at": "2026-12-04T23:29:08.658701Z",
+        "modified_at": "2026-12-04T23:29:10.566423Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step004_msg000_img005.png",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 174090
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31990751,
+      "data_storage_id": "cb27dab5-f56e-4ecf-98ce-1f77f5e2cbb5",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:29:06.031556Z",
+      "data_storage": {
+        "name": "7eb9011d-b98d-40af-b95a-851338320d73_memory_heron_c0_20261204T232412198562.jsonl",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "b2944906dcc7",
+        "parent_id": null,
+        "dataset_id": "17520250-e037-4852-a4f5-876dd371d50e",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "cb27dab5-f56e-4ecf-98ce-1f77f5e2cbb5",
+        "path": "b2944906dcc7",
+        "created_at": "2026-12-04T23:29:05.948006Z",
+        "modified_at": "2026-12-04T23:29:07.871207Z",
+        "tags": null,
+        "file_path": "/workspace/memory/7eb9011d-b98d-40af-b95a-851338320d73_memory_heron_c0_20261204T232412198562.jsonl",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 151090
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31990748,
+      "data_storage_id": "3fd787ee-5f99-4bec-8ad7-b498ff7e5787",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:29:03.704434Z",
+      "data_storage": {
+        "name": "step004_msg000_img002.png",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "864b138f5757",
+        "parent_id": null,
+        "dataset_id": "6cf26bd5-f05d-4b79-b835-569e16f47d46",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "3fd787ee-5f99-4bec-8ad7-b498ff7e5787",
+        "path": "864b138f5757",
+        "created_at": "2026-12-04T23:29:03.627356Z",
+        "modified_at": "2026-12-04T23:29:05.809542Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step004_msg000_img002.png",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 211566
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31990745,
+      "data_storage_id": "e18a31aa-a29d-40dd-85ca-afb3562cc284",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:29:01.204422Z",
+      "data_storage": {
+        "name": "step004_msg000_img001.png",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "b2895b7af9f9",
+        "parent_id": null,
+        "dataset_id": "d4b2e6d4-98aa-48bf-9451-2f1041401482",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "e18a31aa-a29d-40dd-85ca-afb3562cc284",
+        "path": "b2895b7af9f9",
+        "created_at": "2026-12-04T23:29:01.120561Z",
+        "modified_at": "2026-12-04T23:29:03.435619Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step004_msg000_img001.png",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 171266
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31990742,
+      "data_storage_id": "889c4abd-a2c6-491d-b985-9a34a2e4464c",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:28:59.063600Z",
+      "data_storage": {
+        "name": "step004_msg000_img007.png",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "1c5d38fce83f",
+        "parent_id": null,
+        "dataset_id": "222adfe5-9ce9-42c5-83b2-8bf8827913d1",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "889c4abd-a2c6-491d-b985-9a34a2e4464c",
+        "path": "1c5d38fce83f",
+        "created_at": "2026-12-04T23:28:58.995940Z",
+        "modified_at": "2026-12-04T23:29:00.928445Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step004_msg000_img007.png",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 210458
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31990739,
+      "data_storage_id": "fffc742e-107b-4c72-9dac-b7b823454126",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:28:57.061183Z",
+      "data_storage": {
+        "name": "step016_msg000_img000.png",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "833439eca1a5",
+        "parent_id": null,
+        "dataset_id": "5f5d531e-29db-43f8-90b0-068d0820c208",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "fffc742e-107b-4c72-9dac-b7b823454126",
+        "path": "833439eca1a5",
+        "created_at": "2026-12-04T23:28:56.965033Z",
+        "modified_at": "2026-12-04T23:28:58.885075Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step016_msg000_img000.png",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 56118
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31990736,
+      "data_storage_id": "609ac517-6c6a-41f3-813f-f10e0edec4f1",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:28:55.059904Z",
+      "data_storage": {
+        "name": "step004_msg000_img004.png",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "f63cc1c9f547",
+        "parent_id": null,
+        "dataset_id": "dd3f8253-73d8-4f28-b2a3-290a24da1c12",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "609ac517-6c6a-41f3-813f-f10e0edec4f1",
+        "path": "f63cc1c9f547",
+        "created_at": "2026-12-04T23:28:54.977374Z",
+        "modified_at": "2026-12-04T23:28:56.823146Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step004_msg000_img004.png",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 188183
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31990733,
+      "data_storage_id": "a398c83a-47ff-4974-b02f-0d51178198b5",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:28:52.999869Z",
+      "data_storage": {
+        "name": "step004_msg000_img000.png",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "dfe93a6a0d60",
+        "parent_id": null,
+        "dataset_id": "cc3ce8b5-b7a5-4306-949e-f88ff286a301",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "a398c83a-47ff-4974-b02f-0d51178198b5",
+        "path": "dfe93a6a0d60",
+        "created_at": "2026-12-04T23:28:52.923282Z",
+        "modified_at": "2026-12-04T23:28:54.806893Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step004_msg000_img000.png",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 189993
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31990730,
+      "data_storage_id": "cae33aed-7f71-4df5-a5c9-f978e1767cd0",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:28:50.984677Z",
+      "data_storage": {
+        "name": "step004_msg000_img006.png",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "21c833f6a83e",
+        "parent_id": null,
+        "dataset_id": "5fe3adf2-6d92-444e-be59-22c612aa7477",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "cae33aed-7f71-4df5-a5c9-f978e1767cd0",
+        "path": "21c833f6a83e",
+        "created_at": "2026-12-04T23:28:50.901960Z",
+        "modified_at": "2026-12-04T23:28:52.729209Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step004_msg000_img006.png",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 216527
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31990727,
+      "data_storage_id": "54bfa8cf-e13b-4400-bcf1-31a26906f963",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:28:48.965198Z",
+      "data_storage": {
+        "name": "poster_B_600px.png",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "5da3973976c4",
+        "parent_id": null,
+        "dataset_id": "b7a7c8ef-20c0-4fb5-b161-3b0e9048c0c2",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "54bfa8cf-e13b-4400-bcf1-31a26906f963",
+        "path": "5da3973976c4",
+        "created_at": "2026-12-04T23:28:48.875845Z",
+        "modified_at": "2026-12-04T23:28:50.737135Z",
+        "tags": null,
+        "file_path": "/workspace/poster_second_pass/poster_B_600px.png",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 171266
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31990724,
+      "data_storage_id": "d500530c-2145-4555-ac45-6b6747374f1b",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:28:46.968698Z",
+      "data_storage": {
+        "name": "poster_A_600px.png",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "faa2c9b3ee75",
+        "parent_id": null,
+        "dataset_id": "fa6f9910-2034-4bb9-8612-8a1b143d589d",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "d500530c-2145-4555-ac45-6b6747374f1b",
+        "path": "faa2c9b3ee75",
+        "created_at": "2026-12-04T23:28:46.895253Z",
+        "modified_at": "2026-12-04T23:28:48.743226Z",
+        "tags": null,
+        "file_path": "/workspace/poster_second_pass/poster_A_600px.png",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 189993
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31990721,
+      "data_storage_id": "f0137d0d-6134-4b38-8d6d-1880de83a213",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:28:46.503651Z",
+      "data_storage": {
+        "name": "raster_audit.md",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "5a529be7e402",
+        "parent_id": null,
+        "dataset_id": "d80adc1f-d641-44f4-91d4-ed6b8085f3c1",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "f0137d0d-6134-4b38-8d6d-1880de83a213",
+        "path": "5a529be7e402",
+        "created_at": "2026-12-04T23:28:46.476683Z",
+        "modified_at": "2026-12-04T23:28:46.726834Z",
+        "tags": null,
+        "file_path": "/workspace/poster_second_pass/raster_audit.md",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 6940
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31990715,
+      "data_storage_id": "64144f6d-df3f-47fe-8c46-1e8f261419e9",
+      "operation": "create",
+      "actor_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-04T23:28:44.468624Z",
+      "data_storage": {
+        "name": "7eb9011d-b98d-40af-b95a-851338320d73.ipynb",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "2ae156388b94",
+        "parent_id": null,
+        "dataset_id": "1819e924-5b1c-4126-843d-107a930e413e",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "64144f6d-df3f-47fe-8c46-1e8f261419e9",
+        "path": "2ae156388b94",
+        "created_at": "2026-12-04T23:28:44.353718Z",
+        "modified_at": "2026-12-04T23:28:46.328351Z",
+        "tags": null,
+        "file_path": "/workspace/notebooks/7eb9011d-b98d-40af-b95a-851338320d73.ipynb",
+        "metadata": {
+          "trajectory_id": "7eb9011d-b98d-40af-b95a-851338320d73",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "54c8a501-654b-4e0c-a4ed-12d78fc5f5d0",
+              "filename": "p2_chemistry_100dpi.png"
+            },
+            {
+              "entry_id": "0ccb13ee-b61d-4cf8-8955-cb50cfb1160f",
+              "filename": "p1_bottleneck_100dpi.png"
+            },
+            {
+              "entry_id": "2622cc4e-fc8c-421d-9e6c-3c1bd9969abe",
+              "filename": "p3_design_100dpi.png"
+            },
+            {
+              "entry_id": "8c3ae430-c495-405d-96fb-cd6eaaffc8e2",
+              "filename": "p0_pictograph_100dpi.png"
+            },
+            {
+              "entry_id": "44d9f130-eb0c-4e83-b03f-e5b2f9765d38",
+              "filename": "p4_how_we_built_it_100dpi.png"
+            },
+            {
+              "entry_id": "76ee7603-0557-45ff-84f4-23059bc459bf",
+              "filename": "poster_A_54x36in.png"
+            },
+            {
+              "entry_id": "0740ad22-0fe9-4a21-898e-76e135cfaea9",
+              "filename": "p0_pictograph_b_100dpi.png"
+            },
+            {
+              "entry_id": "52fcc9ac-9fff-416f-988d-5529833c1ca0",
+              "filename": "poster_B_54x36in.png"
+            }
+          ],
+          "size": 2227544
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    }
+  ]
+}

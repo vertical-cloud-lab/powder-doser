@@ -1,0 +1,664 @@
+{
+  "data": [
+    {
+      "id": 31996334,
+      "data_storage_id": "75cc036c-5e18-4243-8e65-f441a94dfb4f",
+      "operation": "create",
+      "actor_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-05T00:11:23.377332Z",
+      "data_storage": {
+        "name": "step004_msg000_img004.jpeg",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "a96248bd3783",
+        "parent_id": null,
+        "dataset_id": "03a62460-876e-45e5-997e-70b2be61ec26",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "75cc036c-5e18-4243-8e65-f441a94dfb4f",
+        "path": "a96248bd3783",
+        "created_at": "2026-12-05T00:11:23.291263Z",
+        "modified_at": "2026-12-05T00:11:26.124563Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step004_msg000_img004.jpeg",
+        "metadata": {
+          "trajectory_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "e8977333-89aa-4c02-8548-3222c8d1c683",
+              "filename": "poster_landscape_B_54x36in.png"
+            },
+            {
+              "entry_id": "43a16f04-a6a3-46e5-b083-2bf0f1e8a035",
+              "filename": "poster_portrait_A_36x48in.png"
+            },
+            {
+              "entry_id": "90c3f109-f1f9-4941-ad20-99998b3497d0",
+              "filename": "poster_portrait_B_36x48in.png"
+            },
+            {
+              "entry_id": "d7ba8e04-8bd1-406a-87c0-7b5c17b957bc",
+              "filename": "poster_landscape_A_54x36in.png"
+            },
+            {
+              "entry_id": "8615c994-7535-443e-94d3-3c0d560b40f0",
+              "filename": "poster_text.md"
+            },
+            {
+              "entry_id": "31ebc088-205c-4c8a-8670-0b641ba70d53",
+              "filename": "proof_tiles_landscape_B_60dpi.png"
+            }
+          ],
+          "size": 343405
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31996331,
+      "data_storage_id": "97dc2191-afdc-48f2-a801-78d838889ef3",
+      "operation": "create",
+      "actor_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-05T00:11:21.384102Z",
+      "data_storage": {
+        "name": "step011_msg000_img001.png",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "e8a3c29396a8",
+        "parent_id": null,
+        "dataset_id": "75c3932a-9bfa-4a27-b86e-517f3f56134d",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "97dc2191-afdc-48f2-a801-78d838889ef3",
+        "path": "e8a3c29396a8",
+        "created_at": "2026-12-05T00:11:21.270204Z",
+        "modified_at": "2026-12-05T00:11:23.112472Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step011_msg000_img001.png",
+        "metadata": {
+          "trajectory_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "e8977333-89aa-4c02-8548-3222c8d1c683",
+              "filename": "poster_landscape_B_54x36in.png"
+            },
+            {
+              "entry_id": "43a16f04-a6a3-46e5-b083-2bf0f1e8a035",
+              "filename": "poster_portrait_A_36x48in.png"
+            },
+            {
+              "entry_id": "90c3f109-f1f9-4941-ad20-99998b3497d0",
+              "filename": "poster_portrait_B_36x48in.png"
+            },
+            {
+              "entry_id": "d7ba8e04-8bd1-406a-87c0-7b5c17b957bc",
+              "filename": "poster_landscape_A_54x36in.png"
+            },
+            {
+              "entry_id": "8615c994-7535-443e-94d3-3c0d560b40f0",
+              "filename": "poster_text.md"
+            },
+            {
+              "entry_id": "31ebc088-205c-4c8a-8670-0b641ba70d53",
+              "filename": "proof_tiles_landscape_B_60dpi.png"
+            }
+          ],
+          "size": 73040
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31996328,
+      "data_storage_id": "9f91943a-760c-4d58-bf5b-2a9f199ef552",
+      "operation": "create",
+      "actor_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-05T00:11:19.312744Z",
+      "data_storage": {
+        "name": "step004_msg000_img001.jpeg",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "7c518a4a408a",
+        "parent_id": null,
+        "dataset_id": "fb686154-2618-402e-8ca7-d2d5de112c74",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "9f91943a-760c-4d58-bf5b-2a9f199ef552",
+        "path": "7c518a4a408a",
+        "created_at": "2026-12-05T00:11:19.214970Z",
+        "modified_at": "2026-12-05T00:11:21.119938Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step004_msg000_img001.jpeg",
+        "metadata": {
+          "trajectory_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "e8977333-89aa-4c02-8548-3222c8d1c683",
+              "filename": "poster_landscape_B_54x36in.png"
+            },
+            {
+              "entry_id": "43a16f04-a6a3-46e5-b083-2bf0f1e8a035",
+              "filename": "poster_portrait_A_36x48in.png"
+            },
+            {
+              "entry_id": "90c3f109-f1f9-4941-ad20-99998b3497d0",
+              "filename": "poster_portrait_B_36x48in.png"
+            },
+            {
+              "entry_id": "d7ba8e04-8bd1-406a-87c0-7b5c17b957bc",
+              "filename": "poster_landscape_A_54x36in.png"
+            },
+            {
+              "entry_id": "8615c994-7535-443e-94d3-3c0d560b40f0",
+              "filename": "poster_text.md"
+            },
+            {
+              "entry_id": "31ebc088-205c-4c8a-8670-0b641ba70d53",
+              "filename": "proof_tiles_landscape_B_60dpi.png"
+            }
+          ],
+          "size": 365508
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31996325,
+      "data_storage_id": "9645f93b-deb0-4a00-96b0-d328734ebccf",
+      "operation": "create",
+      "actor_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-05T00:11:17.107587Z",
+      "data_storage": {
+        "name": "0cdc9e62-dc8b-4673-8c7e-90b570e46907_memory_heron_c0_20261205T000901120219.jsonl",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "bf2dd502e752",
+        "parent_id": null,
+        "dataset_id": "c76393f3-0379-4c71-a36a-589465e410d0",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "9645f93b-deb0-4a00-96b0-d328734ebccf",
+        "path": "bf2dd502e752",
+        "created_at": "2026-12-05T00:11:17.015980Z",
+        "modified_at": "2026-12-05T00:11:18.993966Z",
+        "tags": null,
+        "file_path": "/workspace/memory/0cdc9e62-dc8b-4673-8c7e-90b570e46907_memory_heron_c0_20261205T000901120219.jsonl",
+        "metadata": {
+          "trajectory_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "e8977333-89aa-4c02-8548-3222c8d1c683",
+              "filename": "poster_landscape_B_54x36in.png"
+            },
+            {
+              "entry_id": "43a16f04-a6a3-46e5-b083-2bf0f1e8a035",
+              "filename": "poster_portrait_A_36x48in.png"
+            },
+            {
+              "entry_id": "90c3f109-f1f9-4941-ad20-99998b3497d0",
+              "filename": "poster_portrait_B_36x48in.png"
+            },
+            {
+              "entry_id": "d7ba8e04-8bd1-406a-87c0-7b5c17b957bc",
+              "filename": "poster_landscape_A_54x36in.png"
+            },
+            {
+              "entry_id": "8615c994-7535-443e-94d3-3c0d560b40f0",
+              "filename": "poster_text.md"
+            },
+            {
+              "entry_id": "31ebc088-205c-4c8a-8670-0b641ba70d53",
+              "filename": "proof_tiles_landscape_B_60dpi.png"
+            }
+          ],
+          "size": 71108
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31996322,
+      "data_storage_id": "85c67df1-7ba9-4986-9504-7f2d2c141eb0",
+      "operation": "create",
+      "actor_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-05T00:11:15.050544Z",
+      "data_storage": {
+        "name": "step004_msg000_img002.jpeg",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "a5caf0f25a62",
+        "parent_id": null,
+        "dataset_id": "b22f1e16-bb7e-47a3-bdf1-d4f1eff8abb5",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "85c67df1-7ba9-4986-9504-7f2d2c141eb0",
+        "path": "a5caf0f25a62",
+        "created_at": "2026-12-05T00:11:14.970303Z",
+        "modified_at": "2026-12-05T00:11:16.806834Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step004_msg000_img002.jpeg",
+        "metadata": {
+          "trajectory_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "e8977333-89aa-4c02-8548-3222c8d1c683",
+              "filename": "poster_landscape_B_54x36in.png"
+            },
+            {
+              "entry_id": "43a16f04-a6a3-46e5-b083-2bf0f1e8a035",
+              "filename": "poster_portrait_A_36x48in.png"
+            },
+            {
+              "entry_id": "90c3f109-f1f9-4941-ad20-99998b3497d0",
+              "filename": "poster_portrait_B_36x48in.png"
+            },
+            {
+              "entry_id": "d7ba8e04-8bd1-406a-87c0-7b5c17b957bc",
+              "filename": "poster_landscape_A_54x36in.png"
+            },
+            {
+              "entry_id": "8615c994-7535-443e-94d3-3c0d560b40f0",
+              "filename": "poster_text.md"
+            },
+            {
+              "entry_id": "31ebc088-205c-4c8a-8670-0b641ba70d53",
+              "filename": "proof_tiles_landscape_B_60dpi.png"
+            }
+          ],
+          "size": 459211
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31996315,
+      "data_storage_id": "fc8b90cb-625d-4fe3-8cbf-d73243490776",
+      "operation": "create",
+      "actor_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-05T00:11:13.052868Z",
+      "data_storage": {
+        "name": "step004_msg000_img003.jpeg",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "cda72496d0ba",
+        "parent_id": null,
+        "dataset_id": "ff27292b-18c9-4770-a4a8-6dacf5fd6fc6",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "fc8b90cb-625d-4fe3-8cbf-d73243490776",
+        "path": "cda72496d0ba",
+        "created_at": "2026-12-05T00:11:12.974107Z",
+        "modified_at": "2026-12-05T00:11:14.797193Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step004_msg000_img003.jpeg",
+        "metadata": {
+          "trajectory_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "e8977333-89aa-4c02-8548-3222c8d1c683",
+              "filename": "poster_landscape_B_54x36in.png"
+            },
+            {
+              "entry_id": "43a16f04-a6a3-46e5-b083-2bf0f1e8a035",
+              "filename": "poster_portrait_A_36x48in.png"
+            },
+            {
+              "entry_id": "90c3f109-f1f9-4941-ad20-99998b3497d0",
+              "filename": "poster_portrait_B_36x48in.png"
+            },
+            {
+              "entry_id": "d7ba8e04-8bd1-406a-87c0-7b5c17b957bc",
+              "filename": "poster_landscape_A_54x36in.png"
+            },
+            {
+              "entry_id": "8615c994-7535-443e-94d3-3c0d560b40f0",
+              "filename": "poster_text.md"
+            },
+            {
+              "entry_id": "31ebc088-205c-4c8a-8670-0b641ba70d53",
+              "filename": "proof_tiles_landscape_B_60dpi.png"
+            }
+          ],
+          "size": 420275
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31996308,
+      "data_storage_id": "727b0ec7-d2a7-40ff-ac06-7f9d0dbc2bb9",
+      "operation": "create",
+      "actor_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-05T00:11:10.683497Z",
+      "data_storage": {
+        "name": "step004_msg000_img000.jpeg",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "4608254bf085",
+        "parent_id": null,
+        "dataset_id": "21fdb552-164b-4486-985e-c634a82081f2",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "727b0ec7-d2a7-40ff-ac06-7f9d0dbc2bb9",
+        "path": "4608254bf085",
+        "created_at": "2026-12-05T00:11:10.607020Z",
+        "modified_at": "2026-12-05T00:11:12.708031Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step004_msg000_img000.jpeg",
+        "metadata": {
+          "trajectory_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "e8977333-89aa-4c02-8548-3222c8d1c683",
+              "filename": "poster_landscape_B_54x36in.png"
+            },
+            {
+              "entry_id": "43a16f04-a6a3-46e5-b083-2bf0f1e8a035",
+              "filename": "poster_portrait_A_36x48in.png"
+            },
+            {
+              "entry_id": "90c3f109-f1f9-4941-ad20-99998b3497d0",
+              "filename": "poster_portrait_B_36x48in.png"
+            },
+            {
+              "entry_id": "d7ba8e04-8bd1-406a-87c0-7b5c17b957bc",
+              "filename": "poster_landscape_A_54x36in.png"
+            },
+            {
+              "entry_id": "8615c994-7535-443e-94d3-3c0d560b40f0",
+              "filename": "poster_text.md"
+            },
+            {
+              "entry_id": "31ebc088-205c-4c8a-8670-0b641ba70d53",
+              "filename": "proof_tiles_landscape_B_60dpi.png"
+            }
+          ],
+          "size": 402752
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31996296,
+      "data_storage_id": "483abd8d-7d71-42e1-a446-3ac92f6ac8d1",
+      "operation": "create",
+      "actor_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-05T00:11:07.077525Z",
+      "data_storage": {
+        "name": "step011_msg000_img000.jpeg",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "d5c75458d0d8",
+        "parent_id": null,
+        "dataset_id": "e54b4135-b5f9-47e5-8b24-9ce7f082821b",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "483abd8d-7d71-42e1-a446-3ac92f6ac8d1",
+        "path": "d5c75458d0d8",
+        "created_at": "2026-12-05T00:11:07.003994Z",
+        "modified_at": "2026-12-05T00:11:10.195597Z",
+        "tags": null,
+        "file_path": "/workspace/memory/step011_msg000_img000.jpeg",
+        "metadata": {
+          "trajectory_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "e8977333-89aa-4c02-8548-3222c8d1c683",
+              "filename": "poster_landscape_B_54x36in.png"
+            },
+            {
+              "entry_id": "43a16f04-a6a3-46e5-b083-2bf0f1e8a035",
+              "filename": "poster_portrait_A_36x48in.png"
+            },
+            {
+              "entry_id": "90c3f109-f1f9-4941-ad20-99998b3497d0",
+              "filename": "poster_portrait_B_36x48in.png"
+            },
+            {
+              "entry_id": "d7ba8e04-8bd1-406a-87c0-7b5c17b957bc",
+              "filename": "poster_landscape_A_54x36in.png"
+            },
+            {
+              "entry_id": "8615c994-7535-443e-94d3-3c0d560b40f0",
+              "filename": "poster_text.md"
+            },
+            {
+              "entry_id": "31ebc088-205c-4c8a-8670-0b641ba70d53",
+              "filename": "proof_tiles_landscape_B_60dpi.png"
+            }
+          ],
+          "size": 19193
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31996287,
+      "data_storage_id": "422fee80-c61a-4e03-835d-9dac7cf26d9a",
+      "operation": "create",
+      "actor_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-05T00:11:04.662526Z",
+      "data_storage": {
+        "name": "0cdc9e62-dc8b-4673-8c7e-90b570e46907.ipynb",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "27b31df52016",
+        "parent_id": null,
+        "dataset_id": "501f9515-1c94-49af-89b0-0ea4992b689c",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "422fee80-c61a-4e03-835d-9dac7cf26d9a",
+        "path": "27b31df52016",
+        "created_at": "2026-12-05T00:11:04.579834Z",
+        "modified_at": "2026-12-05T00:11:06.798629Z",
+        "tags": null,
+        "file_path": "/workspace/notebooks/0cdc9e62-dc8b-4673-8c7e-90b570e46907.ipynb",
+        "metadata": {
+          "trajectory_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "e8977333-89aa-4c02-8548-3222c8d1c683",
+              "filename": "poster_landscape_B_54x36in.png"
+            },
+            {
+              "entry_id": "43a16f04-a6a3-46e5-b083-2bf0f1e8a035",
+              "filename": "poster_portrait_A_36x48in.png"
+            },
+            {
+              "entry_id": "90c3f109-f1f9-4941-ad20-99998b3497d0",
+              "filename": "poster_portrait_B_36x48in.png"
+            },
+            {
+              "entry_id": "d7ba8e04-8bd1-406a-87c0-7b5c17b957bc",
+              "filename": "poster_landscape_A_54x36in.png"
+            },
+            {
+              "entry_id": "8615c994-7535-443e-94d3-3c0d560b40f0",
+              "filename": "poster_text.md"
+            },
+            {
+              "entry_id": "31ebc088-205c-4c8a-8670-0b641ba70d53",
+              "filename": "proof_tiles_landscape_B_60dpi.png"
+            }
+          ],
+          "size": 9547356
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    },
+    {
+      "id": 31996285,
+      "data_storage_id": "d5fac9ce-48b3-4fb2-ad37-21e08d94e4ff",
+      "operation": "create",
+      "actor_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+      "actor_type": "trajectory",
+      "timestamp": "2026-12-05T00:11:04.178294Z",
+      "data_storage": {
+        "name": "poster_preflight_review.md",
+        "description": "",
+        "is_collection": false,
+        "status": "active",
+        "content": null,
+        "embedding": null,
+        "user_id": "6B7I3jBq2AMkM6FDioM4NfRp3PU2",
+        "group_id": null,
+        "created_by": null,
+        "label": "0b6bb4eccefe",
+        "parent_id": null,
+        "dataset_id": "6f868500-ac37-4c6a-95d6-09e6fdabe28b",
+        "project_id": null,
+        "share_status": "private",
+        "short_alias": null,
+        "id": "d5fac9ce-48b3-4fb2-ad37-21e08d94e4ff",
+        "path": "0b6bb4eccefe",
+        "created_at": "2026-12-05T00:11:04.124025Z",
+        "modified_at": "2026-12-05T00:11:04.326894Z",
+        "tags": null,
+        "file_path": "/workspace/poster_preflight_review.md",
+        "metadata": {
+          "trajectory_id": "0cdc9e62-dc8b-4673-8c7e-90b570e46907",
+          "crow_name": "data analysis crow",
+          "job_data": [
+            {
+              "entry_id": "e8977333-89aa-4c02-8548-3222c8d1c683",
+              "filename": "poster_landscape_B_54x36in.png"
+            },
+            {
+              "entry_id": "43a16f04-a6a3-46e5-b083-2bf0f1e8a035",
+              "filename": "poster_portrait_A_36x48in.png"
+            },
+            {
+              "entry_id": "90c3f109-f1f9-4941-ad20-99998b3497d0",
+              "filename": "poster_portrait_B_36x48in.png"
+            },
+            {
+              "entry_id": "d7ba8e04-8bd1-406a-87c0-7b5c17b957bc",
+              "filename": "poster_landscape_A_54x36in.png"
+            },
+            {
+              "entry_id": "8615c994-7535-443e-94d3-3c0d560b40f0",
+              "filename": "poster_text.md"
+            },
+            {
+              "entry_id": "31ebc088-205c-4c8a-8670-0b641ba70d53",
+              "filename": "proof_tiles_landscape_B_60dpi.png"
+            }
+          ],
+          "size": 4851
+        },
+        "trajectory_id": null,
+        "project_name": null,
+        "project_description": null,
+        "is_kosmos_project": null
+      }
+    }
+  ]
+}

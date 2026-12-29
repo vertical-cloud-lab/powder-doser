@@ -1,0 +1,6 @@
+{
+  "filename": "/workspace/poster_review/measurements/image_checks.csv",
+  "content": "poster,P4_dot_count,P4_black_dots,decoded_QR_targets\nlandscape_A,29,1,https://vertical-cloud-lab.github.io/powder-doser/\nlandscape_B,29,1,https://vertical-cloud-lab.github.io/powder-doser/\nportrait_A,29,1,https://vertical-cloud-lab.github.io/powder-doser/\nportrait_B,29,1,https://vertical-cloud-lab.github.io/powder-doser/\n",
+  "entry_id": "7668d96b-2ccd-46e2-a50c-a903e60bee89",
+  "entry_name": "image_checks.csv"
+}

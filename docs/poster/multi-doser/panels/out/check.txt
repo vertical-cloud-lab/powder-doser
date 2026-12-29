@@ -1,0 +1,26 @@
+## grid_2x2.html  (30.64 x 25.88 in, 0 text runs)
+
+## p0_pictograph.html  (17.76 x 15.59 in, 31 text runs)
+smallest text: 24.0 pt ('The example uses the one-hour wait Philip Lampkin described:')
+font families: PosterSans
+
+## p0_pictograph_b.html  (17.76 x 15.59 in, 30 text runs)
+smallest text: 24.0 pt ('The example uses the one-hour wait Philip Lampkin described:')
+font families: PosterSans
+
+## p1_bottleneck.html  (14.97 x 12.59 in, 18 text runs)
+smallest text: 24.0 pt ('Robots: vendor estimates, as on the lab’s first poster. Ours')
+font families: PosterSans
+
+## p2_chemistry.html  (14.97 x 12.59 in, 32 text runs)
+smallest text: 24.0 pt ('Sources: Blosch et al., Macromolecules 2022; Foster et al., ')
+font families: PosterSans
+
+## p3_design.html  (14.97 x 12.59 in, 21 text runs)
+smallest text: 24.0 pt ('CAD, issue #204, Dec 2026')
+font families: PosterSans
+
+## p4_how_we_built_it.html  (14.97 x 12.59 in, 24 text runs)
+smallest text: 28.0 pt ('03')
+font families: PosterSans
+

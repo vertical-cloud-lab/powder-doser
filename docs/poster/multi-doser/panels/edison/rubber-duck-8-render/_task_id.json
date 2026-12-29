@@ -1,0 +1,10 @@
+{
+  "task_id": "cde6dfbc-f035-4b6d-ba60-41afdb876ad5",
+  "job": "job-futurehouse-data-analysis-crow-high",
+  "files": [
+    "now_landscape_B_04_hardware_150ppi.png",
+    "now_render_top_300ppi.png",
+    "before_after_crops.png"
+  ],
+  "submitted_utc": "2026-12-05T01:21:54Z"
+}
