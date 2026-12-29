@@ -117,18 +117,22 @@ No. & Part & Qty & Type & Source & Step \\
 Table~\ref{tbl:parts} lists the printed parts of the current doser and where to
 download each one. Fig.~\ref{fgr:exploded} shows every part of the mechanical
 assembly, numbered, with its bill of materials, and Fig.~\ref{fgr:steps} shows
-the build in 19 steps. Both come from a CAD assembly of the team's part files,
-% TODO (human): the Onshape document is still private (8 Oct 2026); set it to public.
-which is also a public Onshape document
-(\url{https://cad.onshape.com/documents/ae9f107d3972fc9d390e541f}); the same
-steps are animated in the repository README. The wiring guide and firmware are
-in \texttt{hardware/} in the repository. The build, in outline (step numbers
-refer to Fig.~\ref{fgr:steps}, item numbers to Fig.~\ref{fgr:exploded}):
+the build in 19 steps. Both come from a CAD assembly of the team's part files
+(pull request \#170), and the same steps are animated on the project page
+(\url{https://vertical-cloud-lab.github.io/powder-doser/}). The current parts, and
+an assembly of them, are Onshape documents that anyone can open from the links on
+the project page; the assembly is public
+(\url{https://cad.onshape.com/documents/f866631c78fbefd61e6856e4}).
+Table~\ref{tbl:print} gives the print orientations, Table~\ref{tbl:pins} every
+connection to the microcontroller, and the end of this section how to flash the
+firmware. The build, in outline (step numbers refer to Fig.~\ref{fgr:steps}, item
+numbers to Fig.~\ref{fgr:exploded}):
 
 \begin{enumerate}
 \item \textbf{Print} the parts in Table~\ref{tbl:parts} in PLA (0.2~mm layers,
-four perimeters, 25\% infill). Most parts need support material. Print the
-auger upright.
+four perimeters, 25\% infill) with a nozzle of 0.4~mm or smaller, in the
+orientations of Table~\ref{tbl:print}. Most parts need support material. Print the
+auger upright, with its threaded end up.
 \item \textbf{Base} (steps 1--5): screw the baseplate to a flat board or bench
 top (the CAD assumes 38~mm, the depth its front legs are made for), fit the two
 servos into its posts, and fit a 14-tooth pinion on each servo.
@@ -148,8 +152,8 @@ its plunger strikes the tube. (A vibration motor was also planned for the
 collar but was not used in this work.)
 \item \textbf{Electronics:} wire the Pico~W, Tic T500 (serial), DRV8871,
 DRV2605L (I$^2$C), the RS-232 board (to the HR-100A balance), and the servos as
-shown in the schematic in \texttt{hardware/test-module/}, then flash the
-MicroPython firmware.
+in Table~\ref{tbl:pins}, then flash the MicroPython firmware as described at
+the end of this section.
 \item \textbf{Fill} (step 19): with the auger standing upright in the printed
 filling stand, unscrew the cap, pour the powder into the upper end of the tube,
 and screw the cap back on. There are no loading slots; the tube is its own
@@ -202,6 +206,83 @@ Smaller auger, about 9.2~mL & \url{https://a360.co/47qXATc} \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Print orientations of the current parts, as the team recorded them for
+new dosers (issue \#193, 17 November 2026). Every part is printed with a nozzle of
+0.4~mm or smaller: an attempt to print augers with a 0.6~mm nozzle spoiled the
+surfaces of the flight. Orientations were not recorded for the other parts.}
+\label{tbl:print}
+\begin{tabular}{p{3.2cm}p{11.0cm}}
+\toprule
+Part & Orientation \\
+\midrule
+Baseplate & Posts up \\
+Mounting plate & Gear face down, standing on the edge nearest the motor mount \\
+Tap collar & As it sits when mounted on the mounting plate \\
+Auger & Upright, threaded (cap) end up; organic supports on the build plate only, up to the face of the gear \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Connections to the Raspberry Pi Pico~W, from the pin assignments in the
+firmware's \texttt{config.py} as it was on the rig (read from the Pico's flash on
+29 September 2026; pull request \#166). Every signal uses GP0--GP15, so the same
+firmware runs on a Pico or a Pico~W.}
+\label{tbl:pins}
+\begin{tabular}{llp{9.4cm}}
+\toprule
+Pico pin & Function & Connects to \\
+\midrule
+GP0 & I$^2$C0 SDA & DRV2605L SDA (vibration-motor driver; not used in this work) \\
+GP1 & I$^2$C0 SCL & DRV2605L SCL \\
+GP14 & Digital out, high & DRV2605L EN \\
+GP2 & PWM, 50~Hz & Tilt servo 2, signal \\
+GP15 & PWM, 50~Hz & Tilt servo 1, signal (pulses 500--2400~$\mu$s) \\
+GP4 & UART1 TX, 9600 baud & Tic T500 RX (stepper controller, serial mode) \\
+GP5 & UART1 RX & Tic T500 TX \\
+GP10 & PWM, 20~kHz & DRV8871 IN1 (solenoid driver) \\
+GP11 & Digital out & DRV8871 IN2 \\
+GP12 & UART0 TX, 19200 baud, 8N1 & RS-232 board TXD, to the balance's RXD \\
+GP13 & UART0 RX & RS-232 board RXD, from the balance's TXD \\
+3V3 & Power & RS-232 board supply (3.3~V, not 5~V) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Flashing the firmware.} The firmware is MicroPython (version 1.22 or
+later) for the Raspberry Pi Pico~W.
+\begin{enumerate}
+\item Hold the Pico's BOOTSEL button while plugging it into a computer by USB; it
+appears as a drive. Copy the MicroPython UF2 file for the Pico~W onto that drive,
+and the Pico restarts running MicroPython.
+\item Copy the firmware files to the Pico's file system, for example with
+\texttt{mpremote}: \texttt{mpremote fs cp config.py tic.py scale.py drv2605.py
+main.py :} for the drivers and the command interface, and the dosing controller
+(\texttt{main\_three\_phase.py}) beside them. \texttt{main.py} runs at power-up
+and takes one-line commands over USB serial: \texttt{h} (help), \texttt{s} (state),
+\texttt{r} $\langle$degrees$\rangle$ (turn the auger), \texttt{t} (tap),
+\texttt{a} $\langle$degrees$\rangle$ (tilt), and \texttt{!} (stop everything).
+\item Set the Tic T500 once, with Pololu's Tic Control Center over USB: control
+mode ``Serial / I$^2$C / USB'' at 9600 baud, a current limit for the 0.67~A
+stepper, and 1/8 microstepping (\texttt{config.py} assumes 200 full steps per
+revolution and 8 microsteps).
+\item Set the balance's serial output to 19200 baud, 8 data bits, no parity, or
+change \texttt{SCALE\_BAUD}, \texttt{SCALE\_BITS} and \texttt{SCALE\_PARITY} in
+\texttt{config.py} to match the balance. On the RS-232 board, route the channel in
+use to GP12 and GP13 (its default channels use GP0/GP1 and GP4/GP5, which the
+I$^2$C bus and the Tic occupy).
+\item Check each actuator from the command interface, then run the ``hello world''
+test above.
+\end{enumerate}
+The firmware for the tests is in \texttt{hardware/test-module/firmware/}: the test
+protocols in pull request \#131, and the dosing controller with its drivers in pull
+requests \#100 and \#166, which also give these steps in more detail.
 
 \begin{figure}[htbp]
 \centering
