@@ -396,8 +396,9 @@ PAIRS = {
         # the open C-clip on the rig behind the 44-tooth gear from Aug, through
         # the tests (PR #170 README; Sam on #117, 31 Jul)
         ("eng_flexible_bracket_original.png", None, [("Flexible C-clip, Aug", INK), ("Sam", ENG_TAG), ("Fusion 360; in the tests", MODEL_GREY)], ENG_EDGE),
-        # Ethan's Onshape version, the bracket #193 links (29 Oct)
-        ("eng_flexible_bracket_current.png", None, [("C-clip now, Oct", INK), ("Ethan", ENG_TAG), ("Onshape", MODEL_GREY)], ENG_EDGE),
+        # Ethan's Onshape version, the bracket #193 links.  #193's list was posted on 29 Oct;
+        # its edit history shows the bracket line added on 7 Nov (#240 review), so "Nov".
+        ("eng_flexible_bracket_current.png", None, [("C-clip now, Nov", INK), ("Ethan", ENG_TAG), ("Onshape", MODEL_GREY)], ENG_EDGE),
     ],
 }
 # Print sizes (inches).  (a) full width; (b) and (c) share the row below.
