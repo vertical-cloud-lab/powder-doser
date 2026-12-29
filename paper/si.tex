@@ -285,13 +285,14 @@ with the files they import in the versions that ran in the tests: the dosing con
 and its drivers (\texttt{main\_three\_phase.py}, \texttt{balance\_filter.py}, \texttt{config.py},
 \texttt{tic.py}, \texttt{scale.py} and \texttt{drv2605.py}), and the command interface that was
 on the rig (\texttt{main.py} and \texttt{dosing.py}, from pull request \#100). The test-battery
-script ran in three versions, which are all in the folder: version~1
+script ran in three versions, which are all in the folder with their pre-flight checks: version~1
 (\texttt{powder\_battery\_v1.py}) from 4 to 12 August, version~2
 (\texttt{powder\_battery\_v2.py}) on 20 and 21 August, and version~3
-(\texttt{powder\_battery.py}) from 3 to 15 September. The protocol settings were the same in
-all three; version~2 added the rejection of balance readings disturbed by the doser's own
-movements, and version~3 added the 50 and 200~mg doses of protocol~H. To rerun an earlier
-version, copy it to the Pico as \texttt{powder\_battery.py}. The folder's \texttt{PROVENANCE.md}
+(\texttt{powder\_battery.py}) from 3 to 15 September; the host scripts that captured them are in
+\texttt{scripts/}. The protocol settings were the same in all three. Version~2 added corrections
+for balance drift and shocks (readings taken while no actuator moved, before and after each
+trial, with disturbed trials measured again), and version~3 added the 50 and 200~mg doses of
+protocol~H. To rerun an earlier version, copy it to the Pico as \texttt{powder\_battery.py}. The folder's \texttt{PROVENANCE.md}
 names the commit each file came from, matches files to the hashes that the session logs
 record where they do, and lists the runs of each battery version from the version number
 that every run logged. Pull requests \#100 and \#166 give these steps in more detail.
