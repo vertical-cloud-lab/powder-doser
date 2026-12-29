@@ -1,0 +1,200 @@
+[
+ {
+  "case": "aor_E2e5_dry",
+  "youngs": 200000.0,
+  "ced": 0.0,
+  "dt": 2.055735334075516e-05,
+  "wall_s": 54.69249773025513,
+  "rc": 0,
+  "angle_fit_deg": 21.147698358440397,
+  "angle_fit_sector_std_deg": 1.2605432655780249,
+  "angle_iso_deg": 29.348177276772763,
+  "apex_height_mm": 3.37368,
+  "n_on_base": 2566,
+  "bond_number_by_size": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "case": "aor_E2e5_k6000",
+  "youngs": 200000.0,
+  "ced": 6000.0,
+  "dt": 2.055735334075516e-05,
+  "wall_s": 53.697044134140015,
+  "rc": 0,
+  "angle_fit_deg": 34.46731192984448,
+  "angle_fit_sector_std_deg": 4.442241932028958,
+  "angle_iso_deg": 45.44987861535451,
+  "apex_height_mm": 6.09497,
+  "n_on_base": 3398,
+  "bond_number_by_size": [
+   5.756284,
+   4.889455,
+   4.249526
+  ]
+ },
+ {
+  "case": "aor_E2e6_dry",
+  "youngs": 2000000.0,
+  "ced": 0.0,
+  "dt": 6.500805922165783e-06,
+  "wall_s": 143.83465814590454,
+  "rc": 0,
+  "angle_fit_deg": 22.417765690625878,
+  "angle_fit_sector_std_deg": 2.066167504707157,
+  "angle_iso_deg": 29.545359522062657,
+  "apex_height_mm": 3.40091,
+  "n_on_base": 2641,
+  "bond_number_by_size": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "case": "aor_E2e6_k6000",
+  "youngs": 2000000.0,
+  "ced": 6000.0,
+  "dt": 6.500805922165783e-06,
+  "wall_s": 163.2388699054718,
+  "rc": 0,
+  "angle_fit_deg": 28.579769331753848,
+  "angle_fit_sector_std_deg": 3.499208097495156,
+  "angle_iso_deg": 35.293277541007726,
+  "apex_height_mm": 4.247179999999999,
+  "n_on_base": 3079,
+  "bond_number_by_size": [
+   0.057563,
+   0.048895,
+   0.042495
+  ]
+ },
+ {
+  "case": "aor_E2e6_kBo5",
+  "youngs": 2000000.0,
+  "ced": 27849.5,
+  "dt": 6.500805922165783e-06,
+  "wall_s": 145.49311447143555,
+  "rc": 0,
+  "angle_fit_deg": 27.54810721957268,
+  "angle_fit_sector_std_deg": 4.889778126790114,
+  "angle_iso_deg": 41.54067556646051,
+  "apex_height_mm": 5.31595,
+  "n_on_base": 2915,
+  "bond_number_by_size": [
+   5.756263,
+   4.889438,
+   4.249511
+  ]
+ },
+ {
+  "case": "aor_E2e7_dry",
+  "youngs": 20000000.0,
+  "ced": 0.0,
+  "dt": 2.0557353340755152e-06,
+  "wall_s": 458.65646600723267,
+  "rc": 0,
+  "angle_fit_deg": 22.886720946175956,
+  "angle_fit_sector_std_deg": 1.3952426261072242,
+  "angle_iso_deg": 29.554681867234592,
+  "apex_height_mm": 3.4022,
+  "n_on_base": 2654,
+  "bond_number_by_size": [
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "case": "aor_E2e7_k6000",
+  "youngs": 20000000.0,
+  "ced": 6000.0,
+  "dt": 2.0557353340755152e-06,
+  "wall_s": 454.1605050563812,
+  "rc": 0,
+  "angle_fit_deg": 22.924409554893433,
+  "angle_fit_sector_std_deg": 1.8079265207178408,
+  "angle_iso_deg": 30.973024067417846,
+  "apex_height_mm": 3.60132,
+  "n_on_base": 2707,
+  "bond_number_by_size": [
+   0.000576,
+   0.000489,
+   0.000425
+  ]
+ },
+ {
+  "case": "aor_E2e7_kBo5",
+  "youngs": 20000000.0,
+  "ced": 129266.1,
+  "dt": 2.0557353340755152e-06,
+  "wall_s": 402.9563841819763,
+  "rc": 0,
+  "angle_fit_deg": 33.27698819883988,
+  "angle_fit_sector_std_deg": 2.3021659287602096,
+  "angle_iso_deg": 44.821062628039314,
+  "apex_height_mm": 5.96264,
+  "n_on_base": 3160,
+  "bond_number_by_size": [
+   5.756286,
+   4.889457,
+   4.249528
+  ]
+ },
+ {
+  "case": "aor_E2e5_k6000_s2",
+  "youngs": 200000.0,
+  "ced": 6000.0,
+  "dt": 2.055735334075516e-05,
+  "wall_s": 64.55309271812439,
+  "rc": 0,
+  "angle_fit_deg": 37.531131929702745,
+  "angle_fit_sector_std_deg": 4.620422691997484,
+  "angle_iso_deg": 47.864300966011676,
+  "apex_height_mm": 6.63202,
+  "n_on_base": 3380,
+  "bond_number_by_size": [
+   5.756284,
+   4.889455,
+   4.249526
+  ]
+ },
+ {
+  "case": "aor_E2e6_kBo5_s2",
+  "youngs": 2000000.0,
+  "ced": 27849.5,
+  "dt": 6.500805922165783e-06,
+  "wall_s": 164.41569209098816,
+  "rc": 0,
+  "angle_fit_deg": 33.835420361458205,
+  "angle_fit_sector_std_deg": 4.988599255100513,
+  "angle_iso_deg": 41.72886665754048,
+  "apex_height_mm": 5.35123,
+  "n_on_base": 3015,
+  "bond_number_by_size": [
+   5.756263,
+   4.889438,
+   4.249511
+  ]
+ },
+ {
+  "case": "aor_E2e7_kBo5_s2",
+  "youngs": 20000000.0,
+  "ced": 129266.1,
+  "dt": 2.0557353340755152e-06,
+  "wall_s": 377.0284731388092,
+  "rc": 0,
+  "angle_fit_deg": 39.11681318968109,
+  "angle_fit_sector_std_deg": 3.9504311810185007,
+  "angle_iso_deg": 46.79565438621811,
+  "apex_height_mm": 6.38838,
+  "n_on_base": 3242,
+  "bond_number_by_size": [
+   5.756286,
+   4.889457,
+   4.249528
+  ]
+ }
+]

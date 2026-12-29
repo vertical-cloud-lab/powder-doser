@@ -1,0 +1,483 @@
+{
+ "source": "El Kassem (2021) RWTH dissertation, doi:10.18154/RWTH-2021-02069, Tables 2.2, 2.3, 3.1-3.3",
+ "per_powder": {
+  "Arbocel P 290": {
+   "powder": "Arbocel P 290",
+   "n_runs": 7,
+   "fill_fraction_A": 0.6291061081069761,
+   "mg_per_rev_A": 5.121477333365919,
+   "speed_exponent_A": 0.977501747813365,
+   "fill_fraction_B": 0.8067584404817291,
+   "mg_per_rev_B": 15.078484671876012,
+   "speed_exponent_B": 1.1448928534019343,
+   "fill_fraction_C": 0.9006465867499291,
+   "mg_per_rev_C": 19.3443305647934,
+   "speed_exponent_C": 1.09004041547277,
+   "fill_fraction_all": 0.7483584225343538,
+   "rsd_median_pct": 4.54,
+   "dosed_mass_median_pct": 86.64,
+   "speed_exponent_median": 1.09004041547277,
+   "angle_of_repose_deg": 42.4,
+   "carr_index_pct": 34.33,
+   "d50_um": 62.66,
+   "bulk_density_g_cm3": 0.319,
+   "true_density_g_cm3": 1.543,
+   "compressibility_15kPa_pct": 22.4,
+   "moisture_pct": 5.05
+  },
+  "Ascorbic acid": {
+   "powder": "Ascorbic acid",
+   "n_runs": 5,
+   "fill_fraction_A": 0.10788973668910373,
+   "mg_per_rev_A": 1.44,
+   "speed_exponent_A": null,
+   "fill_fraction_B": 1.3165507984480413,
+   "mg_per_rev_B": 40.34250000000001,
+   "speed_exponent_B": null,
+   "fill_fraction_C": 1.204329446528086,
+   "mg_per_rev_C": 42.40876335496696,
+   "speed_exponent_C": 0.9301473168204701,
+   "fill_fraction_all": 0.7567121965975374,
+   "rsd_median_pct": 2.95,
+   "dosed_mass_median_pct": 87.56,
+   "speed_exponent_median": 0.9301473168204701,
+   "angle_of_repose_deg": 52.0,
+   "carr_index_pct": 31.89,
+   "d50_um": 31.95,
+   "bulk_density_g_cm3": 0.523,
+   "true_density_g_cm3": 1.694,
+   "compressibility_15kPa_pct": 43.55,
+   "moisture_pct": 0.83
+  },
+  "Emcompress": {
+   "powder": "Emcompress",
+   "n_runs": 8,
+   "fill_fraction_A": 0.6130324561404225,
+   "mg_per_rev_A": 14.471244159650812,
+   "speed_exponent_A": 1.1310961721481019,
+   "fill_fraction_B": 0.8552330685121152,
+   "mg_per_rev_B": 46.34999757281546,
+   "speed_exponent_B": 1.0009337832305853,
+   "fill_fraction_C": 0.9267864460155548,
+   "mg_per_rev_C": 57.72049155446026,
+   "speed_exponent_C": 1.0062733992430253,
+   "fill_fraction_all": 0.7779376658604358,
+   "rsd_median_pct": 1.525,
+   "dosed_mass_median_pct": 87.765,
+   "speed_exponent_median": 1.0062733992430253,
+   "angle_of_repose_deg": 30.7,
+   "carr_index_pct": 15.27,
+   "d50_um": 197.4,
+   "bulk_density_g_cm3": 0.925,
+   "true_density_g_cm3": 2.307,
+   "compressibility_15kPa_pct": 2.91,
+   "moisture_pct": 1.7
+  },
+  "Glucidex IT 19": {
+   "powder": "Glucidex IT 19",
+   "n_runs": 5,
+   "fill_fraction_A": 0.8345137713107471,
+   "mg_per_rev_A": 7.964999999999998,
+   "speed_exponent_A": null,
+   "fill_fraction_B": 1.0235023363328946,
+   "mg_per_rev_B": 22.42765870526836,
+   "speed_exponent_B": 0.9715359409651133,
+   "fill_fraction_C": 0.9865933759774665,
+   "mg_per_rev_C": 24.8438221697065,
+   "speed_exponent_C": 1.049647891802973,
+   "fill_fraction_all": 0.9682277263643914,
+   "rsd_median_pct": 9.3,
+   "dosed_mass_median_pct": 93.89,
+   "speed_exponent_median": 1.010591916384043,
+   "angle_of_repose_deg": 35.2,
+   "carr_index_pct": 22.33,
+   "d50_um": 167.43,
+   "bulk_density_g_cm3": 0.374,
+   "true_density_g_cm3": 1.379,
+   "compressibility_15kPa_pct": 5.65,
+   "moisture_pct": 3.3
+  },
+  "InhaLac 251": {
+   "powder": "InhaLac 251",
+   "n_runs": 9,
+   "fill_fraction_A": 0.7181887879197852,
+   "mg_per_rev_A": 11.47343934518829,
+   "speed_exponent_A": 0.9089509828781209,
+   "fill_fraction_B": 0.6831748353940025,
+   "mg_per_rev_B": 25.057035717189866,
+   "speed_exponent_B": 1.1979165709084993,
+   "fill_fraction_C": 0.9783253897925279,
+   "mg_per_rev_C": 41.235025957701524,
+   "speed_exponent_C": 1.0063082303092514,
+   "fill_fraction_all": 0.7829810815889009,
+   "rsd_median_pct": 1.89,
+   "dosed_mass_median_pct": 80.69,
+   "speed_exponent_median": 1.0063082303092514,
+   "angle_of_repose_deg": 40.2,
+   "carr_index_pct": 29.69,
+   "d50_um": 43.88,
+   "bulk_density_g_cm3": 0.626,
+   "true_density_g_cm3": 1.539,
+   "compressibility_15kPa_pct": 21.76,
+   "moisture_pct": 0.08
+  },
+  "Magnesium Stearate": {
+   "powder": "Magnesium Stearate",
+   "n_runs": 9,
+   "fill_fraction_A": 0.6983637845922411,
+   "mg_per_rev_A": 4.722894602440409,
+   "speed_exponent_A": 0.9414739233935435,
+   "fill_fraction_B": 0.055046687377602495,
+   "mg_per_rev_B": 0.8546741345652387,
+   "speed_exponent_B": -0.17687776208407952,
+   "fill_fraction_C": 0.9744013593149482,
+   "mg_per_rev_C": 17.38570753350899,
+   "speed_exponent_C": 1.0442661907399278,
+   "fill_fraction_all": 0.33459305837645076,
+   "rsd_median_pct": 32.24,
+   "dosed_mass_median_pct": 70.78,
+   "speed_exponent_median": 0.9414739233935435,
+   "angle_of_repose_deg": 47.0,
+   "carr_index_pct": 30.0,
+   "d50_um": 2.46,
+   "bulk_density_g_cm3": 0.265,
+   "true_density_g_cm3": 1.098,
+   "compressibility_15kPa_pct": 39.18,
+   "moisture_pct": 4.56
+  },
+  "Maize Starch extra white": {
+   "powder": "Maize Starch extra white",
+   "n_runs": 7,
+   "fill_fraction_A": 0.5825752415591475,
+   "mg_per_rev_A": 8.072954849372067,
+   "speed_exponent_A": 1.6342060197410042,
+   "fill_fraction_B": 0.22770531707955446,
+   "mg_per_rev_B": 7.244301208536267,
+   "speed_exponent_B": null,
+   "fill_fraction_C": 1.1201463149451767,
+   "mg_per_rev_C": 40.952762102195514,
+   "speed_exponent_C": 0.9472998618759355,
+   "fill_fraction_all": 0.5894782802614184,
+   "rsd_median_pct": 4.38,
+   "dosed_mass_median_pct": 80.16,
+   "speed_exponent_median": 1.29075294080847,
+   "angle_of_repose_deg": 50.0,
+   "carr_index_pct": 24.0,
+   "d50_um": 14.26,
+   "bulk_density_g_cm3": 0.543,
+   "true_density_g_cm3": 1.494,
+   "compressibility_15kPa_pct": 25.31,
+   "moisture_pct": 10.55
+  },
+  "SpheroLac 100": {
+   "powder": "SpheroLac 100",
+   "n_runs": 8,
+   "fill_fraction_A": 0.5822651739095385,
+   "mg_per_rev_A": 10.609616768054394,
+   "speed_exponent_A": 0.9144355252337861,
+   "fill_fraction_B": 0.8071776089971964,
+   "mg_per_rev_B": 33.76687078335806,
+   "speed_exponent_B": 0.9695588864358643,
+   "fill_fraction_C": 0.8152780180731398,
+   "mg_per_rev_C": 39.193365635201246,
+   "speed_exponent_C": 0.8633504026298711,
+   "fill_fraction_all": 0.716806990461377,
+   "rsd_median_pct": 3.54,
+   "dosed_mass_median_pct": 88.36500000000001,
+   "speed_exponent_median": 0.9144355252337861,
+   "angle_of_repose_deg": 31.8,
+   "carr_index_pct": 16.0,
+   "d50_um": 123.8,
+   "bulk_density_g_cm3": 0.714,
+   "true_density_g_cm3": 1.536,
+   "compressibility_15kPa_pct": 6.3,
+   "moisture_pct": 0.08
+  },
+  "Vivapur 12": {
+   "powder": "Vivapur 12",
+   "n_runs": 6,
+   "fill_fraction_A": 0.6267163167450974,
+   "mg_per_rev_A": 5.837737147217234,
+   "speed_exponent_A": 1.0537482276682302,
+   "fill_fraction_B": 0.7439909630428645,
+   "mg_per_rev_B": 15.910507141508717,
+   "speed_exponent_B": 0.9721176819227904,
+   "fill_fraction_C": 0.8966753309956502,
+   "mg_per_rev_C": 22.03619976311705,
+   "speed_exponent_C": 0.8978891737359703,
+   "fill_fraction_all": 0.747752650865415,
+   "rsd_median_pct": 2.735,
+   "dosed_mass_median_pct": 87.68,
+   "speed_exponent_median": 0.9721176819227904,
+   "angle_of_repose_deg": 34.7,
+   "carr_index_pct": 22.67,
+   "d50_um": 161.74,
+   "bulk_density_g_cm3": 0.365,
+   "true_density_g_cm3": 1.552,
+   "compressibility_15kPa_pct": 10.76,
+   "moisture_pct": 2.68
+  },
+  "Vivapur 101": {
+   "powder": "Vivapur 101",
+   "n_runs": 8,
+   "fill_fraction_A": 0.6544224456284586,
+   "mg_per_rev_A": 6.029010753290214,
+   "speed_exponent_A": 0.9835553407564928,
+   "fill_fraction_B": 0.655725139218147,
+   "mg_per_rev_B": 13.869235862351637,
+   "speed_exponent_B": 0.8847721896237986,
+   "fill_fraction_C": 0.8826553559831072,
+   "mg_per_rev_C": 21.453935827721672,
+   "speed_exponent_C": 0.8684112384647898,
+   "fill_fraction_all": 0.705773419115463,
+   "rsd_median_pct": 3.735,
+   "dosed_mass_median_pct": 87.53,
+   "speed_exponent_median": 0.8847721896237986,
+   "angle_of_repose_deg": 44.4,
+   "carr_index_pct": 24.67,
+   "d50_um": 46.01,
+   "bulk_density_g_cm3": 0.361,
+   "true_density_g_cm3": 1.553,
+   "compressibility_15kPa_pct": 17.53,
+   "moisture_pct": 2.75
+  }
+ },
+ "speed_exponents": {
+  "Arbocel P 290 | auger A": 0.978,
+  "Arbocel P 290 | auger B": 1.145,
+  "Arbocel P 290 | auger C": 1.09,
+  "Ascorbic acid | auger C": 0.93,
+  "Emcompress | auger A": 1.131,
+  "Emcompress | auger B": 1.001,
+  "Emcompress | auger C": 1.006,
+  "Glucidex IT 19 | auger B": 0.972,
+  "Glucidex IT 19 | auger C": 1.05,
+  "InhaLac 251 | auger A": 0.909,
+  "InhaLac 251 | auger B": 1.198,
+  "InhaLac 251 | auger C": 1.006,
+  "Magnesium Stearate | auger A": 0.941,
+  "Magnesium Stearate | auger B": -0.177,
+  "Magnesium Stearate | auger C": 1.044,
+  "Maize Starch extra white | auger A": 1.634,
+  "Maize Starch extra white | auger C": 0.947,
+  "SpheroLac 100 | auger A": 0.914,
+  "SpheroLac 100 | auger B": 0.97,
+  "SpheroLac 100 | auger C": 0.863,
+  "Vivapur 12 | auger A": 1.054,
+  "Vivapur 12 | auger B": 0.972,
+  "Vivapur 12 | auger C": 0.898,
+  "Vivapur 101 | auger A": 0.984,
+  "Vivapur 101 | auger B": 0.885,
+  "Vivapur 101 | auger C": 0.868
+ },
+ "spearman": {
+  "angle_of_repose_deg vs fill_fraction_C": {
+   "rho": 0.576,
+   "p": 0.0816,
+   "n": 10
+  },
+  "angle_of_repose_deg vs fill_fraction_all": {
+   "rho": -0.406,
+   "p": 0.2443,
+   "n": 10
+  },
+  "angle_of_repose_deg vs rsd_median_pct": {
+   "rho": 0.442,
+   "p": 0.2004,
+   "n": 10
+  },
+  "angle_of_repose_deg vs dosed_mass_median_pct": {
+   "rho": -0.673,
+   "p": 0.033,
+   "n": 10
+  },
+  "angle_of_repose_deg vs speed_exponent_median": {
+   "rho": 0.03,
+   "p": 0.9338,
+   "n": 10
+  },
+  "carr_index_pct vs fill_fraction_C": {
+   "rho": 0.297,
+   "p": 0.4047,
+   "n": 10
+  },
+  "carr_index_pct vs fill_fraction_all": {
+   "rho": -0.176,
+   "p": 0.6272,
+   "n": 10
+  },
+  "carr_index_pct vs rsd_median_pct": {
+   "rho": 0.345,
+   "p": 0.3282,
+   "n": 10
+  },
+  "carr_index_pct vs dosed_mass_median_pct": {
+   "rho": -0.673,
+   "p": 0.033,
+   "n": 10
+  },
+  "carr_index_pct vs speed_exponent_median": {
+   "rho": 0.067,
+   "p": 0.8548,
+   "n": 10
+  },
+  "d50_um vs fill_fraction_C": {
+   "rho": -0.406,
+   "p": 0.2443,
+   "n": 10
+  },
+  "d50_um vs fill_fraction_all": {
+   "rho": 0.588,
+   "p": 0.0739,
+   "n": 10
+  },
+  "d50_um vs rsd_median_pct": {
+   "rho": -0.37,
+   "p": 0.2931,
+   "n": 10
+  },
+  "d50_um vs dosed_mass_median_pct": {
+   "rho": 0.855,
+   "p": 0.0016,
+   "n": 10
+  },
+  "d50_um vs speed_exponent_median": {
+   "rho": 0.042,
+   "p": 0.9074,
+   "n": 10
+  },
+  "bulk_density_g_cm3 vs fill_fraction_C": {
+   "rho": 0.091,
+   "p": 0.8028,
+   "n": 10
+  },
+  "bulk_density_g_cm3 vs fill_fraction_all": {
+   "rho": 0.406,
+   "p": 0.2443,
+   "n": 10
+  },
+  "bulk_density_g_cm3 vs rsd_median_pct": {
+   "rho": -0.697,
+   "p": 0.0251,
+   "n": 10
+  },
+  "bulk_density_g_cm3 vs dosed_mass_median_pct": {
+   "rho": 0.418,
+   "p": 0.2291,
+   "n": 10
+  },
+  "bulk_density_g_cm3 vs speed_exponent_median": {
+   "rho": 0.055,
+   "p": 0.881,
+   "n": 10
+  },
+  "compressibility_15kPa_pct vs fill_fraction_C": {
+   "rho": 0.479,
+   "p": 0.1615,
+   "n": 10
+  },
+  "compressibility_15kPa_pct vs fill_fraction_all": {
+   "rho": -0.442,
+   "p": 0.2004,
+   "n": 10
+  },
+  "compressibility_15kPa_pct vs rsd_median_pct": {
+   "rho": 0.333,
+   "p": 0.3466,
+   "n": 10
+  },
+  "compressibility_15kPa_pct vs dosed_mass_median_pct": {
+   "rho": -0.77,
+   "p": 0.0092,
+   "n": 10
+  },
+  "compressibility_15kPa_pct vs speed_exponent_median": {
+   "rho": 0.018,
+   "p": 0.9602,
+   "n": 10
+  },
+  "moisture_pct vs fill_fraction_C": {
+   "rho": 0.201,
+   "p": 0.5784,
+   "n": 10
+  },
+  "moisture_pct vs fill_fraction_all": {
+   "rho": -0.426,
+   "p": 0.2202,
+   "n": 10
+  },
+  "moisture_pct vs rsd_median_pct": {
+   "rho": 0.729,
+   "p": 0.0166,
+   "n": 10
+  },
+  "moisture_pct vs dosed_mass_median_pct": {
+   "rho": -0.432,
+   "p": 0.2129,
+   "n": 10
+  },
+  "moisture_pct vs speed_exponent_median": {
+   "rho": 0.535,
+   "p": 0.1111,
+   "n": 10
+  }
+ },
+ "leave_one_powder_out": {
+  "log10 mg/rev, auger C, 400 rpm": {
+   "training mean": {
+    "rmse_decades": 0.194,
+    "median_abs_factor": 1.41
+   },
+   "line on angle_of_repose_deg": {
+    "rmse_decades": 0.223,
+    "median_abs_factor": 1.61
+   },
+   "line on carr_index_pct": {
+    "rmse_decades": 0.193,
+    "median_abs_factor": 1.47
+   },
+   "line on bulk_density_g_cm3": {
+    "rmse_decades": 0.087,
+    "median_abs_factor": 1.18
+   },
+   "line on d50_um": {
+    "rmse_decades": 0.222,
+    "median_abs_factor": 1.66
+   },
+   "spearman_aor": {
+    "rho": -0.127,
+    "p": 0.7261
+   }
+  },
+  "log10 fill fraction, auger C, 400 rpm": {
+   "training mean": {
+    "rmse_decades": 0.053,
+    "median_abs_factor": 1.06
+   },
+   "line on angle_of_repose_deg": {
+    "rmse_decades": 0.043,
+    "median_abs_factor": 1.09
+   },
+   "line on carr_index_pct": {
+    "rmse_decades": 0.06,
+    "median_abs_factor": 1.05
+   },
+   "line on bulk_density_g_cm3": {
+    "rmse_decades": 0.057,
+    "median_abs_factor": 1.08
+   },
+   "line on d50_um": {
+    "rmse_decades": 0.052,
+    "median_abs_factor": 1.1
+   },
+   "spearman_aor": {
+    "rho": 0.564,
+    "p": 0.0897
+   }
+  }
+ },
+ "fill_fraction_range": [
+  0.037,
+  1.317
+ ]
+}

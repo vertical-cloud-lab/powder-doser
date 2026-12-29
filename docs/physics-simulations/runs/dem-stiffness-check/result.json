@@ -1,0 +1,556 @@
+{
+ "run": "dem-stiffness-check",
+ "code": "LIGGGHTS-PUBLIC",
+ "version": "3.8.0 (Debian package liggghts)",
+ "status": "ran",
+ "notes": "twin_E2e6_s2 was stopped at 0.70 of its 0.75 revolution by the runner's 30-minute limit on background jobs; its delivery window is 1/4 to 0.70 revolution",
+ "wall_s": 10833.4,
+ "cores": "1-2 per case, 4 vCPUs shared",
+ "key_results": {
+  "twin_mg_per_rev_after_quarter": {
+   "twin_E2e5": 150.0,
+   "twin_E2e6": 82.2,
+   "twin_E2e7": 115.8,
+   "twin_E2e5_s2": 131.5,
+   "twin_E2e6_s2": 156.6
+  },
+  "settled_overlap_mean_pct": {
+   "twin_E2e5": 0.4427,
+   "twin_E2e6": 0.0983,
+   "twin_E2e7": 0.0225,
+   "twin_E2e5_s2": 0.4421,
+   "twin_E2e6_s2": 0.0979
+  },
+  "settled_overlap_max_pct": {
+   "twin_E2e5": 4.613,
+   "twin_E2e6": 1.0185,
+   "twin_E2e7": 0.2653,
+   "twin_E2e5_s2": 4.9274,
+   "twin_E2e6_s2": 1.2679
+  },
+  "aor_angle_fit_deg": {
+   "aor_E2e5_dry": 21.1,
+   "aor_E2e5_k6000": 34.5,
+   "aor_E2e6_dry": 22.4,
+   "aor_E2e6_k6000": 28.6,
+   "aor_E2e6_kBo5": 27.5,
+   "aor_E2e7_dry": 22.9,
+   "aor_E2e7_k6000": 22.9,
+   "aor_E2e7_kBo5": 33.3,
+   "aor_E2e5_k6000_s2": 37.5,
+   "aor_E2e6_kBo5_s2": 33.8,
+   "aor_E2e7_kBo5_s2": 39.1
+  }
+ },
+ "twin": [
+  {
+   "case": "twin_E2e5",
+   "youngs_Pa": 200000.0,
+   "dt_s": 3.085738460255319e-05,
+   "steps": 28188,
+   "wall_s": 1161.4397647380829,
+   "np": 1,
+   "revs_simulated": 0.75,
+   "mg_past_plug_while_settling": 0.0,
+   "sector_mg": [
+    4.94,
+    7.08,
+    21.37,
+    18.89,
+    13.15
+   ],
+   "mg_total_after_open": 86.97,
+   "grains_total_after_open": 990,
+   "mg_per_rev_whole": 116.0,
+   "mg_per_rev_after_quarter": 150.0,
+   "no_flow_share_of_1_40_rev_windows": 0.0,
+   "torque_mean_Nm": -8.51861337373835e-05,
+   "torque_std_Nm": 6.996296840660324e-06,
+   "axial_force_mean_N": -0.012200688507578604,
+   "settled": {
+    "t_s": 0.12,
+    "n_grains": 29238,
+    "contacts": 62497,
+    "coordination": 4.275,
+    "overlap_mean_pct": 0.4427,
+    "overlap_p99_pct": 1.9154,
+    "overlap_max_pct": 4.613,
+    "packing_bed": {
+     "z_range_mm": [
+      8.0,
+      26.6
+     ],
+     "points": 93685,
+     "solid_fraction": 0.5698
+    },
+    "grains_inside_core": 0,
+    "grains_outside_tube": 96
+   },
+   "rotating": {
+    "t_s": [
+     0.42,
+     0.48,
+     0.54,
+     0.6,
+     0.66,
+     0.72,
+     0.78,
+     0.84
+    ],
+    "overlap_mean_pct": 0.5704,
+    "overlap_p99_pct": 2.1594,
+    "overlap_max_pct": 5.2128,
+    "coordination": 3.194,
+    "solid_fraction_bed": 0.3575,
+    "grains_inside_core_max": 0
+   }
+  },
+  {
+   "case": "twin_E2e6",
+   "youngs_Pa": 2000000.0,
+   "dt_s": 9.757961797987766e-06,
+   "steps": 89088,
+   "wall_s": 2437.7373600006104,
+   "np": 1,
+   "revs_simulated": 0.749,
+   "mg_past_plug_while_settling": 0.0,
+   "sector_mg": [
+    4.42,
+    6.17,
+    12.93,
+    15.65,
+    2.4
+   ],
+   "mg_total_after_open": 51.63,
+   "grains_total_after_open": 593,
+   "mg_per_rev_whole": 68.9,
+   "mg_per_rev_after_quarter": 82.2,
+   "no_flow_share_of_1_40_rev_windows": 0.0,
+   "torque_mean_Nm": -8.530827740233514e-05,
+   "torque_std_Nm": 7.229431623837654e-06,
+   "axial_force_mean_N": -0.012301302795256423,
+   "settled": {
+    "t_s": 0.12,
+    "n_grains": 29238,
+    "contacts": 58018,
+    "coordination": 3.969,
+    "overlap_mean_pct": 0.0983,
+    "overlap_p99_pct": 0.4706,
+    "overlap_max_pct": 1.0185,
+    "packing_bed": {
+     "z_range_mm": [
+      8.0,
+      26.6
+     ],
+     "points": 93685,
+     "solid_fraction": 0.5544
+    },
+    "grains_inside_core": 0,
+    "grains_outside_tube": 78
+   },
+   "rotating": {
+    "t_s": [
+     0.42,
+     0.48,
+     0.54,
+     0.6,
+     0.66,
+     0.72,
+     0.78,
+     0.84
+    ],
+    "overlap_mean_pct": 0.1352,
+    "overlap_p99_pct": 0.5391,
+    "overlap_max_pct": 1.4756,
+    "coordination": 2.756,
+    "solid_fraction_bed": 0.3483,
+    "grains_inside_core_max": 0
+   }
+  },
+  {
+   "case": "twin_E2e7",
+   "youngs_Pa": 20000000.0,
+   "dt_s": 3.085738460255318e-06,
+   "steps": 281876,
+   "wall_s": 3639.9507355690002,
+   "np": 2,
+   "revs_simulated": 0.75,
+   "mg_past_plug_while_settling": 0.0,
+   "sector_mg": [
+    4.57,
+    6.56,
+    10.56,
+    17.37,
+    19.63
+   ],
+   "mg_total_after_open": 68.99,
+   "grains_total_after_open": 776,
+   "mg_per_rev_whole": 92.0,
+   "mg_per_rev_after_quarter": 115.8,
+   "no_flow_share_of_1_40_rev_windows": 0.0,
+   "torque_mean_Nm": -8.535839539983655e-05,
+   "torque_std_Nm": 7.427417050100438e-06,
+   "axial_force_mean_N": -0.01229112342026022,
+   "settled": {
+    "t_s": 0.12,
+    "n_grains": 29305,
+    "contacts": 54051,
+    "coordination": 3.689,
+    "overlap_mean_pct": 0.0225,
+    "overlap_p99_pct": 0.1057,
+    "overlap_max_pct": 0.2653,
+    "packing_bed": {
+     "z_range_mm": [
+      8.0,
+      26.6
+     ],
+     "points": 93685,
+     "solid_fraction": 0.5504
+    },
+    "grains_inside_core": 0,
+    "grains_outside_tube": 68
+   },
+   "rotating": {
+    "t_s": [
+     0.42,
+     0.48,
+     0.54,
+     0.6,
+     0.66,
+     0.72,
+     0.78,
+     0.84
+    ],
+    "overlap_mean_pct": 0.0319,
+    "overlap_p99_pct": 0.1317,
+    "overlap_max_pct": 0.5022,
+    "coordination": 2.387,
+    "solid_fraction_bed": 0.3447,
+    "grains_inside_core_max": 0
+   }
+  },
+  {
+   "case": "twin_E2e5_s2",
+   "youngs_Pa": 200000.0,
+   "dt_s": 3.085738460255319e-05,
+   "steps": 28188,
+   "wall_s": 1111.5139153003693,
+   "np": 1,
+   "revs_simulated": 0.75,
+   "mg_past_plug_while_settling": 0.0,
+   "sector_mg": [
+    4.84,
+    6.28,
+    15.7,
+    17.12,
+    22.37
+   ],
+   "mg_total_after_open": 76.86,
+   "grains_total_after_open": 854,
+   "mg_per_rev_whole": 102.5,
+   "mg_per_rev_after_quarter": 131.5,
+   "no_flow_share_of_1_40_rev_windows": 0.0,
+   "torque_mean_Nm": -8.527120614881249e-05,
+   "torque_std_Nm": 6.983609671652804e-06,
+   "axial_force_mean_N": -0.012241849515148714,
+   "settled": {
+    "t_s": 0.12,
+    "n_grains": 29242,
+    "contacts": 62326,
+    "coordination": 4.263,
+    "overlap_mean_pct": 0.4421,
+    "overlap_p99_pct": 1.9107,
+    "overlap_max_pct": 4.9274,
+    "packing_bed": {
+     "z_range_mm": [
+      8.0,
+      26.6
+     ],
+     "points": 93685,
+     "solid_fraction": 0.5692
+    },
+    "grains_inside_core": 0,
+    "grains_outside_tube": 81
+   },
+   "rotating": {
+    "t_s": [
+     0.42,
+     0.48,
+     0.54,
+     0.6,
+     0.66,
+     0.72,
+     0.78,
+     0.84
+    ],
+    "overlap_mean_pct": 0.5742,
+    "overlap_p99_pct": 2.1662,
+    "overlap_max_pct": 5.1321,
+    "coordination": 3.197,
+    "solid_fraction_bed": 0.3577,
+    "grains_inside_core_max": 0
+   }
+  },
+  {
+   "case": "twin_E2e6_s2",
+   "youngs_Pa": 2000000.0,
+   "dt_s": 9.757961797987766e-06,
+   "steps": 83712,
+   "wall_s": null,
+   "np": 1,
+   "revs_simulated": 0.697,
+   "mg_past_plug_while_settling": 0.0,
+   "sector_mg": [
+    4.93,
+    6.41,
+    19.88,
+    14.57,
+    23.37
+   ],
+   "mg_total_after_open": 81.31,
+   "grains_total_after_open": 913,
+   "mg_per_rev_whole": 116.7,
+   "mg_per_rev_after_quarter": 156.6,
+   "no_flow_share_of_1_40_rev_windows": 0.0,
+   "torque_mean_Nm": -8.635735473655267e-05,
+   "torque_std_Nm": 6.502812530506773e-06,
+   "axial_force_mean_N": -0.012218403324532136,
+   "settled": {
+    "t_s": 0.12,
+    "n_grains": 29242,
+    "contacts": 58501,
+    "coordination": 4.001,
+    "overlap_mean_pct": 0.0979,
+    "overlap_p99_pct": 0.4693,
+    "overlap_max_pct": 1.2679,
+    "packing_bed": {
+     "z_range_mm": [
+      8.0,
+      26.6
+     ],
+     "points": 93685,
+     "solid_fraction": 0.5545
+    },
+    "grains_inside_core": 0,
+    "grains_outside_tube": 65
+   },
+   "rotating": {
+    "t_s": [
+     0.42,
+     0.48,
+     0.54,
+     0.6,
+     0.66,
+     0.72,
+     0.78
+    ],
+    "overlap_mean_pct": 0.1349,
+    "overlap_p99_pct": 0.5413,
+    "overlap_max_pct": 1.4075,
+    "coordination": 2.74,
+    "solid_fraction_bed": 0.3479,
+    "grains_inside_core_max": 0
+   }
+  }
+ ],
+ "aor": [
+  {
+   "case": "aor_E2e5_dry",
+   "youngs": 200000.0,
+   "ced": 0.0,
+   "dt": 2.055735334075516e-05,
+   "wall_s": 54.69249773025513,
+   "rc": 0,
+   "angle_fit_deg": 21.147698358440397,
+   "angle_fit_sector_std_deg": 1.2605432655780249,
+   "angle_iso_deg": 29.348177276772763,
+   "apex_height_mm": 3.37368,
+   "n_on_base": 2566,
+   "bond_number_by_size": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "aor_E2e5_k6000",
+   "youngs": 200000.0,
+   "ced": 6000.0,
+   "dt": 2.055735334075516e-05,
+   "wall_s": 53.697044134140015,
+   "rc": 0,
+   "angle_fit_deg": 34.46731192984448,
+   "angle_fit_sector_std_deg": 4.442241932028958,
+   "angle_iso_deg": 45.44987861535451,
+   "apex_height_mm": 6.09497,
+   "n_on_base": 3398,
+   "bond_number_by_size": [
+    5.756284,
+    4.889455,
+    4.249526
+   ]
+  },
+  {
+   "case": "aor_E2e6_dry",
+   "youngs": 2000000.0,
+   "ced": 0.0,
+   "dt": 6.500805922165783e-06,
+   "wall_s": 143.83465814590454,
+   "rc": 0,
+   "angle_fit_deg": 22.417765690625878,
+   "angle_fit_sector_std_deg": 2.066167504707157,
+   "angle_iso_deg": 29.545359522062657,
+   "apex_height_mm": 3.40091,
+   "n_on_base": 2641,
+   "bond_number_by_size": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "aor_E2e6_k6000",
+   "youngs": 2000000.0,
+   "ced": 6000.0,
+   "dt": 6.500805922165783e-06,
+   "wall_s": 163.2388699054718,
+   "rc": 0,
+   "angle_fit_deg": 28.579769331753848,
+   "angle_fit_sector_std_deg": 3.499208097495156,
+   "angle_iso_deg": 35.293277541007726,
+   "apex_height_mm": 4.247179999999999,
+   "n_on_base": 3079,
+   "bond_number_by_size": [
+    0.057563,
+    0.048895,
+    0.042495
+   ]
+  },
+  {
+   "case": "aor_E2e6_kBo5",
+   "youngs": 2000000.0,
+   "ced": 27849.5,
+   "dt": 6.500805922165783e-06,
+   "wall_s": 145.49311447143555,
+   "rc": 0,
+   "angle_fit_deg": 27.54810721957268,
+   "angle_fit_sector_std_deg": 4.889778126790114,
+   "angle_iso_deg": 41.54067556646051,
+   "apex_height_mm": 5.31595,
+   "n_on_base": 2915,
+   "bond_number_by_size": [
+    5.756263,
+    4.889438,
+    4.249511
+   ]
+  },
+  {
+   "case": "aor_E2e7_dry",
+   "youngs": 20000000.0,
+   "ced": 0.0,
+   "dt": 2.0557353340755152e-06,
+   "wall_s": 458.65646600723267,
+   "rc": 0,
+   "angle_fit_deg": 22.886720946175956,
+   "angle_fit_sector_std_deg": 1.3952426261072242,
+   "angle_iso_deg": 29.554681867234592,
+   "apex_height_mm": 3.4022,
+   "n_on_base": 2654,
+   "bond_number_by_size": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "aor_E2e7_k6000",
+   "youngs": 20000000.0,
+   "ced": 6000.0,
+   "dt": 2.0557353340755152e-06,
+   "wall_s": 454.1605050563812,
+   "rc": 0,
+   "angle_fit_deg": 22.924409554893433,
+   "angle_fit_sector_std_deg": 1.8079265207178408,
+   "angle_iso_deg": 30.973024067417846,
+   "apex_height_mm": 3.60132,
+   "n_on_base": 2707,
+   "bond_number_by_size": [
+    0.000576,
+    0.000489,
+    0.000425
+   ]
+  },
+  {
+   "case": "aor_E2e7_kBo5",
+   "youngs": 20000000.0,
+   "ced": 129266.1,
+   "dt": 2.0557353340755152e-06,
+   "wall_s": 402.9563841819763,
+   "rc": 0,
+   "angle_fit_deg": 33.27698819883988,
+   "angle_fit_sector_std_deg": 2.3021659287602096,
+   "angle_iso_deg": 44.821062628039314,
+   "apex_height_mm": 5.96264,
+   "n_on_base": 3160,
+   "bond_number_by_size": [
+    5.756286,
+    4.889457,
+    4.249528
+   ]
+  },
+  {
+   "case": "aor_E2e5_k6000_s2",
+   "youngs": 200000.0,
+   "ced": 6000.0,
+   "dt": 2.055735334075516e-05,
+   "wall_s": 64.55309271812439,
+   "rc": 0,
+   "angle_fit_deg": 37.531131929702745,
+   "angle_fit_sector_std_deg": 4.620422691997484,
+   "angle_iso_deg": 47.864300966011676,
+   "apex_height_mm": 6.63202,
+   "n_on_base": 3380,
+   "bond_number_by_size": [
+    5.756284,
+    4.889455,
+    4.249526
+   ]
+  },
+  {
+   "case": "aor_E2e6_kBo5_s2",
+   "youngs": 2000000.0,
+   "ced": 27849.5,
+   "dt": 6.500805922165783e-06,
+   "wall_s": 164.41569209098816,
+   "rc": 0,
+   "angle_fit_deg": 33.835420361458205,
+   "angle_fit_sector_std_deg": 4.988599255100513,
+   "angle_iso_deg": 41.72886665754048,
+   "apex_height_mm": 5.35123,
+   "n_on_base": 3015,
+   "bond_number_by_size": [
+    5.756263,
+    4.889438,
+    4.249511
+   ]
+  },
+  {
+   "case": "aor_E2e7_kBo5_s2",
+   "youngs": 20000000.0,
+   "ced": 129266.1,
+   "dt": 2.0557353340755152e-06,
+   "wall_s": 377.0284731388092,
+   "rc": 0,
+   "angle_fit_deg": 39.11681318968109,
+   "angle_fit_sector_std_deg": 3.9504311810185007,
+   "angle_iso_deg": 46.79565438621811,
+   "apex_height_mm": 6.38838,
+   "n_on_base": 3242,
+   "bond_number_by_size": [
+    5.756286,
+    4.889457,
+    4.249528
+   ]
+  }
+ ]
+}
