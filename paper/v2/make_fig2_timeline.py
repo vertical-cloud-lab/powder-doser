@@ -114,7 +114,7 @@ def prep(name: str, crop: tuple[float, float, float, float] | None = None) -> np
 # an AI agent (who = agent, tool = model); "eng" = the engineers' own work.
 TOP_ITEMS = [
     ("2026-04-24", "ai_excavator.png", None, "Powder\nexcavator", "Copilot", "Opus 4.7", "ai"),
-    ("2026-04-24", "ai_first_auger_v2_xsec_2026-04-24.png", None, "First auger", "Claude Code", "Sonnet 4.6", "ai"),
+    ("2026-04-24", "ai_first_auger_v2_xsec_2026-04-24.png", None, "First auger", "Claude, local", "Sonnet 4.6", "ai"),
     ("2026-05-13", "ai_whole_module_iso.png", None, "Whole module,\none request", "Copilot", "Opus 4.7", "ai"),
     ("2026-05-14", "eng_bracket_drawing.png", None, "Drawing given\nto the agent", "Sam", "hand drawing", "eng"),
     ("2026-05-14", "ai_bracket_pr47_2026-05-14.png", None, "Bracket from\nthe drawing", "Copilot", "Opus 4.7", "ai"),
@@ -144,7 +144,8 @@ ENG_ITEMS = [
 BAND = [
     (0, "GitHub Copilot coding agent", "copilot", "2026-04-23", "2026-06-30",
      "Claude Opus 4.7 → Opus 4.8"),
-    (1, "Claude Code, local", "claude", "2026-04-23", "2026-04-25", "Claude Sonnet 4.6"),
+    # The April commits name the model but not the tool: "Claude, local session" (#239).
+    (1, "Claude, local session", "claude", "2026-04-23", "2026-04-25", "Claude Sonnet 4.6"),
     (1, "Claude Code, GitHub Actions", "claude", "2026-06-30", "2026-11-10",
      "Opus 4.8, Fable 5, Opus 5, Opus 5.5: rig, data, Onshape assembly (Oct)"),
     (2, "CADSmith, run by the agent", "cadsmith", "2026-05-12", "2026-06-22",

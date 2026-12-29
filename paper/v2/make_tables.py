@@ -28,9 +28,11 @@ AI_TOOLS = [
     ("GitHub Copilot coding agent",
      "Modelled the AI-made parts as CadQuery or OpenSCAD code, one pull request per part; rendered views and ran solid and interference checks",
      "23 Apr – 30 Jun 2026 (CAD)",
-     "Claude Opus 4.7, then Opus 4.8"),
-    ("Claude Code, run locally",
-     "First Archimedes auger (OpenSCAD) at the hackathon",
+     "Claude Opus 4.7, then Opus 4.8; a few requests on Haiku 4.5, Sonnet 4.6, and Fable 5"),
+    # The April commits name the model (Co-Authored-By: Claude Sonnet 4.6) but not the
+    # tool, so the row says what the record shows, as the Acknowledgements do (#239).
+    ("Claude, local session",
+     "First Archimedes auger (OpenSCAD) at the hackathon; the commit trailers name the model, not the tool",
      "23–24 Apr 2026",
      "Claude Sonnet 4.6"),
     ("CADSmith (multi-agent text-to-CadQuery), run by the coding agent",
@@ -48,7 +50,7 @@ AI_TOOLS = [
     ("Claude Code, GitHub Actions",
      "Ran the test campaign on the rig, firmware, data analysis, figures; assembled the team's parts through the Onshape API (Oct)",
      "30 Jun – Nov 2026",
-     "Claude Opus 4.8, Fable 5, Opus 5, Opus 5.5"),
+     "Claude Opus 4.8, Fable 5, Opus 5, Opus 5.5, Fable 5.1"),
     ("Edison Scientific",
      "Literature searches and analysis-mode reviews (including mock peer review)",
      "Apr – Oct 2026",

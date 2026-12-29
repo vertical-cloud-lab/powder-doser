@@ -280,13 +280,15 @@ def fig_dosing() -> None:
     fig = plt.figure(figsize=(W_IN, H))
     top_y, top_h = 0.776, 0.196                 # the row of (a) and (b)
 
-    # (a) the request and the reply (PR #166, 29 Sep 2026): short, wide cards
+    # (a) the request and the reply (PR #166, 29 Sep 2026): short, wide cards.  The
+    # reply comment was created at 22:37 as a placeholder; its text, with the 315 s
+    # dose, was written at 22:53, so the card shows 22:53 (issue #239).
     ax, wa, ha = inch_axes(fig, [0.0, top_y, 0.452, top_h])
     y = card(ax, 0.02, ha - 0.01, wa - 0.04, "sgbaird", "29 Sep 2026, 22:36 UTC",
              REQUEST, "#4a3aa7", wrap=78)
     y2 = y - 0.075
     arrow(ax, (wa / 2, y - 0.008), (wa / 2, y2 + 0.01))
-    card(ax, 0.02, y2, wa - 0.04, "claude[bot]", "22:37 UTC", REPLY, "#1baf7a", wrap=78)
+    card(ax, 0.02, y2, wa - 0.04, "claude[bot]", "22:53 UTC", REPLY, "#1baf7a", wrap=78)
     label(ax, "a", x=0.0, y=1.0)
 
     # (b) the control loop, left to right, with the measurement looping back

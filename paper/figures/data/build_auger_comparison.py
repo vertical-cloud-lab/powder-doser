@@ -378,11 +378,15 @@ def rows(a: dict, t: dict) -> list[dict]:
              tested=f"{_n(t['pitch'])}{mm}",
              change=f"{_n(100 * (t['pitch'] / a['pitch'] - 1), 0)}\\% longer",
              storage=f"{_n(a['pitch'])} mm"),
+        # The flight is quoted to where it ends with the core, after whole turns:
+        # 83.3 mm (250/3) on the tested auger, as in the main text and Fig. 1c.  The
+        # 0.5 mm blade's upper face reaches 83.8 mm, which rounded to the "84 mm" this
+        # row used to give (issue #239).  On the AI auger both are 244 mm.
         dict(feature="Flighted length",
-             ai=f"{_n(a['flight_bottom'])}--{_n(a['flight_top'], 0)}{mm} "
-                f"({_n(a['turns'], 0)} turns)",
-             tested=f"{_n(t['flight_bottom'], 0)}--{_n(t['flight_top'], 0)}{mm} "
-                    f"({_n(t['turns'], 0)} turns)",
+             ai=f"{_n(a['flight_bottom'])}--{_n(a['core_top'], 0)}{mm} "
+                f"({_n((a['core_top'] - a['flight_bottom']) / a['pitch'], 0)} turns)",
+             tested=f"{_n(t['flight_bottom'], 0)}--{_n(t['core_top'], 0)}{mm} "
+                    f"({_n((t['core_top'] - t['flight_bottom']) / t['pitch'], 0)} turns)",
              change="Outlet third only$^a$",
              storage=f"0.5-{_n(st['screw_top'])} mm"),
         dict(feature="Number of starts",
