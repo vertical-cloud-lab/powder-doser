@@ -183,7 +183,7 @@ coding agent in May 2026 (pull request \#51). The auger, its cap, and the
 stepper pinion were on the rig for every test in the main text. STEP exports of
 the Fusion~360 parts are also in the repository
 (\texttt{cad/full-assembly/components/fusion-step/}, pull request \#170), and
-the AI-modelled originals are in \texttt{cad/}.}
+the source of the AI-modelled originals is in \texttt{cad/ai-modeled/}.}
 \label{tbl:parts}
 \begin{tabular}{p{7.4cm}l}
 \toprule
@@ -404,7 +404,7 @@ cap thread and size.
 core, the single-start helical flight (10~mm pitch) running the full length of
 the 21~mm bore, and the external gear band. (b--e) Cross-sections of
 the four outlet variants (Types~1--4), which differ in exit constriction and
-chamfer. All are parametric OpenSCAD models (\texttt{cad/auger-geared/} in the
+chamfer. All are parametric OpenSCAD models (\texttt{cad/ai-modeled/auger-geared/} in the
 repository) written by AI coding agents under human review; no conventional CAD
 software was used to design them. The auger used in the tests is the team's
 later Fusion~360 part (main text, Fig.~\ref*{M-fgr:v2doser}c). Its flight is 0.5~mm thick with a
@@ -967,9 +967,13 @@ models the records name.
 scripts, task identifiers, raw answers, and extracted references are archived
 with the corresponding branches; the consolidated bibliography, with the
 verification status of each entry, is \texttt{paper/references\_validation.md}.
-\item \textbf{Text-to-CAD evaluations:} CADSmith run artifacts and the Zoo
-Design Studio (Zookeeper agent) session transcripts and notes are preserved on
-their branches.
+\item \textbf{Text-to-CAD evaluations:} the CADSmith and Zoo Text-to-CAD
+source is in \texttt{cad/ai-modeled/}, and CADSmith's run logs are in its own
+repository (vertical-cloud-lab/CADSmith, pull request \#6). Exported Zoo Design
+Studio (Zookeeper agent) conversations are attached to issue \#92 and to a
+comment on pull request \#7, a transcript of a recorded Zoo Design Studio
+session is in \texttt{cad/ai-modeled/zoo-design-studio/}, and the team's notes on
+Zoo Design Studio are in pull request \#93.
 \item \textbf{Analysis and writing:} the data-analysis scripts behind every
 figure, and the AI-drafted revisions of this manuscript, are in
 \texttt{paper/} with their review threads.
