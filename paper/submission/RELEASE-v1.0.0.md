@@ -17,7 +17,7 @@ uploaded.
   doser for autonomous alloy discovery". A different title would start a second record with a new
   concept DOI. The repo variable `ZENODO_RELEASE_TARGET` decides sandbox or production.
 - **Metadata** (`.zenodo.json`, `CITATION.cff`): the four authors, with the Acceleration Consortium
-  first for Sterling and his ORCID; the description names the three licences; `cern-ohl-p-2.0` is
+  first for Sterling, with Sterling's ORCID; the description names the three licences; `cern-ohl-p-2.0` is
   the record's licence, because Zenodo takes one per record.
 
 ## Steps, after #97 merges
