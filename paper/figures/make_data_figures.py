@@ -456,8 +456,9 @@ def figS2_bench() -> None:
         ax.bar(i, max(r.spread, 0.3), color=colour(r.pid), width=0.65,
                zorder=3)
     ax.axhline(5, color=CRITICAL, lw=0.8, ls="--", zorder=2)
-    ax.text(len(df) - 0.4, 5.6, "±5 mg dose tolerance", fontsize=5.4,
-            color=CRITICAL, ha="right", va="bottom")
+    # Label at the left, over the quiet early runs, so it clears every bar (#239).
+    ax.text(-0.4, 5.6, "±5 mg stopping band", fontsize=5.4,
+            color=CRITICAL, ha="left", va="bottom")
     ax.set_xticks(range(len(df)))
     ax.set_xticklabels([f"{r.run_id[4:6]}-{r.run_id[6:8]}  {DISPLAY[r.pid]}"
                         for _, r in df.iterrows()], rotation=55, ha="right",

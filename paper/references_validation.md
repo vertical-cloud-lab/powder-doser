@@ -28,7 +28,7 @@
 | Engisch2015Feedrate | 10.1016/j.powtec.2015.06.001 | verified | Formatting only |
 | Faulhammer2014Dose | 10.1016/j.ijpharm.2014.07.050 | fixed | number added: 1-2 |
 | Fei2024Alabos | 10.1039/D4DD00129J | fixed | number added: 11 |
-| FusionPlaylist | none | non-DOI, flagged | Playlist URL answers 200 and oEmbed confirms a public playlist, but its YouTube title is "Powder Doser" (BYU Vertical Cloud Lab channel), not "Human redesign of AI-made parts" as in the entry. Unchanged |
+| FusionPlaylist | none | non-DOI | Playlist URL answers 200 and oEmbed confirms a public playlist. Entry corrected 29 Dec 2026 to the YouTube title, "Powder Doser", with the channel (BYU Vertical Cloud Lab) as author and 2026 as year (issue #239) |
 | Guzik2023Decade | 10.1039/d3dd90001k | fixed | number added: 1 |
 | Hanson2018Control | 10.1016/j.powtec.2018.03.027 | verified | Formatting only |
 | Hohlbein2022Open | 10.1038/s41592-022-01602-3 | fixed | number added: 9 |
@@ -46,7 +46,7 @@
 | Stirling2022Hardops | 10.1080/0951192x.2022.2028188 | fixed | number added: 12 |
 | Subbaraman2024Duckbot | 10.1371/journal.pone.0296717 | fixed | number added: 1 |
 | Szymanski2023Autonomous | 10.1038/s41586-023-06734-w | fixed, flagged | number added: 7990; old note removed. Crossref lists an Author Correction: 10.1038/s41586-025-09992-y (Nature 650, E1, 19 Jan 2026) |
-| TextToCad | none | non-DOI | github.com/earthtojake/text-to-cad answers 200. Unchanged |
+| TextToCad | none | non-DOI | github.com/earthtojake/text-to-cad answers 200. Author (the owner, earthtojake), year (created 22 April 2026) and the repository description added 29 Dec 2026 from the GitHub API (issue #239) |
 | Tom2024Self | 10.1021/acs.chemrev.4c00055 | fixed | number added: 16; old note removed |
 | Vasquez2020Jubilee | 10.1145/3313831.3376425 | verified | Formatting only ("Tran O'Leary" now parsed as the surname; printed "J. T. O'Leary" before) |
 | Vecchio2021Throughput | 10.1016/j.actamat.2021.117352 | verified | Formatting only |

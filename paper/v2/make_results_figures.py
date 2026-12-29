@@ -689,6 +689,20 @@ def figS_dose_time() -> None:
     save(fig, "figS_dose_time")
 
 
+# Label offsets (points), alignment, for Fig. S6, so that no label overlaps a
+# marker or another label in the cluster at 150-230 mg per revolution (#239).
+REVVAR_LABEL = {
+    "salt": (-4, 4, "right", "bottom"),
+    "xanthan-gum": (-5, 0, "right", "center"),
+    "barium-chloride": (16, 9, "left", "center"),
+    "sodium-sulfate": (16, 2, "left", "center"),
+    "alsi10mg": (14, -5, "left", "center"),
+    "silicon-110-200": (5, 0, "left", "center"),
+    "calcium-lactate": (5, 0, "left", "center"),
+    "sodium-alginate": (0, -5, "center", "top"),
+}
+
+
 def figS_rev_variation() -> None:
     fig, ax = plt.subplots(figsize=(m.SINGLE_COL_IN, 2.3))
     for p in m.REP.powder_id:
@@ -697,9 +711,12 @@ def figS_rev_variation() -> None:
         mg, se, cv = m.per_turn(m.REP_RUN[p], REF_TILT)
         ax.scatter(mg, cv, s=16, marker=m.marker(p), color=m.colour(p),
                    edgecolor="white", linewidth=0.5, zorder=3)
+        dx, dy, ha, va = REVVAR_LABEL.get(p, (3, 2, "left", "bottom"))
+        lead = dict(arrowstyle="-", lw=0.3, color=INK2, shrinkA=0, shrinkB=1.5) \
+            if abs(dx) + abs(dy) > 9 else None
         ax.annotate(SHORT[p].replace(" (−110/+200 mesh)", " (coarse)"), (mg, cv),
-                    xytext=(3, 2), textcoords="offset points", fontsize=4.9,
-                    color=INK2)
+                    xytext=(dx, dy), textcoords="offset points", fontsize=4.9,
+                    color=INK2, ha=ha, va=va, arrowprops=lead)
     ax.set_xscale("log")
     ax.set_xlim(5, 1500)
     ax.set_ylim(0, 45)
