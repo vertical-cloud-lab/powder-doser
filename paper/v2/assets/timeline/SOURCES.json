@@ -67,7 +67,7 @@
   "path": "cad/powder-doser-assembly/assembly/assembly_iso_az090_hires.png",
   "commit": "12b1ab998374b268e97a0528c6635e61b9dfb3eb",
   "commit_date": "2026-06-22",
-  "note": "PR #110, all 11 parts via the Zoo Text-to-CAD API"
+  "note": "PR #110: 11 parts, from 11 per-part prompts that the coding agent wrote from the one issue #104/#108 request (prompts/ on the branch), each sent to the Zoo Text-to-CAD API"
  },
  "ai_bracket.png": {
   "branch": "copilot/design-bracket-for-auger",

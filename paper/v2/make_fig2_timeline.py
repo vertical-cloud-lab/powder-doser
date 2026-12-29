@@ -119,9 +119,13 @@ TOP_ITEMS = [
     ("2026-05-14", "eng_bracket_drawing.png", None, "Drawing given\nto the agent", "Sam", "hand drawing", "eng"),
     ("2026-05-14", "ai_bracket_pr47_2026-05-14.png", None, "Bracket from\nthe drawing", "Copilot", "Opus 4.7", "ai"),
     ("2026-05-15", "ai_tap_collar_v1.png", None, "First tap collar", "Copilot", "Opus 4.7", "ai"),
-    ("2026-06-10", "ai_tap_collar_revised.png", None, "Tap collar,\nafter review", "Copilot", "Opus 4.7,\nFable 5", "ai"),
+    # The 10 Jun Fable 5 request made no commit; Opus 4.8 made both 10 Jun commits
+    # (f4f35ca, d443319) and the May commits ran under Opus 4.7 (#240 review).
+    ("2026-06-10", "ai_tap_collar_revised.png", None, "Tap collar,\nafter review", "Copilot", "Opus 4.7,\nOpus 4.8", "ai"),
     ("2026-06-16", "ai_storage_auger_xsec.png", None, "Storage auger,\nscrew cap", "Copilot", "Opus 4.8", "ai"),
-    ("2026-06-22", "ai_zoo_t2c_doser.png", (0.1, 0.18, 0.92, 0.82), "Whole doser,\n11 parts", "Zoo Text-to-CAD", "'kcl' model", "ai"),
+    # The coding agent split the one issue #104/#108 request into 11 per-part
+    # prompts (prompts/01-11 on PR #110's branch), each sent to the Zoo API.
+    ("2026-06-22", "ai_zoo_t2c_doser.png", (0.1, 0.18, 0.92, 0.82), "Whole doser, 11\nper-part prompts\nby the agent", "Zoo Text-to-CAD", "'kcl' model", "ai"),
     ("2026-10-01", "ai_onshape_assembly.png", None, "Team's parts,\nassembled", "Claude Code", "Opus 5.5,\nOnshape API", "ai"),
 ]
 DRAWING, FROM_DRAWING = 3, 4            # indices in TOP_ITEMS: the red arrow
@@ -368,7 +372,7 @@ def fig2_band() -> None:
 PAIRS = {
     "redesign_a_tapcollar": [
         ("ai_tap_collar_v1.png", None, [("AI, 15 May", INK), ("Copilot", AI_EDGE), ("Opus 4.7", MODEL_GREY)], AI_EDGE),
-        ("ai_tap_collar_revised.png", None, [("AI, after review", INK), ("Copilot, by 10 Jun", AI_EDGE), ("Opus 4.7, Fable 5", MODEL_GREY)], AI_EDGE),
+        ("ai_tap_collar_revised.png", None, [("AI, after review", INK), ("Copilot, by 10 Jun", AI_EDGE), ("Opus 4.7, Opus 4.8", MODEL_GREY)], AI_EDGE),
         ("eng_tapcollar_rig_2026-09-11.jpg", None, [("On the rig in the tests", INK), ("Team, Fusion 360", ENG_TAG), ("photo, 11 Sep", MODEL_GREY)], ENG_EDGE),
         # Sam's photo of 17 Nov; the crop keeps the bracket and solenoid
         ("../photos/solenoid_bracket_2026-11-17.jpg", (0.195, 0.165, 0.745, 0.705),
@@ -376,9 +380,11 @@ PAIRS = {
     ],
     "redesign_b_auger": [
         # the version printed and run with NaCl on 14 May (#16); the storage auger
-        # stays in the middle because the Fusion 360 auger recreates it
+        # stays in the middle because the Fusion 360 auger recreates it.  Its render
+        # is the 90 mm bench-test tube with the cap, which has no gear band; the
+        # 250 mm version carries the 48-tooth gear (#240 review).
         ("ai_first_auger_xsec_2026-05-13.png", None, [("AI, 13 May", INK), ("Copilot", AI_EDGE), ("Opus 4.7", MODEL_GREY), ("tested 14 May", MODEL_GREY)], AI_EDGE),
-        ("ai_storage_auger_xsec.png", None, [("AI, 16 Jun", INK), ("Copilot", AI_EDGE), ("Opus 4.8", MODEL_GREY), ("16:48 gears", MODEL_GREY)], AI_EDGE),
+        ("ai_storage_auger_xsec.png", None, [("AI, 16 Jun", INK), ("Copilot", AI_EDGE), ("Opus 4.8", MODEL_GREY), ("90 mm, no gear", MODEL_GREY)], AI_EDGE),
         ("eng_fusion_auger.png", None, [("Team, 17 Jul", INK), ("Sam, Fusion 360", ENG_TAG), ("20:44 gears", MODEL_GREY), ("in every test", MODEL_GREY)], ENG_EDGE),
     ],
     "redesign_c_bracket": [

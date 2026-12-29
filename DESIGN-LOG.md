@@ -630,7 +630,9 @@ Designs are logged chronologically below, but iterations of one object are scatt
 
 <img src="https://raw.githubusercontent.com/vertical-cloud-lab/powder-doser/5965950dde76ae1b5b39c34302f6bb3d45fdf129/cad/auger/archimedes-auger-cutaway.png" width="300"> <img src="https://raw.githubusercontent.com/vertical-cloud-lab/powder-doser/5965950dde76ae1b5b39c34302f6bb3d45fdf129/cad/auger/views/archimedes-auger-top-down.png" width="300">
 
-**Outcome** ⚠️ Fixed the unsupported-screw print failure, but the added central core risked trapping powder; superseded by the hollow-core [v5](#e045).
+**Outcome ✅ — printed & bench-tested** ([PR #16](https://github.com/vertical-cloud-lab/powder-doser/pull/16#issuecomment-4445664466), @sgbaird-yolo): this version's STL (`5965950`) was printed upside-down to avoid a floating internal region, printed fine, and was run with NaCl on 14 May ([comment](https://github.com/vertical-cloud-lab/powder-doser/pull/16#issuecomment-4453653587), @sgbaird). ▶ [NaCl dispensing test](https://youtu.be/5nx-SDRfRgg) The central core fixed the unsupported-screw print failure but risked trapping powder, so the hollow-core [v5](#e045) superseded it.
+
+<img src="docs/assets/printed/auger-issue16-print-oriented.png" width="300"> <img src="docs/assets/printed/auger-issue16-print-nacl.jpg" width="220">
 
 ---
 
@@ -823,9 +825,7 @@ Designs are logged chronologically below, but iterations of one object are scatt
 
 <img src="https://raw.githubusercontent.com/vertical-cloud-lab/powder-doser/3c4b80f7977e252cafc32ff16333919de6e62839/cad/auger/views/archimedes-auger-top-down.png" width="300"> <img src="https://raw.githubusercontent.com/vertical-cloud-lab/powder-doser/3c4b80f7977e252cafc32ff16333919de6e62839/cad/auger/archimedes-auger-iso.png" width="300"> <img src="https://raw.githubusercontent.com/vertical-cloud-lab/powder-doser/3c4b80f7977e252cafc32ff16333919de6e62839/cad/auger/archimedes-auger-cutaway.png" width="300">
 
-**Outcome ✅ — printed & bench-tested** (issue [#16](https://github.com/vertical-cloud-lab/powder-doser/issues/16), @sgbaird): the auger printed cleanly (oriented upside-down to avoid a floating internal region) and was run with NaCl. ▶ [NaCl dispensing test](https://youtu.be/5nx-SDRfRgg)
-
-<img src="docs/assets/printed/auger-issue16-print-oriented.png" width="300"> <img src="docs/assets/printed/auger-issue16-print-nacl.jpg" width="220">
+**Outcome — no print recorded:** the PR thread records no print or test of this version. The 14 May NaCl test, earlier attached here, used the central-supported [v4.2](#e044).
 
 ---
 

@@ -403,10 +403,11 @@ cap thread and size.
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/figS1_nozzles}
-\caption{(a) Cross-section of the AI-modelled geared auger: the 8~mm central
+\caption{(a) Cross-section of the first AI-modelled geared auger, the part
+described in Table~\ref{tbl:augercompare} (pull request \#49, 15 May 2026): the 8~mm central
 core, the single-start helical flight (10~mm pitch) running the full length of
 the 21~mm bore, and the external gear band. (b--e) Cross-sections of
-the four outlet variants (Types~1--4), which differ in exit constriction and
+the four outlet variants (Types~1--4; pull request \#49, 28 May 2026), which differ in exit constriction and
 chamfer. All are parametric OpenSCAD models (\texttt{cad/ai-modeled/auger-geared/} in the
 repository) written by AI coding agents under human review; no conventional CAD
 software was used to design them. The auger used in the tests is the team's
@@ -483,9 +484,10 @@ boxes AI steps. Each Zoo Design Studio round took about an hour.}
 \includegraphics[width=\textwidth]{v2/figures/figS_cad_comparison}
 \caption{Generative-CAD comparison. Asked for the whole doser at once, every tool
 returned parts that did not make a working assembly; one part at a time, with
-review, worked better. (a--c) The same prompt (issue~\#104, 22 June 2026) given to
+review, worked better. (a--c) The same request (issue~\#104, 22 June 2026) given to
 the GitHub Copilot coding agent, CADSmith, and the Zoo Text-to-CAD API, each
-rendered from the same viewpoint. (d--f) The tap collar from the coding agent (first
+rendered from the same viewpoint. For CADSmith and Zoo, the coding agent first
+split the request into per-part prompts; for Zoo it wrote 11. (d--f) The tap collar from the coding agent (first
 version and after review) and from Zoo Design Studio (third Zookeeper iteration).
 (g, h) CADSmith's mounting plate and baseplate. (i--l) The coding agent's four
 mounting-plate iterations: out-of-date input files led to a hole, then platforms,

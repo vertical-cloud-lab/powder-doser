@@ -6,7 +6,7 @@ comparison, CADSmith, mounting plate gap", blue = SI) and the meeting (15:50-
 17:05): the tool comparison is text in the main paper, and its images go in the
 SI.  Rows:
 
-    (a-c) one prompt, three tools: the issue #104 prompt (22 Jun 2026) given to
+    (a-c) one request, three tools: the issue #104 request (22 Jun 2026) given to
           the GitHub Copilot coding agent (PR #107), CADSmith (fork
           vertical-cloud-lab/CADSmith PR #6) and the Zoo Text-to-CAD API
           (PR #110); all three rendered from the same viewpoint (az 090).
@@ -92,10 +92,12 @@ def img(path: Path, frac=None) -> np.ndarray:
 
 
 ROWS = [
-    ("One prompt, three tools: the whole doser (issue #104 prompt, 22 Jun 2026)", [
+    # #240 review: the agent split the request into per-part prompts for CADSmith
+    # (CADSmith PR #6, scripts/run_powder_doser.py) and for Zoo (11, PR #110 prompts/).
+    ("One request, three tools: the whole doser (issue #104, 22 Jun 2026)", [
         (CMP / "prompt104_copilot.png", None, "GitHub Copilot coding agent\nClaude Opus 4.8 (PR #107)", "copilot"),
-        (CMP / "prompt104_cadsmith.png", None, "CADSmith\nClaude Opus 4.5 (CADSmith PR #6)", "cadsmith"),
-        (CMP / "prompt104_zoo.png", (0.1, 0.18, 0.92, 0.82), "Zoo Text-to-CAD API\n'kcl' model (PR #110)", "zoo"),
+        (CMP / "prompt104_cadsmith.png", None, "CADSmith, Claude Opus 4.5, per-part\nprompts by the agent (CADSmith PR #6)", "cadsmith"),
+        (CMP / "prompt104_zoo.png", (0.1, 0.18, 0.92, 0.82), "Zoo Text-to-CAD API, 'kcl' model, 11\nper-part prompts by the agent (PR #110)", "zoo"),
     ]),
     ("Tap collar", [
         (TL / "ai_tap_collar_v1.png", None, "Coding agent, first collar\n15 May (PR #51)", "copilot"),
