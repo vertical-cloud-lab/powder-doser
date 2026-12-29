@@ -281,6 +281,11 @@ as rows. **Powder Ranger, added 29 Dec 2026 (#240):** its preprint (ChemRxiv, po
 2026, DOI 10.26434/chemrxiv.15014848/v1) is now cited in the Introduction and has a row in the
 SI table, taken from the abstract in its Crossref record only; its ChemRxiv page and PDF sit
 behind the same bot check, so the paper says nothing about what it lacks or did not test.
+A new search for 2025-2026 open powder dosers added two more screw-based designs, cited in
+the Introduction and SI: SALSA (*Digital Discovery* 2026, 10.1039/d5dd00516g) and the
+powder-dispensing module in Pelkie *et al.* (ChemRxiv 2025, 10.26434/chemrxiv-2025-zhkrf),
+with its repository. The abstract now says "no open-source powder doser", because an
+open-source L-PBF machine exists (Kjer *et al.*, *Rapid Prototyping Journal* 2024).
 
 ### 13. A "hello world" first test
 
