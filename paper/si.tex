@@ -263,9 +263,9 @@ appears as a drive. Copy the MicroPython UF2 file for the Pico~W onto that drive
 and the Pico restarts running MicroPython.
 \item Copy the firmware files to the Pico's file system, for example with
 \texttt{mpremote}: \texttt{mpremote fs cp config.py tic.py scale.py drv2605.py
-main.py :} for the drivers and the command interface, and the dosing controller
+dosing.py main.py :} for the drivers and the command interface, and the dosing controller
 (\texttt{main\_three\_phase.py}, with \texttt{balance\_filter.py}) beside them. \texttt{main.py} runs at power-up
-and takes one-line commands over USB serial: \texttt{h} (help), \texttt{s} (state),
+and takes one-line commands over USB serial, among them \texttt{h} (help, which lists them all), \texttt{s} (state),
 \texttt{r} $\langle$degrees$\rangle$ (turn the auger), \texttt{t} (tap),
 \texttt{a} $\langle$degrees$\rangle$ (tilt), and \texttt{!} (stop everything).
 \item Set the Tic T500 once, with Pololu's Tic Control Center over USB: control
@@ -280,14 +280,21 @@ I$^2$C bus and the Tic occupy).
 \item Check each actuator from the command interface, then run the ``hello world''
 test above.
 \end{enumerate}
-The test protocols are in \texttt{hardware/test-module/firmware/} in the repository.
-The dosing controller and its drivers, which the protocols import
-(\texttt{main\_three\_phase.py}, \texttt{balance\_filter.py}, \texttt{config.py},
-\texttt{tic.py}, \texttt{scale.py} and \texttt{drv2605.py}), are in the same folder in
-the versions that ran in the tests; its \texttt{PROVENANCE.md} names the commit each
-came from and matches them to the file hashes that the session logs record. The
-command interface on the rig was the later \texttt{main.py} of pull request \#100,
-which, with pull request \#166, also gives these steps in more detail.
+The test protocols are in \texttt{hardware/test-module/firmware/} in the repository,
+with the files they import in the versions that ran in the tests: the dosing controller
+and its drivers (\texttt{main\_three\_phase.py}, \texttt{balance\_filter.py}, \texttt{config.py},
+\texttt{tic.py}, \texttt{scale.py} and \texttt{drv2605.py}), and the command interface that was
+on the rig (\texttt{main.py} and \texttt{dosing.py}, from pull request \#100). The test-battery
+script ran in three versions, which are all in the folder: version~1
+(\texttt{powder\_battery\_v1.py}) from 4 to 12 August, version~2
+(\texttt{powder\_battery\_v2.py}) on 20 and 21 August, and version~3
+(\texttt{powder\_battery.py}) from 3 to 15 September. The protocol settings were the same in
+all three; version~2 added the rejection of balance readings disturbed by the doser's own
+movements, and version~3 added the 50 and 200~mg doses of protocol~H. To rerun an earlier
+version, copy it to the Pico as \texttt{powder\_battery.py}. The folder's \texttt{PROVENANCE.md}
+names the commit each file came from, matches files to the hashes that the session logs
+record where they do, and lists the runs of each battery version from the version number
+that every run logged. Pull requests \#100 and \#166 give these steps in more detail.
 
 \begin{figure}[htbp]
 \centering

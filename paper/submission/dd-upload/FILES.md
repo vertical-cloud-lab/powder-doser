@@ -4,17 +4,17 @@
 
 | File | What it is (ScholarOne file designation) | Size | SHA-256 (first 16) |
 |---|---|---|---|
-| `manuscript.pdf` | Main document (PDF of the manuscript with all figures) | 17.34 MB | `1d4b64fddde860f7` |
-| `supplementary-information.pdf` | Supplementary Information (ESI) for review | 6.41 MB | `9ed71c7d24cab1ff` |
+| `manuscript.pdf` | Main document (PDF of the manuscript with all figures) | 17.34 MB | `24643312173de46e` |
+| `supplementary-information.pdf` | Supplementary Information (ESI) for review | 6.41 MB | `fece55240ec1a23d` |
 | `cover-letter.pdf` | Cover letter | 0.05 MB | `5acf657487ed80b7` |
-| `manuscript.tex` | LaTeX source of the manuscript (native file) | 0.09 MB | `8b46c6f81aa3d595` |
+| `manuscript.tex` | LaTeX source of the manuscript (native file) | 0.09 MB | `1986f89392c77c2c` |
 | `manuscript.bbl` | Bibliography for manuscript.tex (native file) | 0.02 MB | `3fe990ad4d3f900b` |
-| `fig1.pdf` | Figure 1 (4 panels, one per page) | 6.02 MB | `33e2d7dc39a00066` |
-| `fig2.pdf` | Figure 2 (2 panels, one per page) | 1.95 MB | `97fa85694048d481` |
-| `fig3.pdf` | Figure 3 (3 panels, one per page) | 3.00 MB | `2eab5473837f0bcd` |
-| `fig4.pdf` | Figure 4 | 1.40 MB | `2356c9df268241c4` |
-| `fig5.pdf` | Figure 5 (4 panels, one per page) | 4.21 MB | `6733d124880a254a` |
-| `fig6.pdf` | Figure 6 (3 panels, one per page) | 0.08 MB | `5bc8fa652cd14cc8` |
-| `fig7.pdf` | Figure 7 | 0.03 MB | `91b2f633df018859` |
-| `fig8.pdf` | Figure 8 (2 panels, one per page) | 0.05 MB | `6a47110999c87bc3` |
-| `rsc-template-graphics.pdf` | RSC template graphics used by manuscript.tex (native file) | 0.22 MB | `0f2e4a3ad7842c88` |
+| `fig1.pdf` | Figure 1 (4 panels, one per page) | 6.02 MB | `e25ad7517e900c74` |
+| `fig2.pdf` | Figure 2 (2 panels, one per page) | 1.95 MB | `78589f65d04c97fc` |
+| `fig3.pdf` | Figure 3 (3 panels, one per page) | 3.00 MB | `e8cd8fcf2c27c3c1` |
+| `fig4.pdf` | Figure 4 | 1.40 MB | `63c19bbbf66bb0b5` |
+| `fig5.pdf` | Figure 5 (4 panels, one per page) | 4.21 MB | `0813802cf3336573` |
+| `fig6.pdf` | Figure 6 (3 panels, one per page) | 0.08 MB | `3c03ab1404a806f4` |
+| `fig7.pdf` | Figure 7 | 0.03 MB | `129fc8e747f226aa` |
+| `fig8.pdf` | Figure 8 (2 panels, one per page) | 0.05 MB | `07aba998a06373fc` |
+| `rsc-template-graphics.pdf` | RSC template graphics used by manuscript.tex (native file) | 0.22 MB | `85b3987864668c8f` |

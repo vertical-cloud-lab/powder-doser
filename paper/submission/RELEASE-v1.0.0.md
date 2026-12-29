@@ -41,6 +41,9 @@ merged. Still open, and needed before tagging:
 - PR #241: the raw test-protocol records from 11 August on (27 runs, 231 files under
   `data/battery/`), the controller and drivers in the versions that ran (`main_three_phase.py`,
   `balance_filter.py`, `config.py`, `tic.py`, `scale.py`, `drv2605.py`, with `PROVENANCE.md`), the
+  command interface the rig ran (`main.py` and `dosing.py` from PR #100), all three versions of the
+  test-battery script (`powder_battery.py` is version 3; `powder_battery_v1.py` and
+  `powder_battery_v2.py` sit beside it) with their preflight and capture scripts, the
   AI-modelled parts' CAD source and the Zoo Design Studio transcript (`cad/ai-modeled/`), and the
   fix that makes #131's compare script reproduce `flow_then_vs_now.csv`.
   `scripts/zenodo_dataset.py` bundles all the runs with the tidy data as a separate Zenodo
