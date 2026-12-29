@@ -1,0 +1,92 @@
+{
+ "video_id": "LfEAPJNBUk8",
+ "url": "https://www.youtube.com/watch?v=LfEAPJNBUk8",
+ "channel": "BYU Vertical Cloud Lab (UCKC7WzMu6QEh7O55zZlT2lw)",
+ "uploaded_utc": "2026-11-28T22:32:05+00:00",
+ "privacy": "public",
+ "notify_subscribers": true,
+ "requested_in": "https://github.com/vertical-cloud-lab/powder-doser/pull/190#issuecomment-7246664590",
+ "title": "Eight standard powder tests, animated: flow, density, angle of repose, size, moisture and shear",
+ "category_id": "28",
+ "tags": [
+  "BYU",
+  "Vertical Cloud Lab",
+  "powder characterization",
+  "metal powder",
+  "additive manufacturing",
+  "flowability",
+  "Hall flowmeter",
+  "Carney funnel",
+  "tap density",
+  "Hausner ratio",
+  "angle of repose",
+  "sieve analysis",
+  "laser diffraction",
+  "loss on drying",
+  "shear cell",
+  "FT4",
+  "ring shear tester",
+  "ASTM",
+  "3-D animation"
+ ],
+ "file": {
+  "built_by": "docs/powder-tests/youtube/build_cut.py at 2b86118",
+  "bytes": 58901112,
+  "sha256": "422f3eaa6f14671dd91e1c78bbacc58c48fea0ad189940f81f2f692a47ff0a45",
+  "frames": 8031,
+  "seconds": 267.7,
+  "fps": 30,
+  "size": [
+   1280,
+   720
+  ],
+  "audio": "silent AAC stereo track, so tools that expect audio can cut from it"
+ },
+ "description_links_pin": "2b86118",
+ "description": "description.txt (exactly as uploaded)",
+ "clips": {
+  "hall_flow": {
+   "start_s": 12.0,
+   "end_s": 41.6,
+   "url": "https://youtu.be/LfEAPJNBUk8?t=10"
+  },
+  "density": {
+   "start_s": 43.6,
+   "end_s": 72.1,
+   "url": "https://youtu.be/LfEAPJNBUk8?t=41"
+  },
+  "angle_of_repose": {
+   "start_s": 74.1,
+   "end_s": 101.6,
+   "url": "https://youtu.be/LfEAPJNBUk8?t=72"
+  },
+  "sieve": {
+   "start_s": 103.6,
+   "end_s": 135.0,
+   "url": "https://youtu.be/LfEAPJNBUk8?t=101"
+  },
+  "laser_diffraction": {
+   "start_s": 137.0,
+   "end_s": 164.6,
+   "url": "https://youtu.be/LfEAPJNBUk8?t=135"
+  },
+  "moisture_lod": {
+   "start_s": 166.6,
+   "end_s": 195.1,
+   "url": "https://youtu.be/LfEAPJNBUk8?t=164"
+  },
+  "ft4_shear": {
+   "start_s": 197.1,
+   "end_s": 228.1,
+   "url": "https://youtu.be/LfEAPJNBUk8?t=195"
+  },
+  "ring_shear": {
+   "start_s": 230.1,
+   "end_s": 254.7,
+   "url": "https://youtu.be/LfEAPJNBUk8?t=228"
+  }
+ },
+ "costs_card": {
+  "start_s": 254.7
+ }
+}

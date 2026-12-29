@@ -1,0 +1,32 @@
+Eight standard tests of a metal powder's flow, density, particle size, moisture and shear strength, animated in 3-D: the Hall flowmeter and Carney funnel, apparent and tap density (the Hausner ratio), angle of repose, sieve analysis, laser diffraction, loss on drying, and two shear cells, the FT4 and a Schulze ring shear tester. Each one shows the apparatus being put together and then the test running as its ASTM, ISO or USP standard describes, with a live chart of what it measures. They were made for the BYU Vertical Cloud Lab's powder-doser project, whose auger doser gives its own flowability numbers, to show the standard tests those numbers are compared with.
+
+These are schematics, not vendor CAD. Where a standard fixes a dimension (the 2.54 and 5.08 mm orifices, the 25 cm³ density cup, 200 mm sieves, the 25 mm FT4 vessel), the geometry follows it; the rest is drawn to look like common commercial apparatus. Every number on screen is illustrative, chosen to be plausible for gas-atomized 316L or AlSi10Mg (table salt in the moisture test), not a measurement. The procedures are paraphrased from public summaries of the standards, so work from the standard itself to run a test. No PPE, dust control or grounding is shown: fine aluminium, magnesium and titanium powders need a hazard review first.
+
+Chapters
+0:00 Eight tests, and what the numbers on screen are
+0:10 1/8 Hall flowmeter and Carney funnel (ASTM B213, ASTM B964)
+0:41 2/8 Apparent and tap density, Hausner ratio (ASTM B212, ASTM B527)
+1:12 3/8 Angle of repose, fixed funnel (ISO 4324, USP 1174)
+1:41 4/8 Sieve analysis (ASTM B214, ASTM E11 sieves)
+2:15 5/8 Laser diffraction (ASTM B822, ISO 13320)
+2:44 6/8 Moisture by loss on drying (USP 731)
+3:15 7/8 FT4 shear cell (ASTM D7891-24)
+3:48 8/8 Schulze ring shear tester (ASTM D6773-22)
+4:14 Approximate costs: in-house or sent out
+
+Approximate costs in USD, from list prices found on 28 Oct 2026. Buying is a one-time cost; sending out is per sample, at Micromeritics' list price unless a lab is named. Balances, shipping, tax and operator time are not included.
+Hall and Carney flow, apparent density: $341–$791 in-house for an unbranded kit with both funnels; no contract lab lists a price.
+Tap density and the Hausner ratio: $60 for two Class A cylinders, tapped by hand; $250 sent out, with bulk density.
+Angle of repose: $35–$60 for a ring stand and funnel; $175 sent out.
+Sieve analysis: $654 for six sieves, plus a Ro-Tap shaker at $2,250 used or $3,460 new; $275 sent out.
+Laser diffraction: $35k–$100k new, $15k–$27k used; sent out, $5.10–$9.10 a sample plus $64.40 a job at the University of Utah, or $385 at Micromeritics.
+Moisture by loss on drying: $833–$908 for an oven and a desiccator, plus a balance; $150 sent out.
+Shear cell (FT4 or ring shear): about $9.7k for a refurbished Brookfield PFT, about $40k new; $650 sent out, with wall friction.
+Every price with its source (126 rows): https://github.com/vertical-cloud-lab/powder-doser/blob/2b86118/docs/powder-tests/costs.csv
+
+Rendered in Python with PyVista and VTK (off-screen, software OpenGL), Pillow, matplotlib and ffmpeg. The powder motion is drawn, not simulated, and long steps are time-lapsed, as each caption says. No narration.
+
+Scripts, notes and sources: https://github.com/vertical-cloud-lab/powder-doser/tree/2b86118/docs/powder-tests
+Discussion: https://github.com/vertical-cloud-lab/powder-doser/pull/190
+
+Requested in https://github.com/vertical-cloud-lab/powder-doser/pull/190#issuecomment-7246664590
