@@ -1,16 +1,22 @@
 cff-version: 1.2.0
 message: "If you use this hardware, software, or data, please cite it as below."
 type: software
-title: "powder-doser: design files, firmware, test data, design log, and AI interaction history for an open-source auger powder doser"
+# Keep this title as it is: it is the title of the Zenodo record (concept DOI below), and the
+# release workflow finds the record by its title (.zenodo.json must carry the same title).
+title: "Powder doser: an open-source powder doser for autonomous alloy discovery"
+abstract: "An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents: design files, firmware, test data, design log, and AI interaction history."
+# Concept DOI: always resolves to the latest archived release (v0.1.0 was 10.5281/zenodo.25015653).
+doi: "10.5281/zenodo.25015652"
+# Planned tag after PR #97 merges; add date-released when v1.0.0 is published.
 version: 1.0.0
-# TODO: add the Zenodo version DOI once the v1.0.0 draft is reserved/published, e.g.
-# doi: 10.5281/zenodo.XXXXXXX
-date-released: 2026-11-09  # TODO: planned tag date; update to the actual v1.0.0 release date
 repository-code: "https://github.com/vertical-cloud-lab/powder-doser"
-# TODO: placeholder licence. MIT matches the current LICENSE file, but the hardware and
-# data licences are not chosen yet (paper/submission/SUBMISSION-DECISIONS.md, item 5).
-# Replace (or list several SPDX IDs, e.g. [MIT, CERN-OHL-S-2.0, CC-BY-4.0]) before release.
-license: MIT
+url: "https://vertical-cloud-lab.github.io/powder-doser/"
+# Code: MIT (LICENSE). Hardware design files: CERN-OHL-P-2.0 (LICENSE-HARDWARE.txt).
+# Data, documentation, figures and photographs: CC BY 4.0 (LICENSE-DATA.txt). See README.md.
+license:
+  - MIT
+  - CERN-OHL-P-2.0
+  - CC-BY-4.0
 keywords:
   - powder dosing
   - open-source hardware
@@ -22,17 +28,18 @@ keywords:
   - auger
   - gravimetric dosing
   - alloy discovery
-# TODO: add ORCIDs (none are recorded in the repository).
+# Authors as in the article (four authors; paper/submission/SUBMISSION-DECISIONS.md, item 1).
 authors:
-  - given-names: Sam
-    family-names: Charles
+  - family-names: "Charles"
+    given-names: "Sam"
     affiliation: "Department of Mechanical Engineering, Brigham Young University"
-  - given-names: Will
-    family-names: Mulberry
+  - family-names: "Mulberry"
+    given-names: "Will"
     affiliation: "Department of Mechanical Engineering, Brigham Young University"
-  - given-names: Luke
-    family-names: Winters
+  - family-names: "Winters"
+    given-names: "Luke"
     affiliation: "Department of Mechanical Engineering, Brigham Young University"
-  - given-names: Sterling G.
-    family-names: Baird
-    affiliation: "Department of Mechanical Engineering, Brigham Young University; Acceleration Consortium, University of Toronto"
+  - family-names: "Baird"
+    given-names: "Sterling G."
+    affiliation: "Acceleration Consortium, University of Toronto; Department of Mechanical Engineering, Brigham Young University"
+    orcid: "https://orcid.org/0000-0002-4491-6876"
