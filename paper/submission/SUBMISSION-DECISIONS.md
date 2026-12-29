@@ -256,6 +256,18 @@ draft compares cost only, and its commercial price range has no source.
 - [x] Add an SI table (capabilities, dose range, price with sources, build time) and one sentence in the main text (Sterling, issue #239)
 - [ ] Leave as is
 
+**Done, 29 Dec 2026 (PR #240).** SI Section "Comparison with commercial and open-source
+dosers" (Table `tbl:compare`) sets the doser beside the METTLER TOLEDO XPR automatic balance
+(formerly Quantos), CHRONECT XPR and Chemspeed CRYSTAL POWDERDOSE, using what the makers
+publish. No maker publishes a price, so the table gives US federal purchase prices from
+USAspending.gov award records, checked against its API: \$43,665 to \$78,255 for single-balance
+METTLER TOLEDO systems (2009 to 2021) and \$30,120 for a Chemspeed dispensing unit (2019). No
+source supports the old "\$30k-\$300k", so the main text, abstract and cover letter now use the
+sourced figures. **Still open:** the two open designs (Jiang *et al.* 2023; Hernández-del-Valle
+*et al.* 2024) are described in words only, because their papers sit behind a bot check that
+the runner can't pass, and Powder Ranger (ChemRxiv 2026) is left out because no DOI was
+found. Someone with a browser can add their dose range, cost and build time as rows.
+
 ### 13. A "hello world" first test
 
 **Choose one.** The same editorial says authors "must provide a minimal 'hello world'
