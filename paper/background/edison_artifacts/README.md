@@ -18,3 +18,9 @@ These artifacts are committed for reproducibility and traceability of every
 claim in the background notes — see issue
 [#10](https://github.com/vertical-cloud-lab/powder-doser/issues/10) and
 [#26](https://github.com/vertical-cloud-lab/powder-doser/issues/26).
+
+## Design log analysis
+
+| Key | Job type | Input | Runner |
+| --- | --- | --- | --- |
+| `design-log-analysis` | ANALYSIS (crow) | `DESIGN-LOG.md` | [`../edison_run_design_log_analysis.py`](../edison_run_design_log_analysis.py) |
