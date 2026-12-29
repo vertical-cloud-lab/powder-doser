@@ -280,9 +280,11 @@ I$^2$C bus and the Tic occupy).
 \item Check each actuator from the command interface, then run the ``hello world''
 test above.
 \end{enumerate}
-The firmware for the tests is in \texttt{hardware/test-module/firmware/}: the test
-protocols in pull request \#131, and the dosing controller with its drivers in pull
-requests \#100 and \#166, which also give these steps in more detail.
+The test protocols are in \texttt{hardware/test-module/firmware/} in the repository.
+The dosing controller and its drivers, which the protocols import
+(\texttt{main\_three\_phase.py}, \texttt{config.py}, \texttt{tic.py},
+\texttt{scale.py} and \texttt{drv2605.py}), are in pull requests \#100 and \#166,
+which also give these steps in more detail.
 
 \begin{figure}[htbp]
 \centering
@@ -316,8 +318,9 @@ it is one workable order rather than a record of how the test rig was built.}
 \label{sec:compare}
 
 Table~\ref{tbl:compare} sets the doser beside three commercial gravimetric
-dosers, using only what their makers publish. No maker publishes a price, so the
-price column gives what US federal buyers paid, from their purchase records.
+dosers, using only what their makers publish. None of the three makers
+publishes a price, so the price column gives what US federal buyers paid, from
+their purchase records.
 Those prices include the system's own balance; the doser's excludes it.
 
 Open designs for dispensing solids are fewer. Jiang \textit{et al.} built an
@@ -341,7 +344,8 @@ are as each maker publishes them (read 29 December 2026); ``not stated'' means t
 maker gives no figure. Prices are US federal purchases from USAspending.gov award
 records, with the year of purchase.}
 \label{tbl:compare}
-\begin{tabular}{p{2.3cm}p{3.4cm}p{1.9cm}p{2.0cm}p{3.0cm}p{2.0cm}p{1.6cm}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabular}{L{2.3cm}L{3.4cm}L{1.9cm}L{2.0cm}L{3.0cm}L{2.0cm}L{1.6cm}}
 \toprule
 System & Mechanism and capacity & Dose range & Stated accuracy & Price & Adaptability & Build or set-up \\
 \midrule
@@ -351,21 +355,21 @@ XPR Automatic Balance, formerly Quantos (METTLER TOLEDO)\cite{MettlerQuantos2026
  & Not stated (readability 2~$\mu$g)
  & No published price. Paid: \$52,442 (2009),\cite{USAspendingQuantos2009} \$72,900 (2012),\cite{USAspendingQB52012} \$43,665 (2014),\cite{USAspendingFDADosing2014} \$78,255 (2021)\cite{USAspendingXPR2021}
  & Closed; maker's dosing heads, 250 doses suggested per head
- & Purchased \\
+ & Purchased \\ \addlinespace
 CHRONECT XPR (Axel Semrau with METTLER TOLEDO)\cite{AxelSemrauChronect2026}
  & Six-axis robot carries XPR dosing heads to the balance; up to 32 powders into up to 288 vessels
  & ``Lower milligram range''; no figures
  & Not stated
  & No published price; no purchase record found
  & Closed
- & Purchased \\
+ & Purchased \\ \addlinespace
 CRYSTAL POWDERDOSE (Chemspeed)\cite{ChemspeedPowderdose2026}
  & Benchtop gravimetric dispenser into vials and well plates; up to 48 solids with its storage extension
  & Milligrams to 20~g
  & Not stated (balance resolution 10~$\mu$g)
  & No published price. A Chemspeed gravimetric solid-dispensing unit for an existing platform: \$30,120 (2019)\cite{USAspendingGDUP2019}
  & Closed
- & Purchased \\
+ & Purchased \\ \addlinespace
 This work
  & Rotating printed auger that is also the reservoir, tilted by two servos and tapped by a solenoid, on an analytical balance; one auger per powder, swapped by hand
  & Tested at 50~mg to 2~g; designed for tens of milligrams to grams

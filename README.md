@@ -49,7 +49,9 @@ Until the paper is out, cite the software archive on Zenodo, [doi:10.5281/zenodo
 | [`paper/`](paper/) | Manuscript (`main.tex`, `main.pdf`), SI (`si.tex`, `si.pdf`), bibliography, cover letter, and the submission files. Build `si.tex` before `main.tex`. |
 | [`paper/v2/`](paper/v2/) | Scripts and data behind the paper's figures and tables |
 | [`paper/figures/data/`](paper/figures/data/) | Tidy datasets: one row per dose in `doses_all.csv`, one per run in `runs_all.csv` |
-| [`cad/`](cad/), [`design/`](design/) | Parametric CAD source of the AI-modelled parts (CadQuery, OpenSCAD, KCL), with build and render scripts |
+| [`cad/`](cad/), [`design/`](design/) | CAD build and render scripts, the auger's parametric source (OpenSCAD), and the current design's full assembly as STEP files (`cad/full-assembly/`). The source of the other AI-modelled parts is in the pull requests that made them |
+| [`data/`](data/) | Raw records of the test runs, one folder per run |
+| [`scripts/`](scripts/) | Analysis, plotting and data-upload scripts |
 | [`hardware/`](hardware/) | Firmware (`test-module/`), KiCad schematics (`kicad/`), the PCB's Gerber files (`PCBs/`), and vendor files |
 | [`docs/`](docs/) | Project page, poster, and how-to notes |
 

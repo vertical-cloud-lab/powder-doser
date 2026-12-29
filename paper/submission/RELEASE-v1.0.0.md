@@ -35,17 +35,18 @@ uploaded.
 ## Before tagging
 
 The workflow archives only the git tree of the tag. These are cited by the paper but are not on
-`main`, and would be missing from the archive:
+`main` (checked 29 Dec, after PRs #131 and #170 merged), and would be missing from the archive:
 
 - the design log (PR #74);
-- the Fusion 360 STEP files and assembly (PR #170);
-- the raw test-protocol records of the 13-powder campaign: 10 runs are in PR #131, the other 27 only
-  on the branch `claude/issue-116-20260915-1622`. `scripts/zenodo_dataset.py` bundles all of them
+- the raw test-protocol records of the 13-powder campaign from 11 August on (27 runs, 233 files
+  under `data/battery/`), still only on the branch `claude/issue-116-20260915-1622`. PR #131,
+  merged on 29 Dec, brought the other runs. `scripts/zenodo_dataset.py` bundles all of them
   with the tidy data as a separate Zenodo **dataset** (tested on the sandbox, records 627392 and
   627395). `python scripts/zenodo_dataset.py upload --production --license cc-by-4.0` leaves a
   production draft with a reserved DOI for a person to publish; cite that DOI too;
-- the dosing firmware and drivers (PRs #100, #131 and #166), the AI parts' CAD source (open PR
-  branches), and the Zoo Design Studio transcript (PR #93);
+- the dosing controller and drivers that the merged test protocols import
+  (`main_three_phase.py`, `config.py`, `tic.py`, `scale.py`, `drv2605.py`; PRs #100 and #166), the
+  AI parts' CAD source (open PR branches), and the Zoo Design Studio transcript (PR #93);
 - the AI session logs (760 MB, assets of the draft release "AI session logs archive"). The
   workflow does not upload release assets, so they need their own upload, after the credential
   steps of `SUBMISSION-DECISIONS.md` item 9.
