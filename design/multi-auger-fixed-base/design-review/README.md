@@ -1,5 +1,7 @@
 # Tri-auger design review: the pre-read (issue #228)
 
+**Update, 29 Dec:** Ethan's build and assembly check, and the BOM it leads to, are in [`build-check/`](build-check/): [`BUILD_CHECK.md`](build-check/BUILD_CHECK.md) (what won't go together as drawn, what to plan for, the assembly order) and [`BOM_final.md`](build-check/BOM_final.md) ([`bom_final.csv`](build-check/bom_final.csv)), which supersedes [`BOM.md`](BOM.md).
+
 **Review:** next Tuesday, 8 Dec 2026, about 60 minutes.
 **People:** Sterling (PI), Ethan (designer), and maybe Philip (chemistry, University of Utah), who asked on
 [#204](https://github.com/vertical-cloud-lab/powder-doser/issues/204) how much room there is under the doser.
@@ -352,6 +354,7 @@ wanted wouldn't open: GitLab's handbook page on async work, and ASQ's page on FM
 | [`assembly_definition_2026-12-08.json`](assembly_definition_2026-12-08.json) | The same on 8 Dec: plates level, the table top and the scale suppressed |
 | [`model.json`](model.json) | What was drawn: every part and its count, the tilt, the API calls, the printed parts' volumes against 1 Dec |
 | [`media/`](media/) | The images and clips above |
+| [`build-check/`](build-check/) | The 29 Dec build and assembly check of Ethan's assembly ([`assembly_definition_2026-12-29.json`](assembly_definition_2026-12-29.json)) and the finished BOM |
 
 ```bash
 pip install cadquery trimesh python-fcl rtree vtk pillow numpy matplotlib scipy

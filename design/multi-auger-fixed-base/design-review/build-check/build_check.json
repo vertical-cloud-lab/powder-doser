@@ -1,0 +1,365 @@
+{
+ "assembly": "assembly_definition_2026-12-29.json",
+ "onshape": {
+  "stl_exports": 0,
+  "http_requests": 0
+ },
+ "tilt_in_assembly_deg": 3.65,
+ "hinge": {
+  "tower": {
+   "from_x": 28.9,
+   "to_x": 34.85,
+   "bore_d": 5.29
+  },
+  "knuckle": {
+   "from_x": 16.15,
+   "to_x": 28.6,
+   "bore_d": 5.69
+  },
+  "gap_knuckle_to_tower": 0.3,
+  "auger_tube_face_on_axis": 12.5,
+  "room_knuckle_to_auger": 3.65,
+  "head_seat_x": 34.85,
+  "modelled_head_underside_x": 41.2,
+  "screws": {
+   "M5 x 16": {
+    "tip_x": 18.85,
+    "past_knuckle": -2.7,
+    "clear_of_auger": 6.35
+   },
+   "M5 x 18": {
+    "tip_x": 16.85,
+    "past_knuckle": -0.7,
+    "clear_of_auger": 4.35
+   },
+   "M5 x 20": {
+    "tip_x": 14.85,
+    "past_knuckle": 1.3,
+    "clear_of_auger": 2.35
+   },
+   "M5 x 25": {
+    "tip_x": 9.85,
+    "past_knuckle": 6.3,
+    "clear_of_auger": -2.65
+   }
+  }
+ },
+ "bracket_nuts": {
+  "gap_floor_to_shelf": {
+   "0.0 deg": {
+    "tap bracket A": 2.0,
+    "tap bracket B": 2.0,
+    "tap bracket C": 2.0,
+    "rear bracket L": 2.0,
+    "rear bracket R": 2.0
+   },
+   "3.65 deg": {
+    "tap bracket A": 4.48,
+    "tap bracket B": 5.5,
+    "tap bracket C": 5.5,
+    "rear bracket L": 9.68,
+    "rear bracket R": 9.68
+   }
+  },
+  "nut_plus_tail": 3.4,
+  "plate_holes": "7 x d3.4 through the 6 mm floor, no pockets",
+  "bracket_feet": "8 mm, d3.4 through, no pockets"
+ },
+ "leg_holes": {
+  "counterbore_d": 9.4,
+  "counterbore_depth": 0.5,
+  "hole_d": 4.48,
+  "m4_flat_head_proud": 1.74,
+  "plate_floor_over_shelf_at_0": 2.0
+ },
+ "clevis_pin": [
+  {
+   "tilt": 0,
+   "rod_out": 5.8,
+   "head_side": [
+    5.5,
+    "leg"
+   ],
+   "nut_side": [
+    4.0,
+    "leg"
+   ]
+  },
+  {
+   "tilt": 5,
+   "rod_out": 13.7,
+   "head_side": [
+    5.5,
+    "base"
+   ],
+   "nut_side": [
+    4.0,
+    "base"
+   ]
+  },
+  {
+   "tilt": 10,
+   "rod_out": 22.5,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 15,
+   "rod_out": 31.9,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 20,
+   "rod_out": 41.8,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 25,
+   "rod_out": 52.2,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 30,
+   "rod_out": 62.9,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 35,
+   "rod_out": 73.7,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 40,
+   "rod_out": 84.6,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 45,
+   "rod_out": 95.5,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 50,
+   "rod_out": 106.4,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 55,
+   "rod_out": 117.1,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 60,
+   "rod_out": 127.6,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 65,
+   "rod_out": 137.8,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 70,
+   "rod_out": 147.7,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 75,
+   "rod_out": 157.2,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 80,
+   "rod_out": 166.2,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 85,
+   "rod_out": 174.9,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  },
+  {
+   "tilt": 90,
+   "rod_out": 183.0,
+   "head_side": [
+    null,
+    null
+   ],
+   "nut_side": [
+    null,
+    null
+   ]
+  }
+ ],
+ "stepper": {
+  "wall_thickness": 6.0,
+  "holes": "4 x d3.4 on 23 mm, d22 pilot bore",
+  "motor_thread": "M2.5, 4.0 deep min (StepperOnline drawing)",
+  "screw_room_with_auger": {
+   "(-20.5, 23.8)": [
+    4.9,
+    "auger"
+   ],
+   "(-20.5, 46.8)": [
+    4.9,
+    "auger"
+   ],
+   "(-43.5, 23.8)": [
+    null,
+    null
+   ],
+   "(-43.5, 46.8)": [
+    null,
+    null
+   ]
+  }
+ },
+ "pinion": {
+  "bore": [
+   5.19,
+   4.7
+  ],
+  "set_screw_hole": false,
+  "reading": "D bore for the 5 mm D shaft; no set-screw hole"
+ },
+ "tap_wall": {
+  "thickness": 1.2,
+  "size": [
+   28.1,
+   24.3
+  ],
+  "holes": "2 x d3.2, 16 apart along and 18.2 across: the solenoid's ears"
+ },
+ "auger_play": {
+  "toward the cap": {
+   "mm": 4.75,
+   "stops_on": "plate"
+  },
+  "toward the outlet": {
+   "mm": 1.0,
+   "stops_on": "tap bracket"
+  }
+ },
+ "height_pin": {
+  "0 deg": 62.5,
+  "30 deg": 50.4,
+  "60 deg": 51.9,
+  "90 deg": 61.1
+ },
+ "ub_screw": {
+  "tab_underside_z": -246.1,
+  "screw_tip_z": -249.9,
+  "first_material_below_tab": null
+ }
+}

@@ -1,0 +1,54 @@
+section,item,spec,qty,status,each_usd,total_usd,source,change_from_pr229,notes
+Printed parts (PLA),Tri-star base,"one print, 6 hinge towers, 3 lobes (173 g each)",1,New print,3.46,3.46,"232.29 cm3 solid (Onshape, 29 Dec) x 60 % x 1.24 g/cm3, $20/kg","fix before printing: countersink the 12 leg holes; tap or insert the 6 hinge holes (P1, P3)",320.5 x 280.2 x 52.3 mm: H2D only (single-nozzle bed 325 x 320)
+Printed parts (PLA),Leg head,"arm, web, sleeve and the actuator's tab (551 g each)",3,New print,11.03,33.09,"741.14 cm3 solid (Onshape, 29 Dec) x 60 % x 1.24 g/cm3, $20/kg",,"282 x 226 x 64 mm, prints flat with no supports; 74 % of the station's plastic. 15-20 % infill with 4 walls roughly halves it"
+Printed parts (PLA),Foot,60 x 60 pad with a 20.4 mm socket (21 g each),3,New print,0.43,1.29,"28.84 cm3 solid (Onshape, 29 Dec) x 60 % x 1.24 g/cm3, $20/kg",,
+Printed parts (PLA),Mounting plate,today's plate without its gears (44 g each),3,Modified print,0.89,2.67,"59.68 cm3 solid (Onshape, 29 Dec) x 60 % x 1.24 g/cm3, $20/kg",add 5 M3 nut pockets under the floor (P2),"7 x d3.4 holes: tap bracket 3, rear bracket 2, clevis block 2"
+Printed parts (PLA),Clevis block,"27 mm pad, two 4 mm lugs 6.5 apart (3 g each)",3,New print,0.06,0.18,"4.21 cm3 solid (Onshape, 29 Dec) x 60 % x 1.24 g/cm3, $20/kg","pad 27 mm since 8 Dec (4.21 cm3, was 3.85)",
+Printed parts (PLA),Tap bracket (#203),carries the auger's outlet end and the solenoid (20 g each),3,New print,0.40,1.20,"26.93 cm3 solid (Onshape, 29 Dec) x 60 % x 1.24 g/cm3, $20/kg",,the solenoid screws to a 1.2 mm wall: print one and test it first (P6)
+Printed parts (PLA),Rear bracket,today's rear Flexible Bracket (8 g each),3,Reused design,0.16,0.48,"10.77 cm3 solid (Onshape, 29 Dec) x 60 % x 1.24 g/cm3, $20/kg",,
+Printed parts (PLA),Auger,"tube, flights and 44T gear (40 g each)",3,Reused design,0.79,2.37,"53.19 cm3 solid (Onshape, 29 Dec) x 60 % x 1.24 g/cm3, $20/kg",,plus spares if each powder gets its own
+Printed parts (PLA),Auger cap,closes the fill end (3 g each),3,Reused design,0.06,0.18,"4.33 cm3 solid (Onshape, 29 Dec) x 60 % x 1.24 g/cm3, $20/kg",,
+Printed parts (PLA),"Drive pinion, 20T",D bore for the 5 mm D shaft (2 g each),3,Reused design,0.05,0.15,"3.16 cm3 solid (Onshape, 29 Dec) x 60 % x 1.24 g/cm3, $20/kg",no set screw: the CAD has a D bore and no set-screw hole,glue it if it walks along the shaft
+Bought: mechanical,Linear actuator,"Actuonix P16-200-22-12-P (200 mm, 22:1, 12 V, pot)",3,Bought,111.77,335.31,"RobotShop, 1 Dec 2026 (tariffs included); $113.21 there on 23 Dec; $90.00 direct from Actuonix",,ships with 2 U-brackets and the #8-32 rear-pin screw and nut; 1 A stall at 12 V; holds to 75 N unpowered
+Bought: mechanical,Square tube,"aluminium 20 x 20 x 1.5 mm, 1 m (cut 3 x 280 mm)",1,Bought,15.00,15.00,estimate,quantity as one 1 m length,metric size: 3/4 in tube (19.05 mm) would be 1.55 mm loose in the 20.6 mm sleeve. Each tube needs 10 x d5.2 + 1 x d4.5 cross holes (P9)
+Bought: mechanical,Rubber pads,"under the feet, about 50 x 50 mm",3,Bought,1.00,3.00,estimate,new line,the leg-unit notes call for them; they also keep the taps off the bench
+Bought: drive and tap,Stepper motor,"NEMA 11, StepperOnline 11HS18-0674S",3,Reused design,14.00,42.00,"earlier BOM: StepperOnline, $13-15",,M2.5 x 4 mm deep holes; 500 mm leads
+Bought: drive and tap,Solenoid,"Adafruit 412 (12 V, 40 ohm, 0.3 A)",3,Reused design,7.50,22.50,earlier BOM,,270 mm leads; check its ear slots take M3 (the bracket has d3.2)
+Electronics,Actuator control board,Actuonix LAC,3,Bought,30.00,90.00,"Actuonix, Dec 2026 ($37.20 at RobotShop)","price: $30, not $50",or each pot on a Pico ADC pin with a DRV8871 (D2)
+Electronics,Stepper controller,Pololu Tic T500 (#3135),3,Reused design,32.95,98.85,"Pololu, Dec 2026",,"all three on one I2C bus, one address each"
+Electronics,Shunt regulator,Pololu #3776,0,Removed,11.49,0.00,"Pololu, Dec 2026",removed (was 3 x $14.95),"it clamps at 33 V, so on a 12 V supply it does nothing useful"
+Electronics,Solenoid driver,Adafruit DRV8871 (#3190),3,Reused design,7.50,22.50,earlier BOM,,
+Electronics,Microcontroller,Raspberry Pi Pico W,1,Reused design,6.00,6.00,earlier BOM,,"about 10 GPIO: I2C to the Tics, 3 RC lines to the LACs, 3 to the DRV8871s, a UART"
+Electronics,Balance link,Waveshare Pico-2CH-RS232,1,Reused design,8.95,8.95,earlier BOM,,
+Electronics,RS-232 cable,"DB9 straight-through, male to female, about 2 m",1,Bought,8.00,8.00,estimate,new line,the HR-250AZ has a female D-sub 9 and wants straight-through (A&D's own: AX-KO2466-200). Check the Waveshare board's connector gender
+Electronics,12 V supply,"Mean Well GST60A12-P1J (60 W, 5 A), cord and pigtail",1,Reused design,26.10,26.10,earlier BOM: $18.60 + $5 + $2.50,,"enough only if the firmware moves one actuator at a time (P10); otherwise a 12 V, 120 W supply"
+Electronics,5 V regulator,Pololu D24V22F5 (#2858),1,Reused design,18.95,18.95,earlier BOM,,
+Electronics,Fuse,inline holder and a 5 A fuse on the 12 V line,1,Bought,5.00,5.00,estimate,new line,
+Electronics,Power switch,"inline, for the 5.5 x 2.1 mm barrel",1,Bought,5.00,5.00,estimate,new line,no e-stop is designed yet
+Electronics,"Board, wires, capacitors","perfboard or breadboard, hook-up wire, bulk capacitors",1,Reused design,10.00,10.00,earlier BOM: about $10,,
+Electronics,Extension leads and connectors,"3 x 4-wire (steppers), 3 x 2-wire (solenoids), 3 x 5-wire (actuators), about 1 m each; connectors, heat-shrink, ties, stick-on mounts",1,Bought,25.00,25.00,estimate,new line,the solenoid's 270 mm and the stepper's 500 mm leads won't reach a box on the bench; leave slack for 0-90 deg of tilt
+Electronics,Electronics box,"printed or bought, for the Pico, 3 Tics, 3 LACs, 3 DRV8871s",1,Not designed,0.00,0.00,,new line,not designed; about 150 g of PLA if printed
+Fasteners,M5 x 18 socket head (ISO 4762),"hinge pins, 2 per module",6,Bought,,,in the fastener estimate,was M5 x 25 (P1),"seated on Ethan's 6 mm towers, an M5 x 25 would run 2.65 mm into the auger tube; x 18 ends 0.7 mm inside the knuckle. Held by a tapped tower or an insert (P1)"
+Fasteners,M4 x 25 countersunk (ISO 10642),"leg heads to the base, 4 per leg",12,Bought,,,in the fastener estimate,,needs the countersink (P3)
+Fasteners,M4 hex nut (ISO 4032),in the leg heads' traps,12,Bought,,,in the fastener estimate,,
+Fasteners,M5 x 40 hex bolt,height pin,3,Bought,,,in the fastener estimate,,
+Fasteners,M5 wing nut,height pin,3,Bought,,,in the fastener estimate,,
+Fasteners,M4 x 35 socket head,foot to tube,3,Bought,,,in the fastener estimate,,
+Fasteners,M4 nyloc (DIN 985),foot screw,3,Bought,,,in the fastener estimate,,
+Fasteners,M3 x 12 button head (ISO 7380),"U-bracket to the leg's tab, from inside the U",3,Bought,,,in the fastener estimate,,
+Fasteners,M3 hex nut,in the tab's trap,3,Bought,,,in the fastener estimate,,
+Fasteners,#8-32 x 5/8 in pan head,the actuator's rear pin; ships with the P16,3,Bought,,,in the fastener estimate,,only 4.4 mm past the bracket: a 3/4 in screw if the nut is a full-height nylon-insert nut
+Fasteners,#8-32 nylon-insert lock nut,rear pin; ships with the P16,3,Bought,,,in the fastener estimate,,
+Fasteners,M4 x 20 socket head,clevis pin (the actuator's rod end),3,Bought,,,in the fastener estimate,,goes in only with the plate at 10 deg or more (P4)
+Fasteners,M4 nyloc (DIN 985),clevis pin,3,Bought,,,in the fastener estimate,,"the screw ends 0.5 mm past it: enough, no washer"
+Fasteners,M3 x 10 socket head,clevis block to the plate,6,Bought,,,in the fastener estimate,,before the auger: it covers the heads
+Fasteners,M3 hex nut,in the clevis block's pockets,6,Bought,,,in the fastener estimate,,
+Fasteners,M3 x 14 socket head,tap bracket (3) and rear bracket (2) to the plate,15,Bought,,,in the fastener estimate,new line (not in the CAD),8 mm bracket foot + 6 mm floor; nuts in new pockets under the floor (P2)
+Fasteners,M3 hex nut,for the bracket screws,15,Bought,,,in the fastener estimate,new line,
+Fasteners,M2.5 x 10 socket head,"stepper to the plate's 6 mm wall, 4 per stepper",12,Bought,,,in the fastener estimate,new line (was listed as missing),4 mm into the motor's threads with a washer; before the auger: it blocks two of them (P8)
+Fasteners,M2.5 washer,stepper screws: the wall's holes are d3.4,12,Bought,,,in the fastener estimate,new line,
+Fasteners,M3 x 6 socket head,"solenoid's ears to the tap bracket, 2 per solenoid",6,Bought,,,in the fastener estimate,,
+Fasteners,M3 hex nut,solenoid's ears,6,Bought,,,in the fastener estimate,,
+Fasteners,M3 washer,"under the solenoid screws' heads, on the 1.2 mm wall",6,Bought,,,in the fastener estimate,new line,
+Fasteners,"Screws, nuts and washers (all of the above)","144 pieces, 138 to buy (6 ship with the P16s)",1,Bought,22.00,22.00,estimate: an M2.5-M5 assortment covers most of it,"was 84 pieces, $15",
+Fasteners,Threadlocker,plastic-safe (e.g. Vibra-TITE VC-3),1,Bought,8.00,8.00,estimate,new line,nuts shook loose in Philip's glovebox in July; the plain nuts in traps can't be nylocs
