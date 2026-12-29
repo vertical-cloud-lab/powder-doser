@@ -13,6 +13,15 @@ commit straight to the branch. Then ask `@claude` on PR #97 to implement it.
 The background for most items is the guidelines audit,
 [`GUIDELINES-AUDIT.md`](GUIDELINES-AUDIT.md). **Item 9 is urgent** (credentials in public files). Items 1, 5, 10 and 16 matter most after that.
 
+> **Decided, 29 Dec 2026 (Sterling, issue #239).** Submit to *Digital Discovery* as a regular
+> Full Paper; the arXiv hold doesn't block it. Item 3: the Acceleration Consortium first for
+> Sterling, then BYU. Item 5: CERN-OHL-P-2.0 (hardware), CC BY 4.0 (data), MIT (code). Item 6: no
+> funding to name, and no "funding acquisition" role. Item 8: blur logos with a plain blur and say
+> so in the captions. Item 12: add the comparison. Item 14: no conflicts. Release: a corrected
+> v1.0.0 with the four authors after #97 merges. All applied in PR #240, which also has the
+> release notes ([`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md)) and the submission package
+> ([`DD-SUBMISSION.md`](DD-SUBMISSION.md)).
+
 > **Decided, 28 Nov 2026 (Sterling, PR #97).** Item 1: four authors (Sam, Will, Luke and
 > Sterling); Carl Robison and Gage Erickson are thanked in the Acknowledgements, with what
 > each did. Item 15: an arXiv preprint, posted before the journal submission (bundle in
@@ -70,11 +79,13 @@ only.
 journal version alike. The Acknowledgements thank Carl Robison for testing eight powders by
 hand with videos, and Gage Erickson for sizing a glove box for the doser, discussing auger
 capacity and particle size, and suggesting the angle of repose (evidence in
-[`CREDIT.md`](CREDIT.md)). `CITATION.cff` and `.zenodo.json`, which describe the software and
-data release rather than the article, still list all six as creators: say if they should
-change too.
+[`CREDIT.md`](CREDIT.md)). `CITATION.cff` and `.zenodo.json` now list the same four authors (issue #239); the
+archived v0.1.0 on Zenodo still lists six, which the corrected v1.0.0 fixes.
 
 ### 2. Author roles (CRediT)
+
+**Update, 29 Dec 2026 (issue #239):** "funding acquisition" is removed from S.G.B.'s roles, since
+there is no funding to name (item 6).
 
 **Choose one.** The roles now read: S.C. conceptualization, methodology, investigation,
 validation, writing – original draft. W.M. investigation, validation. L.W. investigation,
@@ -94,8 +105,10 @@ who reviewed the draft should also get writing – review & editing.
 an additional affiliation, so the draft now lists it, in the form used on your Honegumi
 paper.
 
-- [x] BYU Mechanical Engineering, plus Acceleration Consortium, University of Toronto,
-  80 St George St, Toronto, ON M5S 3H6, Canada (current)
+- [ ] BYU Mechanical Engineering, plus Acceleration Consortium, University of Toronto,
+  80 St George St, Toronto, ON M5S 3H6, Canada
+- [x] Acceleration Consortium, University of Toronto, first, then BYU Mechanical Engineering
+  (Sterling, issue #239; the other three authors stay at BYU)
 - [ ] BYU Mechanical Engineering only
 
 ### 4. Sam's e-mail
@@ -119,12 +132,17 @@ currently says only "an open license (see the repository)". Code stays MIT.
 
 - [ ] Hardware: CERN-OHL-S-2.0 (strongly reciprocal: modified designs must stay open)
 - [ ] Hardware: CERN-OHL-W-2.0 (weakly reciprocal)
-- [ ] Hardware: CERN-OHL-P-2.0 (permissive, like MIT)
+- [x] Hardware: CERN-OHL-P-2.0 (permissive, like MIT) (Sterling, issue #239)
 - [ ] Hardware: keep MIT for everything
 
-- [ ] Data: CC BY 4.0
+- [x] Data: CC BY 4.0 (Sterling, issue #239)
 - [ ] Data: CC0
 - [ ] Data: keep MIT
+
+**Notes:** Applied in PR #240: `LICENSE-HARDWARE.txt` (CERN-OHL-P-2.0), `LICENSE-DATA.txt`
+(CC BY 4.0), `LICENSE` (MIT) unchanged, a README table of which files each covers, the Data
+availability statement, `CITATION.cff` and `.zenodo.json`. Zenodo takes one licence per record,
+so `.zenodo.json` gives `cern-ohl-p-2.0` and names all three in the description.
 
 ### 6. Funding
 
@@ -133,10 +151,12 @@ Grant Consortium undergraduate fellowship". Your 21 Jun note said there is no NA
 Space Grant funding, so that sentence is gone, and the paper now names no funder.
 RSC asks authors to "declare all sources of funding", with grant numbers.
 
-- [ ] No specific funding: add "This work received no specific grant funding."
+- [x] No specific funding (Sterling, issue #239). RSC gives no set wording, so the Acknowledgements
+  use the common one: "This research received no specific grant from any funding agency in the
+  public, commercial, or not-for-profit sectors."
 - [ ] Funded by (funder and grant number in Notes)
 
-**Notes:**
+**Notes:** "Funding acquisition" is removed from S.G.B.'s CRediT roles.
 
 ### 7. Safety
 
@@ -151,11 +171,17 @@ chloride, breathable dusts, AIBN and pinch points. It does not say what the team
 
 ### 8. Brand names in figures
 
+**Applied, 29 Dec 2026 (PR #240).** Every photograph in the paper was checked (the SI has none).
+`paper/v2/brand_blur.py` applies a plain Gaussian blur, with no AI, to: the balance maker's logo
+and model number (Figs. 1a and 5c), the solenoid's and a servo's makers' labels (Figs. 1a, 2a and
+3a), the balance names and two background logos in the glove-box photo (Fig. 2a), and a bottle
+label (Fig. 5b). The asset files are unchanged, and the captions say what is blurred.
+
 **Choose one.** DD: "Figures including logos, trademarks or brands names ... should not
 be used." The balance model is gone from Fig. 1e, but the photo in Fig. 1b shows a
 METTLER TOLEDO logo on the balance in the glove box. Cropping would cut the doser.
 
-- [ ] Blur the logo with a plain (non-AI) blur and say so in the caption
+- [x] Blur the logo with a plain (non-AI) blur and say so in the caption (Sterling, issue #239)
 - [ ] Use another photo or video frame without a visible logo (which one, in Notes)
 - [ ] Leave it and let the editor decide
 
@@ -215,13 +241,19 @@ archived on Zenodo" at submission, with a placeholder DOI.
 - [x] Archive at submission (current text)
 - [ ] Archive at acceptance, and say so in the statement
 
+**Notes:** v0.1.0 was archived on 9 Dec 2026 (concept DOI 10.5281/zenodo.25015652, version DOI
+10.5281/zenodo.25015653), with six creators. The Data availability statement now gives the concept
+DOI. Sterling (issue #239): a corrected v1.0.0 with the four authors comes after #97 merges; its
+notes and metadata are ready in [`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md) and `.zenodo.json`. Add its
+version DOI to the statement when it exists.
+
 ### 12. Comparison with commercial dosers
 
 **Choose one.** The DD hardware editorial (Hein and Schrier, 2024) asks for "at a
 minimum, an analysis of capabilities, cost, adaptability, and construction time". The
 draft compares cost only, and its commercial price range has no source.
 
-- [ ] Add an SI table (capabilities, dose range, price with sources, build time) and one sentence in the main text
+- [x] Add an SI table (capabilities, dose range, price with sources, build time) and one sentence in the main text (Sterling, issue #239)
 - [ ] Leave as is
 
 ### 13. A "hello world" first test
@@ -237,7 +269,7 @@ style example experiment".
 
 **Choose any.** The statement now reads "There are no conflicts to declare."
 
-- [ ] No free credits, early access or other ties with any tool maker (keep as is)
+- [x] No free credits, early access or other ties with any tool maker (keep as is) (Sterling, issue #239: "No conflicts to list")
 - [ ] We had free credits or early access from (tool and terms in Notes): Edison Scientific / Zoo / CADSmith / GitHub / Anthropic
 
 **Notes:**

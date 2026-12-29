@@ -1,0 +1,70 @@
+# The corrected v1.0.0 release (prepared 29 Dec 2026, not published)
+
+Sterling (issue #239): "a corrected v1.0.0 with the four authors comes after #97 merges. Prepare
+the release notes and metadata, but don't publish." Nothing here has been tagged, released or
+uploaded.
+
+## What is already in place
+
+- **Zenodo record.** v0.1.0 (9 Dec 2026) is archived as
+  [10.5281/zenodo.25015653](https://doi.org/10.5281/zenodo.25015653), under the concept DOI
+  [10.5281/zenodo.25015652](https://doi.org/10.5281/zenodo.25015652), with **six** creators and the
+  MIT licence. v1.0.0 corrects the creators to the paper's four authors.
+- **Workflow.** `.github/workflows/zenodo-release.yml` runs when a release is published. It calls
+  the org's reusable workflow, which uploads `git archive` of the tag, takes the metadata from
+  `.zenodo.json`, publishes, and adds the record to the `vcl` community. It finds the existing
+  record **by title**, so `.zenodo.json` keeps v0.1.0's title, "Powder doser: an open-source powder
+  doser for autonomous alloy discovery". A different title would start a second record with a new
+  concept DOI. The repo variable `ZENODO_RELEASE_TARGET` decides sandbox or production.
+- **Metadata** (`.zenodo.json`, `CITATION.cff`): the four authors, with the Acceleration Consortium
+  first for Sterling and his ORCID; the description names the three licences; `cern-ohl-p-2.0` is
+  the record's licence, because Zenodo takes one per record.
+
+## Steps, after #97 merges
+
+1. Merge what the paper says is in the repository (see "Before tagging" below).
+2. Check that `ZENODO_RELEASE_TARGET` is `production` (v0.1.0 went to zenodo.org, so it should be).
+3. Create the release: tag `v1.0.0` on `main`, title and notes below. Publishing it starts the
+   Zenodo workflow; the notes are appended to the Zenodo description.
+4. Check the new Zenodo version: four creators, the licence, the files. Then put its version DOI in
+   the Data availability statement of `paper/main.tex` and in `Charles2026Release`
+   (`paper/references.bib`), and rebuild.
+5. Optional: add Carl Robison and Gage Erickson as Zenodo *contributors* (not creators), to match
+   the Acknowledgements. `.zenodo.json` takes `"contributors": [{"name": ..., "type": "Researcher"}]`.
+
+## Before tagging
+
+The workflow archives only the git tree of the tag. These are cited by the paper but are not on
+`main`, and would be missing from the archive:
+
+- the design log (PR #74);
+- the Fusion 360 STEP files and assembly (PR #170);
+- the raw test-protocol records of the 13-powder campaign: 10 runs are in PR #131, the other 27 only
+  on the branch `claude/issue-116-20260915-1622`. `scripts/zenodo_dataset.py` bundles all of them
+  with the tidy data as a separate Zenodo **dataset** (tested on the sandbox, records 627392 and
+  627395). `python scripts/zenodo_dataset.py upload --production --license cc-by-4.0` leaves a
+  production draft with a reserved DOI for a person to publish; cite that DOI too;
+- the dosing firmware and drivers (PRs #100, #131 and #166), the AI parts' CAD source (open PR
+  branches), and the Zoo Design Studio transcript (PR #93);
+- the AI session logs (760 MB, assets of the draft release "AI session logs archive"). The
+  workflow does not upload release assets, so they need their own upload, after the credential
+  steps of `SUBMISSION-DECISIONS.md` item 9.
+
+## Release title
+
+```
+v1.0.0: the hardware paper's release (four authors)
+```
+
+## Release notes
+
+```
+The release that accompanies "An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents" (Charles, Mulberry, Winters and Baird; submitted to Digital Discovery, preprint submitted to arXiv). This study used this version.
+
+Changes since v0.1.0:
+- Authors: the four authors of the paper (Sam Charles, Will Mulberry, Luke Winters, Sterling G. Baird). v0.1.0 listed six; Carl Robison and Gage Erickson are thanked in the paper's Acknowledgements.
+- Licences: hardware design files CERN-OHL-P-2.0 (LICENSE-HARDWARE.txt), code MIT (LICENSE), data and documentation CC BY 4.0 (LICENSE-DATA.txt). README.md says which files each covers.
+- The manuscript, Supplementary Information and cover letter (paper/), with the scripts and tidy data that rebuild every figure and table (paper/v2/, paper/figures/data/).
+
+Contents: design files and firmware for a single-channel, 3D-printed auger powder doser (under $200 plus an analytical balance); test data for 13 powders; the design log; and the record of the AI agents that modelled its first parts.
+```
