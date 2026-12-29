@@ -741,9 +741,9 @@ BEHAVIOUR = {  # observed behaviour, carried from main.tex Table 2 (#116, #157)
     "carboxymethyl-cellulose": "Slow; charges electrostatically",
     "white-rice-flour": "Slow and pulsing; most variable between revolutions",
     "sodium-alginate": "Slowest powder that moved",
-    "silicon-325": "No delivery at 0 or 22.5°; one pulse at 45°",
-    "brown-rice-flour": "No delivery at any tilt",
-    "fumed-silica": "No delivery; very light and fluffy",
+    "silicon-325": "Single revolutions: none at 0 or 22.5°, one pulse at 45°",
+    "brown-rice-flour": "No measurable delivery at any tilt",
+    "fumed-silica": "No measurable delivery; very light and fluffy",
 }
 LONG = dict(SHORT)
 LONG.update({"alsi10mg": "AlSi10Mg (gas-atomized)",

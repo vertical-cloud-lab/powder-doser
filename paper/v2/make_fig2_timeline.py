@@ -115,7 +115,7 @@ def prep(name: str, crop: tuple[float, float, float, float] | None = None) -> np
 TOP_ITEMS = [
     ("2026-04-24", "ai_excavator.png", None, "Powder\nexcavator", "Copilot", "Opus 4.7", "ai"),
     ("2026-04-24", "ai_first_auger_v2_xsec_2026-04-24.png", None, "First auger", "Claude, local", "Sonnet 4.6", "ai"),
-    ("2026-05-13", "ai_whole_module_iso.png", None, "Whole module,\none request", "Copilot", "Opus 4.7", "ai"),
+    ("2026-05-13", "ai_whole_module_iso.png", None, "Whole module,\nasked for at once", "Copilot", "Opus 4.7", "ai"),
     ("2026-05-14", "eng_bracket_drawing.png", None, "Drawing given\nto the agent", "Sam", "hand drawing", "eng"),
     ("2026-05-14", "ai_bracket_pr47_2026-05-14.png", None, "Bracket from\nthe drawing", "Copilot", "Opus 4.7", "ai"),
     ("2026-05-15", "ai_tap_collar_v1.png", None, "First tap collar", "Copilot", "Opus 4.7", "ai"),
@@ -385,7 +385,7 @@ PAIRS = {
         # 250 mm version carries the 48-tooth gear (#240 review).
         ("ai_first_auger_xsec_2026-05-13.png", None, [("AI, 13 May", INK), ("Copilot", AI_EDGE), ("Opus 4.7", MODEL_GREY), ("tested 14 May", MODEL_GREY)], AI_EDGE),
         ("ai_storage_auger_xsec.png", None, [("AI, 16 Jun", INK), ("Copilot", AI_EDGE), ("Opus 4.8", MODEL_GREY), ("90 mm, no gear", MODEL_GREY)], AI_EDGE),
-        ("eng_fusion_auger.png", None, [("Team, 17 Jul", INK), ("Sam, Fusion 360", ENG_TAG), ("20:44 gears", MODEL_GREY), ("in every test", MODEL_GREY)], ENG_EDGE),
+        ("eng_fusion_auger.png", None, [("Team, 17 Jul", INK), ("Sam, Fusion 360", ENG_TAG), ("20:44 gears", MODEL_GREY), ("in the tests", MODEL_GREY)], ENG_EDGE),
     ],
     "redesign_c_bracket": [
         ("eng_bracket_drawing.png", None, [("Drawing, 14 May", INK), ("Sam", ENG_TAG), ("hand drawing", MODEL_GREY)], ENG_EDGE),

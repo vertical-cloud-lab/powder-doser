@@ -124,7 +124,7 @@ an assembly of them, are Onshape documents that anyone can open from the links o
 the project page; the assembly is public
 (\url{https://cad.onshape.com/documents/f866631c78fbefd61e6856e4}).
 Table~\ref{tbl:print} gives the print orientations, Table~\ref{tbl:pins} every
-connection to the microcontroller, and the end of this section how to flash the
+signal connection to the microcontroller, and the end of this section how to flash the
 firmware. The build, in outline (step numbers refer to Fig.~\ref{fgr:steps}, item
 numbers to Fig.~\ref{fgr:exploded}):
 
@@ -180,7 +180,8 @@ except the tap-collar base was modelled by the team in Fusion~360, most of them
 as recreations of AI-modelled parts, and is shared publicly with downloads
 enabled. The tap-collar base is still the AI-modelled part, written by the
 coding agent in May 2026 (pull request \#51). The auger, its cap, and the
-stepper pinion were on the rig for every test in the main text. STEP exports of
+stepper pinion were on the rig in the test campaign and the stepped-tilt
+trials. STEP exports of
 the Fusion~360 parts are also in the repository
 (\texttt{cad/full-assembly/components/fusion-step/}, pull request \#170), and
 the source of the AI-modelled originals is in \texttt{cad/ai-modeled/}.}
@@ -211,7 +212,7 @@ Smaller auger, about 9.2~mL & \url{https://a360.co/47qXATc} \\
 \centering
 \small
 \caption{Print orientations of the current parts, as the team recorded them for
-new dosers (issue \#193, 17 November 2026). Every part is printed with a nozzle of
+new dosers (issue \#193, 17 November 2026). Print every part with a nozzle of
 0.4~mm or smaller: an attempt to print augers with a 0.6~mm nozzle spoiled the
 surfaces of the flight. Orientations were not recorded for the other parts.}
 \label{tbl:print}
@@ -300,7 +301,7 @@ that every run logged. Pull requests \#100 and \#166 give these steps in more de
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{v2/figures/figS_assembly_exploded}
-\caption{Every part of the doser. Exploded view of the current design with every item of its mechanical
+\caption{Every mechanical part of the doser. Exploded view of the current design with every item of its mechanical
 bill of materials numbered: printed parts, purchased parts, and fasteners
 (McMaster-Carr part numbers in \texttt{cad/full-assembly/BOM.md}). Item~1 is
 whatever the doser is screwed to; the CAD uses a board 38~mm thick, the depth
@@ -384,7 +385,7 @@ CRYSTAL POWDERDOSE (Chemspeed)\cite{ChemspeedPowderdose2026}
 This work
  & Rotating printed auger that is also the reservoir, tilted by two servos and tapped by a solenoid, on an analytical balance; one auger per powder, swapped by hand
  & Tested at 50~mg to 2~g, and at 8~g for atomizer charges; designed for tens of milligrams to grams
- & 1~g within $\pm$5\% on 7 of 13 powders; 2~g of AlSi10Mg: 20 of 20 within $\pm$5\%, 11 within $\pm$1~mg
+ & 1~g within $\pm$5\% on 7 of 13 powders; 2~g of AlSi10Mg: all 20 completed doses within $\pm$5\%, 11 within $\pm$1~mg
  & Under \$200, excluding the balance and the circuit board (Table~\ref{tbl:bom})
  & Open (CERN-OHL-P-2.0, MIT); editable parts; a new auger printed for each powder
  & Printing under 24~h; assembly time not recorded \\
@@ -401,8 +402,8 @@ Fig.~\ref{fgr:nozzles} shows the AI-modelled geared auger and its four
 printed outlet variants, made early in the project. The auger used in the
 tests is the team's later Fusion~360 part, shown as a cut-away in Fig.~\ref*{M-fgr:v2doser}c of the
 main text. Like the Type~4 variant, it ends in a tapered outlet with a 3~mm exit
-hole. Table~\ref{tbl:augercompare} compares it feature by feature with the first
-AI-modelled geared auger. In June 2026 the coding agent also modelled, at our
+hole. Table~\ref{tbl:augercompare} compares it feature by feature with the
+AI-modelled geared auger of Fig.~\ref{fgr:nozzles}a. In June 2026 the coding agent also modelled, at our
 request, a threaded storage version with a screw-on cap and the flight confined
 to the outlet third. The tested auger follows that design, so the team's own
 changes were the gear pair, a uniform flight at a slightly longer pitch, and the
@@ -411,8 +412,8 @@ cap thread and size.
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/figS1_nozzles}
-\caption{(a) Cross-section of the first AI-modelled geared auger, the part
-described in Table~\ref{tbl:augercompare} (pull request \#49, 15 May 2026): the 8~mm central
+\caption{(a) Cross-section of the AI-modelled geared auger described in
+Table~\ref{tbl:augercompare} (its third version, pull request \#49, 15 May 2026): the 8~mm central
 core, the single-start helical flight (10~mm pitch) running the full length of
 the 21~mm bore, and the external gear band. (b--e) Cross-sections of
 the four outlet variants (Types~1--4; pull request \#49, 28 May 2026), which differ in exit constriction and
@@ -438,15 +439,16 @@ CadQuery or OpenSCAD code and opened a pull request. Scripts in its session
 rendered views, exported STL and STEP files, and checked that the part was one
 closed solid (pull request~\#53) that did not overlap its neighbours (pull
 request~\#66). We reviewed the renders and replied in the pull request, often
-with marked-up screenshots. Each reply started a new agent session, with a
-median length of 11~min. We printed accepted parts, fitted them, and tested them
-on the doser, and problems went back to the agent. Issue~\#34 summed up the loop
+with marked-up screenshots. Most replies started a new agent session, with a
+median length of 11~min. We printed some of the accepted parts
+(Table~\ref{tbl:designlog}), fitted them, and ran powder through most of the
+printed augers, and problems went back to the agent. Issue~\#34 summed up the loop
 as ``AI design $\rightarrow$ printing $\rightarrow$ testing $\rightarrow$ feedback
-$\rightarrow$ AI design''. From June 2026, some parts, including the final tap
+$\rightarrow$ AI design''. From May 2026, and mostly in June, some parts, including the final tap
 collar, were modelled instead by chatting with the Zookeeper agent in Zoo Design
 Studio.
 
-Each request set out how the part met its neighbours:
+The part-by-part requests set out how each part met its neighbours, for example:
 \begin{itemize}
 \item mating parts and their files (the first auger for the bracket, pull
 request~\#47; the stepper motor of issue~\#24 for the pinion, issue~\#48);
@@ -476,7 +478,7 @@ at ``good enough'' (discussion~\#39).
 \centering
 \includegraphics[width=\textwidth]{figures/figS_workflow}
 \caption{AI-assisted CAD workflow. (a) Sketch of the auger bracket that opened
-issue~\#46 (14 May 2026), the first part-by-part request. It gives the 2~mm
+issue~\#46 (14 May 2026), an early part-by-part request. It gives the 2~mm
 clamp slot, the 10~mm thickness, the bore (auger diameter plus clearance), the
 face to print on, and a smooth collar-to-plate transition. The GitHub Copilot
 coding agent modelled it in CadQuery (pull request~\#47), and the same sketch
@@ -490,8 +492,8 @@ boxes AI steps. Each Zoo Design Studio round took about an hour.}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{v2/figures/figS_cad_comparison}
-\caption{Generative-CAD comparison. Asked for the whole doser at once, every tool
-returned parts that did not make a working assembly; one part at a time, with
+\caption{Generative-CAD comparison. Given the same whole-doser request, each of the three
+tools tried returned parts that did not make a working assembly; one part at a time, with
 review, worked better. (a--c) The same request (issue~\#104, 22 June 2026) given to
 the GitHub Copilot coding agent, CADSmith, and the Zoo Text-to-CAD API, each
 rendered from the same viewpoint. For CADSmith and Zoo, the coding agent first
@@ -597,9 +599,9 @@ Revolution-to-revolution coefficient of variation against mass per revolution at
 \label{sec:bench}
 
 Protocol~A takes eight balance readings with nothing moving at the start of
-every run. Their spread sets the smallest change that run can resolve
-(Fig.~\ref{fgr:bench}). It was 0.0~mg on every run up to 12 August 2026 and
-rose to tens of milligrams from 20 August. Runs are compared against their own
+every first-round run. Their spread sets the smallest change that run can resolve
+(Fig.~\ref{fgr:bench}). It was 0.0~mg on every run up to 12 August 2026; from
+20 August it ranged from 0.0 to 88~mg and exceeded 30~mg on four of the eight runs. Runs are compared against their own
 noise floor throughout the main text.
 
 \begin{figure}[h]
@@ -637,7 +639,7 @@ than twice the noise outside it. At 200~mg, 6 of the 18 passes and 10 of the 12
 failures clear twice the noise in the same way. The failures are therefore real, while
 most 50~mg passes cannot be told apart from noise. The controller also stops at
 the first reading inside its band, so on noisy runs the recorded masses lean
-high. All small doses come from the second round, in one fume hood with
+high. All valid small doses come from the second round, in one fume hood with
 bracketed readings, so this comparison cannot be split by round or location.
 
 \begin{figure}[h]
@@ -779,7 +781,8 @@ was) had changed.
 reach their target and the phase in which the completed doses ended. Powder
 that kept falling after the fine phase stopped the auger (a median of 28--40~mg
 for the four powders that reached that phase) exceeded the fixed 20~mg
-anticipation, so 43 doses ended in the fine phase at or above the target. The
+anticipation, so 43 doses ended in the fine phase, 41 of them above the target
+and the other two within 1~mg below it. The
 doses that reached the tap phase were the accurate ones: for AlSi10Mg, 9 of the
 11 finished within $\pm$1~mg. Every sodium sulfate dose ended in the bulk phase,
 which fed 0.36~g~s$^{-1}$ against 0.09--0.17~g~s$^{-1}$ for the others. The data
@@ -817,8 +820,9 @@ NaCl & 27 & 24 & 0 & 14 & 10 & Three as the tube ran dry \\
 The doser filled three containers with Al~4047 powder made by the laboratory's
 ultrasonic atomizer: an 8~g charge for the atomizer (30 September 2026) and two
 cups of a composition spread at 7.5 and 15 weight percent of the cup and its plug
-(19--20 October 2026). An AI agent ran every step on request in the repository
-(pull request \#166 and issue \#186). Table~\ref{tbl:al4047} lists the ten
+(19--20 October 2026). An AI agent ran the doses and the hand-driven steps on
+request in the repository (pull request \#166 and issue \#186); a team member
+cleared the auger on 20 October and weighed the cup. Table~\ref{tbl:al4047} lists the ten
 closed-loop doses, and Table~\ref{tbl:al4047charges} the three containers. The
 closed-loop doses used settings from the salt optimization campaign, first with
 the three-phase controller and then with a bulk-only mode written for this
@@ -826,7 +830,8 @@ powder (main text, Experimental). Between them the agent ran hand-driven steps
 through the same command interface: reverse turns with the tube level, stepwise
 doses with a stable reading after each step, and top-ups. These are logged as
 separate records in the same database campaign. The coarse agglomerates in this
-unsieved powder blocked the outlet twice. On 19--20 October a slow trickle of
+unsieved powder partly clogged the tube on 30 September and blocked the outlet
+on 19--20 October. On 19--20 October a slow trickle of
 about 1~mg~s$^{-1}$, then nothing at 60$^\circ$ and 75$^\circ$ with faster
 rotation and tapping, gave way after about 13 reverse turns at 0$^\circ$; the tube
 then fed 60--80~mg per turn in either direction. On 20 October the flow faded
@@ -941,7 +946,7 @@ reader can match any row of the raw CSV files to its protocol.
 The test battery's raw records store tilt as a servo setting (0, 45, or 90)
 rather than as an angle. The tilt plate is geared 2:1, so these settings are
 tube angles of 0$^\circ$, 22.5$^\circ$, and 45$^\circ$ above horizontal, and
-45$^\circ$ is the steepest tilt reached in any test. The main text and its
+45$^\circ$ is the steepest tilt in the test battery. The main text and its
 figures report tube angles; the conversion is made
 once, in \texttt{paper/figures/make\_data\_figures.py}.
 
@@ -962,20 +967,23 @@ text can be traced to the run it came from.
 \label{sec:ailog}
 
 In line with \textit{Digital Discovery}'s guidance on the use of LLMs, the
-prompts and responses exchanged with the AI tools are public, with their dates,
-in the repository's issue and pull-request threads:
+prompts and responses exchanged with the AI tools that were kept are public, with
+their dates, mostly in the repository's issue and pull-request threads:
 
 \begin{itemize}
-\item \textbf{CAD and code generation:} every coding-agent session is recorded
-as a pull request containing the prompt (issue text and review comments), the
-generated CAD code, rendered views, and the human review thread. The raw
+\item \textbf{CAD and code generation:} each GitHub Copilot coding-agent session
+is recorded in a pull request containing the prompt (issue text and review
+comments), the generated code, rendered views of CAD parts, and the human review
+thread. Claude Code sessions are recorded in the issue or pull-request thread
+that started them, with the branch they pushed. The prompts of the local Claude
+session at the hackathon were not kept; its commits are in pull request \#16. The raw
 session logs that GitHub Actions keeps expire after 90 days: those from April to
 early July 2026 had expired by October 2026. The later logs and the Claude Code
 session transcripts were downloaded then; they are not in the repository or its
 release, and will be archived in a separate record once a review of their
 contents is complete.
-Table~\ref{tbl:aitools} lists each AI tool, the months it was used, and the
-models the records name.
+Table~\ref{tbl:aitools} lists the AI tools other than those tried for
+circuit-board layout, the months each was used, and the models the records name.
 \item \textbf{Design reviews and literature queries:} Edison Scientific query
 scripts, task identifiers, raw answers, and extracted references are archived
 with the corresponding branches; the consolidated bibliography, with the
@@ -999,7 +1007,7 @@ behaviour, good and bad, is discussion~\#39 in the repository.
 Fig.~\ref{fgr:aiusage} shows how agent use was spread over the project. Team
 members addressed the two coding agents 754 times between April and September
 2026, and the agents authored 789 of the 877 commits (90\%). The counts cover
-all work in the repository: CAD, firmware, data analysis, and writing. The team
+every kind of work in the repository: CAD, firmware, data analysis, and writing. The team
 moved from the GitHub Copilot coding agent to Claude Code at the end of June
 2026.
 
