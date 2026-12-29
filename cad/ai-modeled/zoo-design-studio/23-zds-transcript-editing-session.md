@@ -1,6 +1,6 @@
 # Zoo Design Studio - Editing Session Transcript
 
-**Video:** [Testing Generative AI in Zoo CAD software to design a simple part](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf)  
+**Video:** [Testing Generative AI in Zoo CAD software to design a simple part](https://youtu.be/DwFI1eQ_3bI)  
 **Participants:** @williamulbz, @sgbaird  
 **Source:** Auto-generated YouTube transcript, edited for readability
 
@@ -8,7 +8,7 @@
 
 ## Setup & Initial Context
 
-**[0:00–0:45](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=0s)**
+**[0:00–0:45](https://youtu.be/DwFI1eQ_3bI?t=0s)**
 
 We're going to use number four. I only have the STL for it, but hopefully that will be enough.
 
@@ -18,7 +18,7 @@ It says non-KCL files aren't editable, but I guess we don't need it to edit it a
 
 ## Auger Part Selection & File Import
 
-**[0:60–2:32](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=60s)**
+**[0:60–2:32](https://youtu.be/DwFI1eQ_3bI?t=60s)**
 
 The STL for the auger should be in the repository. I can only find the test versions right now, which are just the shorter file. But it's in the repository.
 
@@ -28,7 +28,7 @@ It's type four. Yeah, and there was a mismatch on one of these—I think two and
 
 ## Gripper Design Discussion
 
-**[3:54–4:32](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=234s)**
+**[3:54–4:32](https://youtu.be/DwFI1eQ_3bI?t=234s)**
 
 So we're creating a gripper. When it comes down on the rack thing, it grabs it and holds it—the gripper slash brackets. That was the same thing I was doing.
 
@@ -38,7 +38,7 @@ We need to think about what else we need. You look at like the actual thing that
 
 ## AI Reasoning Process & Self-Validation
 
-**[15:04–20:34](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=904s)**
+**[15:04–20:34](https://youtu.be/DwFI1eQ_3bI?t=904s)**
 
 It's like nerve-racking, but it's alive. I just told it something that can hold the auger. For a minute it was thinking of a U-shaped saddle and then it was like, "No, let's do a V-shaped saddle instead." It's still working on it.
 
@@ -56,7 +56,7 @@ I like that it gives all its thinking. Yeah, and it got the dimensions right fro
 
 ## Feature Tree & KCL Synchronization
 
-**[20:28–26:47](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=1228s)**
+**[20:28–26:47](https://youtu.be/DwFI1eQ_3bI?t=1228s)**
 
 It's done. Wow. Now I have access to all the features. So we got the feature tree. That's worth it, just right there. That's pretty cool.
 
@@ -70,7 +70,7 @@ It constantly updates the code. The biggest challenge now is that it's not just 
 
 ## Editing & Parameter Constraints
 
-**[56:01–57:06](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=3361s)**
+**[56:01–57:06](https://youtu.be/DwFI1eQ_3bI?t=3361s)**
 
 Have you tried editing anything by hand?
 
@@ -86,7 +86,7 @@ Let me try to start a sketch. You can't make a new sketch. Can't find the source
 
 ## Gripper Design Iteration & Assembly Concepts
 
-**[27:00–33:35](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=1620s)**
+**[27:00–33:35](https://youtu.be/DwFI1eQ_3bI?t=1620s)**
 
 Now that it's showing me the iterative process, let's check if this works. It's a gripper—I don't know how it's supposed to work, but we'll see what it says.
 
@@ -100,7 +100,7 @@ Maybe a rudimentary simulation would be useful. It's not so we can test everythi
 
 ## Model Validation & Constraints
 
-**[33:57–34:51](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=2037s)**
+**[33:57–34:51](https://youtu.be/DwFI1eQ_3bI?t=2037s)**
 
 Oh, look. It can detect that it has floating bodies. It says these bodies have no overlap. It's fixing it because right now you can see when these parts are not connected, but it knows like, "Hey, this shouldn't be right."
 
@@ -112,7 +112,7 @@ So funny—the first couple times I was like, "How many bodies are in this file?
 
 ## Design Inference & Missing Context
 
-**[30:31–31:51](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=1831s)**
+**[30:31–31:51](https://youtu.be/DwFI1eQ_3bI?t=1831s)**
 
 So there's an auger with a helix. That's important. But it assumed this because I didn't give it all the information. The more context I can give it, the better it would be. And that's where maybe giving it the entire assembly would help—saying, "You need to build something that can do this swap." Then it's hard when we're iterating on the design.
 
@@ -122,7 +122,7 @@ Should I give it this with new information? If we want to move past this design 
 
 ## Component Analysis & Assembly Mating
 
-**[36:27–37:59](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=2187s)**
+**[36:27–37:59](https://youtu.be/DwFI1eQ_3bI?t=2187s)**
 
 This is a fence. It uses motors—one here to turn everything and then another motor here with this rod to open and close the gate. But this rod is not connected to those at all. That's not bad though. It has guide rollers—these little things are not attached to anything, but that's a good idea to make sure it gets into just the right spot.
 
@@ -136,7 +136,7 @@ It has like 29 parameters, 26 parameters... If I could just check these referenc
 
 ## Assembly Handling & Design Coordination
 
-**[40:31–41:51](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=2431s)**
+**[40:31–41:51](https://youtu.be/DwFI1eQ_3bI?t=2431s)**
 
 I'm not sure what I want to give Zoo—like an assembly file where it's one body and it understands all the pieces, keeps them separate, and knows how they mate. That's interesting. Yeah, that's why we're playing around with it though.
 
@@ -144,7 +144,7 @@ I'm not sure what I want to give Zoo—like an assembly file where it's one body
 
 ## Model Recognition & Understanding
 
-**[50:58–52:03](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=3058s)**
+**[50:58–52:03](https://youtu.be/DwFI1eQ_3bI?t=3058s)**
 
 I just gave it the full STEP file of the assembly. Hopefully it likes that. I'm seeing that it understands what I'm talking about more.
 
@@ -154,7 +154,7 @@ Yes, yes. It's hugely impressive. It recognizes where things are, what parts of 
 
 ## Comparison & Feedback Cycle
 
-**[52:01–53:26](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=3121s)**
+**[52:01–53:26](https://youtu.be/DwFI1eQ_3bI?t=3121s)**
 
 It's got me thinking about job security again. But that's a pretty good metric that this one didn't make you scared like Copilot did. Yeah, it's like with AI, there's fear and trust—all these different emotional elements. It doesn't respond quite the same way as Copilot, so I'm not sure what I can say. It's not as text-based. It's going to kick out a model and a little reply quickly. Well, the feedback cycle has been pretty long—15, 20 minutes, actually.
 
@@ -162,7 +162,7 @@ It's got me thinking about job security again. But that's a pretty good metric t
 
 ## Lazy AI & Explicit Instructions
 
-**[52:51–54:01](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=3171s)**
+**[52:51–54:01](https://youtu.be/DwFI1eQ_3bI?t=3171s)**
 
 I did see something funny. I think it was you—you told it to stop being lazy. Oh yeah, it's got to have like "stop being lazy." When I know it's probably going to be lazy, sometimes I'll say don't be lazy. Because the times when it gets lazy, it's like, "Oh, for me to do what you're asking, I'm gonna have to download 400 megabytes of this project, install it, compile it." Instead of doing that...
 
@@ -170,7 +170,7 @@ I did see something funny. I think it was you—you told it to stop being lazy. 
 
 ## Manual Verification & AI Hallucination
 
-**[58:16–59:57](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=3496s)**
+**[58:16–59:57](https://youtu.be/DwFI1eQ_3bI?t=3496s)**
 
 I have to tell it very specifically not to hallucinate. It's funny because I'm telling the AI agent to manually verify each link one by one. If it goes to 404, that's fine. I have to constantly tell it that it's okay for it to fail. It's okay for it to not answer.
 
@@ -184,6 +184,6 @@ It has. But it's funny that after he's told it that and given it that context, t
 
 ## Final Checks & Publication
 
-**[62:06–62:09](https://youtu.be/DwFI1eQ_3bI?si=OgWHD90ix_3XAwnf&t=3726s)**
+**[62:06–62:09](https://youtu.be/DwFI1eQ_3bI?t=3726s)**
 
 You want me to publish this now? Yeah, I think we're good to publish it.

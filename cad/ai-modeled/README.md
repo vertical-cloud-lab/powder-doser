@@ -8,7 +8,7 @@ pull-request branches that were never merged, so their source was not on
 `main` or in the archived release.
 
 Every file here is a byte-identical copy of that file at the commit named in the
-table. That is the commit whose render the paper shows, unless the table says
+table (the Zoo transcript differs only in its YouTube links; see its row). That is the commit whose render the paper shows, unless the table says
 otherwise. Renders, STL and STEP exports, agent logs, and the agents' render and
 export scripts stay on the PR branches. The design log
 ([`DESIGN-LOG.md`](../../DESIGN-LOG.md)) indexes every iteration.
@@ -21,7 +21,7 @@ means the commit is the PR's latest commit.
 | Part | In the paper | Source here | PR | Branch | Commit | Date | Agent / tool | What changed |
 |---|---|---|---|---|---|---|---|---|
 | Powder excavator | Fig. 2a | Already on `main`: [`cad/excavator.py`](../excavator.py), with `cad/build.py`, `cad/render.py`, `cad/dfm.py` (not copied) | #2 (merged) | `copilot/initial-prototyping-mini-excavator` | `f78ec72` | 2026-04-24 | GitHub Copilot coding agent, Claude Opus 4.7 | Hackathon scoop for a CNC gantry. The files on `main` are identical to the render commit. |
-| First auger (hackathon design) | Fig. 2a | [`first-auger/2026-04-24_f3e8aa4/archimedes-auger.scad`](first-auger/2026-04-24_f3e8aa4/archimedes-auger.scad) | #16 (merged) | `feature/archimedes-auger-attachment` | `f3e8aa4` | 2026-04-24 | Claude Code run locally, Claude Sonnet 4.6 (commit by Devora Najjar, with a Claude co-author trailer) | Second version of the 20 x 100 mm auger: conical funnel to a 3 mm exit, thicker top cap with wider loading slots, deeper M3 pilot. |
+| First auger (hackathon design) | Fig. 2a | [`first-auger/2026-04-24_f3e8aa4/archimedes-auger.scad`](first-auger/2026-04-24_f3e8aa4/archimedes-auger.scad) | #16 (merged) | `feature/archimedes-auger-attachment` | `f3e8aa4` | 2026-04-24 | A local Claude session: the commit, by Devora Najjar, has a `Co-Authored-By: Claude Sonnet 4.6` trailer, which names the model but not the tool | Second version of the 20 x 100 mm auger: conical funnel to a 3 mm exit, thicker top cap with wider loading slots, deeper M3 pilot. |
 | First auger to be printed and tested | Fig. 3b | [`first-auger/2026-05-13_5965950/archimedes-auger.scad`](first-auger/2026-05-13_5965950/archimedes-auger.scad) | #16 (merged) | `feature/archimedes-auger-attachment` | `5965950` | 2026-05-13 | GitHub Copilot coding agent, Claude Opus 4.7 | 250 x 25 mm one-piece auger with a central support shaft under the flight, added after the previous inner screw failed to print. `main` has the later 15 May version (`cad/auger/archimedes-auger.scad`, `3c4b80f`), not this one. |
 | Whole module from a single request | Fig. 2a | [`whole-module/cad_model.py`](whole-module/cad_model.py) | #35 (open) | `copilot/modular-single-channel-powder-doser-design` | `2ddc679` (head) | 2026-05-13 | GitHub Copilot coding agent, Claude Opus 4.7 | Fourth version of the single-channel module: lower pivot, one-piece bracket gusset, larger rotor pulley, balance and cup added for context. |
 | Bracket modelled from the team's dimensioned drawing (issue #46) | Fig. 2a, Fig. 3c, SI workflow figure | [`auger-bracket/cad_model.py`](auger-bracket/cad_model.py) | #47 (open) | `copilot/part-by-part-powder-doser` | `ff07420` | 2026-05-14 | GitHub Copilot coding agent, Claude Opus 4.7 | Fourth version of the split shaft-collar bracket, resized for the 25 mm auger of PR #16 (25.5 mm bore). The head (`2e5060d`, 15 May) later thickened the plate. |
@@ -43,7 +43,7 @@ means the commit is the PR's latest commit.
 
 | File | In the paper | PR | Branch | Commit | Date | Made by | What it is |
 |---|---|---|---|---|---|---|---|
-| [`zoo-design-studio/23-zds-transcript-editing-session.md`](zoo-design-studio/23-zds-transcript-editing-session.md) | Experimental section ("Zoo Design Studio transcripts"), SI "AI usage log" | #93 (open) | `copilot/zoo-design-studio-multi-doser` | `4c3a8bc` (last change to the file; head `0cf8552`) | 2026-06-10 | GitHub Copilot coding agent, from the video's auto-generated YouTube transcript | Byte-identical copy of `paper/background/23-zds-transcript-editing-session.md` on the PR branch. It is the edited transcript of two team members talking through a recorded Zoo Design Studio session (a gripper and an auger holder for the multi-doser; YouTube `DwFI1eQ_3bI`). |
+| [`zoo-design-studio/23-zds-transcript-editing-session.md`](zoo-design-studio/23-zds-transcript-editing-session.md) | Experimental section ("Zoo Design Studio transcripts"), SI "AI usage log" | #93 (open) | `copilot/zoo-design-studio-multi-doser` | `4c3a8bc` (last change to the file; head `0cf8552`) | 2026-06-10 | GitHub Copilot coding agent, from the video's auto-generated YouTube transcript | Copy of `paper/background/23-zds-transcript-editing-session.md` on the PR branch, byte-identical except that the share-tracking `si=` parameter was removed from its 17 YouTube links. It is the edited transcript of two team members talking through a recorded Zoo Design Studio session (a gripper and an auger holder for the multi-doser; YouTube `DwFI1eQ_3bI`). |
 
 PR #93 also has a 24 kB best-practices note
 (`paper/background/15-zoo-design-studio-multi-doser.md`), which is not copied
