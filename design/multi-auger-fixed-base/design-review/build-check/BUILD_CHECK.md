@@ -17,6 +17,10 @@ together as drawn. They are the hinge pins, the screws that hold the brackets to
 Each is a small change to one part. Beyond those, some steps have to happen in a set order, and one step needs the
 actuators powered (P4). The rest is listed so nobody is surprised at the bench.
 
+![P1-P4: the hinge pin, a bracket screw and a leg screw in section, and the clevis pin's room against tilt](build_check.png)
+
+*[`build_check_fig.py`](build_check_fig.py): sections through Ethan's 29 Dec parts, with the screws drawn in as they would sit.*
+
 ## Won't go together as drawn: fix before printing
 
 | # | Where | What the CAD shows | Fix |
