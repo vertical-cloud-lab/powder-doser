@@ -9,12 +9,26 @@ cross-powder dataset for the manuscript (PR #97) and the raw material for
 the future MPC/optimization work (issues #123/#130), which will pick its
 own parameters later.
 
-Code:
+Code: this page describes `battery_version` 1, which ran from 4 to 12 Aug 2026.
+Version 2 (20–21 Aug) added the balance artifact rejection and a best-effort tare,
+and version 3 (3–15 Sep) added Block H. All three are kept side by side; which runs
+used which, and the evidence, is in
+[`hardware/test-module/firmware/PROVENANCE.md`](../hardware/test-module/firmware/PROVENANCE.md#powder-battery-three-versions).
+The capture starts a run with `import powder_battery`, so copy an older version to
+the Pico under that name to run it.
 
-- Firmware: [`hardware/test-module/firmware/powder_battery.py`](../hardware/test-module/firmware/powder_battery.py)
-- Host capture + MongoDB upload: [`scripts/powder_battery_capture.py`](../scripts/powder_battery_capture.py)
-- Simulation tests (CI, no hardware): [`hardware/test-module/firmware/sim/test_powder_battery.py`](../hardware/test-module/firmware/sim/test_powder_battery.py),
+- Firmware: [`powder_battery_v1.py`](../hardware/test-module/firmware/powder_battery_v1.py) (version 1),
+  [`powder_battery_v2.py`](../hardware/test-module/firmware/powder_battery_v2.py) (version 2),
+  [`powder_battery.py`](../hardware/test-module/firmware/powder_battery.py) (version 3); pre-flight
+  [`battery_preflight_v1.py`](../hardware/test-module/firmware/battery_preflight_v1.py) (version 1) and
+  [`battery_preflight.py`](../hardware/test-module/firmware/battery_preflight.py) (versions 2 and 3)
+- Host capture + MongoDB upload: [`scripts/powder_battery_capture.py`](../scripts/powder_battery_capture.py) (version 1, plus the bench-video stamp),
+  [`scripts/powder_battery_capture_v2.py`](../scripts/powder_battery_capture_v2.py),
+  [`scripts/powder_battery_capture_v3.py`](../scripts/powder_battery_capture_v3.py)
+- Simulation tests (CI, no hardware): [`hardware/test-module/firmware/sim/test_powder_battery_v1.py`](../hardware/test-module/firmware/sim/test_powder_battery_v1.py)
+  (and `_v2.py`, and `test_powder_battery.py` for version 3),
   [`scripts/tests/test_powder_battery_capture.py`](../scripts/tests/test_powder_battery_capture.py)
+  (and `_v2.py`, `_v3.py`)
 
 ## The chosen tests
 

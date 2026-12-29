@@ -2,8 +2,9 @@
 
 This is the multi-channel REPL ``main.py`` for the bench rig described
 in ``hardware/test-module/README.md``.  It brings up the four actuators
-(stepper, ERM coin via DRV2605L, solenoid via DRV8871, dispensing-angle
-servo) and exposes a one-line-per-command serial REPL so the bench
+(stepper, ERM coin via DRV2605L, solenoid via DRV8871, and the dual
+dispensing-angle servos) and exposes a one-line-per-command serial REPL
+so the bench
 operator can exercise any single channel while the others stay idle.
 
 Target stack
@@ -28,6 +29,8 @@ Required modules on the Pico (upload alongside this file):
   - ``config.py``   (next to this file)
   - ``drv2605.py``  (next to this file)
   - ``tic.py``      (next to this file -- Tic T500 serial driver)
+  - ``scale.py``    (next to this file -- A&D HR-100A RS-232 driver)
+  - ``dosing.py``   (next to this file -- closed-loop dose controller)
 
 Wire-on commands (one per line over USB-serial):
     h            help
@@ -38,6 +41,9 @@ Wire-on commands (one per line over USB-serial):
     t            tap (run TAP_COUNT solenoid pulses)
     a <deg>      smoothly move dispensing-angle servo to <deg>
     p <name>     smoothly move servo to a preset (horizontal/tilt/vertical/tip)
+    w            read the scale (one weighing datum)
+    z            re-zero (tare) the scale
+    g <grams>    closed-loop dose: auger to ~90 %, tap to the target mass
     !            emergency stop -- de-energise everything
 """
 
@@ -47,11 +53,9 @@ import time
 from machine import I2C, Pin, PWM, UART
 
 import config
+import dosing
+import scale as scale_mod
 import tic
-
-# Module-level poll object for MicroPython (functions can't have new
-# attributes on MicroPython function objects). See _readline_nonblocking.
-_readline_poll = None
 
 
 # ---------------------------------------------------------------------------
@@ -113,6 +117,18 @@ class Stepper:
         t.set_max_decel(accel)
         t.halt_and_set_position(0)
         self._position = 0
+        if self._idle_deenergize():
+            # A Pico soft-reset doesn't power-cycle the Tic, so the motor
+            # may still be energised (and heating) from the previous
+            # session -- start every boot with the coils off.
+            t.deenergize()
+
+    @staticmethod
+    def _idle_deenergize():
+        # getattr so a stale config.py on flash degrades to the default
+        # (cool-running) behaviour instead of crashing the rig -- same
+        # rationale as the scale bring-up guard.
+        return getattr(config, "STEPPER_IDLE_DEENERGIZE", True)
 
     def set_speed(self, rpm):
         # Tic speed unit = 1/10000 microstep per second.
@@ -138,6 +154,10 @@ class Stepper:
         self._position += delta
         self.tic.set_target_position(self._position)
         self._wait_estimated_time(delta)
+        if self._idle_deenergize():
+            # No holding torque needed between moves; the Tic keeps its
+            # settings and position, and the next move re-energises.
+            self.enable(False)
 
     def _wait_estimated_time(self, delta):
         # The Tic T500's TX line proved unreliable at reporting position
@@ -219,11 +239,19 @@ class Tap:
 
 
 # ---------------------------------------------------------------------------
-# Dispensing-angle servo (hobby servo on Pico GPIO via 50 Hz PWM).
+# Dispensing-angle servos (two hobby servos on Pico GPIOs via 50 Hz PWM).
 # ---------------------------------------------------------------------------
 
 class Servo:
-    """Hobby servo with smooth interpolated motion.
+    """Two hobby servos on the dispensing-angle axis, moving in unison.
+
+    Two servos sit on opposite sides of the baseplate and rotate the
+    auger together off a single logical angle command (there is no
+    independent control).  Because they face opposite directions, servo 2
+    is driven with the mirror-image angle of servo 1 -- reflected about
+    the midpoint of the configured range -- whenever
+    ``config.SERVO2_INVERT`` is True, so both servos tilt the doser the
+    same physical way.
 
     Every angle command is ramped from the current position to the
     target at ``config.SERVO_SPEED_DEG_PER_S`` deg/s, updated at
@@ -236,16 +264,24 @@ class Servo:
     PERIOD_US = 20_000  # 50 Hz
 
     def __init__(self):
-        self.pwm = _pwm(config.PIN_SERVO_SIG, freq=50, duty=0.0)
+        self.pwm1 = _pwm(config.PIN_SERVO_SIG, freq=50, duty=0.0)
+        self.pwm2 = _pwm(config.PIN_SERVO_SIG2, freq=50, duty=0.0)
         self.angle = float(config.SERVO_DEFAULT_DEG)
-        # Seed the PWM at the default angle so the servo doesn't jump
-        # from 0 on its first interpolated move.
+        # Seed both PWMs at the default angle so the servos don't jump
+        # from 0 on their first interpolated move.
         self._write_angle(self.angle)
         # Re-issue through the smooth path so a freshly powered (but
-        # already-centred) servo still ramps gently into position.
+        # already-centred) pair still ramps gently into position.
         self.move_to(config.SERVO_DEFAULT_DEG)
 
-    def _write_angle(self, angle_deg):
+    def _mirror(self, angle_deg):
+        """Angle for servo 2: mirror of servo 1 when inverted."""
+        if config.SERVO2_INVERT:
+            return ((config.SERVO_MIN_ANGLE_DEG + config.SERVO_MAX_ANGLE_DEG)
+                    - angle_deg)
+        return angle_deg
+
+    def _angle_to_duty(self, angle_deg):
         span = config.SERVO_MAX_ANGLE_DEG - config.SERVO_MIN_ANGLE_DEG
         frac = ((angle_deg - config.SERVO_MIN_ANGLE_DEG) / span
                 if span else 0)
@@ -253,7 +289,12 @@ class Servo:
                     + frac * (config.SERVO_MAX_PULSE_US
                               - config.SERVO_MIN_PULSE_US))
         duty = pulse_us / self.PERIOD_US
-        self.pwm.duty_u16(int(duty * 65535))
+        return int(duty * 65535)
+
+    def _write_angle(self, angle_deg):
+        # Both servos move in unison; servo 2 takes the mirrored angle.
+        self.pwm1.duty_u16(self._angle_to_duty(angle_deg))
+        self.pwm2.duty_u16(self._angle_to_duty(self._mirror(angle_deg)))
 
     def move_to(self, angle_deg):
         target = max(config.SERVO_MIN_ANGLE_DEG,
@@ -281,6 +322,33 @@ class Servo:
 
 
 # ---------------------------------------------------------------------------
+# Scale (A&D HR-100A over RS-232C via the Waveshare Pico-2CH-RS232 on UART0)
+#
+# The balance idles silently; the firmware polls it with `Q` requests and
+# parses the A&D standard-format replies (`ST,+00012.345  g`).  All the
+# protocol logic lives in ``scale.py``; this class just owns the UART.
+# ---------------------------------------------------------------------------
+
+# config attributes the scale/dosing channel needs; if any are absent the
+# Pico is almost certainly running a stale config.py that predates the
+# RS-232 work (the usual cause of `AttributeError: ... 'SCALE_UART_ID'`).
+_SCALE_CONFIG_KEYS = (
+    "SCALE_UART_ID", "PIN_SCALE_TX", "PIN_SCALE_RX",
+    "SCALE_BAUD", "SCALE_BITS", "SCALE_PARITY", "SCALE_STOP",
+)
+
+
+class Scale(scale_mod.AndScale):
+    def __init__(self):
+        # Non-blocking UART (timeout=0) is required: the driver's own
+        # poll loops do the pacing, and a blocking hardware timeout
+        # stretched every silent-link read ~50x (PR #100 "runs forever").
+        uart = scale_mod.open_uart(config, UART, Pin)
+        super().__init__(uart,
+                         response_timeout_ms=config.SCALE_RESPONSE_TIMEOUT_MS)
+
+
+# ---------------------------------------------------------------------------
 # Top-level test rig
 # ---------------------------------------------------------------------------
 
@@ -294,6 +362,9 @@ HELP = (
     "  t            tap (TAP_COUNT solenoid pulses)\n"
     "  a <deg>      servo to <deg>\n"
     "  p <preset>   servo to named preset\n"
+    "  w            weigh (read the scale once)\n"
+    "  z            re-zero (tare) the scale\n"
+    "  g <grams>    closed-loop dose to <grams> (auger + tap trim)\n"
     "  !            emergency stop\n"
 )
 
@@ -305,7 +376,36 @@ class Rig:
         self.vib = Vibration()
         self.tap = Tap()
         self.servo = Servo()
+        self.scale = self._bring_up_scale()
+        self.doser = (dosing.Doser(self.stepper, self.tap, self.scale, config)
+                      if self.scale is not None else None)
         print("[rig] ready -- type 'h' for help")
+
+    def _bring_up_scale(self):
+        """Bring up the scale, but never let it take down the whole REPL.
+
+        A missing scale -- whether from a stale ``config.py`` (no
+        ``SCALE_*`` keys) or an unresponsive/un-wired balance -- used to
+        raise out of ``Rig.__init__`` and block the rig entirely.  Mirror
+        the haptics channel instead: warn with a pointed message and run
+        with the scale (and dosing) disabled so the other channels and the
+        REPL stay usable.  Returns the ``Scale`` instance or ``None``.
+        """
+        missing = [k for k in _SCALE_CONFIG_KEYS if not hasattr(config, k)]
+        if missing:
+            print("[scale] config.py is missing {}; the Pico is likely "
+                  "running an OLD config.py.  Re-upload ALL firmware files "
+                  "(MicroPico: 'Upload project to Pico'), then soft-reset "
+                  "(Ctrl+D).  Scale + dosing disabled.".format(
+                      ", ".join(missing)))
+            return None
+        try:
+            return Scale()
+        except Exception as exc:
+            print("[scale] unavailable ({}); scale + dosing disabled.  "
+                  "Run tests/test_scale_contact.py to check the link."
+                  .format(exc))
+            return None
 
     def state(self):
         print(
@@ -331,13 +431,36 @@ class Rig:
             ))
         print(
             "servo: angle={a:.1f}, range=[{lo}..{hi}], "
-            "speed={s} deg/s, presets={p}".format(
+            "speed={s} deg/s, dual (GP{p1}+GP{p2}, invert={inv}), "
+            "presets={p}".format(
                 a=self.servo.angle,
                 lo=config.SERVO_MIN_ANGLE_DEG,
                 hi=config.SERVO_MAX_ANGLE_DEG,
                 s=config.SERVO_SPEED_DEG_PER_S,
+                p1=config.PIN_SERVO_SIG,
+                p2=config.PIN_SERVO_SIG2,
+                inv=config.SERVO2_INVERT,
                 p=list(config.SERVO_PRESETS),
             ))
+        if self.scale is None:
+            print("scale: unavailable -- see boot message "
+                  "(re-upload config.py / check wiring)")
+        else:
+            print(
+                "scale: UART{u} @ {baud} {bits}{par}{stop} (GP{tx}/GP{rx}), "
+                "dose: coarse to {cf:.0%}, tol +/-{tol} g, "
+                "{tpb} taps/burst".format(
+                    u=config.SCALE_UART_ID,
+                    baud=config.SCALE_BAUD,
+                    bits=config.SCALE_BITS,
+                    par={0: "N", 1: "O", 2: "E"}[config.SCALE_PARITY],
+                    stop=config.SCALE_STOP,
+                    tx=config.PIN_SCALE_TX,
+                    rx=config.PIN_SCALE_RX,
+                    cf=config.DOSE_COARSE_FRACTION,
+                    tol=config.DOSE_TOLERANCE_G,
+                    tpb=config.DOSE_TAPS_PER_BURST,
+                ))
 
     def emergency_stop(self):
         print("[rig] EMERGENCY STOP")
@@ -349,6 +472,13 @@ class Rig:
             except Exception:
                 pass
             self.vib.enable_pin.value(0)
+
+    def _scale_ready(self):
+        if self.scale is None:
+            print("[scale] unavailable -- see boot message "
+                  "(re-upload config.py / check wiring)")
+            return False
+        return True
 
     def handle(self, line):
         line = line.strip()
@@ -377,12 +507,42 @@ class Rig:
                         arg, list(config.SERVO_PRESETS)))
                     return
                 self.servo.move_to(config.SERVO_PRESETS[arg])
+            elif cmd == "w":
+                if not self._scale_ready():
+                    return
+                reading = self.scale.read()
+                if reading is None:
+                    print("[scale] no response -- check wiring / baud "
+                          "(see README scale section)")
+                else:
+                    print("[scale] {} {} {}".format(
+                        reading.status, reading.grams, reading.unit))
+            elif cmd == "z":
+                if not self._scale_ready():
+                    return
+                self.scale.zero()
+                print("[scale] re-zeroed")
+            elif cmd in ("g", "dose"):
+                if self.doser is None:
+                    print("[scale] unavailable -- dosing needs the scale; "
+                          "see boot message")
+                    return
+                target = float(arg)
+                result = self.doser.dose(target)
+                print("[rig] dose finished: {!r}".format(result))
             elif cmd in ("!", "stop"):
                 self.emergency_stop()
             else:
                 print("unknown command {!r}; 'h' for help".format(cmd))
         except Exception as exc:
             print("[rig] command failed: {!r}".format(exc))
+
+
+# Lazily-built uselect.poll() watching sys.stdin.  Kept at module level:
+# MicroPython function objects don't accept attribute assignment, so the
+# CPython idiom of caching this on the function itself raises
+# AttributeError on the Pico.
+_stdin_poll = None
 
 
 def _readline_nonblocking(buf=[""]):
@@ -392,16 +552,16 @@ def _readline_nonblocking(buf=[""]):
     loop doesn't block while waiting for the operator to finish typing
     the next command.
     """
-    global _readline_poll
+    global _stdin_poll
     try:
         import uselect
     except ImportError:
         # CPython fallback (no non-blocking stdin): just read a line.
         return sys.stdin.readline().rstrip("\r\n")
-    if _readline_poll is None:
-        _readline_poll = uselect.poll()
-        _readline_poll.register(sys.stdin, uselect.POLLIN)
-    if not _readline_poll.poll(0):
+    if _stdin_poll is None:
+        _stdin_poll = uselect.poll()
+        _stdin_poll.register(sys.stdin, uselect.POLLIN)
+    if not _stdin_poll.poll(0):
         return None
     ch = sys.stdin.read(1)
     if ch in ("\r", "\n"):
