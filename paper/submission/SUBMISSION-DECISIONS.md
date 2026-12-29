@@ -236,6 +236,13 @@ logs are in the repository or the release.
 - [ ] Add the board files of the PCB on the tested rig, and a wiring diagram
 - [ ] Make the Onshape document public (it was private on 8 Oct)
 
+**Status, 29 Dec:** #74 and #170 are merged. PR #241 (open) adds the AI-modelled CAD
+(`cad/ai-modeled/`), the 27 later raw runs, and the controller and drivers that ran. No PCB
+board files or wiring diagram exist in the repository yet: the paper claims only the Gerber
+files, and asks Luke and Will for the rest. Every per-part Onshape document linked from the
+project page answers Onshape's public API without a login; only the multi-doser drafts (v7 to
+v10) are private, and the paper doesn't cite them.
+
 ### 11. Zenodo DOI and code version
 
 **Choose one.** DD wants DOIs for the current and archived code versions in the Data

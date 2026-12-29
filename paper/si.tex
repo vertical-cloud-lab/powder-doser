@@ -232,7 +232,7 @@ Auger & Upright, threaded (cap) end up; organic supports on the build plate only
 \small
 \caption{Connections to the Raspberry Pi Pico~W, from the pin assignments in the
 firmware's \texttt{config.py} as it was on the rig (read from the Pico's flash on
-29 September 2026; pull request \#166). Every signal uses GP0--GP15, so the same
+29 September 2026; now in \texttt{hardware/test-module/firmware/}). Every signal uses GP0--GP15, so the same
 firmware runs on a Pico or a Pico~W.}
 \label{tbl:pins}
 \begin{tabular}{llp{9.4cm}}
@@ -264,7 +264,7 @@ and the Pico restarts running MicroPython.
 \item Copy the firmware files to the Pico's file system, for example with
 \texttt{mpremote}: \texttt{mpremote fs cp config.py tic.py scale.py drv2605.py
 main.py :} for the drivers and the command interface, and the dosing controller
-(\texttt{main\_three\_phase.py}) beside them. \texttt{main.py} runs at power-up
+(\texttt{main\_three\_phase.py}, with \texttt{balance\_filter.py}) beside them. \texttt{main.py} runs at power-up
 and takes one-line commands over USB serial: \texttt{h} (help), \texttt{s} (state),
 \texttt{r} $\langle$degrees$\rangle$ (turn the auger), \texttt{t} (tap),
 \texttt{a} $\langle$degrees$\rangle$ (tilt), and \texttt{!} (stop everything).
@@ -282,9 +282,12 @@ test above.
 \end{enumerate}
 The test protocols are in \texttt{hardware/test-module/firmware/} in the repository.
 The dosing controller and its drivers, which the protocols import
-(\texttt{main\_three\_phase.py}, \texttt{config.py}, \texttt{tic.py},
-\texttt{scale.py} and \texttt{drv2605.py}), are in pull requests \#100 and \#166,
-which also give these steps in more detail.
+(\texttt{main\_three\_phase.py}, \texttt{balance\_filter.py}, \texttt{config.py},
+\texttt{tic.py}, \texttt{scale.py} and \texttt{drv2605.py}), are in the same folder in
+the versions that ran in the tests; its \texttt{PROVENANCE.md} names the commit each
+came from and matches them to the file hashes that the session logs record. The
+command interface on the rig was the later \texttt{main.py} of pull request \#100,
+which, with pull request \#166, also gives these steps in more detail.
 
 \begin{figure}[htbp]
 \centering

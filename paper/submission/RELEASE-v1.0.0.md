@@ -34,19 +34,19 @@ uploaded.
 
 ## Before tagging
 
-The workflow archives only the git tree of the tag. These are cited by the paper but are not on
-`main` (checked 29 Dec, after PRs #131 and #170 merged), and would be missing from the archive:
+The workflow archives only the git tree of the tag. Checked 29 Dec: PRs #74 (design log), #131
+(test records and scripts), #170 (Fusion 360 STEP files, assembly) and #224 (four authors) are
+merged. Still open, and needed before tagging:
 
-- the design log (PR #74);
-- the raw test-protocol records of the 13-powder campaign from 11 August on (27 runs, 233 files
-  under `data/battery/`), still only on the branch `claude/issue-116-20260915-1622`. PR #131,
-  merged on 29 Dec, brought the other runs. `scripts/zenodo_dataset.py` bundles all of them
-  with the tidy data as a separate Zenodo **dataset** (tested on the sandbox, records 627392 and
-  627395). `python scripts/zenodo_dataset.py upload --production --license cc-by-4.0` leaves a
-  production draft with a reserved DOI for a person to publish; cite that DOI too;
-- the dosing controller and drivers that the merged test protocols import
-  (`main_three_phase.py`, `config.py`, `tic.py`, `scale.py`, `drv2605.py`; PRs #100 and #166), the
-  AI parts' CAD source (open PR branches), and the Zoo Design Studio transcript (PR #93);
+- PR #241: the raw test-protocol records from 11 August on (27 runs, 231 files under
+  `data/battery/`), the controller and drivers in the versions that ran (`main_three_phase.py`,
+  `balance_filter.py`, `config.py`, `tic.py`, `scale.py`, `drv2605.py`, with `PROVENANCE.md`), the
+  AI-modelled parts' CAD source and the Zoo Design Studio transcript (`cad/ai-modeled/`), and the
+  fix that makes #131's compare script reproduce `flow_then_vs_now.csv`.
+  `scripts/zenodo_dataset.py` bundles all the runs with the tidy data as a separate Zenodo
+  **dataset** (tested on the sandbox, records 627392 and 627395).
+  `python scripts/zenodo_dataset.py upload --production --license cc-by-4.0` leaves a production
+  draft with a reserved DOI for a person to publish; cite that DOI too;
 - not the AI session logs (760 MB, assets of the draft release "AI session logs archive"). Sterling
   (29 Dec): they go in their own Zenodo record after a review that isn't finished, so they are not
   part of v1.0.0, and the paper says only that the prompts and replies are public in the GitHub
