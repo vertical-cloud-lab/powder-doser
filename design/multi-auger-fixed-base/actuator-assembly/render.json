@@ -1,0 +1,101 @@
+{
+ "what": "Renders of the tri-star with its P16-200s and hardware; see render_actuators.py",
+ "plates_tilt_deg": 43.27,
+ "bench_z_mm": -396.0,
+ "modules": [
+  {
+   "clevis": "MPo/PdTjl8922B2f2",
+   "leg": "IetE80i2M954mXDk4",
+   "from_onshape": true,
+   "turned_deg": 0.0,
+   "rear_pin": [
+    223.868,
+    -129.25,
+    -236.0
+   ],
+   "clevis_pin": [
+    130.094,
+    -75.11,
+    86.737
+   ],
+   "hole_to_hole": 340.417,
+   "rod_out": 93.017,
+   "housing_pin_error": 0.0,
+   "rod_pin_error": 0.0
+  },
+  {
+   "clevis": "In2Ly/PRJZRrueztk",
+   "leg": "IiQAeDDvOk43/B52s",
+   "from_onshape": false,
+   "turned_deg": 120.0,
+   "rear_pin": [
+    0.0,
+    258.5,
+    -236.0
+   ],
+   "clevis_pin": [
+    -0.0,
+    150.22,
+    86.737
+   ],
+   "hole_to_hole": 340.417,
+   "rod_out": 93.017,
+   "housing_pin_error": 0.0,
+   "rod_pin_error": 0.0
+  },
+  {
+   "clevis": "Ik2jGYqjYmyHSt80w",
+   "leg": "Moshf9jWFn2H18Mg8",
+   "from_onshape": false,
+   "turned_deg": -120.0,
+   "rear_pin": [
+    -223.868,
+    -129.25,
+    -236.0
+   ],
+   "clevis_pin": [
+    -130.094,
+    -75.11,
+    86.737
+   ],
+   "hole_to_hole": 340.417,
+   "rod_out": 93.017,
+   "housing_pin_error": 0.0,
+   "rod_pin_error": 0.0
+  }
+ ],
+ "balance_clearance": {
+  "mm": 63.1,
+  "balance_part": "lid handle, knob and latch",
+  "station_part": "M4 x 25 countersunk",
+  "at": [
+   56.0,
+   102.0,
+   -81.0
+  ]
+ },
+ "parts_from_onshape": 36,
+ "local_parts": 81,
+ "hardware_pieces": 72,
+ "api": {
+  "stl_exports": 0,
+  "http_requests_incl_redirects": 0,
+  "note": "0 when the STL cache in /tmp/render_cache is warm"
+ },
+ "hardware_positions": [
+  "Positions of the hardware drawn here (mm):",
+  "  clevis block to plate: 2 x M3 x 10 socket head, clevis-block frame (+-11, 8), heads on the floor's top face",
+  "    (z = +6), ends flush with the pad's underside; M3 nuts pulled up into the hex pockets (z -3.8 to -1.4);",
+  "  leg head to base: 4 x M4 x 25 countersunk (ISO 10642), leg frame (+-25, 100) and (+-25, 126), heads 0.2 below",
+  "    the shelf top in the 90 deg countersink (24 Nov), M4 nuts pulled up into the arm's traps (z -14.8 to -11.6);",
+  "  height pin: M5 x 40 hex bolt along y through the sleeve at z = -130 (leg frame), head on the sleeve's inner",
+  "    face, a wing nut on the outer face;",
+  "  foot: M4 x 35 socket head along x through the foot's socket and the tube (foot frame y 301.8, z -324), head",
+  "    on the socket's -x face, M4 nyloc on the +x face;",
+  "  hinges (ESTIMATED: the drawings don't say how the M5 is held): per module 2 x M5 x 25 socket head, one through",
+  "    each tower into its knuckle, heads on the towers' outer faces, ending at the knuckles' inner ends.  No nut is",
+  "    drawn: the auger passes within about 1 mm of a nut there.",
+  "  hex nuts are turned to sit square in the printed traps (flats facing the trap's flats)."
+ ],
+ "seconds": 70.4
+}
