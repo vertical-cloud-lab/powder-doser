@@ -1,0 +1,388 @@
+1
+00:00:00,600 --> 00:00:06,150
+This is the pre-read for next Tuesday's design review of the tri-auger powder doser.
+
+2
+00:00:06,500 --> 00:00:11,499
+In about seven minutes, it covers why we're building it, how it goes together, how it
+
+3
+00:00:11,499 --> 00:00:15,675
+doses, what it costs, and the decisions we need to make in the meeting.
+
+4
+00:00:16,025 --> 00:00:19,336
+Please watch it before the meeting, so we can spend the
+
+5
+00:00:19,336 --> 00:00:22,225
+hour on questions rather than on a presentation.
+
+6
+00:00:23,733 --> 00:00:27,416
+Today's doser holds one auger. To make a blend of three
+
+7
+00:00:27,416 --> 00:00:31,233
+powders, someone swaps the auger by hand between powders.
+
+8
+00:00:31,583 --> 00:00:35,804
+The tri-auger keeps three augers loaded over one beaker, so ten
+
+9
+00:00:35,804 --> 00:00:39,958
+three-powder blends take ten hands-on steps instead of thirty.
+
+10
+00:00:40,308 --> 00:00:45,921
+For scale, a commercial doser like the Mettler Toledo Quantos costs tens of thousands
+
+11
+00:00:45,921 --> 00:00:50,608
+of dollars. This station's parts come to about eight hundred and sixty.
+
+12
+00:00:52,108 --> 00:00:57,275
+Here is the station. Three doser modules sit a hundred and twenty degrees apart on
+
+13
+00:00:57,275 --> 00:01:01,433
+a one-piece printed base, with their outlets over a single beaker.
+
+14
+00:01:01,783 --> 00:01:07,010
+Each module keeps today's auger, cap, rear bracket, NEMA 11 stepper and
+
+15
+00:01:07,010 --> 00:01:11,133
+drive pinion. The servo and the big tilt gears are gone.
+
+16
+00:01:11,483 --> 00:01:17,565
+Instead, an Actuonix P16 linear actuator with a two hundred millimetre stroke pushes on a
+
+17
+00:01:17,565 --> 00:01:22,758
+clevis block under each mounting plate, and tilts the plate about its hinge.
+
+18
+00:01:23,108 --> 00:01:26,107
+Three telescoping aluminium legs hold the base
+
+19
+00:01:26,107 --> 00:01:28,583
+high enough to stand over the balance.
+
+20
+00:01:30,083 --> 00:01:34,858
+This is Ethan's Onshape assembly as it is today, the fourth of December.
+
+21
+00:01:35,208 --> 00:01:39,070
+Since the poster renders on the first, all three actuators have
+
+22
+00:01:39,070 --> 00:01:42,748
+been added to the Onshape pattern, and the plates now sit at
+
+23
+00:01:42,748 --> 00:01:46,058
+nineteen degrees, with each rod forty millimetres out.
+
+24
+00:01:46,408 --> 00:01:49,458
+No printed part has changed shape since then.
+
+25
+00:01:50,958 --> 00:01:54,983
+Here's every part, pulled apart along the direction it goes on.
+
+26
+00:01:55,333 --> 00:01:59,751
+First, the plates come back to level. Then the screws, nuts and pins
+
+27
+00:01:59,751 --> 00:02:03,975
+back out, the auger, brackets, stepper and solenoid lift off each
+
+28
+00:02:03,975 --> 00:02:07,158
+plate, and the plates, actuators and legs follow.
+
+29
+00:02:07,508 --> 00:02:12,375
+Per station, that's one base, three identical modules with their legs and
+
+30
+00:02:12,375 --> 00:02:16,508
+actuators, and eighty-four screws, nuts and pins in the model.
+
+31
+00:02:18,025 --> 00:02:22,733
+Coloured by where each part comes from, the blue parts are new prints: the base,
+
+32
+00:02:22,733 --> 00:02:26,500
+the leg heads, the feet, the clevis blocks and the tap brackets.
+
+33
+00:02:26,850 --> 00:02:31,078
+The orange mounting plate is today's plate with its gears removed.
+
+34
+00:02:31,078 --> 00:02:35,178
+Grey parts reuse today's designs, and the dark parts are bought:
+
+35
+00:02:35,178 --> 00:02:38,125
+the actuators, the leg tubes and the hardware.
+
+36
+00:02:38,475 --> 00:02:41,642
+So most of the new risk sits in the blue and orange
+
+37
+00:02:41,642 --> 00:02:44,250
+parts, and in how they meet the actuators.
+
+38
+00:02:45,758 --> 00:02:50,458
+Each module doses the way today's doser does: tilt, rotate, tap.
+
+39
+00:02:50,808 --> 00:02:54,975
+The actuator tilts the plate to forty degrees, running its rod from
+
+40
+00:02:54,975 --> 00:02:58,208
+about four and a half to eighty-six millimetres out.
+
+41
+00:02:58,558 --> 00:03:02,338
+The stepper turns the auger through a twenty to forty-four tooth
+
+42
+00:03:02,338 --> 00:03:05,882
+gear pair, and the powder screws out of the outlet. Then the
+
+43
+00:03:05,882 --> 00:03:08,658
+solenoid taps the tube for the last few grains.
+
+44
+00:03:09,008 --> 00:03:13,983
+The modules can dose one at a time, or all three together into the same beaker.
+
+45
+00:03:14,333 --> 00:03:18,088
+One caution: the balance only weighs the total, so the last
+
+46
+00:03:18,088 --> 00:03:21,333
+milligrams of each powder have to go one at a time.
+
+47
+00:03:22,833 --> 00:03:29,116
+The station stands over an A&D HR-250AZ analytical balance, with a two hundred and
+
+48
+00:03:29,116 --> 00:03:34,708
+fifty millilitre beaker on a printed column, its rim just under the base.
+
+49
+00:03:35,058 --> 00:03:39,619
+In the model, the beaker clears the base by about five millimetres, and the
+
+50
+00:03:39,619 --> 00:03:44,058
+balance, with its lid off, clears the station by sixty-eight millimetres.
+
+51
+00:03:44,408 --> 00:03:48,243
+The column and the beaker weigh about a hundred and eighty grams
+
+52
+00:03:48,243 --> 00:03:52,017
+together, which leaves about seventy grams of the balance's two
+
+53
+00:03:52,017 --> 00:03:54,833
+hundred and fifty-two gram capacity for powder.
+
+54
+00:03:56,333 --> 00:03:59,708
+The bill of materials comes to about eight hundred and
+
+55
+00:03:59,708 --> 00:04:02,583
+sixty dollars per station, before the balance.
+
+56
+00:04:02,933 --> 00:04:08,027
+The three actuators and their control boards are more than half of that.
+
+57
+00:04:08,027 --> 00:04:12,838
+Reading the actuators' potentiometers on the Pico, and using TMC2209
+
+58
+00:04:12,838 --> 00:04:16,658
+stepper drivers, could save about two hundred dollars.
+
+59
+00:04:17,008 --> 00:04:20,665
+The printed parts take about two and a quarter kilograms
+
+60
+00:04:20,665 --> 00:04:23,733
+of PLA, and the three leg heads are most of it.
+
+61
+00:04:25,233 --> 00:04:29,286
+The meeting should settle one gate: whether to print and build a
+
+62
+00:04:29,286 --> 00:04:32,958
+first article, and if so, one module or the whole station.
+
+63
+00:04:33,308 --> 00:04:38,282
+Around that, there are six smaller decisions: how to drive the actuators, which
+
+64
+00:04:38,282 --> 00:04:43,192
+stepper drivers to use, the power supply, whether to dose all three powders at
+
+65
+00:04:43,192 --> 00:04:47,158
+once, the vessel and its tare, and what to fix before printing.
+
+66
+00:04:48,667 --> 00:04:52,985
+The checks on issue #204 left a short fix list. Three items were
+
+67
+00:04:52,985 --> 00:04:56,967
+re-measured on today's parts, and all three are still open.
+
+68
+00:04:57,317 --> 00:05:01,310
+The leg screw holes in the base have a shallow counterbore instead of
+
+69
+00:05:01,310 --> 00:05:05,304
+a countersink, so the flat-head screws would stand proud, right where
+
+70
+00:05:05,304 --> 00:05:07,967
+the plate clears the shelf by two millimetres.
+
+71
+00:05:08,317 --> 00:05:13,060
+The U-bracket pocket gives the bracket almost two millimetres of play, and the
+
+72
+00:05:13,060 --> 00:05:16,892
+clevis block's nut pockets come within a millimetre of its end.
+
+73
+00:05:17,242 --> 00:05:20,734
+Also open: the rear pin screw is a little short for a
+
+74
+00:05:20,734 --> 00:05:24,556
+nylon-insert nut, the actuator travel limits aren't set in
+
+75
+00:05:24,556 --> 00:05:28,642
+Onshape, and nobody has decided how the hinge screws are held.
+
+76
+00:05:28,992 --> 00:05:34,059
+And some things aren't in the model at all yet: the stepper and bracket screws, the
+
+77
+00:05:34,059 --> 00:05:38,517
+cables over the full tilt, a box for the electronics, and a power switch.
+
+78
+00:05:40,033 --> 00:05:43,083
+The meeting borrows a few proven practices.
+
+79
+00:05:43,433 --> 00:05:47,274
+It starts with the written pre-read, read in silence, the way
+
+80
+00:05:47,274 --> 00:05:50,233
+Amazon starts meetings with its six-page memos.
+
+81
+00:05:50,583 --> 00:05:54,562
+Then a checklist walk-through, which finds problems without trying
+
+82
+00:05:54,562 --> 00:05:58,541
+to fix them in the room, and a pre-mortem, where everyone imagines
+
+83
+00:05:58,541 --> 00:06:01,133
+the project has failed and writes down why.
+
+84
+00:06:01,483 --> 00:06:05,858
+We finish with decisions and actions, each with an owner and a date.
+
+85
+00:06:07,367 --> 00:06:12,230
+Much of this design's concept work, clearance checks, renders and costing
+
+86
+00:06:12,230 --> 00:06:17,094
+was done by an AI agent, Claude, working from Ethan's comments on GitHub,
+
+87
+00:06:17,094 --> 00:06:20,492
+while Ethan built and refined the parts in Onshape.
+
+88
+00:06:20,842 --> 00:06:25,097
+That changes what we check. Every number in the pre-read should have a
+
+89
+00:06:25,097 --> 00:06:29,412
+source, the key calculations should be redone by hand, and the geometry
+
+90
+00:06:29,412 --> 00:06:33,242
+should be checked against datasheets and calipers, not renders.
+
+91
+00:06:33,592 --> 00:06:37,174
+Studies of AI-assisted work also find that people tend to
+
+92
+00:06:37,174 --> 00:06:41,134
+over-trust it. So in the meeting, each of us should say what we
+
+93
+00:06:41,134 --> 00:06:44,842
+checked ourselves, and the people, not the agent, sign off.
+
+94
+00:06:46,342 --> 00:06:50,608
+Before Tuesday, please look over the exploded views and the bill
+
+95
+00:06:50,608 --> 00:06:54,808
+of materials in the pull request linked in the description, and
+
+96
+00:06:54,808 --> 00:06:57,742
+add any questions as comments on issue #228.
+
+97
+00:06:58,092 --> 00:07:00,242
+Thanks, and see you Tuesday.
+

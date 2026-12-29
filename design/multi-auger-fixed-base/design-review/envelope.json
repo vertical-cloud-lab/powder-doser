@@ -1,0 +1,59 @@
+{
+  "leg_setting_mm": {
+    "drawn_in_stl": 340.0,
+    "in_assembly_2026-12-04": [
+      390.0,
+      390.0,
+      390.0
+    ],
+    "range": [
+      310,
+      400
+    ],
+    "note": "the shelf's underside above the bench; 10 mm steps (../README.md, leg unit)"
+  },
+  "plan_mm": {
+    "feet_circle_diameter": 666.3,
+    "box_in_assembly_frame": [
+      604.7,
+      523.7
+    ],
+    "far_cap_from_front_wall": {
+      "two_legs_in_front": 451,
+      "one_leg_in_front": 461
+    }
+  },
+  "height_mm": {
+    "caps_above_shelf_underside_at_90": 284.0,
+    "caps_above_shelf_underside_at_0": 67.0,
+    "overall_at_90_as_set": 674,
+    "overall_at_0_as_set": 457,
+    "overall_at_90_range": [
+      594.0,
+      684.0
+    ],
+    "source": "../stands.json (#204's stand study, same modules and hinge height)"
+  },
+  "largest_pieces_mm": {
+    "base": "320.5 x 280.2 x 52.25 (../README.md)",
+    "leg_head": "281.8 x 226.1 x 64 (../leg_unit.json)",
+    "leg_tube": "20 x 20 x 280",
+    "hr250az_balance": "198 x 294 x 315 (A&D)"
+  },
+  "example_glovebox_unilab": {
+    "inside_mm": {
+      "width": [
+        1200,
+        1950
+      ],
+      "height": 920,
+      "depth": 780
+    },
+    "main_antechamber_mm": {
+      "diameter": 390,
+      "length": 600
+    },
+    "glove_port_diameter_mm": 220,
+    "source": "https://condor.depaul.edu/jmaresh/instruments/Instruments/Glove%20Box/Unilab.pdf"
+  }
+}

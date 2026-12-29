@@ -1,0 +1,42 @@
+subsystem,item,spec,qty,status,make_buy,unit_usd,ext_usd,grams_each,source,in_cad,notes
+Structure,Tri-star base,"one print, three hinge pairs",1,New print,Print (PLA),3.46,3.46,173,"232.48 cm3 solid in Onshape, x 60% fill x 1.24 g/cm3, $20/kg",yes,Ethan's Onshape part; check the leg holes' countersink (see the review list)
+Structure,Leg head,"printed head with arm, sleeve and the actuator's tab",3,New print,Print (PLA),11.03,33.08,551,"741.12 cm3 solid in Onshape, x 60% fill x 1.24 g/cm3, $20/kg",yes,the biggest print: 3 of them are about 1.65 kg of the station's PLA
+Structure,Foot,printed,3,New print,Print (PLA),0.43,1.29,21,"28.84 cm3 solid in Onshape, x 60% fill x 1.24 g/cm3, $20/kg",yes,
+Structure,Leg tube,"aluminium square tube 20 x 20 x 1.5 mm, 280 mm long",3,Bought,Buy,5.0,15.0,,estimate,yes,the $15 is an estimate for all three
+Module,Mounting plate,today's plate without its gears,3,Modified print,Print (PLA),0.89,2.66,44,"59.68 cm3 solid in Onshape, x 60% fill x 1.24 g/cm3, $20/kg",yes,
+Module,Clevis block,joins the actuator's rod end to the plate,3,New print,Print (PLA),0.06,0.17,3,"3.85 cm3 solid in Onshape, x 60% fill x 1.24 g/cm3, $20/kg",yes,
+Module,Tap bracket (#203),carries the tube and the solenoid,3,New print,Print (PLA),0.4,1.2,20,"26.93 cm3 solid in Onshape, x 60% fill x 1.24 g/cm3, $20/kg",yes,
+Module,Rear bracket,carries the tube,3,Reused design,Print (PLA),0.16,0.48,8,"10.77 cm3 solid in Onshape, x 60% fill x 1.24 g/cm3, $20/kg",yes,
+Module,Auger,holds the powder and screws it out,3,Reused design,Print (PLA),0.79,2.37,40,"53.19 cm3 solid in Onshape, x 60% fill x 1.24 g/cm3, $20/kg",yes,
+Module,Auger cap,closes the fill end,3,Reused design,Print (PLA),0.06,0.19,3,"4.33 cm3 solid in Onshape, x 60% fill x 1.24 g/cm3, $20/kg",yes,
+Module,"Drive pinion, 20T",onto the auger's 44T gear,3,Reused design,Print (PLA),0.05,0.14,2,"3.16 cm3 solid in Onshape, x 60% fill x 1.24 g/cm3, $20/kg",yes,
+Tilt,Linear actuator,"Actuonix P16-200-22-12-P (200 mm, 22:1, 12 V, potentiometer)",3,Bought,Buy,111.77,335.31,,"RobotShop, 1 Dec 2026 (tariffs included); U-bracket and #8-32 screw ship with it",yes,ships with its U-bracket and the #8-32 rear-pin screw and nut
+Tilt,Actuator control board,Actuonix LAC,3,Bought,Buy,50.0,150.0,,"DigiKey, 1 Dec 2026",no (electronics),or read the pot on a Pico ADC pin and drive with a DRV8871 (about $128 less for 3)
+Auger drive,Stepper motor,"NEMA 11, StepperOnline 11HS18-0674S",3,Reused design,Buy,14.0,42.0,,"BOM: StepperOnline, $13-15",yes,
+Auger drive,Stepper controller,Pololu Tic T500 (#3135),3,Reused design,Buy,32.95,98.85,,BOM: Pololu #3135,no (electronics),"or a TMC2209, as the production plan does (about $84 less for 3)"
+Auger drive,Shunt regulator,Pololu #3776,3,Reused design,Buy,14.95,44.85,,BOM: required per channel,no (electronics),one per stepper channel
+Tapping,Solenoid,"Adafruit 412 (JF-0530B, 12 V)",3,Reused design,Buy,7.5,22.5,,BOM,yes,
+Tapping,Solenoid driver,Adafruit DRV8871 (#3190),3,Reused design,Buy,7.5,22.5,,BOM: Adafruit #3190,no (electronics),
+Controller and power,Microcontroller,Raspberry Pi Pico W,1,Reused design,Buy,6.0,6.0,,BOM,no (electronics),"one for all three modules: count its pins (3 Tic, 3 LAC or ADC, 3 solenoid, RS-232)"
+Controller and power,12 V supply,"Mean Well GST60A12-P1J (60 W), cord and pigtail",1,Reused design,Buy,26.1,26.1,,BOM: $18.60 + $5 + $2.50,no (electronics),today's 60 W unit: three P16s and three steppers at once could come close to its 5 A
+Controller and power,5 V regulator,Pololu D24V22F5 (#2858),1,Reused design,Buy,18.95,18.95,,BOM: Pololu #2858,no (electronics),
+Controller and power,Balance link,Waveshare Pico-2CH-RS232,1,Reused design,Buy,8.95,8.95,,BOM,no (electronics),
+Controller and power,"Breadboard, wires, capacitors",,1,Reused design,Buy,10.0,10.0,,BOM: about $10,no (electronics),a rough figure: no harness is designed yet
+Fasteners,M3 x 10 socket head screw,clevis block to plate,6,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,M3 hex nut,clevis block's nut pockets,6,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,M4 x 20 socket head screw,the actuator's top (clevis) pin,3,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,M4 nyloc nut,on the clevis pin,3,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,#8-32 x 5/8 in pan head screw,the actuator's rear pin; ships with the P16,3,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,#8-32 lock nut,on the rear pin; ships with the P16,3,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,M3 x 12 button head screw,U-bracket to the leg's tab,3,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,M3 hex nut,U-bracket screw,3,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,M5 x 25 socket head screw,"hinges, one per tower (how they are held is a guess)",6,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,M4 x 25 countersunk screw (ISO 10642),leg heads to the base,12,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,M4 hex nut,in the leg heads' nut traps,12,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,M5 x 40 hex bolt,leg height pin,3,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,M5 wing nut,leg height pin,3,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,M4 x 35 socket head screw,foot to tube,3,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,M4 nyloc nut,foot screw,3,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,M3 x 6 socket head screw,solenoid's ears to the tap bracket (2 per solenoid),6,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,M3 hex nut,solenoid's ear screws,6,Bought,Buy,,,,"in the screws, nuts and pins estimate",yes,
+Fasteners,"Screws, nuts and pins (all of the above)",84 pieces,1,Bought,Buy,15.0,15.0,,"estimate: about 90 pieces, M3-M5",yes,"an estimate, not priced line by line"
