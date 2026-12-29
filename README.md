@@ -24,6 +24,22 @@ We built this doser at BYU's [Vertical Cloud Lab](https://github.com/vertical-cl
 
 <sub><b>A dose in three phases, replayed on the CAD</b> with the mass logged in the cup: bulk at 40° and 100 rpm with taps until 300 mg is left, trickle at 10° with no taps, then single taps at 15° until within 3 mg. The values in blue are the ones the optimizer sets, here the settings it recommended for 0.5 g of salt in the optimization campaign ([#166](https://github.com/vertical-cloud-lab/powder-doser/pull/166)), not those of the tests in the paper. Sped up as marked; from the campaign's slides ([#175](https://github.com/vertical-cloud-lab/powder-doser/pull/175)).</sub>
 
+## Record of designs
+
+[`DESIGN-LOG.md`](DESIGN-LOG.md) is a single, scrollable, chronological record of
+every design — and every iteration of every design — created in this repository,
+each entry with render views, a short note on **what** changed, the **rationale**
+(*why*), and the **outcome** where a design was built, bench-tested, or superseded.
+An [index by subsystem](DESIGN-LOG.md#index-by-subsystem) and a machine-readable
+YAML summary at the top group the iterations and link to each one; both are
+regenerated from the entries by
+[`tools/design_log/build_design_log.py`](tools/design_log/build_design_log.py)
+(or its GNU awk port, `build_design_log.awk`, where Python is unavailable).
+Printed-part photos pulled from issue/PR comments are archived under
+[`docs/assets/`](docs/assets). The log runs to November 2026;
+[`tools/design_log/PROGRESS.md`](tools/design_log/PROGRESS.md) records which threads
+each update covered and where the next one should start.
+
 ## Citation
 
 Until the paper is out, cite the software archive on Zenodo, [doi:10.5281/zenodo.25015652](https://doi.org/10.5281/zenodo.25015652). It's the concept DOI, which always resolves to the latest release. GitHub's **Cite this repository** button gives the same from [`CITATION.cff`](CITATION.cff).
