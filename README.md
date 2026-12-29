@@ -34,8 +34,6 @@ Until the paper is out, cite the software archive on Zenodo, [doi:10.5281/zenodo
   author    = {Charles, Sam and
                Mulberry, Will and
                Winters, Luke and
-               Robison, Carl and
-               Erickson, Gage and
                Baird, Sterling G.},
   year      = {2026},
   publisher = {Zenodo},
