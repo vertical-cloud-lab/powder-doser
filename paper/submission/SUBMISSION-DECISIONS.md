@@ -276,8 +276,11 @@ METTLER TOLEDO systems (2009 to 2021) and \$30,120 for a Chemspeed dispensing un
 source supports the old "\$30k-\$300k", so the main text, abstract and cover letter now use the
 sourced figures. **Still open:** the two open designs (Jiang *et al.* 2023; Hernández-del-Valle
 *et al.* 2024) are described in words only, because their papers sit behind a bot check that
-the runner can't pass, and Powder Ranger (ChemRxiv 2026) is left out because no DOI was
-found. Someone with a browser can add their dose range, cost and build time as rows.
+the runner can't pass. Someone with a browser can add their dose range, cost and build time
+as rows. **Powder Ranger, added 29 Dec 2026 (#240):** its preprint (ChemRxiv, posted 23 Dec
+2026, DOI 10.26434/chemrxiv.15014848/v1) is now cited in the Introduction and has a row in the
+SI table, taken from the abstract in its Crossref record only; its ChemRxiv page and PDF sit
+behind the same bot check, so the paper says nothing about what it lacks or did not test.
 
 ### 13. A "hello world" first test
 

@@ -338,7 +338,8 @@ it is one workable order rather than a record of how the test rig was built.}
 \label{sec:compare}
 
 Table~\ref{tbl:compare} sets the doser beside three commercial gravimetric
-dosers, using only what their makers publish. None of the three makers
+dosers, using only what their makers publish, and beside the open-source Powder
+Ranger. None of the three makers
 publishes a price, so the price column gives what US federal buyers paid, from
 their purchase records.
 Those prices include the system's own balance; the doser's excludes it.
@@ -351,18 +352,33 @@ dispenses and mixes thermoplastic pellets for compounding
 nanocomposites.\cite{HernandezdelValle2024Pellet} The first relies on a
 general-purpose robot rather than printed parts, and the second handles pellets
 rather than powders, so neither is a direct counterpart of the doser.
+The Powder Ranger, posted as a preprint in December 2026, is a closer one: a
+low-cost, open-source system in which a mobile dosing head, driven by a modified
+Archimedean screw, moves over a stationary well plate, with a simple
+mass-feedback algorithm.\cite{AspuruGuzik2026Powder} Its row in
+Table~\ref{tbl:compare} gives the figures in its abstract, the only part of the
+preprint we have read. Both designs meter powder with a screw and close the
+loop on mass. The abstract reports target masses of 50--500~mg; the doser was
+tested at 50~mg to 2~g, and at 8~g for atomizer charges. The doser was built
+for alloy feedstocks: it was tested on gas-atomized AlSi10Mg and on Al~4047
+from our own atomizer, and it keeps each powder in its own swappable auger.
 % Open question for S.G.B. (issue #239): the dose ranges, costs and build times of
-% these two designs, and of Powder Ranger (ChemRxiv 2026, DOI not found), could not be
-% read from the runner (publisher pages behind a bot check); add them as rows if wanted.
+% the first two designs could not be read from the runner (publisher pages behind a bot
+% check); add them as rows if wanted. The Powder Ranger's row is from its abstract in the
+% Crossref record (10.26434/chemrxiv.15014848/v1, read 29 Dec 2026); its ChemRxiv page and
+% PDF also sat behind a bot check, so nothing here says what it lacks or did not test.
 
 \begin{table}[htbp]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{The doser beside three commercial gravimetric dosers. Specifications
-are as each maker publishes them (read 29 December 2026); ``not stated'' means the
-maker gives no figure. Prices are US federal purchases from USAspending.gov award
-records, with the year of purchase.}
+\caption{The doser beside three commercial gravimetric dosers and the
+open-source Powder Ranger. Specifications of the commercial dosers are as each
+maker publishes them (read 29 December 2026); ``not stated'' means the maker
+gives no figure. Prices are US federal purchases from USAspending.gov award
+records, with the year of purchase. Every entry in the Powder Ranger row comes
+from the abstract of its preprint (read 29 December 2026); ``not in the
+abstract'' marks what the abstract does not give.}
 \label{tbl:compare}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \begin{tabular}{L{2.3cm}L{3.4cm}L{1.9cm}L{2.0cm}L{3.0cm}L{2.0cm}L{1.6cm}}
@@ -390,6 +406,13 @@ CRYSTAL POWDERDOSE (Chemspeed)\cite{ChemspeedPowderdose2026}
  & No published price. A Chemspeed gravimetric solid-dispensing unit for an existing platform: \$30,120 (2019)\cite{USAspendingGDUP2019}
  & Closed
  & Purchased \\ \addlinespace
+Powder Ranger (preprint, 2026),\cite{AspuruGuzik2026Powder} from its abstract
+ & Mobile dosing head, driven by a modified Archimedean screw, on a numerically controlled gantry over a stationary well plate; mass feedback; filled 21-vial plates in under 25~min each
+ & Tested at target masses of 50--500~mg (seven powders)
+ & Mean dosed mass within 3~mg of the target for six of the seven powders
+ & ``Low-cost''; under CA\$10 in routine consumables; build cost not in the abstract
+ & Open-source
+ & Not in the abstract \\ \addlinespace
 This work
  & Rotating printed auger that is also the reservoir, tilted by two servos and tapped by a solenoid, on an analytical balance; one auger per powder, swapped by hand
  & Tested at 50~mg to 2~g, and at 8~g for atomizer charges; designed for tens of milligrams to grams
