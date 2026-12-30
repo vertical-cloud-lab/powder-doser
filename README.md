@@ -14,7 +14,7 @@
   <a href="https://vertical-cloud-lab.github.io/powder-doser/#talks">TMS 2027</a>
 </p>
 
-We built this doser at BYU's [Vertical Cloud Lab](https://github.com/vertical-cloud-lab) from 3D-printed parts and off-the-shelf electronics, for under $200 plus an analytical balance. One printed tube is both the powder reservoir and the dosing screw: the doser turns, tilts and taps it over a cup on the balance, which closes the loop, and an AI agent runs a dose when someone asks for one in a GitHub comment. Every 1 g dose on seven of the 13 powders we tested landed within ±5% of the target. **The [project page](https://vertical-cloud-lab.github.io/powder-doser/) has the rest:** the paper's figures, the CAD and firmware, the talk and videos, the poster and the TMS 2027 abstracts. The design discussion, the AI agents' work and the run data are in this repository's issues and pull requests, and the logs of 496 Claude Code sessions are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs -->.
+We built this doser at BYU's [Vertical Cloud Lab](https://github.com/vertical-cloud-lab) from 3D-printed parts and off-the-shelf electronics, for under $200 plus an analytical balance. One printed tube is both the powder reservoir and the dosing screw: the doser turns, tilts and taps it over a cup on the balance, which closes the loop, and an AI agent runs a dose when someone asks for one in a GitHub comment. Every 1 g dose on seven of the 13 powders we tested landed within ±5% of the target. **The [project page](https://vertical-cloud-lab.github.io/powder-doser/) has the rest:** the paper's figures, the CAD and firmware, the talk and videos, the poster and the TMS 2027 abstracts. The design discussion, the AI agents' work and the run data are in this repository's issues and pull requests, and the logs of 496 Claude Code sessions are <!-- session-logs -->archived on Zenodo, with their tool calls, at <https://doi.org/10.5281/zenodo.25776443>, and their prompts and replies are printed in Part 2 of the SI, with the discussion in the repository's issue, pull-request and discussion threads<!-- /session-logs --> (SI Part 2 is [`paper/si_part2.pdf`](paper/si_part2.pdf)).
 
 <p align="center"><a href="https://vertical-cloud-lab.github.io/powder-doser/"><img src="docs/readme/gifs/al4047_claude_dose.gif" alt="Animation: left, a phone's screen recording of a GitHub pull-request thread, where Claude's checklist ticks off, a follow-up to Claude is typed and Claude posts its plan and a report; right, the doser over a balance whose reading climbs" width="720"></a></p>
 
@@ -42,7 +42,7 @@ each update covered and where the next one should start.
 
 ## Citation
 
-Until the paper is out, cite the software archive on Zenodo, [doi:10.5281/zenodo.25015652](https://doi.org/10.5281/zenodo.25015652). It's the concept DOI, which always resolves to the latest release. GitHub's **Cite this repository** button gives the same from [`CITATION.cff`](CITATION.cff).
+Until the paper is out, cite the software archive on Zenodo, [doi:10.5281/zenodo.25015652](https://doi.org/10.5281/zenodo.25015652). It's the concept DOI, which always resolves to the latest release. GitHub's **Cite this repository** button gives the same from [`CITATION.cff`](CITATION.cff). The paper used version 1.0.0, [doi:10.5281/zenodo.25778515](https://doi.org/10.5281/zenodo.25778515).
 
 ```bibtex
 @software{charles2026powderdoser,
@@ -84,3 +84,7 @@ Each kind of file has its own license:
 Third-party files keep their own licenses: the vendor boards and libraries in
 [`hardware/vendor-files/`](hardware/vendor-files/) (each folder has its `LICENSE.txt`) and the
 Royal Society of Chemistry's LaTeX template files in `paper/` (see [`paper/NOTICE`](paper/NOTICE)).
+Part 2 of the paper's Supplementary Information ([`paper/si_part2.pdf`](paper/si_part2.pdf)) reproduces
+this repository's issues, pull requests and discussions. Posts by people other than the authors are
+reproduced from the public repository. They remain their authors' own and are not covered by these
+licenses.

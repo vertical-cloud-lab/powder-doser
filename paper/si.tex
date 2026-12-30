@@ -1039,9 +1039,10 @@ described in the next item. The prompts of the local Claude
 session at the hackathon were not kept; its commits are in pull request \#16.
 Table~\ref{tbl:aitools} lists the AI tools other than those tried for
 circuit-board layout, the months each was used, and the models the records name.
-\item \textbf{Claude Code session logs:} the logs of 496 sessions run
-by GitHub Actions in the repository from 30 July to December 2026 are \sessionlogs.
-They hold 807 prompts, 7,337 replies, and 49,445 tool calls. By starting model,
+\item \textbf{Claude Code session logs and Part~2 of the SI:} the logs of 496 sessions run
+by GitHub Actions in the repository from 29 July to December 2026 are \sessionlogs.
+They hold 807 prompts (skill instructions and harness messages; a session's own prompt is the
+comment that started it), 7,337 replies, and 49,445 tool calls. By starting model,
 the sessions are Claude Opus~5.5 (257), Fable~5 (147), Opus~5 (87), and
 Fable~5.1 (5); 30 sessions used more than one model, 23 of them Fable~5 with
 Opus~4.8. An index (\texttt{index.csv}, explained in a README) gives each
@@ -1056,6 +1057,12 @@ expired, after GitHub's 90 days, before they were
 archived (their prompts and replies are in the threads);
 one session that searched for a private individual's details; and the sessions
 from 29 December 2026 on that prepared this submission.
+Part~2 of the SI prints every post in the repository's 235 issues, pull requests and
+discussions through 28 December 2026, with each session's replies (but not its tool calls or
+thinking) under the comment that started it. The same redaction rules were applied to it;
+three passages that looked up private individuals, and judgments of whether a named person
+earned authorship, were left out. Posts by people other than the authors are reproduced from the
+public repository; they remain their authors' own and are not covered by this article's license.
 \item \textbf{Design reviews and literature queries:} Edison Scientific query
 scripts, task identifiers, raw answers, and extracted references are archived
 with the corresponding branches; the consolidated bibliography, with the

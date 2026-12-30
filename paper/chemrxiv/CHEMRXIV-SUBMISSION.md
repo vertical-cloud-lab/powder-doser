@@ -1,6 +1,7 @@
 # ChemRxiv: what to enter in the submission form
 
-Prepared 30 Dec 2026 (PR #240). **Nothing has been posted.** ChemRxiv posts the PDF exactly as
+Prepared 30 Dec 2026 (PR #240), and updated the same day after the v1.0.0 release (PR #242).
+**Nothing has been posted.** ChemRxiv posts the PDF exactly as
 uploaded, asks authors not to use journal templates or logos, and asks that any use of AI be
 disclosed in the text. The runner cannot open chemrxiv.org (403), so the form's exact prompts
 and pick-lists below are from the request in PR #240, not read off the form; use the closest
@@ -17,16 +18,27 @@ below waits for it. If the form asks whether the work is on another preprint ser
 |---|---|
 | Main manuscript (PDF) | [`powder-doser-chemrxiv.pdf`](powder-doser-chemrxiv.pdf) (plain one-column layout, figures next to their text, every image at 600 ppi as placed) |
 | Supplementary material | [`powder-doser-chemrxiv-SI.pdf`](powder-doser-chemrxiv-SI.pdf) (the same file as `paper/si.pdf`) |
-| Supplementary material | `powder-doser-ai-session-logs.zip` (43 MB), the logs of 496 Claude Code sessions: the file published on Zenodo under CC BY 4.0 on 30 Dec 2026 ([10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443); concept DOI 10.5281/zenodo.25776442). Download it from there. The paper says the logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs --> |
+| Supplementary material | [`../si_part2.pdf`](../si_part2.pdf), "Supplementary Information, Part 2: design discussion and AI sessions": every issue, pull request and discussion of the repository through 28 December 2026, and the replies of the 496 Claude Code sessions archived on Zenodo, each under the comment that started it. Its title page names no journal, so the journal and the preprint use the same file. |
 
-The session-logs ZIP:
+SI Part 2:
 
 - **File size: not checked.** Nobody has checked ChemRxiv's limit on the size of a supplementary
-  file.
-- **Already public.** Sterling approved publishing the logs (30 Dec 2026), and they are on
-  Zenodo, so uploading the ZIP here releases nothing new. Upload it anyway: the paper says it is
-  supplied as a supplementary file. If the form will not take a 43 MB file, that phrase is not
-  true of the preprint, and readers reach the logs through the Zenodo DOI the paper gives.
+  file. SI Part 2 is 21.2 MB (1,577 pages); [`../submission/dd-upload/FILES.md`](../submission/dd-upload/FILES.md)
+  has its checksum.
+- **Posts by other people.** Part 2's title page and reading guide say: "Posts by people other than the authors are reproduced from the public repository. They remain their authors' own and are not covered by this article's license." So the
+  CC BY 4.0 license chosen below covers the authors' work, not those posts. The repository's
+  README and SI Section S15 say the same, and nothing in the paper, the SI or this guide says
+  otherwise (checked 30 Dec 2026, PR #242).
+- **Left out of Part 2,** each marked in place: three passages that looked up private
+  individuals, and judgments of whether a named person earned authorship, with the agents'
+  reviews of people's contributions made for that purpose.
+- **Built by** [`../si_part2/build_si_part2.py`](../si_part2/build_si_part2.py), from the GitHub API
+  and the session-log ZIP on Zenodo, not by `make_chemrxiv.py`. Rebuild it only if the threads
+  or the redaction rules change.
+- **Not uploaded:** `powder-doser-ai-session-logs.zip`. The paper no longer says it is supplied
+  with the article (Sterling, 30 Dec 2026, PR #242). The complete logs are on Zenodo
+  ([10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443); concept DOI
+  10.5281/zenodo.25776442), and the paper says they are <!-- session-logs -->archived on Zenodo, with their tool calls, at <https://doi.org/10.5281/zenodo.25776443>, and their prompts and replies are printed in Part 2 of the SI, with the discussion in the repository's issue, pull-request and discussion threads<!-- /session-logs -->.
 
 The two PDFs are built from the journal source by [`make_chemrxiv.py`](make_chemrxiv.py), which reads
 the text, title block and abstract from `paper/main.tex`, so this version has no text of its
@@ -44,11 +56,11 @@ rebuild `si.pdf` and `main.pdf`, then run `python3 paper/chemrxiv/make_chemrxiv.
 | Title | `An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents` |
 | Keywords | powder dosing; open-source hardware; self-driving laboratories; laser powder bed fusion; alloy discovery; AI-assisted design; generative CAD |
 | Subject areas (suggested) | Materials Science; Chemical Engineering and Industrial Chemistry; Analytical Chemistry (automated weighing); Theoretical and Computational Chemistry (artificial intelligence), if the form offers it as a subject |
-| License | CC BY 4.0 |
+| License | CC BY 4.0 (SI Part 2 says that posts by people other than the authors are not covered; see "SI Part 2" above) |
 | Ethics | Not relevant: no human participants, human data, animals or field samples |
 | Conflicts of interest | None. (The same statement is in the paper.) |
 | Funding | None to name (the paper says the work received no specific grant) |
-| AI use | Disclosed in the text: the Acknowledgements name each tool, model, period and task; Section 2.2 and Table 5 describe the AI-assisted design; SI Section S15 lists every AI tool used. The Claude Code session logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs --> |
+| AI use | Disclosed in the text: the Acknowledgements name each tool, model, period and task; Section 2.2 and Table 5 describe the AI-assisted design; SI Section S15 lists every AI tool used. The Claude Code session logs are <!-- session-logs -->archived on Zenodo, with their tool calls, at <https://doi.org/10.5281/zenodo.25776443>, and their prompts and replies are printed in Part 2 of the SI, with the discussion in the repository's issue, pull-request and discussion threads<!-- /session-logs --> |
 | Journal submission | Prepared for *Digital Discovery*; enter it here if the form asks and it has been submitted |
 
 **Abstract** (245 words, 1,588 characters; the same text as `main.tex`, with TeX removed;
@@ -74,24 +86,29 @@ In this order. Sam and Sterling are the corresponding authors, as in the paper.
 - [ ] All four authors agree to posting, and to the CC BY 4.0 license, which cannot be changed later.
 - [x] Sterling approves releasing `powder-doser-ai-session-logs.zip` (30 Dec 2026; published on
   Zenodo, [10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443)).
-- [ ] The ZIP is uploaded as supplementary material. The paper says the logs are supplied with it.
-- [ ] The v1.0.0 release is tagged and archived on Zenodo. The Data availability statement says the
-  data are "in its archived release on Zenodo" and that "the version of the code employed for
-  this study is version 1.0.0"; the PDF is posted as uploaded, so these must be true first (see
-  [`../submission/RELEASE-v1.0.0.md`](../submission/RELEASE-v1.0.0.md)).
-  **If you post before the release** (checked 30 Dec 2026), these parts of the PDF and SI do not
-  hold yet. The concept DOI 10.5281/zenodo.25015652 resolves, but its only version is v0.1.0
-  (9 Dec 2026, six creators), which has none of the paper's data; and `main` does not yet have
-  PR #97's `paper/` folder or the hardware and data licence files.
+- [ ] SI Part 2 ([`../si_part2.pdf`](../si_part2.pdf)) is uploaded as supplementary material. The
+  paper says the prompts, replies and discussion are printed in it.
+- [x] The v1.0.0 release is tagged and archived on Zenodo (30 Dec 2026): tag `v1.0.0` on `main`
+  at `0c5f113` (PR #97's merge), version DOI
+  [10.5281/zenodo.25778515](https://doi.org/10.5281/zenodo.25778515), four creators,
+  CERN-OHL-P-2.0, and one file, `powder-doser-v1.0.0.zip`, which holds the 2,145 files of the tag.
+  The concept DOI 10.5281/zenodo.25015652 now resolves to v1.0.0. The Data availability statement
+  and reference 59 give the version DOI, and the concept DOI for all versions. Checked against
+  `main` and the tag on 30 Dec 2026 (PR #242), the parts of the PDF and SI that did not hold
+  before the release now hold:
   - Data availability: the data "in its archived release on Zenodo", the code "at the same
-    repository and release", "version 1.0.0", and reference 59's "this study used version 1.0.0".
+    repository and release" and "version 1.0.0". Reference 59 now reads "version 1.0.0" with the
+    version DOI, in place of "this study used version 1.0.0".
   - Data availability: CERN-OHL-P-2.0 and CC BY 4.0 and "the repository's README says which files
-    each license covers" (`main` has only the MIT `LICENSE`).
+    each license covers": `LICENSE-HARDWARE.txt`, `LICENSE-DATA.txt` and the README's "Licenses"
+    table are on `main` and in the tag.
   - Every file under `paper/` that the PDF or SI names (4 sentences in the main text and 16 in the
-    SI, for example `paper/figures/data/doses_all.csv` and `paper/v2/`). They are public on PR
-    #97's branch, not on `main`.
-  - The project page resolves, but it is built from `main`, so it still shows the 24 Nov Fig. 2
-    ("April to November 2026").
-- [ ] `python3 paper/chemrxiv/make_chemrxiv.py --check` passes.
+    SI), and every other repository path they name, is on `main` and in the tag, except
+    `mount_plate.step` in SI Table S3, which links on purpose to the file at commit `debe299`
+    (pull request #51); that link resolves.
+  - The project page was deployed from `0c5f113` and shows the current Fig. 2 ("April to December
+    2026").
+- [x] `python3 paper/chemrxiv/make_chemrxiv.py --check` passes (30 Dec 2026, after the rebuild in
+  PR #242). Run it again after any change to the paper.
 - [ ] If the paper has been submitted to *Digital Discovery*, tell the journal about the preprint
   and give its DOI.

@@ -1,14 +1,19 @@
 # Digital Discovery submission: what to paste where
 
-Prepared 29 Dec 2026 for issue #239 (PR #240). **Nothing has been submitted.** Submit at
+Prepared 29 Dec 2026 for issue #239 (PR #240), and updated on 30 Dec after the v1.0.0 release
+(PR #242). **Nothing has been submitted.** Submit at
 <https://mc.manuscriptcentral.com/dd> (RSC's ScholarOne). ScholarOne's exact prompts may differ
 from the headings below. The content is what matters, and each field says where it comes from.
 
-Before submitting, the statements in the paper and cover letter about the repository and the
-Zenodo release have to be true. See "Before tagging" in [`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md)
-and the list in the issue #239 reply. They also say the Claude Code session logs are
-supplied with the article, so `powder-doser-ai-session-logs.zip` has to be uploaded with it
-(section 2). Sterling approved releasing the logs, and they are on Zenodo (30 Dec 2026).
+The statements in the paper and cover letter about the repository and the Zenodo release were
+checked against `main` and the `v1.0.0` tag on 30 Dec 2026, after the release (version DOI
+[10.5281/zenodo.25778515](https://doi.org/10.5281/zenodo.25778515); PR #242), and they hold. The
+checks are listed under "Before posting" in
+[`../chemrxiv/CHEMRXIV-SUBMISSION.md`](../chemrxiv/CHEMRXIV-SUBMISSION.md). The paper and cover
+letter say that the prompts and replies of the Claude Code sessions are printed, with the design
+discussion on GitHub, in Part 2 of the SI, and that the complete logs are on Zenodo. SI Part 2 is
+therefore in the upload ZIP as a second ESI file (section 2). The session-log ZIP is no longer a
+supplementary file (Sterling, 30 Dec 2026, PR #242); it stays on Zenodo, which the paper cites.
 
 **Preprint.** The arXiv submission was on hold and was never posted. Sterling asked arXiv to
 withdraw it on 29 December 2026, Utah time (request MOD-124630), and decided on 30 Dec to post
@@ -37,26 +42,41 @@ Additive manufacturing of aerospace alloys depends on rapid, reproducible explor
 ## 2. Files
 
 Upload [`dd-upload/powder-doser-DD-upload.zip`](dd-upload/powder-doser-DD-upload.zip) in one
-transaction (RSC: "a ZIP file containing up to 20 files"; this one has 14). After ScholarOne
+transaction (RSC: "a ZIP file containing up to 20 files"; this one has 15). After ScholarOne
 unpacks it, set each file's designation as listed in [`dd-upload/FILES.md`](dd-upload/FILES.md):
-`manuscript.pdf` is the main document, `supplementary-information.pdf` the ESI, and
-`cover-letter.pdf` the cover letter. `manuscript.tex`, `manuscript.bbl`, `fig1.pdf` to
-`fig8.pdf` and `rsc-template-graphics.pdf` are the native LaTeX files RSC asks LaTeX users to
-supply with the PDF. Rebuild the ZIP after any change to the paper:
-`python3 paper/submission/make_dd_upload.py`.
+`manuscript.pdf` is the main document, `supplementary-information.pdf` and
+`supplementary-information-part2.pdf` are the ESI, and `cover-letter.pdf` the cover letter.
+`manuscript.tex`, `manuscript.bbl`, `fig1.pdf` to `fig8.pdf` and `rsc-template-graphics.pdf` are
+the native LaTeX files RSC asks LaTeX users to supply with the PDF. Rebuild the ZIP after any
+change to the paper: `python3 paper/submission/make_dd_upload.py`.
 
-**Also upload `powder-doser-ai-session-logs.zip`** (43 MB), the logs of 496 Claude Code sessions,
-as Supplementary Information (ESI), in the same transaction. It is not in this repository, so
-`make_dd_upload.py` neither includes nor checks it: download it from its Zenodo record,
-[10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443), published under CC BY 4.0 on
-30 Dec 2026 with Sterling's approval. The paper and cover letter say the logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs -->, and RSC asks for "log files that
-include the inputs and outputs" of LLMs.
+**SI Part 2** (`supplementary-information-part2.pdf`, a copy of
+[`../si_part2.pdf`](../si_part2.pdf); its size and page count are in
+[`dd-upload/FILES.md`](dd-upload/FILES.md)) is "Supplementary Information, Part 2: design
+discussion and AI sessions". It prints every issue, pull request and discussion of the
+repository through 28 December 2026, every post in full, and, under the comment that started each
+one, the replies of the 496 Claude Code sessions whose logs are on Zenodo. It is a separate file
+so that the main SI (32 pages) stays usable. RSC asks for "log files that include the inputs and
+outputs" of LLMs: Part 2 prints the inputs (the comments that started the sessions) and the
+outputs (every reply), and the Zenodo record
+([10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443), CC BY 4.0) holds the
+complete logs, with the tool calls. It is built by
+[`../si_part2/build_si_part2.py`](../si_part2/build_si_part2.py), which says how to rebuild it;
+the paper says the logs are <!-- session-logs -->archived on Zenodo, with their tool calls, at <https://doi.org/10.5281/zenodo.25776443>, and their prompts and replies are printed in Part 2 of the SI, with the discussion in the repository's issue, pull-request and discussion threads<!-- /session-logs -->.
 
+- **Posts by other people.** Part 2's title page and reading guide say: "Posts by people other than the authors are reproduced from the public repository. They remain their authors' own and are not covered by this article's license." The
+  repository's README says the same under "Licenses", and SI Section S15 too. Nothing in the
+  paper, the SI or this guide says otherwise: the paper's licences cover the repository's files,
+  and the README names this exception (checked 30 Dec 2026, PR #242).
+- **Left out of Part 2,** each marked in place: three passages that looked up private
+  individuals, and judgments of whether a named person earned authorship, with the agents'
+  reviews of people's contributions made for that purpose (Sterling, 30 Dec 2026, PR #242).
 - **File size: not checked.** Nobody has checked ScholarOne's or *Digital Discovery*'s limit on
-  the size of a file or a submission.
-- **Unpacking.** RSC allows up to five files per upload, or one ZIP of up to 20 files, which
-  ScholarOne unpacks. If ScholarOne tries to unpack this ZIP, or refuses it, ask the editorial
-  office how to supply it. Adding it to the upload ZIP as a 15th file is another option.
+  the size of a file or a submission. SI Part 2 is 21.2 MB (1,577 pages) and makes the ZIP
+  61.7 MB. If ScholarOne refuses the ZIP, upload `supplementary-information-part2.pdf` on its own
+  as ESI, or ask the editorial office.
+- **Not uploaded:** `powder-doser-ai-session-logs.zip`. It was planned as a supplementary file
+  until 30 Dec 2026; the paper no longer says it is supplied with the article.
 
 ## 3. Authors
 
@@ -109,8 +129,8 @@ table here.
 | Data availability | The "Data availability" section of `main.tex`, as printed in `manuscript.pdf` |
 | Preprint | `We plan to post a preprint of this manuscript on ChemRxiv.` (the cover letter's wording). If it is posted before you submit, give its DOI instead, in the cover letter too. There is no arXiv preprint to declare: the arXiv submission was on hold, never posted, and its withdrawal was requested on 29 Dec 2026 (MOD-124630). |
 | Previously submitted to an RSC journal | No |
-| Generative AI | Declared in the cover letter, the Experimental section and the Acknowledgements (tools, models and dates). The Claude Code session logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs --> |
-| Licences | Hardware CERN-OHL-P-2.0, code MIT, data and documentation CC BY 4.0 (README's "Licenses" table) |
+| Generative AI | Declared in the cover letter, the Experimental section and the Acknowledgements (tools, models and dates). The Claude Code session logs are <!-- session-logs -->archived on Zenodo, with their tool calls, at <https://doi.org/10.5281/zenodo.25776443>, and their prompts and replies are printed in Part 2 of the SI, with the discussion in the repository's issue, pull-request and discussion threads<!-- /session-logs --> |
+| Licences | Hardware CERN-OHL-P-2.0, code MIT, data and documentation CC BY 4.0 (README's "Licenses" table). Posts by people other than the authors, reproduced in SI Part 2, remain their authors' own and are not covered (Part 2's title page and guide, SI Section S15, and the README) |
 | Open access | Settled (Sterling, issue #239); nothing to check here |
 | Cover letter | `cover-letter.pdf` in the ZIP, addressed to the Executive Editor, Anna Rulka |
 

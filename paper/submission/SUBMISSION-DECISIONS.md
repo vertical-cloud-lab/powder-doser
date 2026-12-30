@@ -268,6 +268,30 @@ article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archive
 https://doi.org/10.5281/zenodo.25776443", and the data statement cites the record
 (`Charles2026SessionLogs`, reference 60), as RSC encourages for datasets.
 
+**Update, 30 Dec 2026 (PR #242).** Sterling: the SI should hold the AI sessions *and* the
+technical discussion on GitHub as a PDF, not a ZIP, including comments that people wrote to each
+other without starting an agent. SI Part 2 (`paper/si_part2.pdf`, built by
+`paper/si_part2/build_si_part2.py`) prints every issue, pull request and discussion through
+28 December 2026 with all their posts, and each of the 496 sessions' prompts and replies under
+the comment that started it; the tool calls, their output and the thinking text stay in the ZIP
+on Zenodo. The ZIP is no longer a supplementary file: `\sessionlogs` now says the logs are
+archived on Zenodo with their tool calls and that their prompts and replies are printed in
+Part 2 with the discussion, and both guides list Part 2 as the upload. The paper said the
+sessions ran "from 30 July"; the first one started on 29 July 2026 (20:01 UTC), and the ZIP's
+file names begin `2026-07-30` only because the run IDs start with 30. Corrected in the paper and
+the SI.
+
+**Update, later on 30 Dec 2026 (PR #242).** From Sterling's check of the first full build: share
+links are now redacted whole (two SharePoint links had kept their ends), the printer's serial
+number is redacted, and the build stops on any leftover piece of a share link, a Net ID path, a
+printer serial or a tailnet login. Judgments of whether a named person earned authorship, with the
+agents' reviews of people's contributions made for that purpose, are left out and marked
+`[Left out: discussion of a person's contributions]`. Part 2's title page and guide, SI Section
+S15 and the README say: "Posts by people other than the authors are reproduced from the public
+repository. They remain their authors' own and are not covered by this article's license." Two
+build options are ready but not used: `--leave-out-threads` (leaving out #26, #27 and #40 to #43
+would save 19 of 1,577 pages) and `--authors-only`.
+
 ### 10. Files the paper cites that are not on `main`
 
 **Choose any.** A Zenodo archive of `main` would miss them.
@@ -277,6 +301,9 @@ https://doi.org/10.5281/zenodo.25776443", and the data statement cites the recor
 - [ ] Copy the AI-modelled CAD from its design branches into `main`
 - [ ] Add the board files of the PCB on the tested rig, and a wiring diagram
 - [ ] Make the Onshape document public (it was private on 8 Oct)
+
+**Status, 30 Dec:** PR #241 is merged too (`c60b4a1`), and all of it is in the v1.0.0 tag and
+its Zenodo archive (10.5281/zenodo.25778515).
 
 **Status, 29 Dec:** #74 and #170 are merged. PR #241 (open) adds the AI-modelled CAD
 (`cad/ai-modeled/`), the 27 later raw runs, and the controller and drivers that ran. No PCB
@@ -299,6 +326,11 @@ archived on Zenodo" at submission, with a placeholder DOI.
 DOI. Sterling (issue #239): a corrected v1.0.0 with the four authors comes after #97 merges; its
 notes and metadata are ready in [`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md) and `.zenodo.json`. Add its
 version DOI to the statement when it exists.
+
+**Status, 30 Dec:** v1.0.0 is published (tag on `main` at `0c5f113`), with version DOI
+[10.5281/zenodo.25778515](https://doi.org/10.5281/zenodo.25778515) under the same concept DOI. The
+Data availability statement and `Charles2026Release` give the version DOI, and the concept DOI for
+all versions, as DD asks for "DOIs for both the most recent and archived versions" (PR #242).
 
 ### 12. Comparison with commercial dosers
 
