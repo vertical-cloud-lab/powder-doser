@@ -281,6 +281,15 @@ as rows. **Powder Ranger, added 29 Dec 2026 (#240):** its preprint (ChemRxiv, po
 2026, DOI 10.26434/chemrxiv.15014848/v1) is now cited in the Introduction and has a row in the
 SI table, taken from the abstract in its Crossref record only; its ChemRxiv page and PDF sit
 behind the same bot check, so the paper says nothing about what it lacks or did not test.
+**Corrected from its full text, 30 Dec 2026 (#240):** Sterling read the 14-page preprint in a
+browser. The author order is the preprint's (Rui Zhang first, Alán Aspuru-Guzik last; Crossref
+has Aspuru-Guzik first), and the repository (the-matter-lab/powder_ranger, MIT) is cited too.
+Dose size is no longer given as a difference: besides the 50-500 mg accuracy tests it timed
+sodium bicarbonate from 20 mg to 1 g. Its nine powders include no metal, so the abstract's
+"no open-source powder doser tested on feedstocks for laser powder bed fusion" stands. SI
+Section S3 and Table S6 now give its powders, accuracy, costs, times (beside ours, with the
+caveats) and its haptic motors, and the main text's limits section says what to take from it
+(vibration, a second helix) and where the designs differ.
 A new search for 2025-2026 open powder dosers added two more screw-based designs, cited in
 the Introduction and SI: SALSA (*Digital Discovery* 2026, 10.1039/d5dd00516g) and the
 powder-dispensing module in Pelkie *et al.* (ChemRxiv 2025, 10.26434/chemrxiv-2025-zhkrf),

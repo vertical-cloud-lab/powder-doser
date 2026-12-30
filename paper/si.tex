@@ -359,23 +359,38 @@ from a collection of user-built tools for self-driving laboratories turns an
 auger with a stepper motor under feedback from a balance, with an
 interchangeable dispensing head so that each powder can have its own parts
 (US\$300 and 10~h to reproduce).\cite{Pelkie2025Democratizing,Nyeland2025Powder}
-The Powder Ranger, a low-cost, open-source system posted as a preprint in
-December 2026, moves a dosing head, driven by a modified Archimedean screw,
-over a stationary well plate under a simple mass-feedback
-algorithm;\cite{AspuruGuzik2026Powder} its row in Table~\ref{tbl:compare}
-gives the figures in its abstract, the only part of the preprint we have read.
-The doser was built for alloy feedstocks and tested on gas-atomized AlSi10Mg
-and on Al~4047 from our own atomizer, and like the auger module it gives each
-powder its own parts, in its case the whole auger.
-% Open question for S.G.B. (issue #239): the dose ranges, costs and build times of
-% the first two designs could not be read from the runner (publisher pages behind a bot
-% check); add them as rows if wanted. Read on 29 Dec 2026 (#240): the Powder Ranger's
-% abstract in its Crossref record (10.26434/chemrxiv.15014848/v1; ChemRxiv page and PDF
-% behind a bot check); SALSA's two Crossref abstracts (10.1039/d5dd00516g and its preprint
-% 10.26434/chemrxiv-2025-17lfp) and its GitHub repository BattModels/SALSA (STL files, no
-% licence file); the full Pelkie et al. preprint (Table 1: US$300, 10 h) and the module's
-% repository (README: CERN-OHL-W-2.0 hardware, MIT software). Nothing here says what any of
-% them lacks or did not test.
+The Powder Ranger, posted as a preprint in December 2026 with its design files
+and code,\cite{Zhang2026PowderRanger,MatterLab2026PowderRanger} is the closest
+in function. A CNC gantry carries its dosing head, which turns a double-helix
+screw and carries two haptic (vibration) motors, over a well plate on a
+Sartorius weigh cell, and a simple mass-feedback algorithm ends each dose. Of
+the nine powders it was tried on, seven dosed (sodium bicarbonate, caffeine,
+leucine, starch, coumarin, thymol, and phenylbutazone), and citric acid and
+sand jammed the screw. At targets of 50--500~mg the mean dose was within 3~mg
+of the target for six of the seven powders; coumarin's was 24, 4, and 11~mg off
+at 100, 300, and 500~mg. With starch, the haptic motors made the difference
+between almost no flow and steady dosing. Doses of sodium bicarbonate took a
+mean of 13~s at 20~mg and 62~s at 1~g, each ending once it was within 5~mg of
+its target. Our times are not directly comparable, because the powders,
+tolerances, and balances differ. In the closed-loop campaign, doses that met
+their limit took a median of 52~s at 50~mg and 185~s at 1~g, with a $\pm$5~mg
+stopping band; on the stepped-tilt procedure, a median of 27~s for 1~g of salt
+and 47~s for 2~g of AlSi10Mg, with a $\pm$1~mg band; both on a balance with
+0.1~mg readability (main text, Tables~\ref*{M-tbl:v2closedloop}
+and~\ref*{M-tbl:stepped}). The doser was built for alloy feedstocks and tested
+on gas-atomized AlSi10Mg and on Al~4047 from our own atomizer; as tested, it
+tilts and taps its auger rather than vibrating it, and like the auger module it gives
+each powder its own parts, in its case the whole auger.
+% Powder Ranger (#240, 30 Dec 2026): from its full preprint as read by S.G.B. in a browser
+% (14 pages, CC BY 4.0; ChemRxiv still returns 403 to the runner): author order, powders,
+% accuracy, costs, times, haptic motors and starch. Checked against the repository's
+% manuscript_data/ files: timetests.csv (sodium bicarbonate, 10 doses each: 13.0 s at 20 mg,
+% 30.7 s at 200 mg, 33.5 s at 500 mg, 62.2 s at 1 g) and dosing_organized.csv (mean errors of
+% the gravimetric doses: six powders within 3.2 mg; coumarin +23.9, +4.3 and +11.4 mg). Its
+% README gives the stopping rule (at least the target minus 0.005 g, overshoot not corrected),
+% the Genmitsu 4040 PRO gantry, the Arduino Uno and the MIT License. SALSA and the auger
+% module: read on 29 Dec 2026 as before (Crossref abstracts, the full Pelkie et al. preprint,
+% the two repositories). Nothing here says what any of them lacks or did not test.
 
 \begin{table}[htbp]
 \centering
@@ -385,8 +400,9 @@ powder its own parts, in its case the whole auger.
 open-source Powder Ranger. Specifications of the commercial dosers are as each
 maker publishes them (read 29 December 2026); ``not stated'' means the maker
 gives no figure. Prices are US federal purchases from USAspending.gov award
-records, with the year of purchase. Every entry in the Powder Ranger row is
-from its preprint's abstract (read 29 December 2026).}
+records, with the year of purchase. The Powder Ranger row is from its
+preprint and its repository; its prices are in Canadian dollars and include
+its weigh cell.}
 \label{tbl:compare}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \begin{tabular}{L{2.3cm}L{3.4cm}L{1.9cm}L{2.0cm}L{3.0cm}L{2.0cm}L{1.6cm}}
@@ -414,13 +430,13 @@ CRYSTAL POWDERDOSE (Chemspeed)\cite{ChemspeedPowderdose2026}
  & No published price. A Chemspeed gravimetric solid-dispensing unit for an existing platform: \$30,120 (2019)\cite{USAspendingGDUP2019}
  & Closed
  & Purchased \\ \addlinespace
-Powder Ranger (preprint, 2026),\cite{AspuruGuzik2026Powder} from its abstract
- & Mobile dosing head with a modified Archimedean screw, on a gantry over a stationary well plate; mass feedback; 21-vial plates in under 25~min each
- & Tested at target masses of 50--500~mg (seven powders)
- & Mean dosed mass within 3~mg of the target for six of the seven powders
- & ``Low-cost''; under CA\$10 in routine consumables; build cost not in the abstract
- & Open-source
- & Not in the abstract \\ \addlinespace
+Powder Ranger (preprint, 2026)\cite{Zhang2026PowderRanger,MatterLab2026PowderRanger}
+ & Dosing head with a double-helix screw and two haptic motors, carried by a CNC gantry over a well plate on a weigh cell; mass feedback; 21-vial plates in under 25~min each
+ & Tested at 50--500~mg (seven powders); sodium bicarbonate timed from 20~mg (13~s) to 1~g (62~s)
+ & Mean dose within 3~mg of the target for six of seven powders; coumarin 4--24~mg off
+ & CA\$7,657.53 in all, of which CA\$6,741 is the weigh cell and CA\$86.83 the dosing head; CA\$1,500 or less estimated with a cheaper balance
+ & Open (MIT); design files and code on GitHub
+ & Printed dosing head on a purchased CNC gantry and weigh cell \\ \addlinespace
 This work
  & Rotating printed auger that is also the reservoir, tilted by two servos and tapped by a solenoid, on an analytical balance; one auger per powder, swapped by hand
  & Tested at 50~mg to 2~g, and at 8~g for atomizer charges; designed for tens of milligrams to grams
