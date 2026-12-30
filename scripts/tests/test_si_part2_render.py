@@ -61,3 +61,32 @@ def test_post_with_fence_after_text_renders_code():
     html = B.Renderer().post_html("Run:\n```bash\nls\n```\nDone.")
     assert '<pre><code class="language-bash">ls' in html
     assert "<p>Done.</p>" in html and "```" not in html
+
+
+def test_omission_cuts_a_passage_by_literal_anchors():
+    body = "Fix the bracket.\n\n### Authorship\nX did little.\n\n### Next steps\nPrint it."
+    o = {"start_text": "### Authorship", "end_text": "### Next steps"}
+    out = B.cut(body, o, "test")
+    assert "X did little" not in out and "Fix the bracket." in out and "Print it." in out
+    assert "[" + B.CONTRIB_NOTE + "]" in out
+    assert B.cut(body, {"whole": True}, "test") == "*[" + B.CONTRIB_NOTE + "]*"
+    with pytest.raises(SystemExit):
+        B.cut(body, {"start_text": "### Authorship", "end_text": "### Missing"}, "test")
+
+
+def test_session_omissions_whole_and_all():
+    s = {"run_id": "123", "items": [{"type": "reply", "text": "a", "calls_before": 0},
+                                     {"type": "note", "text": "n", "calls_before": 0},
+                                     {"type": "reply", "text": "b", "calls_before": 2}]}
+    stats = Counter()
+    B.apply_session_omissions([s], [{"session": "123", "reply": 2, "whole": True}], stats)
+    assert s["items"][2]["omitted"] == "whole" and s["items"][0].get("omitted") is None
+    B.apply_session_omissions([s], [{"session": "123", "replies": "all"}], stats)
+    assert all(it.get("omitted") == "whole" for it in s["items"] if it["type"] == "reply")
+    with pytest.raises(SystemExit):
+        B.apply_session_omissions([s], [{"session": "123", "reply": 9, "whole": True}], stats)
+
+
+def test_parse_numbers():
+    assert B.parse_numbers("26,27,40-43") == {26, 27, 40, 41, 42, 43}
+    assert B.parse_numbers("") == set()

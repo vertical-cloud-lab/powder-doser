@@ -67,6 +67,13 @@ PAPER_TITLE = ("An open-source powder doser for autonomous alloy discovery, desi
                "and modelled by AI agents")
 AUTHORS = "Sam Charles, Will Mulberry, Luke Winters and Sterling G. Baird"
 DOC_TITLE = "Supplementary Information, Part 2: design discussion and AI sessions"
+# the four authors' GitHub accounts (Sterling has three)
+AUTHOR_LOGINS = {"swcharles": "Sam Charles", "williamulbz": "Will Mulberry", "lbwinters": "Luke Winters",
+                 "sgbaird": "Sterling G. Baird", "sgbaird-alt": "Sterling G. Baird",
+                 "sgbaird-yolo": "Sterling G. Baird"}
+CONTRIB_NOTE = "Left out: discussion of a person's contributions"
+LICENSE_NOTE = ("Posts by people other than the authors are reproduced from the public repository. "
+                "They remain their authors' own and are not covered by this article's license.")
 AGENT_LOGINS = {"claude[bot]": "Claude Code", "Copilot": "GitHub Copilot coding agent",
                 "copilot-swe-agent[bot]": "GitHub Copilot coding agent",
                 "copilot-pull-request-reviewer[bot]": "GitHub Copilot code review",
@@ -642,27 +649,102 @@ def discovered_values(threads, sessions, skip):
     return keep
 
 
+def _anchors(o):
+    """An omission's start and end as regular expressions: "start"/"end" are patterns,
+    "start_text"/"end_text" literal text that begins a line."""
+    start = o.get("start") or ("^" + re.escape(o["start_text"]) if o.get("start_text") else None)
+    end = o.get("end") or ("^" + re.escape(o["end_text"]) if o.get("end_text") else None)
+    return start, end
+
+
+def cut(text, o, what):
+    """The text with the omission's passage replaced by its note (the whole text if "whole")."""
+    note = o.get("note") or CONTRIB_NOTE
+    start, end = _anchors(o)
+    if o.get("whole") or not start:
+        return f"*[{note}]*"
+    body = text.replace("\r\n", "\n")
+    a = re.search(start, body, re.M)
+    if not a:
+        die(f"omission start not found in {what}")
+    if end:
+        b = re.search(end, body[a.end():], re.M)
+        if not b:
+            die(f"omission end not found in {what}")
+        stop = a.end() + b.start()
+    else:
+        stop = len(body)
+    return body[:a.start()] + f"\n\n*[{note}]*\n\n" + body[stop:]
+
+
 def apply_omissions(threads, omissions, stats):
-    """Leaves out passages that looked up a private individual's details."""
-    posts = {p["id"]: p for t in threads.values() for p in t["posts"]}
+    """Leaves out passages that looked up a private individual's details, and discussions of
+    whether a named person earned authorship (config.json, "omissions"). Session replies are
+    handled by apply_session_omissions."""
+    posts = {p["id"]: (t["number"], p) for t in threads.values() for p in t["posts"]}
     for o in omissions:
-        p = posts.get(o["post"])
-        if p is None:
+        if "post" not in o:
+            continue
+        if o["post"] not in posts:
             die(f"omission for unknown post {o['post']}")
-        body = p["body"].replace("\r\n", "\n")
-        note = f"\n\n*[{o['note']}]*\n\n"
-        if o.get("whole"):
-            p["body"] = note.strip()
-        else:
-            a = re.search(o["start"], body, re.M)
-            if not a:
-                die(f"omission start not found in {o['post']}")
-            b = re.search(o["end"], body[a.end():], re.M) if o.get("end") else None
-            end = a.end() + b.start() if b else len(body)
-            body = body[:a.start()] + note + body[end:]
-            p["body"] = body
+        n, p = posts[o["post"]]
+        p["body"] = cut(p["body"], o, o["post"])
         p["omitted"] = True
-        stats[f"#{[t for t in threads.values() if p in t['posts']][0]['number']} {p['kind']} {p['id']}"] += 1
+        stats[f"#{n} {p['kind']} {p['id']}: {o.get('note') or CONTRIB_NOTE}"] += 1
+
+
+def apply_session_omissions(sessions, omissions, stats):
+    """The same for session replies: {"session": run id, "reply": k (1-based, among the
+    session's replies)} with "whole" or anchors, or {"session": run id, "replies": "all"}."""
+    by_run = {s["run_id"]: s for s in sessions}
+    for o in omissions:
+        if "session" not in o:
+            continue
+        s = by_run.get(o["session"])
+        if s is None:
+            die(f"omission for unknown session {o['session']}")
+        replies = [it for it in s["items"] if it["type"] == "reply"]
+        if o.get("replies") == "all":
+            targets = replies
+        else:
+            ks = o["reply"] if isinstance(o["reply"], list) else [o["reply"]]
+            if any(not 1 <= k <= len(replies) for k in ks):
+                die(f"omission for a reply that does not exist in session {o['session']}")
+            targets = [replies[k - 1] for k in ks]
+        for it in targets:
+            whole = o.get("replies") == "all" or o.get("whole") or not _anchors(o)[0]
+            it["text"] = cut(it["text"], o, f"session {o['session']}")
+            it["omitted"] = "whole" if whole else "part"
+        stats[f"session {o['session']}: {len(targets)} repl{'y' if len(targets) == 1 else 'ies'}"] += 1
+
+
+def authors_only(threads, stats):
+    """--authors-only: posts by people other than the four authors are replaced by a note."""
+    for t in threads.values():
+        for p in t["posts"]:
+            login = p["author"]
+            if login in AUTHOR_LOGINS or login in AGENT_LOGINS or login.endswith("[bot]"):
+                continue
+            p["body"] = ("*[Left out of this build: a post by a person other than the authors. "
+                         "It is on GitHub at the link above.]*")
+            p["omitted"] = True
+            p["not_author"] = True
+            stats["posts by people other than the authors"] += 1
+
+
+def parse_numbers(spec):
+    """"26,27,40-43" -> {26, 27, 40, 41, 42, 43}"""
+    out = set()
+    for part in (spec or "").split(","):
+        part = part.strip()
+        if not part:
+            continue
+        if "-" in part:
+            lo, hi = part.split("-")
+            out.update(range(int(lo), int(hi) + 1))
+        else:
+            out.add(int(part))
+    return out
 
 
 def main():
@@ -674,7 +756,15 @@ def main():
     ap.add_argument("--work", default=None, help="keep the HTML and text here")
     ap.add_argument("--threads", default=None, help="only these thread numbers (for drafts), e.g. 1-20,97")
     ap.add_argument("--html-only", action="store_true")
+    ap.add_argument("--leave-out-threads", default=None, metavar="LIST",
+                    help="leave these whole threads out, e.g. 26,27,40-43 (with their sessions); "
+                         "the title page and guide say so")
+    ap.add_argument("--authors-only", action="store_true",
+                    help="print only the four authors' posts among people's posts; each other "
+                         "person's post becomes a one-line note with its link")
     a = ap.parse_args()
+    if (a.leave_out_threads or a.authors_only) and Path(a.out).resolve() == (PAPER / "si_part2.pdf").resolve():
+        die("--leave-out-threads and --authors-only are not used for paper/si_part2.pdf yet: give --out")
 
     d = load_cache(a.cache)
     sessions = load_sessions(a.zip)
@@ -705,9 +795,21 @@ def main():
         t["posts"] = posts
         threads[n] = t
 
+    # ---- build options (not used for paper/si_part2.pdf yet) ---------------------------------
+    left_out = parse_numbers(a.leave_out_threads)
+    unknown = sorted(left_out - set(threads))
+    if unknown:
+        die(f"--leave-out-threads: no such threads {unknown}")
+    build_options = {"left_out_threads": sorted(left_out), "authors_only": a.authors_only,
+                     "left_out_posts": sum(len(threads[n]["posts"]) for n in left_out)}
+    for n in left_out:
+        del threads[n]
+
     # ---- privacy ----------------------------------------------------------------------------
     stats = Counter()
     apply_omissions(threads, config.get("omissions", []), stats)
+    if a.authors_only:
+        authors_only(threads, stats)
     R = redact.Redactor(extra_values=private_terms(a.private_terms))
     found = discovered_values(threads, sessions, config.get("discovery_skip", {}))
     R.add_values(found)
@@ -727,12 +829,17 @@ def main():
     sstats = Counter()
     for s in sessions:
         s["items"] = session_items(s, sstats)
+    apply_session_omissions(sessions, config.get("omissions", []), stats)
+    for s in sessions:
         for it in s["items"]:
             if it["type"] in ("reply", "prompt"):
                 it["text"] = R_sessions.redact(it["text"], f"session {s['run_id']}")
     sessions.sort(key=lambda s: (s["created"], s["run_id"]))
     for k, s in enumerate(sessions, 1):
         s["label"] = f"S{k}"
+    # sessions placed in a thread that is left out go with it (their labels stay the same)
+    build_options["left_out_sessions"] = sum(1 for s in sessions if s["thread"] in left_out)
+    sessions = [s for s in sessions if s["thread"] not in left_out]
     posts_by_id = {p["id"]: (t["number"], p) for t in threads.values() for p in t["posts"]}
     # replies that only repeat a comment: printed once, in the comment
     for s in sessions:
@@ -767,15 +874,8 @@ def main():
                     seen.append(ish)
 
     # ---- assemble -----------------------------------------------------------------------------
-    only = None
-    if a.threads:
-        only = set()
-        for part in a.threads.split(","):
-            if "-" in part:
-                lo, hi = part.split("-")
-                only.update(range(int(lo), int(hi) + 1))
-            else:
-                only.add(int(part))
+    only = parse_numbers(a.threads) if a.threads else None
+    config = dict(config, build_options=build_options)
     from si2_html import render_document
     work = Path(a.work) if a.work else Path(tempfile.mkdtemp(prefix="si2-"))
     work.mkdir(parents=True, exist_ok=True)

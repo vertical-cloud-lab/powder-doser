@@ -16,9 +16,7 @@ import redact
 
 HERE = Path(__file__).resolve().parent
 FOOTER_TITLE = "SI Part 2: design discussion and AI sessions"
-AUTHOR_LOGINS = {"swcharles": "Sam Charles", "williamulbz": "Will Mulberry", "lbwinters": "Luke Winters",
-                 "sgbaird": "Sterling G. Baird", "sgbaird-alt": "Sterling G. Baird",
-                 "sgbaird-yolo": "Sterling G. Baird"}
+AUTHOR_LOGINS = B.AUTHOR_LOGINS
 
 CSS = r"""
 @page { size: A4; margin: 13mm 13mm 14mm 13mm; }
@@ -241,12 +239,31 @@ def render_document(threads, sessions, d, R, R_sessions, omit_stats, sstats, lat
             note = s.get("note") or "The comment that started this session is no longer on GitHub (it was deleted)."
             bits.append(f'<div class="snote">{esc(note)}</div>')
         k = 0
-        for it in s["items"]:
+        items = s["items"]
+        i = 0
+        while i < len(items):
+            it = items[i]
             calls = it["calls_before"]
             ctext = f" · after {calls} tool call{'s' if calls != 1 else ''}" if calls else ""
             if it["type"] == "note":
                 bits.append(f'<div class="snote">{esc(it["text"])}{esc(ctext)}</div>')
+                i += 1
                 continue
+            if it.get("omitted") == "whole":
+                # a run of replies left out whole: one line
+                j, n_calls = i, 0
+                while j < len(items) and items[j].get("omitted") == "whole":
+                    n_calls += items[j]["calls_before"]
+                    j += 1
+                first, k = k + 1, k + (j - i)
+                rng = f"Reply {first}" if j - i == 1 else f"Replies {first}–{k}"
+                note = re.sub(r"^\*\[(.*)\]\*$", r"\1", it["text"].strip())
+                bits.append(f'<div class="reply"><span class="rl">{esc(rng)}</span>'
+                            f'<div class="snote">[{esc(note)}]</div></div>')
+                counts["replies left out (contributions)"] += j - i
+                i = j
+                continue
+            i += 1
             k += 1
             label = ("Reply" if it["type"] == "reply" else "Message") + f" {k}{ctext}"
             if it.get("repeat_of"):
@@ -413,6 +430,26 @@ def render_document(threads, sessions, d, R, R_sessions, omit_stats, sstats, lat
     info["people_other_than_authors"] = {k: {"name": person(k, users), "posts": v} for k, v in persons_other.items()}
     info["people_authors"] = {k: v for k, v in persons.items() if k in AUTHOR_LOGINS}
 
+    bo = config.get("build_options") or {}
+    options = []
+    if bo.get("left_out_threads"):
+        options.append(f"This build leaves out threads {', '.join('#%d' % n for n in bo['left_out_threads'])} "
+                       f"({bo.get('left_out_posts', 0):,} posts and {bo.get('left_out_sessions', 0)} sessions).")
+    if bo.get("authors_only"):
+        options.append("In this build, posts by people other than the four authors are left out; each is "
+                       "replaced by a one-line note with its link.")
+    options_html = "".join(f'<div class="t4">{esc(o)}</div>' for o in options)
+    coverage_lead = "".join(esc(o) + " " for o in options)
+    coverage_except = " except the threads named above" if bo.get("left_out_threads") else ""
+    contrib = {k: v for k, v in omit_stats.items() if k.startswith("#") and k.endswith(B.CONTRIB_NOTE)}
+    n_contrib_posts, n_contrib_passages = len(contrib), sum(contrib.values())
+    n_contrib_replies = counts["replies left out (contributions)"] + sum(
+        1 for s in sessions for it in s["items"] if it.get("omitted") == "part")
+    info["build_options"] = bo
+    info["left_out_contributions"] = {"posts": n_contrib_posts, "passages_in_posts": n_contrib_passages,
+                                      "replies_whole": counts["replies left out (contributions)"],
+                                      "replies_in_part": n_contrib_replies - counts["replies left out (contributions)"]}
+    max_label = max((int(s["label"][1:]) for s in sessions), default=0)
     left_out = sstats
     n_skill = left_out.get("left out: skill instructions", 0)
     n_img = left_out.get("left out: image-size notes", 0)
@@ -436,6 +473,8 @@ complete logs, with the agents' tool calls, tool output and thinking, are in tha
 <tr><td>Claude Code sessions</td><td>{n_sessions} ({info['replies_printed'] + info['replies_printed_once']:,} replies, printed in full)</td></tr>
 <tr><td>Period</td><td>{long_date(first)} to 28 December 2026 (UTC)</td></tr>
 </table>
+<div class="t4"><b>{esc(B.LICENSE_NOTE)}</b></div>
+{options_html}
 <div class="t4" style="margin-top:18pt; font-size:8pt; color:#444">Compiled on {dt.date.today().isoformat()} by
 <span class="mono">paper/si_part2/build_si_part2.py</span> from the GitHub API and the session-log archive.
 Times are UTC. Contents on page 3; a guide to reading this document is on page 2.</div>
@@ -465,7 +504,7 @@ the agent's reply is still in the thread. <span class="tag addr">ADDRESSED @copi
 called the GitHub Copilot coding agent, whose sessions were not archived; its replies and commits are in the
 pull requests it opened.</p>
 <h4>Sessions</h4>
-<p>Each box gives the session's number (S1 to S{n_sessions}, in order of starting), the model it started
+<p>Each box gives the session's number (S1 to S{max_label}, in order of starting), the model it started
 with (and any other model that replied), when the run started, its run link, its number of tool calls and
 replies, and then every reply of the agent in order, each with the number of tool calls made before it.
 The prompt of each session is the post above the box (the workflow sends the agent that post, its thread and
@@ -481,12 +520,18 @@ the post, and a one-line note stands in its place.</p>
 <p>Images are replaced by their caption (alt text) and a link to the image. Links are kept and can be
 clicked. As in the session-log archive, credentials, e-mail addresses, IP addresses, phone numbers, share
 links, and the names of private devices and networks are replaced by <span class="mono">[REDACTED …]</span>;
-the same rules were applied to the GitHub text, and the archive's own redactions are kept. Three passages
-that looked up details of individuals (a LinkedIn search for a person, in pull request #97, and a search
-for a maintainer's personal profiles, in pull request #43) are left out and marked; names and GitHub user
-names are kept.</p>
+the same rules were applied to the GitHub text (a share link goes whole, with its link target), and the
+archive's own redactions are kept. Three passages that looked up details of individuals (a LinkedIn search
+for a person, in pull request #97, and a search for a maintainer's personal profiles, in pull request #43)
+are left out and marked. So are judgments of whether a named person earned authorship, and the agents'
+reviews of people's contributions made for that purpose ({n_contrib_passages} passages in {n_contrib_posts}
+posts, and {n_contrib_replies} session replies, whole or in part), each marked <i>[{esc(B.CONTRIB_NOTE)}]</i>; the technical parts of
+the same posts are printed. Names and GitHub user names are kept.</p>
+<h4>Posts by other people</h4>
+<p>{esc(B.LICENSE_NOTE)} The authors' own posts, and the agents' posts and replies, are part of this
+Supplementary Information.</p>
 <h4>Coverage</h4>
-<p>Every issue, pull request and discussion opened through 28 December 2026 is here, with every post made
+<p>{coverage_lead}Every issue, pull request and discussion opened through 28 December 2026 is here{coverage_except}, with every post made
 through that day ({last[:10]} is the last). The one archived session started after that day (S{n_sessions},
 29 December) is printed with the comment that started it and the comment it posted. Sessions whose
 starting comment was later deleted are printed in their thread at the time they started, with a note.</p>
@@ -559,6 +604,14 @@ starting comment was later deleted are printed in their thread at the time they 
     info["private_values_found_in_pdf"] = dict(leaks)
     if leaks and not only:
         B.die(f"private values left in the PDF text: {dict(leaks)}")
+    # pieces of share links, Net ID paths, printer serials and tailnet logins (redact.leftovers)
+    ptxt = (work / "si_part2.txt").read_text(encoding="utf-8", errors="replace")
+    left = redact.leftovers(ptxt) + redact.leftovers(re.sub(r"(?<=\S)\n(?=\S)", "", ptxt), redact.SHARE_KINDS)
+    left_links = redact.leftovers((work / "si_part2_links.txt").read_text(encoding="utf-8", errors="replace"))
+    info["leftovers_in_text"] = dict(left)
+    info["leftovers_in_link_targets"] = dict(left_links)
+    if (left or left_links) and not only:
+        B.die(f"leftover pieces in the PDF (kind: count): text {dict(left)}, link targets {dict(left_links)}")
     if info["gitleaks"] and not only:
         B.die(f"gitleaks findings in the PDF text or links (rule, file, line): {info['gitleaks'][:5]}")
     if (info["type3_fonts"] or info["fonts_not_embedded"]) and not only:

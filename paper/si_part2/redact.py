@@ -9,8 +9,13 @@ the ZIP had already redacted), before anything is rendered.
 
 Three sources of values:
   1. Patterns (this file): e-mail addresses, IPv4/IPv6 and MAC addresses, phone numbers,
-     share links and signed URLs, tailnet names, tokens and keys with known prefixes, literal
-     passwords and secrets in assignments, credentials in connection strings and URLs.
+     share links and signed URLs, tailnet names and logins, printer serial numbers, tokens and
+     keys with known prefixes, literal passwords and secrets in assignments, credentials in
+     connection strings and URLs. Share links and signed URLs are matched first, before any
+     other rule, and each is replaced whole: a value rule that ran first used to split a
+     SharePoint link at the Net ID inside it and leave its end, share token included, in the
+     text (PR #242). The URL may contain spaces (inside a Markdown link destination, or a file
+     name pasted with its spaces), % codes, and earlier [REDACTED ...] marks.
   2. Values found by comparing the GitHub text with the ZIP's redacted copies of the same
      text (find_redacted_values): where a session read or wrote a comment, the ZIP's copy has
      "[REDACTED ...]" and the GitHub text has the value, so every value the ZIP's scripts and
@@ -20,6 +25,10 @@ Three sources of values:
      private file of extra terms (--private-terms FILE: lines "category<TAB>value"), which is
      never committed.
 No value is ever printed: reports give the type, the count and where (thread and post).
+
+leftovers() is the build's last check on the PDF's text and link targets: pieces of a share link
+(a share= or e= token, a Net ID path, a SharePoint or OneDrive path next to a redaction mark),
+printer serial numbers and tailnet logins must not be left anywhere.
 """
 import os
 import re
@@ -31,7 +40,7 @@ MARK = "[REDACTED {}]"
 # than 4 characters are skipped: they would match ordinary words.
 PRIVATE_ENV = [
     "RPI_POWDER_DOSER_HOSTNAME", "RPI_POWDER_DOSER_USERNAME", "RPI_POWDER_DOSER_PASSWORD",
-    "RPI_HOSTNAME", "RPI_USERNAME", "RPI_PASSWORD", "TAILSCALE_TAILNET", "TS_TAILNET",
+    "RPI_HOSTNAME", "RPI_USERNAME", "RPI_PASSWORD", "TAILSCALE_TAILNET", "TS_TAILNET", "TAILNET_ID",
     "GH_TOKEN", "GITHUB_TOKEN", "DEFAULT_WORKFLOW_TOKEN", "OVERRIDE_GITHUB_TOKEN",
     "GH_READ_PAT_STAGING", "ZENODO_API_TOKEN", "ZENODO_SANDBOX_API_TOKEN",
     "EDISON_PLATFORM_API_KEY", "ONSHAPE_ACCESS_KEY", "ONSHAPE_SECRET_KEY", "ONSHAPE_USERNAME",
@@ -44,11 +53,15 @@ PRIVATE_ENV = [
 # Categories, as printed in the marker and counted in the report.
 EMAIL, IP, IPV6, MAC, PHONE = "e-mail address", "IP address", "IP address", "MAC address", "phone number"
 SHARE, SIGNED, TAILNET = "share link", "signed URL", "tailnet name"
+TS_LOGIN, SERIAL = "tailnet login", "printer serial number"
 TOKEN, ASSIGN, CONN = "token", "credential assignment", "connection string credentials"
 KEY = "private key"
 DEVICE = "private device or network name"
 
 _URL_END = r"[^\s<>\"'`)\]]*"
+# inside a URL: an earlier redaction mark ("...personal/[REDACTED Net ID]_byu_edu/...") is part of it
+_MARK_IN_URL = r"\[REDACTED [^\]\n]{1,80}\]"
+_URL_BODY = r"(?:[^\s<>\"'`()\[\]]|" + _MARK_IN_URL + r")*"
 
 # e-mail addresses, except SSH remotes such as git@github.com
 _EMAIL = re.compile(r"(?<![\w.+-])[A-Za-z0-9][A-Za-z0-9._%+-]*@(?!github\.com\b)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,24}\b")
@@ -62,18 +75,37 @@ _MAC = re.compile(r"(?<![\w:-])(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}(?![\w:-])
 _PHONE = re.compile(r"(?<![\w+./-])(?:\+?1[ .-]?)?\(?[2-9]\d{2}\)?[ .-]\d{3}[ .-]\d{4}(?![\w./-])"
                     r"|(?<![\w])\+(?:[2-9]\d{0,2})[ .-]?\d{2,4}[ .-]\d{3,4}[ .-]\d{3,4}(?![\w])")
 _TAILNET = re.compile(r"\b[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.ts\.net\b|\btail[0-9a-f]{4,10}\b")
-_SHARE = re.compile(
-    r"https?://(?:"
+_SHARE_HOSTS = (
     r"docs\.google\.com|drive\.google\.com|photos\.app\.goo\.gl|photos\.google\.com|forms\.gle|"
     r"(?:www\.)?dropbox\.com|dl\.dropboxusercontent\.com|1drv\.ms|onedrive\.live\.com|"
     r"[A-Za-z0-9-]+\.sharepoint\.com|(?:app\.)?box\.com/s|(?:www\.)?wetransfer\.com|we\.tl|"
     r"(?:www\.)?icloud\.com|[A-Za-z0-9-]*\.?zoom\.us/(?:rec|share|j)|teams\.microsoft\.com/l|"
     r"(?:www\.)?notion\.so|[A-Za-z0-9-]+\.notion\.site|send\.firefox\.com|mega\.nz|"
     r"discord\.gg|(?:www\.)?discord\.com/invite|chat\.whatsapp\.com|t\.me/(?:joinchat|\+)"
-    r")" + _URL_END, re.I)
-_SIGNED = re.compile(
-    r"https?://[^\s<>\"'`)]*[?&](?:X-Amz-Signature|X-Amz-Credential|Signature|sig|jwt|se|sv|token|"
-    r"access_token|email_token|auth|key|Expires|AWSAccessKeyId|response-content-disposition)=" + _URL_END, re.I)
+)
+_SHARE = re.compile(r"https?://(?:" + _SHARE_HOSTS + r")" + _URL_BODY, re.I)
+_SIGNED_PARAM = (r"[?&](?:X-Amz-Signature|X-Amz-Credential|Signature|sig|jwt|se|sv|token|access_token|"
+                 r"email_token|auth|key|Expires|AWSAccessKeyId|response-content-disposition|share)=")
+_SIGNED = re.compile(r"https?://(?:[^\s<>\"'`()\[\]]|" + _MARK_IN_URL + r")*?" + _SIGNED_PARAM + _URL_BODY, re.I)
+# any URL, for the URL-first pass: a share link or a signed URL anywhere in it makes it one
+_ANY_URL = re.compile(r"https?://" + _URL_BODY, re.I)
+_SHARE_HOST_RE = re.compile(r"^(?:https?://)?(?:" + _SHARE_HOSTS + r")", re.I)
+# a share link written without its scheme ("byu-my.sharepoint.com/:v:/g/personal/...")
+_SHARE_NOSCHEME = re.compile(r"(?<![\w./@%-])(?:" + _SHARE_HOSTS + r")(?=[/?:])" + _URL_BODY, re.I)
+# what is left of a URL right after a share-link or Net ID mark ("[REDACTED Net ID]%5Fbyu%5Fedu%2F...")
+_AFTER_SHARE_MARK = re.compile(
+    r"(\[REDACTED (?:[^\]\n]*(?:share|Net ID|OneDrive|SharePoint|signed URL|document link)[^\]\n]*)\])"
+    r"((?=[%_/?&=#:][^\s<>\"'`()\[\]])(?:[^\s<>\"'`()\[\]]|" + _MARK_IN_URL + r")+?)(?=[.,;:!?]*(?:[\s<>\"'`()\[\]]|$))", re.I)
+_SIGNED_RE = re.compile(_SIGNED_PARAM, re.I)
+# a Markdown link destination, which may hold spaces: ](<url with spaces>) or ](url with spaces)
+_MD_DEST = re.compile(r"\]\(\s*<(https?://[^<>\n]+)>|\]\(\s*(https?://[^()\n]+?)\s*(?:\s\"[^\"\n]*\")?\)")
+# a bare URL pasted with spaces in a file name continues while the next word looks like more of
+# the URL: it holds a query or path character (?=&%/) or ends a file name (".mp4?csf=1")
+_URL_MORE = re.compile(r"(?: +[^\s<>\"'`()\[\]]*[?=&%/][^\s<>\"'`()\[\]]*| +[^\s<>\"'`()\[\]]+\.[A-Za-z0-9]{2,5}(?=[?#&\s]|$))")
+# Tailscale shows a login as "name@" (no domain), as in `tailscale status`
+_TS_LOGIN = re.compile(r"(?<![\w.@/+%$\\-])[A-Za-z0-9][\w.-]+@(?=[ \t`|,;)\]]|$)", re.M)
+# Bambu Lab printer serial numbers: 15 capitals and digits (e.g. in MQTT topics device/<serial>/report)
+_SERIAL = re.compile(r"(?<![A-Za-z0-9])[0-9]{2}[0-9A-Z]{13}(?![A-Za-z0-9])")
 _TOKENS = re.compile(
     r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-ant-[A-Za-z0-9_-]{20,}|"
     r"sk-(?:proj-)?[A-Za-z0-9_-]{32,}|AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|"
@@ -161,10 +193,63 @@ class Redactor:
             return MARK.format(cat)
         return rx.sub(f, text)
 
+    def _count(self, cat, loc):
+        self.counts[(cat, loc)] += 1
+        self.by_category[cat] += 1
+
+    def urls_first(self, t, loc):
+        """Share links and signed URLs, each replaced whole, before any other rule runs."""
+        spans = []
+
+        def add(a, b, url):
+            cat = SHARE if _SHARE_HOST_RE.match(url) else SIGNED if _SIGNED_RE.search(url) else None
+            if cat:
+                spans.append((a, b, cat))
+        for m in _MD_DEST.finditer(t):          # ](<...>) and ](...), which may hold spaces
+            g = 1 if m.group(1) else 2
+            add(m.start(g), m.end(g), m.group(g))
+        for rx in (_ANY_URL, _SHARE_NOSCHEME):
+            for m in rx.finditer(t):
+                a, b, url = m.start(), m.end(), m.group(0)
+                trail = re.search(r"[.,;:!?*_~]+$", url)   # sentence punctuation after a bare URL
+                if trail:
+                    b -= len(trail.group(0))
+                    url = url[:len(url) - len(trail.group(0))]
+                if rx is _SHARE_NOSCHEME and "/" not in url.split("?")[0].rstrip("/")[len(url.split("/")[0]):]:
+                    continue                    # a host named in prose, without a path
+                if _SHARE_HOST_RE.match(url):
+                    for _ in range(4):          # a file name pasted with its spaces
+                        more = _URL_MORE.match(t, b)
+                        if not more:
+                            break
+                        b = more.end()
+                add(a, b, t[a:b])
+        if spans:
+            spans.sort()
+            merged = []
+            for a, b, cat in spans:
+                if merged and a <= merged[-1][1]:
+                    pa, pb, pc = merged[-1]
+                    merged[-1] = (pa, max(pb, b), SHARE if SHARE in (pc, cat) else pc)
+                else:
+                    merged.append((a, b, cat))
+            out, pos = [], 0
+            for a, b, cat in merged:
+                out += [t[pos:a], MARK.format(cat)]
+                pos = b
+                self._count(cat, loc)
+            out.append(t[pos:])
+            t = "".join(out)
+        # the rest of a URL glued to an earlier share-link or Net ID mark goes too
+        def tail(m):
+            self._count(SHARE, loc)
+            return m.group(1)
+        return _AFTER_SHARE_MARK.sub(tail, t)
+
     def redact(self, text, loc):
         if not text:
             return text
-        t = text
+        t = self.urls_first(text, loc)
         if self._value_re is not None:
             def fv(m):
                 cat = self.values[m.group(0)]
@@ -181,12 +266,20 @@ class Redactor:
         t = self._sub(_SHARE, SHARE, t, loc)
         t = self._sub(_EMAIL, EMAIL, t, loc)
         t = self._sub(_TAILNET, TAILNET, t, loc)
+        t = self._sub(_TS_LOGIN, TS_LOGIN, t, loc)
+        t = self._sub(_SERIAL, SERIAL, t, loc, keep=lambda m: not _serial_like(m.group(0)))
         t = self._sub(_MAC, MAC, t, loc)
         t = self._sub(_IPV4, IP, t, loc, keep=lambda m: m.group(0) in _IPV4_KEEP
                       or all(int(o) < 10 for o in m.group(0).split(".")))  # 2.2.1.3: a section
         t = self._sub(_IPV6, IPV6, t, loc, keep=lambda m: not _ipv6_real(m.group(0)))
         t = self._sub(_PHONE, PHONE, t, loc)
         return t
+
+
+def _serial_like(v):
+    """A printer serial has a capital in its model code (characters 3 to 6) and at least eight
+    digits: not a date, a time stamp, a hash or a word."""
+    return bool(re.search(r"[A-Z]", v[2:6])) and len(re.findall(r"\d", v)) >= 8
 
 
 def _ipv6_real(s):
@@ -204,6 +297,46 @@ def _ipv6_real(s):
     return any(len(g) >= 3 for g in groups) or bool(re.search(r"[a-fA-F]", core))
 
 
+# ---- the build's last check: pieces that must not be left in the PDF's text or link targets ----
+_HOST_PATH = (r"(?:sharepoint\.com|onedrive\.live\.com|1drv\.ms|/_layouts/|%2F_layouts%2F|stream\.aspx|"
+              r"/personal/|%2Fpersonal%2F|:[vwxpbfuo]:/[rg]/|/Documents/|%2FDocuments%2F|/Recordings|%2FRecordings)")
+LEFTOVER = [
+    ("share link", re.compile(r"(?:https?://)?(?<![\w.@%-])(?:" + _SHARE_HOSTS + r")[/?:][^\s<>\"'`]+", re.I)),
+    ("share= token", re.compile(r"(?i)\bshare=[A-Za-z0-9_%-]{4,}")),
+    ("e= token of a share link", re.compile(r"(?i)" + _HOST_PATH + r"\S*?[?&]e=[A-Za-z0-9]{4,}")),
+    ("Net ID path", re.compile(
+        r"(?i)(?<![A-Za-z])personal(?:/|%2F)(?!\[REDACTED)[\w.%-]*?[A-Za-z0-9](?:_|%5F)[a-z]+(?:_|%5F)(?:edu|com|org)\b"
+        r"|(?<![\w%])[A-Za-z][\w.-]*(?:_|%5F)byu(?:_|%5F)edu\b"
+        r"|\](?:_|%5F)byu(?:_|%5F)edu\b")),
+    ("SharePoint or OneDrive path beside a redaction mark", re.compile(
+        r"(?i)\[REDACTED [^\]\n]{1,80}\](?:[^\s<>\"'`()]*?)" + _HOST_PATH
+        + r"|\[REDACTED [^\]\n]{1,80}\](?:%[0-9A-F]{2}|[_/?&=][\w%])(?=\S*(?:_edu|%5F|share=|[?&]e=|Documents|personal))"
+        + r"|" + _HOST_PATH + r"[^\s<>\"'`]*\[REDACTED")),
+    ("printer serial number", _SERIAL),
+    ("tailnet login", _TS_LOGIN),
+]
+
+
+SHARE_KINDS = ("share link", "share= token", "e= token of a share link", "Net ID path",
+               "SharePoint or OneDrive path beside a redaction mark")
+
+
+def leftovers(text, kinds=None):
+    """Counts of leftover pieces by kind (never the values): the build stops on any. The build
+    runs it on the PDF's text, on the same text with its line breaks inside words removed (for
+    the share-link kinds: pdftotext breaks a long URL, even "share=", across lines), and on the
+    link targets, as written and URL-decoded."""
+    out = Counter()
+    for kind, rx in LEFTOVER:
+        if kinds and kind not in kinds:
+            continue
+        for m in rx.finditer(text):
+            if rx is _SERIAL and not _serial_like(m.group(0)):
+                continue
+            out[kind] += 1
+    return out
+
+
 MARKER_RE = re.compile(r"\[REDACTED ([^\]]{1,80})\]")
 
 # Categories of the ZIP's markers that name private values worth carrying over. The ZIP's
@@ -213,7 +346,7 @@ CARRY = re.compile(
     r"IP address|e-mail|phone|share link|signed URL|tailnet|hostname|host name|Net ID|"
     r"network|Wi-Fi|device|connection string|credential|token|session cookie|MAC address|"
     r"private document|account identifier|account ID|gitleaks|staging-drop|link tracking|"
-    r"login|user listing|Pi hostname|database", re.I)
+    r"login|user listing|Pi hostname|database|serial", re.I)
 
 
 def find_redacted_values(redacted_texts, corpus, min_left=12, min_right=6):

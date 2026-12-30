@@ -81,4 +81,84 @@ def test_config_names_no_private_value():
     text = json.dumps(cfg)
     assert red(text) == text  # nothing in the public settings looks like a private value
     for o in cfg["omissions"]:
-        assert o["post"][0] in "cdrvi" and o["note"].startswith("Left out")
+        assert ("post" in o) != ("session" in o)
+        if "post" in o:
+            assert o["post"][0] in "cdrvi"
+        else:
+            assert o["session"].isdigit() and (o.get("replies") == "all" or "reply" in o)
+        assert o.get("note", "Left out").startswith("Left out")
+
+
+# ---- share links go whole, before any other rule (PR #242) ---------------------------------
+# A made-up SharePoint recording link of the shape that was half redacted: the Net ID rule
+# ran first, split the URL at the Net ID inside its id= parameter, and left the rest of the
+# URL, share token included, in the text.
+NETID = "jdoe42"
+REC = ("https://contoso-my.sharepoint.com/:v:/r/personal/jdoe42_contoso_edu/_layouts/15/stream.aspx"
+       "?id=%2Fpersonal%2Fjdoe42%5Fcontoso%5Fedu%2FDocuments%2FRecordings%2FLab%20meeting.mp4"
+       "&share=IQBmadeUpShareToken0123456789")
+
+
+def test_share_link_goes_whole_before_the_net_id_rule():
+    out = red(f"@claude please watch {REC}, then summarize.", values=[("Net ID", NETID)])
+    assert out == "@claude please watch [REDACTED share link], then summarize."
+    assert not redact.leftovers(out)
+
+
+def test_share_link_in_a_markdown_link_with_spaces():
+    out = red("[recording](<https://contoso-my.sharepoint.com/personal/jdoe42_contoso_edu/Documents/"
+              "Lab meeting 2026-12-01.mp4?share=IQBabc123def>) and more")
+    assert out == "[recording](<[REDACTED share link]>) and more"
+    out = red("see https://contoso-my.sharepoint.com/personal/jdoe42_contoso_edu/Documents/Recordings/"
+              "Lab meeting-20261201.mp4?csf=1&web=1&e=Ab12Cd then the notes")
+    assert out == "see [REDACTED share link] then the notes"
+
+
+def test_share_link_holding_earlier_marks_and_pieces_after_a_mark():
+    out = red("https://contoso-my.sharepoint.com/:v:/g/personal/[REDACTED Net ID]_contoso_edu/EabcDEF?e=XyZ123 ok")
+    assert out == "[REDACTED share link] ok"
+    out = red("a [REDACTED Net ID]%5Fcontoso%5Fedu%2FDocuments&share=IQxyz12345. Next")
+    assert out == "a [REDACTED Net ID]. Next"
+    out = red("no scheme: contoso-my.sharepoint.com/:x:/g/personal/jdoe42_contoso_edu/Eab?e=1 (a host alone, "
+              "docs.google.com, stays)")
+    assert out == "no scheme: [REDACTED share link] (a host alone, docs.google.com, stays)"
+
+
+def test_printer_serial_and_tailnet_login():
+    out = red("Topic: device/01P09A123456789/report\n100.64.0.9   lab-mac   jdoe@   macOS   idle")
+    assert "01P09A123456789" not in out and "jdoe@" not in out
+    assert "[REDACTED printer serial number]" in out and "[REDACTED tailnet login]" in out
+    # not serials or logins: a time stamp, a hash, ssh to a placeholder, a TeX macro, an e-mail
+    text = "20261230120000Z, 3d80d60a1b2c3d4, ssh pi@<hostname>, {\\a@}, @claude"
+    assert red(text) == text
+
+
+# ---- the build's last check: leftover pieces (one made-up case each) -----------------------
+def test_leftover_share_token():
+    assert redact.leftovers("…%2FDocuments&share=IQBmadeUp123456 and") == {"share= token": 1}
+
+
+def test_leftover_net_id_path():
+    assert redact.leftovers("…personal/jdoe42_contoso_edu/Documents/x")["Net ID path"] >= 1
+    assert redact.leftovers("[REDACTED share link]%5Fbyu%5Fedu")["Net ID path"] >= 1
+
+
+def test_leftover_sharepoint_path_beside_a_mark():
+    left = redact.leftovers("https://contoso-my.sharepoint.com/:v:/r/personal/[REDACTED Net ID]")
+    assert left["SharePoint or OneDrive path beside a redaction mark"] >= 1
+    left = redact.leftovers("[REDACTED share link]/_layouts/15/stream.aspx?id=%2F")
+    assert left["SharePoint or OneDrive path beside a redaction mark"] >= 1
+
+
+def test_leftover_printer_serial():
+    assert redact.leftovers("subscribed to device/01P09A123456789/report") == {"printer serial number": 1}
+
+
+def test_leftover_tailnet_login():
+    assert redact.leftovers("100.64.0.9  lab-mac  jdoe@  macOS  idle") == {"tailnet login": 1}
+
+
+def test_no_leftovers_in_clean_text():
+    text = ("[REDACTED share link], [REDACTED IP address]/24, [REDACTED Net ID]. ssh pi@<hostname>; "
+            "{\\a@}; commit 3d80d60; 2026-12-30 18:00 UTC; @williamulbz @swcharles; jane@example.org")
+    assert not redact.leftovers(text)
