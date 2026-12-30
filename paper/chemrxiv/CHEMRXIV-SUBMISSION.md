@@ -12,7 +12,7 @@ option the form offers.
 |---|---|
 | Main manuscript (PDF) | [`powder-doser-chemrxiv.pdf`](powder-doser-chemrxiv.pdf) (plain one-column layout, figures next to their text, every image at 600 ppi as placed) |
 | Supplementary material | [`powder-doser-chemrxiv-SI.pdf`](powder-doser-chemrxiv-SI.pdf) (the same file as `paper/si.pdf`) |
-| Supplementary material | `powder-doser-ai-session-logs.zip` (45 MB), the logs of 529 Claude Code sessions. It is held outside the repository until Sterling approves releasing it. The paper says the logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`)<!-- /session-logs --> |
+| Supplementary material | `powder-doser-ai-session-logs.zip` (43 MB), the logs of 496 Claude Code sessions. It is held outside the repository until Sterling approves releasing it. The paper says the logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`)<!-- /session-logs --> |
 
 The session-logs ZIP:
 

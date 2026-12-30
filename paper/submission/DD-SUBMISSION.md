@@ -38,7 +38,7 @@ unpacks it, set each file's designation as listed in [`dd-upload/FILES.md`](dd-u
 supply with the PDF. Rebuild the ZIP after any change to the paper:
 `python3 paper/submission/make_dd_upload.py`.
 
-**Also upload `powder-doser-ai-session-logs.zip`** (45 MB), the logs of 529 Claude Code sessions,
+**Also upload `powder-doser-ai-session-logs.zip`** (43 MB), the logs of 496 Claude Code sessions,
 as Supplementary Information (ESI), in the same transaction. It is not in this repository: it is
 held outside it until Sterling approves releasing it, so `make_dd_upload.py` neither includes nor
 checks it. The paper and cover letter say the logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`)<!-- /session-logs -->, and RSC asks for "log files that

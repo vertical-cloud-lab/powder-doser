@@ -49,7 +49,7 @@ AI_TOOLS = [
      "Zookeeper (model not recorded)"),
     ("Claude Code, GitHub Actions",
      "Ran the test campaign on the rig, firmware, data analysis, figures; assembled the team's parts through the Onshape API (Oct)",
-     "30 Jun – Nov 2026",
+     "30 Jun – Dec 2026",
      "Claude Opus 4.8, Fable 5, Opus 5, Opus 5.5, Fable 5.1"),
     ("Edison Scientific",
      "Literature searches and analysis-mode reviews (including mock peer review)",

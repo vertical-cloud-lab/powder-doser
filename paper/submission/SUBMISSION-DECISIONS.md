@@ -228,8 +228,10 @@ logs are in the repository or the release.
 
 **Update, 30 Dec 2026 (PR #240).** Sterling: "I want the AI session logs as SI". They are
 collected, redacted, reviewed and packed in one file, `powder-doser-ai-session-logs.zip`
-(45 MB): 529 Claude Code sessions run by GitHub Actions in this repository, July to December
-2026, with an `index.csv` of each session's run link, model, counts and checksum. It is held
+(43 MB): 496 Claude Code sessions run by GitHub Actions in this repository, 30 July to December
+2026, with an `index.csv` of each session's run link, starting model, every model that replied,
+counts and checksum. (Corrected later on 30 Dec: the first count, 529 sessions in 45 MB, included
+33 second copies of the same sessions; Sterling rebuilt the ZIP and recounted.) It is held
 outside the repository until Sterling approves releasing it, and is not part of v1.0.0. The
 paper, SI Section S15, the cover letter, the README, `.zenodo.json`, the release notes and both
 submission guides now say the logs are "supplied with the article as a supplementary file

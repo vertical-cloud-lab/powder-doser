@@ -2,7 +2,7 @@
 """Figs. 2 and 3 (v2): how the design moved between the AI agents and engineers.
 
 Fig. 2 is laid out as drawn on the 27 Oct whiteboard (sources/brainstorm-
-whiteboard-2026-10-27.png): (a) a timeline from April to November 2026 with the
+whiteboard-2026-10-27.png): (a) a timeline from April to December 2026 with the
 key AI-modelled designs above the axis and the engineers' work (hand drawings,
 conventional CAD, the built doser) below it, and (b) the agents and models on
 the same date axis.  Fig. 3 (Fig. 2b until the 11 Nov review) puts original AI
@@ -150,8 +150,10 @@ BAND = [
      "Claude Opus 4.7 → Opus 4.8"),
     # The April commits name the model but not the tool: "Claude, local session" (#239).
     (1, "Claude, local session", "claude", "2026-04-23", "2026-04-25", "Claude Sonnet 4.6"),
-    (1, "Claude Code, GitHub Actions", "claude", "2026-06-30", "2026-11-10",
-     "Opus 4.8, Fable 5, Opus 5, Opus 5.5: rig, data, Onshape assembly (Oct)"),
+    # Claude Code to December, and Fable 5.1 in its label (PR #240, 30 Dec: the session logs
+    # run to December, and Fable 5.1 started 5 of the 496 sessions).
+    (1, "Claude Code, GitHub Actions", "claude", "2026-06-30", "2026-12-30",
+     "Opus 4.8, Fable 5, Opus 5, Opus 5.5, Fable 5.1: rig, data, Onshape assembly (Oct)"),
     (2, "CADSmith, run by the agent", "cadsmith", "2026-05-12", "2026-06-22",
      "Claude Sonnet 4.5 / Opus 4.5"),
     (3, "Zoo Text-to-CAD API", "zoo", "2026-05-12", "2026-06-30", "'kcl' model"),
@@ -162,7 +164,9 @@ BAND = [
 EVENTS = [("2026-04-22", "2026-04-24", "Hackathon"),
           ("2026-08-04", "2026-09-15", "Tests: 13 powders")]
 
-X0, X1 = D("2026-04-12"), D("2026-11-24")   # to 24 Nov: the 19 Nov photo (#239)
+# to 31 Dec, so the Claude Code bar can run to December (PR #240); the axis was to 24 Nov,
+# just past the 19 Nov photo (#239).  The tick labels are "%b 2026", so it must stop in 2026.
+X0, X1 = D("2026-04-12"), D("2026-12-31")
 AX_L, AX_R = 0.05, 0.985
 
 

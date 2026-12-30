@@ -51,7 +51,7 @@ merged. PR #241 has been merged since (`c60b4a1`):
   `python scripts/zenodo_dataset.py upload --production --license cc-by-4.0` leaves a production
   draft with a reserved DOI for a person to publish; cite that DOI too;
 - not the AI session logs. Sterling (30 Dec): they go with the paper as SI. They are collected,
-  redacted, reviewed and packed in `powder-doser-ai-session-logs.zip` (45 MB, 529 Claude Code
+  redacted, reviewed and packed in `powder-doser-ai-session-logs.zip` (43 MB, 496 Claude Code
   sessions), which is held outside the repository until Sterling approves releasing it, and they
   are not part of v1.0.0. The paper, the cover letter, `.zenodo.json` and `README.md` all say the
   logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`)<!-- /session-logs -->. That phrase is defined once, as `\sessionlogs` in
