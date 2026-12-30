@@ -1,6 +1,6 @@
 # SHA-256 of the inputs and outputs of the ChemRxiv build (make_chemrxiv.py).
 # make_chemrxiv.py --check fails if any of these files has changed since.
-b56475581d2cf1158952ac145d06048dc680baf254638dde0394d8f5d774c272  paper/main.tex
+d69d8446e4858c9ae829ceae02dfe77fd18d33be8a24578be25ad4a7d05ba20d  paper/main.tex
 03141a4ef659fbe5c8bdc7edc28dfef1bf11490c6097c8e832b6bc24be18d40b  paper/si.tex
 4271553026e4f2e9b16ba111bf36c2a0827cda8d4922bbcf60b08bce231ed112  paper/si.pdf
 8e945dc2607c710d40fd85da83cd123dedb6fe5d7bdef9a11dd39939d22e23f2  paper/references.bib
@@ -30,6 +30,6 @@ db22baf686a1d48441c100dd05d10189df4344462ca84bc07cceae884ccfd6f5  paper/v2/figur
 a960584c169da95433a8c0623f7e13550bbf6ad02bc9ad390c2049a86660fe64  paper/v2/figures/use_b_fit.pdf
 8278c5975d014113c230d5a1d271977e1019e0396199adaa210bdf35dac78dcd  paper/v2/figures/use_c_ready.pdf
 8216570e93e5e962a2d3ed19060fda12bcb0058014f2f010370554361d6c2c70  paper/v2/figures/use_d_augers.pdf
-6613e814acce572bc47635b736f562cf1ab55a1aa563ea364763afe31764d389  paper/chemrxiv/powder-doser-chemrxiv.tex
-60e6a0db3f242826edcefa7a28072c31535ce514dd78297ce7ed231724523f50  paper/chemrxiv/powder-doser-chemrxiv.pdf
+5ed83effb3ea59e308e7f25659d134d8c75cd4dfff9393375213acfd5e16d006  paper/chemrxiv/powder-doser-chemrxiv.tex
+8523b8d4c352f0226328951fc93e4c0a4cdcf3f20b5d1be99c97995d34118126  paper/chemrxiv/powder-doser-chemrxiv.pdf
 4271553026e4f2e9b16ba111bf36c2a0827cda8d4922bbcf60b08bce231ed112  paper/chemrxiv/powder-doser-chemrxiv-SI.pdf
