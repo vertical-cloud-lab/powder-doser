@@ -87,7 +87,7 @@ In this order. Sam and Sterling are the corresponding authors, as in the paper.
     repository and release", "version 1.0.0", and reference 59's "this study used version 1.0.0".
   - Data availability: CERN-OHL-P-2.0 and CC BY 4.0 and "the repository's README says which files
     each license covers" (`main` has only the MIT `LICENSE`).
-  - Every file under `paper/` that the PDF or SI names (4 sentences in the main text and 15 in the
+  - Every file under `paper/` that the PDF or SI names (4 sentences in the main text and 16 in the
     SI, for example `paper/figures/data/doses_all.csv` and `paper/v2/`). They are public on PR
     #97's branch, not on `main`.
   - The project page resolves, but it is built from `main`, so it still shows the 24 Nov Fig. 2
