@@ -1,14 +1,17 @@
 # Digital Discovery submission: what to paste where
 
-Prepared 29 Dec 2026 for issue #239 (PR #240). **Nothing has been submitted.** Submit at
+Prepared 29 Dec 2026 for issue #239 (PR #240), and updated on 30 Dec after the v1.0.0 release
+(PR #242). **Nothing has been submitted.** Submit at
 <https://mc.manuscriptcentral.com/dd> (RSC's ScholarOne). ScholarOne's exact prompts may differ
 from the headings below. The content is what matters, and each field says where it comes from.
 
-Before submitting, the statements in the paper and cover letter about the repository and the
-Zenodo release have to be true. See "Before tagging" in [`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md)
-and the list in the issue #239 reply. They also say the Claude Code session logs are
-supplied with the article, so `powder-doser-ai-session-logs.zip` has to be uploaded with it
-(section 2). Sterling approved releasing the logs, and they are on Zenodo (30 Dec 2026).
+The statements in the paper and cover letter about the repository and the Zenodo release were
+checked against `main` and the `v1.0.0` tag on 30 Dec 2026, after the release (version DOI
+[10.5281/zenodo.25778515](https://doi.org/10.5281/zenodo.25778515); PR #242), and they hold. The
+checks are listed under "Before posting" in
+[`../chemrxiv/CHEMRXIV-SUBMISSION.md`](../chemrxiv/CHEMRXIV-SUBMISSION.md). The paper and cover
+letter also say the Claude Code session logs are supplied with the article, so
+`powder-doser-ai-session-logs.zip` has to be uploaded with it (section 2). Sterling approved releasing the logs, and they are on Zenodo (30 Dec 2026).
 
 **Preprint.** The arXiv submission was on hold and was never posted. Sterling asked arXiv to
 withdraw it on 29 December 2026, Utah time (request MOD-124630), and decided on 30 Dec to post

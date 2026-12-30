@@ -5,7 +5,8 @@ type: software
 # release workflow finds the record by its title (.zenodo.json must carry the same title).
 title: "Powder doser: an open-source powder doser for autonomous alloy discovery"
 abstract: "An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents: design files, firmware, test data, design log, and AI interaction history."
-# Concept DOI: always resolves to the latest archived release (v0.1.0 was 10.5281/zenodo.25015653).
+# Concept DOI: always resolves to the latest archived release (v0.1.0 is 10.5281/zenodo.25015653;
+# v1.0.0, the version the paper used, is 10.5281/zenodo.25778515).
 doi: "10.5281/zenodo.25015652"
 version: 1.0.0
 date-released: "2026-12-30"

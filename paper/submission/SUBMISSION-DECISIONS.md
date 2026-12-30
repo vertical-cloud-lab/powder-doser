@@ -278,6 +278,9 @@ https://doi.org/10.5281/zenodo.25776443", and the data statement cites the recor
 - [ ] Add the board files of the PCB on the tested rig, and a wiring diagram
 - [ ] Make the Onshape document public (it was private on 8 Oct)
 
+**Status, 30 Dec:** PR #241 is merged too (`c60b4a1`), and all of it is in the v1.0.0 tag and
+its Zenodo archive (10.5281/zenodo.25778515).
+
 **Status, 29 Dec:** #74 and #170 are merged. PR #241 (open) adds the AI-modelled CAD
 (`cad/ai-modeled/`), the 27 later raw runs, and the controller and drivers that ran. No PCB
 board files or wiring diagram exist in the repository yet: the paper claims only the Gerber
@@ -299,6 +302,11 @@ archived on Zenodo" at submission, with a placeholder DOI.
 DOI. Sterling (issue #239): a corrected v1.0.0 with the four authors comes after #97 merges; its
 notes and metadata are ready in [`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md) and `.zenodo.json`. Add its
 version DOI to the statement when it exists.
+
+**Status, 30 Dec:** v1.0.0 is published (tag on `main` at `0c5f113`), with version DOI
+[10.5281/zenodo.25778515](https://doi.org/10.5281/zenodo.25778515) under the same concept DOI. The
+Data availability statement and `Charles2026Release` give the version DOI, and the concept DOI for
+all versions, as DD asks for "DOIs for both the most recent and archived versions" (PR #242).
 
 ### 12. Comparison with commercial dosers
 

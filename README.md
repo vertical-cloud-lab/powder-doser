@@ -42,7 +42,7 @@ each update covered and where the next one should start.
 
 ## Citation
 
-Until the paper is out, cite the software archive on Zenodo, [doi:10.5281/zenodo.25015652](https://doi.org/10.5281/zenodo.25015652). It's the concept DOI, which always resolves to the latest release. GitHub's **Cite this repository** button gives the same from [`CITATION.cff`](CITATION.cff).
+Until the paper is out, cite the software archive on Zenodo, [doi:10.5281/zenodo.25015652](https://doi.org/10.5281/zenodo.25015652). It's the concept DOI, which always resolves to the latest release. GitHub's **Cite this repository** button gives the same from [`CITATION.cff`](CITATION.cff). The paper used version 1.0.0, [doi:10.5281/zenodo.25778515](https://doi.org/10.5281/zenodo.25778515).
 
 ```bibtex
 @software{charles2026powderdoser,

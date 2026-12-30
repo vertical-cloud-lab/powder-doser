@@ -1,6 +1,7 @@
 # ChemRxiv: what to enter in the submission form
 
-Prepared 30 Dec 2026 (PR #240). **Nothing has been posted.** ChemRxiv posts the PDF exactly as
+Prepared 30 Dec 2026 (PR #240), and updated the same day after the v1.0.0 release (PR #242).
+**Nothing has been posted.** ChemRxiv posts the PDF exactly as
 uploaded, asks authors not to use journal templates or logos, and asks that any use of AI be
 disclosed in the text. The runner cannot open chemrxiv.org (403), so the form's exact prompts
 and pick-lists below are from the request in PR #240, not read off the form; use the closest
@@ -75,23 +76,27 @@ In this order. Sam and Sterling are the corresponding authors, as in the paper.
 - [x] Sterling approves releasing `powder-doser-ai-session-logs.zip` (30 Dec 2026; published on
   Zenodo, [10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443)).
 - [ ] The ZIP is uploaded as supplementary material. The paper says the logs are supplied with it.
-- [ ] The v1.0.0 release is tagged and archived on Zenodo. The Data availability statement says the
-  data are "in its archived release on Zenodo" and that "the version of the code employed for
-  this study is version 1.0.0"; the PDF is posted as uploaded, so these must be true first (see
-  [`../submission/RELEASE-v1.0.0.md`](../submission/RELEASE-v1.0.0.md)).
-  **If you post before the release** (checked 30 Dec 2026), these parts of the PDF and SI do not
-  hold yet. The concept DOI 10.5281/zenodo.25015652 resolves, but its only version is v0.1.0
-  (9 Dec 2026, six creators), which has none of the paper's data; and `main` does not yet have
-  PR #97's `paper/` folder or the hardware and data licence files.
+- [x] The v1.0.0 release is tagged and archived on Zenodo (30 Dec 2026): tag `v1.0.0` on `main`
+  at `0c5f113` (PR #97's merge), version DOI
+  [10.5281/zenodo.25778515](https://doi.org/10.5281/zenodo.25778515), four creators,
+  CERN-OHL-P-2.0, and one file, `powder-doser-v1.0.0.zip`, which holds the 2,145 files of the tag.
+  The concept DOI 10.5281/zenodo.25015652 now resolves to v1.0.0. The Data availability statement
+  and reference 59 give the version DOI, and the concept DOI for all versions. Checked against
+  `main` and the tag on 30 Dec 2026 (PR #242), the parts of the PDF and SI that did not hold
+  before the release now hold:
   - Data availability: the data "in its archived release on Zenodo", the code "at the same
-    repository and release", "version 1.0.0", and reference 59's "this study used version 1.0.0".
+    repository and release" and "version 1.0.0". Reference 59 now reads "version 1.0.0" with the
+    version DOI, in place of "this study used version 1.0.0".
   - Data availability: CERN-OHL-P-2.0 and CC BY 4.0 and "the repository's README says which files
-    each license covers" (`main` has only the MIT `LICENSE`).
+    each license covers": `LICENSE-HARDWARE.txt`, `LICENSE-DATA.txt` and the README's "Licenses"
+    table are on `main` and in the tag.
   - Every file under `paper/` that the PDF or SI names (4 sentences in the main text and 16 in the
-    SI, for example `paper/figures/data/doses_all.csv` and `paper/v2/`). They are public on PR
-    #97's branch, not on `main`.
-  - The project page resolves, but it is built from `main`, so it still shows the 24 Nov Fig. 2
-    ("April to November 2026").
-- [ ] `python3 paper/chemrxiv/make_chemrxiv.py --check` passes.
+    SI), and every other repository path they name, is on `main` and in the tag, except
+    `mount_plate.step` in SI Table S3, which links on purpose to the file at commit `debe299`
+    (pull request #51); that link resolves.
+  - The project page was deployed from `0c5f113` and shows the current Fig. 2 ("April to December
+    2026").
+- [x] `python3 paper/chemrxiv/make_chemrxiv.py --check` passes (30 Dec 2026, after the rebuild in
+  PR #242). Run it again after any change to the paper.
 - [ ] If the paper has been submitted to *Digital Discovery*, tell the journal about the preprint
   and give its DOI.
