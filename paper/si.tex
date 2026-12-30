@@ -1039,21 +1039,21 @@ described in the next item. The prompts of the local Claude
 session at the hackathon were not kept; its commits are in pull request \#16.
 Table~\ref{tbl:aitools} lists the AI tools other than those tried for
 circuit-board layout, the months each was used, and the models the records name.
-\item \textbf{Claude Code session logs:} the logs of 496 Claude Code sessions run
+\item \textbf{Claude Code session logs:} the logs of 496 sessions run
 by GitHub Actions in the repository from 30 July to December 2026 are \sessionlogs.
 They hold 807 prompts, 7,337 replies, and 49,445 tool calls. By starting model,
 the sessions are Claude Opus~5.5 (257), Fable~5 (147), Opus~5 (87), and
 Fable~5.1 (5); 30 sessions used more than one model, 23 of them Fable~5 with
 Opus~4.8. An index (\texttt{index.csv}, explained in a README) gives each
 session's run link, starting model, every model that replied, counts, and
-checksum. Tool results longer than about 5,000 characters keep their first 4,000
-and last 1,000 characters, and images are not included. A script redacted
+checksum. Tool results over about 5,000 characters keep their first 4,000
+and last 1,000, and images are left out. A script redacted
 credentials, contact details, share links, and the names of private devices and
 networks; AI reviewers then checked every session, reading the conversations and
 searching the tool output, and marked more for removal. The logs leave out the
 GitHub Copilot sessions of April to June 2026 and other sessions whose logs
 expired, after GitHub's 90 days, before they were
-archived (their prompts and replies are in the issue and pull-request threads);
+archived (their prompts and replies are in the threads);
 one session that searched for a private individual's details; and the sessions
 from 29 December 2026 on that prepared this submission.
 \item \textbf{Design reviews and literature queries:} Edison Scientific query

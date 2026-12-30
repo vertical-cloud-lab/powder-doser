@@ -41,7 +41,7 @@ supply with the PDF. Rebuild the ZIP after any change to the paper:
 **Also upload `powder-doser-ai-session-logs.zip`** (43 MB), the logs of 496 Claude Code sessions,
 as Supplementary Information (ESI), in the same transaction. It is not in this repository: it is
 held outside it until Sterling approves releasing it, so `make_dd_upload.py` neither includes nor
-checks it. The paper and cover letter say the logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`)<!-- /session-logs -->, and RSC asks for "log files that
+checks it. The paper and cover letter say the logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs -->, and RSC asks for "log files that
 include the inputs and outputs" of LLMs.
 
 - **File size: not checked.** Nobody has checked ScholarOne's or *Digital Discovery*'s limit on
@@ -101,7 +101,7 @@ submitting.
 | Data availability | The "Data availability" section of `main.tex`, as printed in `manuscript.pdf` |
 | Preprint | `A preprint of this manuscript has been submitted to arXiv and is awaiting moderation.` Replace with the arXiv identifier once it is announced, in the cover letter too. |
 | Previously submitted to an RSC journal | No |
-| Generative AI | Declared in the cover letter, the Experimental section and the Acknowledgements (tools, models and dates). The Claude Code session logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`)<!-- /session-logs --> |
+| Generative AI | Declared in the cover letter, the Experimental section and the Acknowledgements (tools, models and dates). The Claude Code session logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs --> |
 | Licences | Hardware CERN-OHL-P-2.0, code MIT, data and documentation CC BY 4.0 (README's "Licenses" table) |
 | Open access | Settled (Sterling, issue #239); nothing to check here |
 | Cover letter | `cover-letter.pdf` in the ZIP, addressed to the Executive Editor, Anna Rulka |

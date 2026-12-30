@@ -54,7 +54,7 @@ merged. PR #241 has been merged since (`c60b4a1`):
   redacted, reviewed and packed in `powder-doser-ai-session-logs.zip` (43 MB, 496 Claude Code
   sessions), which is held outside the repository until Sterling approves releasing it, and they
   are not part of v1.0.0. The paper, the cover letter, `.zenodo.json` and `README.md` all say the
-  logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`)<!-- /session-logs -->. That phrase is defined once, as `\sessionlogs` in
+  logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs -->. That phrase is defined once, as `\sessionlogs` in
   `paper/ai_session_logs.tex`. If the logs get a Zenodo DOI, add it there, run
   `python3 paper/submission/sync_session_logs.py`, which copies the phrase into the Markdown files
   and `.zenodo.json`, and rebuild the PDFs. The draft release "AI session logs archive" (760 MB)
