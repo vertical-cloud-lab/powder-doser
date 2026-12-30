@@ -70,7 +70,7 @@ v1.0.0: the hardware paper's release (four authors)
 ## Release notes
 
 ```
-The release that accompanies "An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents" (Charles, Mulberry, Winters and Baird; submitted to Digital Discovery, preprint to be posted on ChemRxiv). This study used this version.
+The release that accompanies "An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents" (Charles, Mulberry, Winters and Baird; preprint to be posted on ChemRxiv). The files and data that the paper describes are in this version.
 
 Changes since v0.1.0:
 - Authors: the four authors of the paper (Sam Charles, Will Mulberry, Luke Winters, Sterling G. Baird). v0.1.0 listed six; Carl Robison and Gage Erickson are thanked in the paper's Acknowledgements.

@@ -7,8 +7,8 @@ title: "Powder doser: an open-source powder doser for autonomous alloy discovery
 abstract: "An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents: design files, firmware, test data, design log, and AI interaction history."
 # Concept DOI: always resolves to the latest archived release (v0.1.0 was 10.5281/zenodo.25015653).
 doi: "10.5281/zenodo.25015652"
-# Planned tag after PR #97 merges; add date-released when v1.0.0 is published.
 version: 1.0.0
+date-released: "2026-12-30"
 repository-code: "https://github.com/vertical-cloud-lab/powder-doser"
 url: "https://vertical-cloud-lab.github.io/powder-doser/"
 # Code: MIT (LICENSE). Hardware design files: CERN-OHL-P-2.0 (LICENSE-HARDWARE.txt).
