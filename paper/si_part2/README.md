@@ -12,8 +12,16 @@ AI sessions", the second file of the paper's SI (Sterling, 30 Dec 2026, PR #242)
 
 Left out, and said so in the PDF's guide: the tool calls, their output and the thinking text
 (they are in the ZIP); workflow and skill instructions, and the harness's notes on images and
-context summaries; images (each is replaced by its caption and link). The PDF is journal-neutral,
-so the journal upload and the ChemRxiv preprint use the same file.
+context summaries; images (each is replaced by its caption and link); passages that looked up a
+private individual's details; and judgments of whether a named person earned authorship, with
+the agents' reviews of people's contributions made for that purpose, each marked
+`[Left out: discussion of a person's contributions]` while the technical parts of the same posts
+are printed (Sterling, 30 Dec 2026, PR #242). The PDF is journal-neutral, so the journal upload
+and the ChemRxiv preprint use the same file.
+
+The title page and the reading guide say: "Posts by people other than the authors are reproduced
+from the public repository. They remain their authors' own and are not covered by this article's
+license." The repository's README says the same under "Licenses".
 
 [`../si_part2_report.json`](../si_part2_report.json) is the build's record: counts of threads,
 posts, sessions and replies, redactions by type and location (never a value), omissions, the
@@ -47,6 +55,12 @@ font. The fetch reads `GITHUB_READ_TOKEN`, `DEFAULT_WORKFLOW_TOKEN` or
 `GH_TOKEN` (read access); private values for redaction come from the environment
 (`redact.PRIVATE_ENV`) and from an optional `--private-terms FILE` that is never committed.
 
+Two options that are not used for `paper/si_part2.pdf` (the build refuses to write it with them;
+give `--out`): `--leave-out-threads 26,27,40-43` leaves out whole threads, with the sessions placed
+in them, and `--authors-only` prints only the four authors' posts among people's posts, each other
+person's post becoming a one-line note with its link. The title page and the guide say what a
+build left out.
+
 To append Part 2 to the SI as one file later: `qpdf --empty --pages paper/si.pdf
 paper/si_part2.pdf -- si_with_part2.pdf` (the bookmarks of Part 2 are then lost; pikepdf can
 copy them).
@@ -59,8 +73,35 @@ copy them).
 | [`build_si_part2.py`](build_si_part2.py) | Matches each session to the comment that started it, redacts, and calls the layout |
 | [`si2_html.py`](si2_html.py) | Markdown to HTML (cmark-gfm for posts, markdown-it-py for replies), KaTeX, the layout, printing with Chrome (two passes for the contents' page numbers), bookmarks, checks |
 | [`compact_text.py`](compact_text.py) | Merges Chrome's one-operator-per-glyph text into TJ arrays (about 30% smaller); the build checks that every page renders and extracts as before |
-| [`redact.py`](redact.py) | The redaction rules; tests in [`../../scripts/tests/test_si_part2_redact.py`](../../scripts/tests/test_si_part2_redact.py) |
-| [`config.json`](config.json) | Public settings: sessions whose starting comment was deleted, passages left out, and values of the ZIP's redaction that are not private in the GitHub text |
+| [`redact.py`](redact.py) | The redaction rules, and the check for leftover pieces; tests in [`../../scripts/tests/test_si_part2_redact.py`](../../scripts/tests/test_si_part2_redact.py) |
+| [`config.json`](config.json) | Public settings: sessions whose starting comment was deleted, passages left out (posts, and session replies), and values of the ZIP's redaction that are not private in the GitHub text |
+
+## Redaction order
+
+Share links (Google, OneDrive and SharePoint, Dropbox, Box, Zoom, Teams and the like) and signed
+URLs are matched first, before any other rule, and each is replaced whole, so the link target goes
+with the text. A value rule that ran first used to split a SharePoint recording link at the Net ID
+inside its `id=` parameter and leave the rest of the URL, share token included, in two posts
+(pull requests #97 and #184, found by Sterling in `2f145d5`). A URL may contain `%` codes and
+earlier `[REDACTED …]` marks, and a share link may contain spaces (in a Markdown link destination,
+or a file name pasted with its spaces); a share link written without `https://` is caught too, and
+what is left of a URL right after a share-link or Net ID mark goes as well. Then come the private
+values, credentials, e-mail addresses, tailnet names and logins (`name@` with no domain, as
+`tailscale status` prints them), Bambu Lab printer serial numbers (15 capitals and digits, as in
+`device/<serial>/report`), MAC, IP and phone numbers.
+
+## Omissions (`config.json`, "omissions")
+
+A post: `{"post": "c<comment id>"}` (or `i<n>`, `r<id>`, `v<id>`), with `"whole": true` or a
+passage from its start line up to (not including) its end line; no end means to the end of the
+post. Lines are named by `"start_sha"` and `"end_sha"`, the first 12 hex digits of the SHA-256 of
+the stripped line (`build_si_part2.line_sha`), so that this public file does not repeat what the
+PDF leaves out; `"start_text"`/`"end_text"` (literal text that begins a line) and `"start"`/`"end"`
+(regular expressions) also work. A session reply:
+`{"session": "<run id>", "reply": k}` (1-based, among the session's replies; a list for several),
+with `"whole": true` or anchors, or `{"session": "<run id>", "replies": "all"}`. `"note"` gives the
+text of the mark; without it the mark is `[Left out: discussion of a person's contributions]`.
+The build stops if an anchor or a reply is not found.
 
 ## How each session finds its comment
 
@@ -87,6 +128,12 @@ printed in an appendix.
 - No private value (from the environment, `--private-terms`, or recovered from the ZIP's
   redactions) in the PDF's text or in its link targets; gitleaks on both, which must find nothing
   but the public strings listed in `config.json` (`gitleaks_allow`: one DigiKey part number).
+- No leftover pieces (`redact.leftovers`) in the PDF's text, in the same text with line breaks
+  inside words removed (pdftotext breaks long URLs, even `share=`, across lines), or in the link
+  targets as written and URL-decoded: a share-link URL, a `share=` or `e=` token, a Net ID path
+  (`personal/<id>_<school>_edu`, also `%2F`/`%5F`-encoded), a SharePoint or OneDrive path next to
+  a redaction mark, a printer serial number, a tailnet login. The check run on `2f145d5` finds the
+  two share links and the printer serial that Sterling found by reading.
 - The compacted PDF renders like Chrome's on every page (40 dpi, greyscale) and extracts the
   same words on every page (pdftotext may group one page's lines differently).
 

@@ -528,8 +528,7 @@ reviews of people's contributions made for that purpose ({n_contrib_passages} pa
 posts, and {n_contrib_replies} session replies, whole or in part), each marked <i>[{esc(B.CONTRIB_NOTE)}]</i>; the technical parts of
 the same posts are printed. Names and GitHub user names are kept.</p>
 <h4>Posts by other people</h4>
-<p>{esc(B.LICENSE_NOTE)} The authors' own posts, and the agents' posts and replies, are part of this
-Supplementary Information.</p>
+<p>{esc(B.LICENSE_NOTE)}</p>
 <h4>Coverage</h4>
 <p>{coverage_lead}Every issue, pull request and discussion opened through 28 December 2026 is here{coverage_except}, with every post made
 through that day ({last[:10]} is the last). The one archived session started after that day (S{n_sessions},

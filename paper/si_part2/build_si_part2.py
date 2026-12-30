@@ -657,24 +657,52 @@ def _anchors(o):
     return start, end
 
 
+def line_sha(line):
+    """An anchor that names a line without repeating it: the first 12 hex digits of the SHA-256
+    of the line, stripped (config.json would otherwise print what the PDF leaves out)."""
+    return hashlib.sha256(line.strip().encode("utf-8")).hexdigest()[:12]
+
+
+def _line_at(body, sha, start_at=0):
+    """Offset of the first line at or after start_at whose line_sha is sha, or None."""
+    off = 0
+    for line in body.split("\n"):
+        if off >= start_at and line_sha(line) == sha:
+            return off
+        off += len(line) + 1
+    return None
+
+
 def cut(text, o, what):
-    """The text with the omission's passage replaced by its note (the whole text if "whole")."""
+    """The text with the omission's passage replaced by its note (the whole text if "whole").
+    The passage runs from its start line up to, not including, its end line (or to the end)."""
     note = o.get("note") or CONTRIB_NOTE
     start, end = _anchors(o)
-    if o.get("whole") or not start:
+    if o.get("whole") or not (start or o.get("start_sha")):
         return f"*[{note}]*"
     body = text.replace("\r\n", "\n")
-    a = re.search(start, body, re.M)
-    if not a:
-        die(f"omission start not found in {what}")
-    if end:
-        b = re.search(end, body[a.end():], re.M)
+    if o.get("start_sha"):
+        a0 = _line_at(body, o["start_sha"])
+        if a0 is None:
+            die(f"omission start not found in {what}")
+        a_start, a_end = a0, a0 + 1
+    else:
+        a = re.search(start, body, re.M)
+        if not a:
+            die(f"omission start not found in {what}")
+        a_start, a_end = a.start(), a.end()
+    if o.get("end_sha"):
+        stop = _line_at(body, o["end_sha"], a_end)
+        if stop is None:
+            die(f"omission end not found in {what}")
+    elif end:
+        b = re.search(end, body[a_end:], re.M)
         if not b:
             die(f"omission end not found in {what}")
-        stop = a.end() + b.start()
+        stop = a_end + b.start()
     else:
         stop = len(body)
-    return body[:a.start()] + f"\n\n*[{note}]*\n\n" + body[stop:]
+    return body[:a_start] + f"\n\n*[{note}]*\n\n" + body[stop:]
 
 
 def apply_omissions(threads, omissions, stats):
@@ -712,7 +740,7 @@ def apply_session_omissions(sessions, omissions, stats):
                 die(f"omission for a reply that does not exist in session {o['session']}")
             targets = [replies[k - 1] for k in ks]
         for it in targets:
-            whole = o.get("replies") == "all" or o.get("whole") or not _anchors(o)[0]
+            whole = o.get("replies") == "all" or o.get("whole") or not (_anchors(o)[0] or o.get("start_sha"))
             it["text"] = cut(it["text"], o, f"session {o['session']}")
             it["omitted"] = "whole" if whole else "part"
         stats[f"session {o['session']}: {len(targets)} repl{'y' if len(targets) == 1 else 'ies'}"] += 1

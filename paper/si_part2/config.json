@@ -11,6 +11,7 @@
       "trigger": null
     }
   },
+  "_omissions_comment": "Passages left out. Notes given here are printed in place; entries without a note print \"[Left out: discussion of a person's contributions]\": judgments of whether a named person earned authorship, and the agents' reviews of people's contributions made for that purpose (Sterling, 30 Dec 2026, PR #242). The technical parts of the same posts are printed. Anchors: start_sha/end_sha name a line by the first 12 hex digits of the SHA-256 of the stripped line (so that this file does not repeat what the PDF leaves out), start/end are regular expressions; replies are 1-based among a session's replies.",
   "omissions": [
     {
       "post": "c6059640846",
@@ -34,6 +35,139 @@
       "start": "^### LinkedIn — profile found",
       "end": "^### Suggested order",
       "note": "Left out: the agent's search for an individual's personal profile, employer and place of residence. The reading guide says why."
+    },
+    {
+      "post": "c6094385950",
+      "start_sha": "d4f52011e85a",
+      "end_sha": "17aae783d499",
+      "about": "#97, a request to restrict authorship based on contributions (it started S290)"
+    },
+    {
+      "post": "c6094389580",
+      "start_sha": "e3b8aba380c0",
+      "end_sha": "0e6d0db5be4a",
+      "about": "#97, S290's report: people's recorded activity, for authorship"
+    },
+    {
+      "post": "c6101514418",
+      "start_sha": "335a90ba1d78",
+      "end_sha": "8d49af5c18d8",
+      "about": "#97, S293's report: whether a person's role holds up, for authorship"
+    },
+    {
+      "post": "c7226066102",
+      "start_sha": "341e41107451",
+      "end_sha": "243bd5475b28",
+      "about": "#97, S437's list of open questions: whether two people should be authors"
+    },
+    {
+      "post": "c7245414663",
+      "start_sha": "d8357e5b74f2",
+      "about": "#97, the request that started S446: whether two people contributed enough"
+    },
+    {
+      "post": "c7245422280",
+      "start_sha": "590b0bf4d1e2",
+      "end_sha": "2f5b67482d5d",
+      "about": "#97, S446's report: its verdicts on two people's contributions"
+    },
+    {
+      "post": "c7245422280",
+      "start_sha": "3aab470c3f77",
+      "end_sha": "7f959750d7f3",
+      "about": "#97, S446's report: its verdicts on two people's contributions"
+    },
+    {
+      "post": "c7245422280",
+      "start_sha": "c9c0fdb128ed",
+      "end_sha": "bff731d52b4c",
+      "about": "#97, S446's report: its verdicts on two people's contributions"
+    },
+    {
+      "session": "38029005935",
+      "reply": [
+        6,
+        9,
+        11,
+        14,
+        17,
+        18,
+        20,
+        21,
+        23,
+        29,
+        33,
+        36,
+        38,
+        41,
+        42,
+        43,
+        44,
+        46,
+        47,
+        50,
+        61,
+        65,
+        66,
+        68,
+        72
+      ],
+      "whole": true,
+      "about": "S290's review of people's contributions, for authorship"
+    },
+    {
+      "session": "38029005935",
+      "reply": 74,
+      "start_sha": "ff78dd25121e",
+      "end_sha": "af7f1ac025ec",
+      "about": "S290's review of people's contributions, for authorship"
+    },
+    {
+      "session": "38029005935",
+      "reply": 104,
+      "start_sha": "c730621d9c63",
+      "end_sha": "3dfad283e184",
+      "about": "S290's review of people's contributions, for authorship"
+    },
+    {
+      "session": "38081226772",
+      "reply": 19,
+      "start_sha": "30f4104086ee",
+      "end_sha": "f2298912a2a4",
+      "about": "S293's note on a person's role"
+    },
+    {
+      "session": "46053330481",
+      "reply": 46,
+      "start_sha": "20ea934a3788",
+      "end_sha": "243bd5475b28",
+      "about": "S437's list of open questions on the author list"
+    },
+    {
+      "session": "46187327827",
+      "reply": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "whole": true,
+      "about": "S446's review of two people's contributions"
+    },
+    {
+      "session": "46187327827",
+      "reply": 20,
+      "start_sha": "b63028652b2d",
+      "end_sha": "3bf8c190729e",
+      "about": "S446's review of two people's contributions"
+    },
+    {
+      "session": "46187327827",
+      "reply": 20,
+      "start_sha": "083350128238",
+      "end_sha": "70ceb678dab4",
+      "about": "S446's review of two people's contributions"
     }
   ],
   "discovery_skip": {
@@ -49,7 +183,10 @@
     ]
   },
   "gitleaks_allow": [
-    {"rule": "generic-api-key", "text": "DigiKey: MMBT3904",
-     "why": "a DigiKey part number for a transistor (the line is cut here so that gitleaks does not flag this file), not a key"}
+    {
+      "rule": "generic-api-key",
+      "text": "DigiKey: MMBT3904",
+      "why": "a DigiKey part number for a transistor (the line is cut here so that gitleaks does not flag this file), not a key"
+    }
   ]
 }

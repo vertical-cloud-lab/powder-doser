@@ -72,6 +72,9 @@ def test_omission_cuts_a_passage_by_literal_anchors():
     assert B.cut(body, {"whole": True}, "test") == "*[" + B.CONTRIB_NOTE + "]*"
     with pytest.raises(SystemExit):
         B.cut(body, {"start_text": "### Authorship", "end_text": "### Missing"}, "test")
+    # anchors by line hash, so that config.json does not repeat what is left out
+    o = {"start_sha": B.line_sha("### Authorship"), "end_sha": B.line_sha("### Next steps")}
+    assert B.cut(body, o, "test") == out
 
 
 def test_session_omissions_whole_and_all():

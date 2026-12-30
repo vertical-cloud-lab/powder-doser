@@ -84,3 +84,7 @@ Each kind of file has its own license:
 Third-party files keep their own licenses: the vendor boards and libraries in
 [`hardware/vendor-files/`](hardware/vendor-files/) (each folder has its `LICENSE.txt`) and the
 Royal Society of Chemistry's LaTeX template files in `paper/` (see [`paper/NOTICE`](paper/NOTICE)).
+Part 2 of the paper's Supplementary Information ([`paper/si_part2.pdf`](paper/si_part2.pdf)) reproduces
+this repository's issues, pull requests and discussions. Posts by people other than the authors are
+reproduced from the public repository. They remain their authors' own and are not covered by these
+licenses.
