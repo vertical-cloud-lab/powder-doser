@@ -19,7 +19,7 @@
  "sessions_under_trigger": 492,
  "sessions_trigger_deleted": 3,
  "sessions_in_appendix": 1,
- "replies_printed": 7330,
+ "replies_printed": 7300,
  "replies_printed_once": 7,
  "at_claude_without_log": 208,
  "posts_addressing_copilot": 328,
@@ -48,9 +48,22 @@
   "replies printed once (repeat an earlier reply)": 7
  },
  "omissions": {
-  "#97 comment c6059640846": 1,
-  "#97 comment c6059648935": 2,
-  "#43 comment c5063702471": 1
+  "#97 comment c6059640846: Left out: a request to look up a private individual's details. The reading guide says why.": 1,
+  "#97 comment c6059648935: Left out: the agent's search for a private individual's details. The reading guide says why.": 1,
+  "#97 comment c6059648935: Left out: the sources of that search.": 1,
+  "#43 comment c5063702471: Left out: the agent's search for an individual's personal profile, employer and place of residence. The reading guide says why.": 1,
+  "#97 comment c6094385950: Left out: discussion of a person's contributions": 1,
+  "#97 comment c6094389580: Left out: discussion of a person's contributions": 1,
+  "#97 comment c6101514418: Left out: discussion of a person's contributions": 1,
+  "#97 comment c7226066102: Left out: discussion of a person's contributions": 1,
+  "#97 comment c7245414663: Left out: discussion of a person's contributions": 1,
+  "#97 comment c7245422280: Left out: discussion of a person's contributions": 3,
+  "session 38029005935: 25 replies": 1,
+  "session 38029005935: 1 reply": 2,
+  "session 38081226772: 1 reply": 1,
+  "session 46053330481: 1 reply": 1,
+  "session 46187327827: 5 replies": 1,
+  "session 46187327827: 1 reply": 2
  },
  "sanitizer": {
   "GitHub alerts labelled": 7,
@@ -138,6 +151,18 @@
   "williamulbz": 281,
   "lbwinters": 118
  },
+ "build_options": {
+  "left_out_threads": [],
+  "authors_only": false,
+  "left_out_posts": 0,
+  "left_out_sessions": 0
+ },
+ "left_out_contributions": {
+  "posts": 6,
+  "passages_in_posts": 8,
+  "replies_whole": 30,
+  "replies_in_part": 5
+ },
  "layout": {
   "shrunk": 1,
   "overflow": 0,
@@ -145,38 +170,40 @@
  },
  "print_scale": 0.87,
  "compaction": {
-  "pages_compared": 1580,
+  "pages_compared": 1577,
   "worst_mean_pixel_difference": 0.0037,
   "pages_whose_text_differs_only_in_whitespace": [],
-  "bytes_before": 30152873,
-  "bytes_after": 21260463
+  "bytes_before": 30084369,
+  "bytes_after": 21222838
  },
- "pages": 1580,
- "bytes": 21285699,
- "words": 1552506,
+ "pages": 1577,
+ "bytes": 21248388,
+ "words": 1549692,
  "type3_fonts": [],
  "fonts_not_embedded": [],
- "redaction_markers_in_text": 151,
- "links": 18142,
+ "redaction_markers_in_text": 153,
+ "links": 18063,
  "pattern_hits_in_links": {},
  "gitleaks": [],
  "gitleaks_allowed": [
   {
    "rule": "generic-api-key",
    "file": "si_part2.txt",
-   "line": 161017
+   "line": 160678
   }
  ],
  "question_marks_pairs": 5,
- "private_values_checked": 39,
+ "private_values_checked": 40,
  "private_values_found_in_pdf": {},
+ "leftovers_in_text": {},
+ "leftovers_in_link_targets": {},
  "redactions_github_by_type": {
   "e-mail address": 33,
   "IP address": 5,
   "share link": 15,
+  "printer serial number": 2,
   "Wi-Fi network name": 50,
   "signed URL": 1,
-  "Net ID": 2,
   "tailnet hostname": 3,
   "tailnet peer name": 2,
   "phone number": 8,
@@ -215,6 +242,9 @@
    "#214 opening post": 1,
    "#227 comment": 3
   },
+  "printer serial number": {
+   "#23 comment": 2
+  },
   "Wi-Fi network name": {
    "#23 comment": 22,
    "#132 comment": 27,
@@ -222,10 +252,6 @@
   },
   "signed URL": {
    "#23 comment": 1
-  },
-  "Net ID": {
-   "#97 comment": 1,
-   "#184 comment": 1
   },
   "tailnet hostname": {
    "#116 comment": 2,

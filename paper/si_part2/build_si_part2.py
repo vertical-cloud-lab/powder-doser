@@ -705,13 +705,13 @@ def cut(text, o, what):
     return body[:a_start] + f"\n\n*[{note}]*\n\n" + body[stop:]
 
 
-def apply_omissions(threads, omissions, stats):
+def apply_omissions(threads, omissions, stats, skip=()):
     """Leaves out passages that looked up a private individual's details, and discussions of
     whether a named person earned authorship (config.json, "omissions"). Session replies are
     handled by apply_session_omissions."""
     posts = {p["id"]: (t["number"], p) for t in threads.values() for p in t["posts"]}
     for o in omissions:
-        if "post" not in o:
+        if "post" not in o or o["post"] in skip:   # skip: posts of threads left out by an option
             continue
         if o["post"] not in posts:
             die(f"omission for unknown post {o['post']}")
@@ -830,12 +830,13 @@ def main():
         die(f"--leave-out-threads: no such threads {unknown}")
     build_options = {"left_out_threads": sorted(left_out), "authors_only": a.authors_only,
                      "left_out_posts": sum(len(threads[n]["posts"]) for n in left_out)}
+    skip_posts = {p["id"] for n in left_out for p in threads[n]["posts"]}
     for n in left_out:
         del threads[n]
 
     # ---- privacy ----------------------------------------------------------------------------
     stats = Counter()
-    apply_omissions(threads, config.get("omissions", []), stats)
+    apply_omissions(threads, config.get("omissions", []), stats, skip=skip_posts)
     if a.authors_only:
         authors_only(threads, stats)
     R = redact.Redactor(extra_values=private_terms(a.private_terms))

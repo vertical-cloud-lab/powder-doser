@@ -85,9 +85,14 @@ def main():
     labels = set(re.findall(r"Session (S\d+) · Claude Code", text))
     row("Session boxes in the PDF text", len(idx), len(labels))
     zr = sum(int(r["replies"]) for r in idx)
-    row("Replies", zr, rep["replies_printed"] + rep["replies_printed_once"],
-        f"{rep['replies_printed_once']} repeat an earlier reply of the same session and are printed once"
-        if rep["replies_printed_once"] else "")
+    lo = (rep.get("left_out_contributions") or {}).get("replies_whole", 0)
+    notes = []
+    if rep["replies_printed_once"]:
+        notes.append(f"{rep['replies_printed_once']} repeat an earlier reply of the same session and are printed once")
+    if lo:
+        notes.append(f"{lo} are left out whole, each counted and marked [Left out: discussion of a person's "
+                     f"contributions]")
+    row("Replies", zr, rep["replies_printed"] + rep["replies_printed_once"] + lo, "; ".join(notes))
     zp = sum(int(r["prompts"]) for r in idx)
     sp = rep["session_prompts"]
     left = sum(v for k, v in sp.items() if k.startswith("left out:"))
