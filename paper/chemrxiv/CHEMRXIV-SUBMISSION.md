@@ -23,7 +23,8 @@ below waits for it. If the form asks whether the work is on another preprint ser
 SI Part 2:
 
 - **File size: not checked.** Nobody has checked ChemRxiv's limit on the size of a supplementary
-  file. Its size is in [`../submission/dd-upload/FILES.md`](../submission/dd-upload/FILES.md).
+  file. SI Part 2 is 21.3 MB (1,580 pages); [`../submission/dd-upload/FILES.md`](../submission/dd-upload/FILES.md)
+  has its checksum.
 - **Built by** [`../si_part2/build_si_part2.py`](../si_part2/build_si_part2.py), from the GitHub API
   and the session-log ZIP on Zenodo, not by `make_chemrxiv.py`. Rebuild it only if the threads
   or the redaction rules change.

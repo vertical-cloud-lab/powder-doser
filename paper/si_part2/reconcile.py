@@ -67,9 +67,11 @@ def main():
     row("All posts", total, rep["posts"])
     # the PDF text: one header per post ("PERSON · comment · 2026-07-29 20:01 UTC"), after the
     # title page and the reading guide (which shows sample headers)
-    body = re.sub(r"\s+", " ", "\f".join(text.split("\f")[2:]))
+    # drop the page footers (a header can still meet one) and join the lines
+    nofoot = re.sub(r"SI Part 2: design discussion and AI sessions\s+page \d+ of \d+", " ", text)
+    body = re.sub(r"\s+", " ", "\f".join(nofoot.split("\f")[2:]))
     kinds = "opening post|comment|review comment|review|discussion comment|discussion reply"
-    heads_re = re.compile(r"\b(PERSON|AGENT)\b(?: [^·]{1,60})? · (?:%s)\b[^·]{0,240}· \d{4}-?\d{2}-\d{2} "
+    heads_re = re.compile(r"\b(PERSON|AGENT)\b(?: [^·]{1,60})? · (?:%s)\b[^·]{0,240}· \d{4}-? ?\d{2}-? ?\d{2} "
                           r"\d{2}:\d{2} UTC" % kinds)  # pdftotext drops a hyphen at a line end
     found = heads_re.findall(body)
     row("Post headers in the PDF text", total, len(found))

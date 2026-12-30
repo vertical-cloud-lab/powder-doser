@@ -65,9 +65,9 @@ complete logs, with the tool calls. It is built by
 the paper says the logs are <!-- session-logs -->archived on Zenodo, with their tool calls, at <https://doi.org/10.5281/zenodo.25776443>, and their prompts and replies are printed in Part 2 of the SI, with the discussion in the repository's issue, pull-request and discussion threads<!-- /session-logs -->.
 
 - **File size: not checked.** Nobody has checked ScholarOne's or *Digital Discovery*'s limit on
-  the size of a file or a submission, and SI Part 2 makes the ZIP much larger. If ScholarOne
-  refuses the ZIP, upload `supplementary-information-part2.pdf` on its own as ESI, or ask the
-  editorial office.
+  the size of a file or a submission. SI Part 2 is 21.3 MB (1,580 pages) and makes the ZIP
+  61.7 MB. If ScholarOne refuses the ZIP, upload `supplementary-information-part2.pdf` on its own
+  as ESI, or ask the editorial office.
 - **Not uploaded:** `powder-doser-ai-session-logs.zip`. It was planned as a supplementary file
   until 30 Dec 2026; the paper no longer says it is supplied with the article.
 

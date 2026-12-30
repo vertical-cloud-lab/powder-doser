@@ -25,7 +25,7 @@ CSS = r"""
 /* DejaVu before any CJK font: Chrome can embed Noto Sans CJK (an OpenType collection) only as Type 3,
    and its bold face otherwise supplies bold box-drawing characters; Droid Sans Fallback covers CJK */
 html { font-family: "Noto Sans", "Noto Sans Symbols", "Noto Sans Symbols2", "Noto Sans Math", "Noto Emoji", "DejaVu Sans", "Droid Sans Fallback", sans-serif;
-       font-size: 8.6pt; line-height: 1.3; color: #111; font-synthesis: none; }
+       font-size: 8.6pt; line-height: 1.3; color: #111; font-synthesis: none; overflow-wrap: break-word; }
 body { margin: 0; }
 a { color: #0b4f9c; text-decoration: none; }
 code, pre, kbd, samp, tt, .mono { font-family: "Noto Sans Mono", "DejaVu Sans Mono", "Noto Sans Symbols2", "Noto Emoji", "DejaVu Sans", "Droid Sans Fallback", monospace; }
@@ -42,7 +42,11 @@ li { margin: 0; }
 li > p { margin: 0; }
 blockquote { margin: 2pt 0 4pt 0; padding: 0 0 0 6pt; border-left: 2pt solid #c8c8c8; color: #333; }
 table { border-collapse: collapse; margin: 3pt 0 4pt 0; font-size: 0.92em; max-width: 100%; }
-th, td { border: 0.4pt solid #bbb; padding: 1pt 3pt; vertical-align: top; overflow-wrap: anywhere; }
+th, td { border: 0.4pt solid #bbb; padding: 1pt 3pt; vertical-align: top; overflow-wrap: break-word; }
+/* words in table text stay whole (tables that are too wide shrink first); links and code may break anywhere */
+td a, th a, td code, th code { overflow-wrap: anywhere; }
+.sugg { font-size: 7.6pt; color: #555; margin: 2pt 0 0 0; }
+strong.alert { text-transform: uppercase; font-size: 0.9em; letter-spacing: 0.02em; }
 th { background: #eef0f3; }
 hr { border: none; border-top: 0.5pt solid #ccc; margin: 4pt 0; }
 details > summary { font-weight: 600; list-style: none; }
@@ -58,12 +62,12 @@ h1.part { font-size: 15pt; margin: 0 0 6pt 0; page-break-before: always; break-b
 h2.thread { font-size: 11.5pt; margin: 12pt 0 2pt 0; padding: 3pt 5pt; background: #e9eef6; border-left: 3.5pt solid #3b5b8c;
             break-after: avoid; page-break-after: avoid; }
 h2.thread .tn { color: #3b5b8c; }
-.tmeta { font-size: 7.6pt; color: #444; margin: 0 0 5pt 0; padding: 0 5pt; break-after: avoid; }
+.tmeta { font-size: 7.6pt; color: #444; margin: 0 0 5pt 0; padding: 0 5pt; break-after: avoid; break-inside: avoid; }
 .post { margin: 0 0 5pt 0; padding: 2pt 5pt 1pt 6pt; border-left: 2.6pt solid #2f6fdc; }
 .post.agent { border-left: 2.6pt solid #a3a8b0; background: #f4f5f7; }
 .post.trigger { border-left: 2.6pt solid #c2410c; }
 .post.omitted .body { color: #555; }
-.hdr { font-size: 7.6pt; color: #333; margin: 0 0 1.5pt 0; break-after: avoid; page-break-after: avoid; }
+.hdr { font-size: 7.6pt; color: #333; margin: 0 0 1.5pt 0; break-after: avoid; page-break-after: avoid; break-inside: avoid; }
 .hdr .who { font-weight: 700; color: #111; font-size: 8.2pt; }
 .tag { font-size: 6.4pt; font-weight: 700; letter-spacing: 0.03em; padding: 0 2.5pt; vertical-align: 0.5pt; }
 .tag.human { color: #fff; background: #2f6fdc; }
@@ -75,7 +79,7 @@ h2.thread .tn { color: #3b5b8c; }
 .session { margin: 1pt 0 6pt 14pt; padding: 2pt 6pt 2pt 7pt; border: 0.6pt solid #e0a370; border-left: 3pt solid #c2410c;
            background: #fff8f2; }
 h3.sh { font-size: 8.8pt; margin: 1pt 0 1pt 0; color: #7c2d12; break-after: avoid; page-break-after: avoid; }
-.smeta { font-size: 7.4pt; color: #444; margin: 0 0 3pt 0; }
+.smeta { font-size: 7.4pt; color: #444; margin: 0 0 3pt 0; break-inside: avoid; break-after: avoid; }
 .reply { margin: 0 0 3pt 0; padding: 0 0 2pt 0; border-bottom: 0.4pt solid #f1dcc9; }
 .reply:last-child { border-bottom: none; }
 .rl { display: inline; font-size: 6.8pt; color: #9a3412; font-weight: 600; margin: 0 4pt 0 0; }
@@ -103,7 +107,9 @@ table.toc td, table.toc th { border: none; border-bottom: 0.3pt solid #e2e2e2; p
 table.toc th { background: none; text-align: left; border-bottom: 0.6pt solid #888; }
 table.toc td.pg, table.toc th.pg { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.toc td.n { white-space: nowrap; color: #3b5b8c; font-weight: 600; }
-table.toc td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.toc td.num, table.toc th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.toc td.d, table.toc th.d { white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.toc td, table.toc th { overflow-wrap: normal; }
 .break { break-before: page; page-break-before: always; }
 """
 
@@ -181,6 +187,12 @@ def person(login, users):
     return name
 
 
+def long_date(iso):
+    """2026-04-23T20:27:00Z -> 23 April 2026"""
+    d = dt.datetime.strptime(iso[:10], "%Y-%m-%d")
+    return f"{d.day} {d.strftime('%B')} {d.year}"
+
+
 def render_document(threads, sessions, d, R, R_sessions, omit_stats, sstats, late_posts, only, work, out_pdf,
                     config, html_only=False):
     users = d["users"]
@@ -221,7 +233,7 @@ def render_document(threads, sessions, d, R, R_sessions, omit_stats, sstats, lat
         bits = [f'<div class="session" id="{sid}">',
                 f'<h3 class="sh">Session {sid} · Claude Code · {esc(mtxt)} · started {B.fmt_time(s["created"], True)}</h3>',
                 f'<div class="smeta">Run <a href="{esc(s["run_url"])}">{esc(s["run_id"])}</a> · '
-                f'{s["n_tool_calls"]} tool calls · {n_rep} replies{dur}'
+                f'{s["n_tool_calls"]} tool call{"" if s["n_tool_calls"] == 1 else "s"} · {n_rep} repl{"y" if n_rep == 1 else "ies"}{dur}'
                 + (f' · ended with an error' if res.get("is_error") else "")
                 + (' · started by the post above' if trigger_post else "")
                 + f' · log file {esc(s["file"])}</div>']
@@ -413,7 +425,7 @@ def render_document(threads, sessions, d, R, R_sessions, omit_stats, sstats, lat
 <div class="t3">{esc(B.AUTHORS)}</div>
 <div class="t4">This part of the Supplementary Information prints the design discussion held on GitHub, in the
 issues, pull requests and discussions of the project's repository
-(<a href="{B.GH}">github.com/vertical-cloud-lab/powder-doser</a>), from {B.fmt_time(first)[:10]} to 28 December 2026:
+(<a href="{B.GH}">github.com/vertical-cloud-lab/powder-doser</a>), from {long_date(first)} to 28 December 2026:
 every post, by people and by AI agents, in full and in order. Under the comment that started each one, it
 prints the {n_sessions} Claude Code sessions whose logs are archived on Zenodo
 (<a href="{B.ZENODO_LOGS}">doi.org/10.5281/zenodo.25776443</a>), with every reply of the agent. The
@@ -421,8 +433,8 @@ complete logs, with the agents' tool calls, tool output and thinking, are in tha
 <table class="counts">
 <tr><td>Threads</td><td>{info['threads']} ({info['issues']} issues, {info['pull_requests']} pull requests, {info['discussions']} discussions)</td></tr>
 <tr><td>Posts</td><td>{info['posts']:,} ({info['posts_by_people']:,} by people, {info['posts_by_agents']:,} by AI agents and bots)</td></tr>
-<tr><td>Claude Code sessions</td><td>{n_sessions} ({info['replies_printed']:,} replies printed)</td></tr>
-<tr><td>Period</td><td>{B.fmt_time(first)[:10]} to 28 December 2026 (UTC)</td></tr>
+<tr><td>Claude Code sessions</td><td>{n_sessions} ({info['replies_printed'] + info['replies_printed_once']:,} replies, printed in full)</td></tr>
+<tr><td>Period</td><td>{long_date(first)} to 28 December 2026 (UTC)</td></tr>
 </table>
 <div class="t4" style="margin-top:18pt; font-size:8pt; color:#444">Compiled on {dt.date.today().isoformat()} by
 <span class="mono">paper/si_part2/build_si_part2.py</span> from the GitHub API and the session-log archive.
@@ -481,11 +493,11 @@ starting comment was later deleted are printed in their thread at the time they 
 </div>
 """
     toc = ['<div class="break" id="contents"><h1 style="font-size:14pt;margin:0 0 4pt 0">Contents</h1>',
-           '<table class="toc"><thead><tr><th>#</th><th>Kind</th><th>Title</th><th>Opened</th>'
+           '<table class="toc"><thead><tr><th>#</th><th>Kind</th><th>Title</th><th class="d">Opened</th>'
            '<th class="num">Posts</th><th class="num">Sessions</th><th class="pg">Page</th></tr></thead><tbody>']
     for n, kind, title, opened, np_, ns, anchor in toc_rows:
         toc.append(f'<tr><td class="n"><a href="#{anchor}">#{n}</a></td><td>{kind}</td>'
-                   f'<td><a href="#{anchor}">{esc(title)}</a></td><td>{opened}</td><td class="num">{np_}</td>'
+                   f'<td><a href="#{anchor}">{esc(title)}</a></td><td class="d">{opened}</td><td class="num">{np_}</td>'
                    f'<td class="num">{ns}</td><td class="pg"><a href="#{anchor}">{{PG:{anchor}}}</a></td></tr>')
     if unplaced and not only:
         toc.append('<tr><td></td><td></td><td><a href="#appendix">Appendix: a session whose thread is unknown</a></td>'
@@ -521,7 +533,8 @@ starting comment was later deleted are printed in their thread at the time they 
     final = re.sub(r"\{PG:([^}]+)\}", lambda m: str(pages[m.group(1)]), doc)
     (work / "final.html").write_text(final, encoding="utf-8")
     pdf2 = work / "pass2.pdf"
-    print_pdf(work / "final.html", pdf2)
+    info["layout"] = print_pdf(work / "final.html", pdf2)
+    info["print_scale"] = SCALE
     pages2 = dest_pages(pdf2)
     bad = [a for a in anchors if pages2.get(a) != pages.get(a)]
     if bad:
@@ -567,6 +580,11 @@ starting comment was later deleted are printed in their thread at the time they 
     return info
 
 
+# Print scale: the stylesheet's 8.6 pt body prints at 7.5 pt (code at 6.4 pt), which keeps the
+# document near 1,500 pages. The layout is measured at the same scale (viewport 696 px / SCALE).
+SCALE = 0.87
+
+
 def print_pdf(html_path, pdf_path):
     from playwright.sync_api import sync_playwright
     footer = ('<div style="font-family:\'Noto Sans\',sans-serif;font-size:6.8pt;color:#555;width:100%;'
@@ -576,13 +594,13 @@ def print_pdf(html_path, pdf_path):
     with sync_playwright() as p:
         exe = os.environ.get("CHROME") or shutil.which("google-chrome") or shutil.which("chromium")
         browser = p.chromium.launch(executable_path=exe, args=["--disable-gpu", "--font-render-hinting=none"])
-        page = browser.new_page(viewport={"width": 696, "height": 1000})
+        page = browser.new_page(viewport={"width": round(696 / SCALE), "height": 1000})
         page.set_default_timeout(0)
         page.emulate_media(media="print")
         page.goto(html_path.resolve().as_uri(), wait_until="load", timeout=0)
         page.evaluate("document.fonts.ready.then(() => true)")
-        # shrink tables that are wider than the text block, down to 55 %; then let cells break anywhere
-        page.evaluate("""() => {
+        # shrink tables that are wider than the text block, down to 55 %; then let words in cells break
+        lay = page.evaluate("""() => {
           const W = document.body.clientWidth;
           let n = 0;
           for (const t of document.querySelectorAll('table')) {
@@ -590,6 +608,9 @@ def print_pdf(html_path, pdf_path):
             let f = 100;
             while (t.scrollWidth > (t.parentElement.clientWidth || W) + 1 && f > 55) {
               f -= 5; t.style.fontSize = (0.92 * f / 100) + 'em'; n++;
+            }
+            if (t.scrollWidth > (t.parentElement.clientWidth || W) + 1) {
+              for (const c of t.querySelectorAll('td,th')) c.style.overflowWrap = 'anywhere';
             }
             if (t.scrollWidth > (t.parentElement.clientWidth || W) + 1) {
               t.style.tableLayout = 'fixed'; t.style.width = '100%';
@@ -600,13 +621,27 @@ def print_pdf(html_path, pdf_path):
             const w = k.scrollWidth, cw = k.clientWidth;
             if (w > cw + 1) { const s = cw / w; k.firstElementChild.style.fontSize = (s * 100) + '%'; }
           }
-          return n;
+          // anything wider than the page makes Chrome shrink the whole document to fit: find it
+          const vw = document.documentElement.clientWidth, over = [];
+          if (document.documentElement.scrollWidth > vw + 1) {
+            for (const el of document.body.querySelectorAll('*')) {
+              if (el.children.length) continue;
+              const r = el.getBoundingClientRect();
+              if (r.right > vw + 1) { over.push(el.tagName + ': ' + (el.textContent || '').slice(0, 80)); if (over.length >= 8) break; }
+            }
+          }
+          return {shrunk: n, overflow: document.documentElement.scrollWidth - vw, over: over};
         }""")
+        if lay["overflow"] > 1:
+            browser.close()
+            B.die(f"content wider than the page by {lay['overflow']} px (Chrome would shrink every page): "
+                  f"{lay['over']}")
         page.pdf(path=str(pdf_path), format="A4", print_background=True, display_header_footer=True,
-                 header_template="<span></span>", footer_template=footer,
+                 header_template="<span></span>", footer_template=footer, scale=SCALE,
                  margin={"top": "13mm", "bottom": "14mm", "left": "13mm", "right": "13mm"},
                  prefer_css_page_size=False)
         browser.close()
+    return lay
 
 
 def verify_same(a, b, work, dpi=40):

@@ -378,28 +378,37 @@ def _attr(rx, tag):
     return (m.group(2) or m.group(3) or m.group(4) or "") if m else ""
 
 
-def image_text(alt, url):
+def image_text(alt, url, as_html=False):
+    """An image becomes "[image: caption]" (or "[image]" without one), linked to the image.
+    Raw-HTML images in posts become HTML, because Markdown is not parsed inside HTML blocks."""
     url = (url or "").strip()
     alt = re.sub(r"\s+", " ", alt or "").strip()
     if SPINNER in url:
         return "[progress spinner]"
-    label = alt if alt and alt.lower() not in ("image", "img", "") else "image"
+    label = "image" if not alt or alt.lower() in ("image", "img") else f"image: {alt}"
+    if as_html:
+        lab = html.escape(f"[{label}]")
+        return f'<a href="{html.escape(url, quote=True)}">{lab}</a>' if url else lab
+    lab = "\\[" + re.sub(r"([\\\[\]])", r"\\\1", label) + "\\]"
     if not url:
-        return f"[image: {label}]"
-    return f"[image: {label}]({url})" if not label.startswith("image") else f"[{label}]({url})"
+        return lab
+    return f"[{lab}](<{url}>)" if re.search(r"[\s()]", url) else f"[{lab}]({url})"
 
 
 def split_code(md):
     """Split Markdown into (is_code, text) chunks: fenced blocks and inline code are code."""
     out = []
-    lines = md.split("\n")
+    # lossless: every line keeps its "\n", so "".join(chunks) == md (split on "\n" only)
+    parts = md.split("\n")
+    lines = [s + "\n" for s in parts[:-1]] + [parts[-1]]
     buf, code, fence = [], [], None
     for line in lines:
+        bare = line[:-1] if line.endswith("\n") else line
         if fence is None:
-            m = FENCE.match(line)
+            m = FENCE.match(bare)
             if m:
                 if buf:
-                    out.append((False, "\n".join(buf)))
+                    out.append((False, "".join(buf)))
                     buf = []
                 fence = m.group(2)
                 code = [line]
@@ -407,13 +416,13 @@ def split_code(md):
                 buf.append(line)
         else:
             code.append(line)
-            if re.match(r"^ {0,3}" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}\s*$", line):
-                out.append((True, "\n".join(code)))
+            if re.match(r"^ {0,3}" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}\s*$", bare):
+                out.append((True, "".join(code)))
                 fence, code = None, []
     if fence is not None:
-        out.append((True, "\n".join(code)))
+        out.append((True, "".join(code)))
     if buf:
-        out.append((False, "\n".join(buf)))
+        out.append((False, "".join(buf)))
     # inline code spans inside prose chunks
     final = []
     for is_code, text in out:
@@ -457,7 +466,7 @@ class Renderer:
                        lambda m: self._math(m.group(1), False) if _mathy(m.group(1)) else m.group(0), prose)
         return prose
 
-    def preprocess(self, md, images=True):
+    def preprocess(self, md, images=True, html_ok=False):
         md = md.replace("\r\n", "\n").replace("\r", "\n")
         chunks = split_code(md)
         out = []
@@ -472,7 +481,8 @@ class Renderer:
                 continue
             if images:
                 text = IMG_MD.sub(lambda m: image_text(m.group(1), m.group(2)), text)
-                text = IMG_HTML.sub(lambda m: image_text(_attr(ALT, m.group(0)), _attr(SRC, m.group(0))), text)
+                text = IMG_HTML.sub(lambda m: image_text(_attr(ALT, m.group(0)), _attr(SRC, m.group(0)),
+                                                         as_html=html_ok), text)
                 text = MEDIA_HTML.sub(lambda m: f"[{m.group(1).lower()}]({_attr(SRC, m.group(0))})"
                                       if _attr(SRC, m.group(0)) else "", text)
             text = self.emoji.emojize(text, language="alias")
@@ -485,7 +495,7 @@ class Renderer:
 
     def post_html(self, md):
         """GitHub post: GFM with hard line breaks and GitHub's subset of raw HTML."""
-        src = self.preprocess(md)
+        src = self.preprocess(md, html_ok=True)
         opts = self.Options.CMARK_OPT_UNSAFE | self.Options.CMARK_OPT_HARDBREAKS | self.Options.CMARK_OPT_FOOTNOTES
         out = self.cmarkgfm.github_flavored_markdown_to_html(src, options=opts)
         return sanitize(out, self.stats)
@@ -529,6 +539,9 @@ def sanitize(fragment, stats):
         if name not in ALLOWED:
             tag.unwrap()
             continue
+        if name == "pre" and tag.get("lang") and tag.find("code") is not None:
+            # cmark-gfm writes a fence's language as <pre lang="x">: keep it as the code's class
+            tag.find("code")["class"] = ["language-" + str(tag["lang"]).split()[0]]
         for a in list(tag.attrs):
             if a not in KEEP_ATTR or a.startswith("on"):
                 del tag.attrs[a]
@@ -555,6 +568,30 @@ def sanitize(fragment, stats):
                     del tag.attrs["class"]
         if "id" in tag.attrs and name != "div":
             del tag.attrs["id"]
+    # GitHub alerts ("> [!WARNING]"): a label in place of the marker
+    for bq in root.find_all("blockquote"):
+        p = bq.find("p")
+        first = p.contents[0] if p is not None and p.contents else None
+        m = re.match(r"\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]", str(first)) if isinstance(first, str) else None
+        if m:
+            first.replace_with(str(first)[m.end():])
+            lab = soup.new_tag("strong")
+            lab["class"] = "alert"
+            lab.string = m.group(1).capitalize()
+            p.insert(0, lab)
+            stats["GitHub alerts labelled"] += 1
+    # review suggestions ("```suggestion"): say what the block is; an empty one removes the lines
+    for code in root.select("pre > code.language-suggestion"):
+        pre = code.parent
+        note = soup.new_tag("div")
+        note["class"] = "sugg"
+        if code.get_text().strip():
+            note.string = "Suggested change (replaces the lines above):"
+            pre.insert_before(note)
+        else:
+            note.string = "Suggested change: remove the lines above."
+            pre.replace_with(note)
+        stats["review suggestions labelled"] += 1
     return root.decode_contents()
 
 

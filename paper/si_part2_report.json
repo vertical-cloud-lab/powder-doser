@@ -52,7 +52,10 @@
   "#97 comment c6059648935": 2,
   "#43 comment c5063702471": 1
  },
- "sanitizer": {},
+ "sanitizer": {
+  "GitHub alerts labelled": 7,
+  "review suggestions labelled": 34
+ },
  "people_other_than_authors": {
   "ethanw-24": {
    "name": "Ethan Webster",
@@ -135,29 +138,33 @@
   "williamulbz": 281,
   "lbwinters": 118
  },
- "compaction": {
-  "pages_compared": 1061,
-  "worst_mean_pixel_difference": 0.0022,
-  "pages_whose_text_differs_only_in_whitespace": [
-   319
-  ],
-  "bytes_before": 29074476,
-  "bytes_after": 20641009
+ "layout": {
+  "shrunk": 1,
+  "overflow": 0,
+  "over": []
  },
- "pages": 1061,
- "bytes": 20666171,
- "words": 1545828,
+ "print_scale": 0.87,
+ "compaction": {
+  "pages_compared": 1580,
+  "worst_mean_pixel_difference": 0.0037,
+  "pages_whose_text_differs_only_in_whitespace": [],
+  "bytes_before": 30152873,
+  "bytes_after": 21260463
+ },
+ "pages": 1580,
+ "bytes": 21285699,
+ "words": 1552506,
  "type3_fonts": [],
  "fonts_not_embedded": [],
  "redaction_markers_in_text": 151,
- "links": 17005,
+ "links": 18142,
  "pattern_hits_in_links": {},
  "gitleaks": [],
  "gitleaks_allowed": [
   {
    "rule": "generic-api-key",
    "file": "si_part2.txt",
-   "line": 140525
+   "line": 161017
   }
  ],
  "question_marks_pairs": 5,

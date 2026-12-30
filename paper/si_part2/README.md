@@ -81,6 +81,9 @@ printed in an appendix.
 - The contents' page numbers are read from the first print's named destinations, and the second
   print must put every thread on the same page.
 - No Type 3 font and no font that is not embedded (pdffonts).
+- Nothing is wider than the page. Chrome shrinks every page of a document to fit its widest
+  element, which once printed the text at 5.7 pt; the build now stops instead. The stylesheet's
+  8.6 pt body text prints at 7.5 pt (`SCALE` in `si2_html.py`).
 - No private value (from the environment, `--private-terms`, or recovered from the ZIP's
   redactions) in the PDF's text or in its link targets; gitleaks on both, which must find nothing
   but the public strings listed in `config.json` (`gitleaks_allow`: one DigiKey part number).
