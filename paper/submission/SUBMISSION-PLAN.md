@@ -76,7 +76,7 @@ submission system's themed-collection field.
 
 ### Mon 9 Nov: archive (Sterling, Claude)
 - [ ] G13 Tag `v1.0.0`, archive it on Zenodo, put the version DOI into `Charles2026Release`; note the all-versions DOI too
-- [ ] Preprint: arXiv, submitted by Sterling by Mon 30 Nov from `paper/arxiv/` (replaces the ChemRxiv option)
+- [ ] Preprint: arXiv, submitted by Sterling by Mon 30 Nov from `paper/arxiv/` (replaces the ChemRxiv option). **Changed 30 Dec:** the arXiv submission was on hold and never posted, its withdrawal was requested on 29 Dec (MOD-124630), and the preprint goes to ChemRxiv instead (`paper/chemrxiv/`), without waiting for arXiv's confirmation
 
 ### Tue 10 Nov: final build (Claude)
 - [ ] C7 Strip the `TODO` comments; rebuild; build the upload ZIP of 20 files or fewer

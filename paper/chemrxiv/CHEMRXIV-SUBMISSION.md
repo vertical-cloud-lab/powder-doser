@@ -1,0 +1,97 @@
+# ChemRxiv: what to enter in the submission form
+
+Prepared 30 Dec 2026 (PR #240). **Nothing has been posted.** ChemRxiv posts the PDF exactly as
+uploaded, asks authors not to use journal templates or logos, and asks that any use of AI be
+disclosed in the text. The runner cannot open chemrxiv.org (403), so the form's exact prompts
+and pick-lists below are from the request in PR #240, not read off the form; use the closest
+option the form offers.
+
+**arXiv.** The arXiv submission of this paper was on hold and was never posted. Sterling asked
+arXiv to withdraw it on 29 December 2026, Utah time (request MOD-124630). Sterling decided on
+30 Dec 2026 to post on ChemRxiv without waiting for arXiv to confirm the withdrawal, so nothing
+below waits for it. If the form asks whether the work is on another preprint server, it is not.
+
+## Files
+
+| Upload as | File |
+|---|---|
+| Main manuscript (PDF) | [`powder-doser-chemrxiv.pdf`](powder-doser-chemrxiv.pdf) (plain one-column layout, figures next to their text, every image at 600 ppi as placed) |
+| Supplementary material | [`powder-doser-chemrxiv-SI.pdf`](powder-doser-chemrxiv-SI.pdf) (the same file as `paper/si.pdf`) |
+| Supplementary material | `powder-doser-ai-session-logs.zip` (43 MB), the logs of 496 Claude Code sessions: the file published on Zenodo under CC BY 4.0 on 30 Dec 2026 ([10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443); concept DOI 10.5281/zenodo.25776442). Download it from there. The paper says the logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs --> |
+
+The session-logs ZIP:
+
+- **File size: not checked.** Nobody has checked ChemRxiv's limit on the size of a supplementary
+  file.
+- **Already public.** Sterling approved publishing the logs (30 Dec 2026), and they are on
+  Zenodo, so uploading the ZIP here releases nothing new. Upload it anyway: the paper says it is
+  supplied as a supplementary file. If the form will not take a 43 MB file, that phrase is not
+  true of the preprint, and readers reach the logs through the Zenodo DOI the paper gives.
+
+The two PDFs are built from the journal source by [`make_chemrxiv.py`](make_chemrxiv.py), which reads
+the text, title block and abstract from `paper/main.tex`, so this version has no text of its
+own to keep up to date. [`SOURCES.sha256`](SOURCES.sha256) records what each build used, and
+`python3 paper/chemrxiv/make_chemrxiv.py --check` fails if `main.tex`, the SI, a table, a
+figure or the bibliography has changed since; `make_dd_upload.py` and
+`scripts/tests/test_chemrxiv_in_sync.py` run that check. After any change to the paper,
+rebuild `si.pdf` and `main.pdf`, then run `python3 paper/chemrxiv/make_chemrxiv.py`.
+
+## Fields
+
+| Field | Enter |
+|---|---|
+| Content type | Working paper |
+| Title | `An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents` |
+| Keywords | powder dosing; open-source hardware; self-driving laboratories; laser powder bed fusion; alloy discovery; AI-assisted design; generative CAD |
+| Subject areas (suggested) | Materials Science; Chemical Engineering and Industrial Chemistry; Analytical Chemistry (automated weighing); Theoretical and Computational Chemistry (artificial intelligence), if the form offers it as a subject |
+| License | CC BY 4.0 |
+| Ethics | Not relevant: no human participants, human data, animals or field samples |
+| Conflicts of interest | None. (The same statement is in the paper.) |
+| Funding | None to name (the paper says the work received no specific grant) |
+| AI use | Disclosed in the text: the Acknowledgements name each tool, model, period and task; Section 2.2 and Table 5 describe the AI-assisted design; SI Section S15 lists every AI tool used. The Claude Code session logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs --> |
+| Journal submission | Prepared for *Digital Discovery*; enter it here if the form asks and it has been submitted |
+
+**Abstract** (245 words, 1,588 characters; the same text as `main.tex`, with TeX removed;
+`make_chemrxiv.py` checks that it still matches):
+
+```
+Additive manufacturing of aerospace alloys depends on rapid, reproducible exploration of powder feedstocks, yet metering and blending dry metal powders remains largely manual in research laboratories. Commercial dispensers are costly and closed to modification, and we found no open-source powder doser tested on feedstocks for laser powder bed fusion (L-PBF). We developed an open-source, low-cost, modular powder doser for a self-driving materials-discovery loop in which dosed powders feed ultrasonic atomization and L-PBF. The first module, a single channel built from 3D-printed parts and off-the-shelf electronics, cost under $200 plus an analytical balance, whereas commercial dosing systems cost tens of thousands of dollars. In closed loop, every 1 g dose on seven of 13 tested powders landed within ±5% of the target; smaller doses were less reliable. With a revised procedure that steps the tilt down as the cup fills, all 20 completed 2 g doses of AlSi10Mg landed within ±5%, 11 of them within ±1 mg. The doser also ran in a glove box under an AI agent's control, and filled atomizer charges with AlSi10Mg and with Al 4047 from our own atomizer. Its parts were designed by engineers and, from April to July 2026, modelled by AI agents (GitHub Copilot, mostly with Claude Opus 4.7–4.8; Zoo Design Studio's Zookeeper): engineers supplied dimensions, sketches, and manufacturing constraints; AI modelled the parts as editable parametric scripts; and engineers reviewed, printed, and iterated. AI was most effective as a modelling assistant rather than an autonomous design agent.
+```
+
+## Authors
+
+In this order. Sam and Sterling are the corresponding authors, as in the paper.
+
+| # | Name | E-mail | Institution(s), in order | ORCID |
+|---|---|---|---|---|
+| 1 | Sam Charles | samuelwcharles@gmail.com | Department of Mechanical Engineering, Brigham Young University, Provo, UT, USA | Ask Sam |
+| 2 | Will Mulberry | Ask Will | Department of Mechanical Engineering, Brigham Young University, Provo, UT, USA | Ask Will |
+| 3 | Luke Winters | Ask Luke | Department of Mechanical Engineering, Brigham Young University, Provo, UT, USA | Ask Luke |
+| 4 | Sterling G. Baird | sterling.baird@byu.edu | 1. Acceleration Consortium, University of Toronto, Toronto, ON, Canada; 2. Department of Mechanical Engineering, Brigham Young University, Provo, UT, USA | 0000-0002-4491-6876 |
+
+## Before posting
+
+- [ ] All four authors agree to posting, and to the CC BY 4.0 license, which cannot be changed later.
+- [x] Sterling approves releasing `powder-doser-ai-session-logs.zip` (30 Dec 2026; published on
+  Zenodo, [10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443)).
+- [ ] The ZIP is uploaded as supplementary material. The paper says the logs are supplied with it.
+- [ ] The v1.0.0 release is tagged and archived on Zenodo. The Data availability statement says the
+  data are "in its archived release on Zenodo" and that "the version of the code employed for
+  this study is version 1.0.0"; the PDF is posted as uploaded, so these must be true first (see
+  [`../submission/RELEASE-v1.0.0.md`](../submission/RELEASE-v1.0.0.md)).
+  **If you post before the release** (checked 30 Dec 2026), these parts of the PDF and SI do not
+  hold yet. The concept DOI 10.5281/zenodo.25015652 resolves, but its only version is v0.1.0
+  (9 Dec 2026, six creators), which has none of the paper's data; and `main` does not yet have
+  PR #97's `paper/` folder or the hardware and data licence files.
+  - Data availability: the data "in its archived release on Zenodo", the code "at the same
+    repository and release", "version 1.0.0", and reference 59's "this study used version 1.0.0".
+  - Data availability: CERN-OHL-P-2.0 and CC BY 4.0 and "the repository's README says which files
+    each license covers" (`main` has only the MIT `LICENSE`).
+  - Every file under `paper/` that the PDF or SI names (4 sentences in the main text and 16 in the
+    SI, for example `paper/figures/data/doses_all.csv` and `paper/v2/`). They are public on PR
+    #97's branch, not on `main`.
+  - The project page resolves, but it is built from `main`, so it still shows the 24 Nov Fig. 2
+    ("April to November 2026").
+- [ ] `python3 paper/chemrxiv/make_chemrxiv.py --check` passes.
+- [ ] If the paper has been submitted to *Digital Discovery*, tell the journal about the preprint
+  and give its DOI.

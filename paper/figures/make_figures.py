@@ -21,6 +21,7 @@ import pathlib
 import matplotlib
 
 matplotlib.use("Agg")
+matplotlib.rcParams["pdf.fonttype"] = 42  # embed fonts as TrueType (Type 42), not Type 3
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import patches

@@ -13,6 +13,35 @@ commit straight to the branch. Then ask `@claude` on PR #97 to implement it.
 The background for most items is the guidelines audit,
 [`GUIDELINES-AUDIT.md`](GUIDELINES-AUDIT.md). **Item 9 is urgent** (credentials in public files). Items 1, 5, 10 and 16 matter most after that.
 
+> **Decided, 30 Dec 2026 (Sterling, PR #240).**
+>
+> - **AI session logs (item 9):** approved for publication. They are published on Zenodo under
+>   CC BY 4.0, with the paper's four authors as creators: version DOI 10.5281/zenodo.25776443,
+>   concept DOI 10.5281/zenodo.25776442. `\sessionlogs` gives the version DOI, and the data
+>   statement cites the record (reference 60).
+> - **Preprint (item 15):** withdraw from arXiv and post on ChemRxiv. The arXiv submission was on
+>   hold and was never posted; Sterling asked arXiv to withdraw it on 29 December 2026, Utah time
+>   (request MOD-124630). Post on ChemRxiv without waiting for arXiv to confirm the withdrawal.
+>   The cover letter now says the authors plan to post a preprint on ChemRxiv. `paper/arxiv/` is
+>   left as it is.
+> - **Acknowledgements:** they stay as written. Sterling: "we don't need permission from Xavier
+>   and Brandon".
+> - **AI and images:** the statement that no images were generated or edited with AI is right. AI
+>   was used only for 3D modelling; the figures show renders of that geometry, which the team
+>   could make itself ("We're just using it for actual 3D modeling. Something we could render
+>   ourselves."). DD's confirmation for AI tools used to create figures does not apply, so the
+>   cover letter's optional confirmation stays commented out.
+> - **Suggested referees (item 16):** they stay where they are, in the public `DD-SUBMISSION.md`.
+
+> **Decided, 29 Dec 2026 (Sterling, issue #239).** Submit to *Digital Discovery* as a regular
+> Full Paper; the arXiv hold doesn't block it. Item 3: the Acceleration Consortium first for
+> Sterling, then BYU. Item 5: CERN-OHL-P-2.0 (hardware), CC BY 4.0 (data), MIT (code). Item 6: no
+> funding to name, and no "funding acquisition" role. Item 8: blur logos with a plain blur and say
+> so in the captions. Item 12: add the comparison. Item 14: no conflicts. Release: a corrected
+> v1.0.0 with the four authors after #97 merges. All applied in PR #240, which also has the
+> release notes ([`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md)) and the submission package
+> ([`DD-SUBMISSION.md`](DD-SUBMISSION.md)).
+
 > **Decided, 28 Nov 2026 (Sterling, PR #97).** Item 1: four authors (Sam, Will, Luke and
 > Sterling); Carl Robison and Gage Erickson are thanked in the Acknowledgements, with what
 > each did. Item 15: an arXiv preprint, posted before the journal submission (bundle in
@@ -70,11 +99,13 @@ only.
 journal version alike. The Acknowledgements thank Carl Robison for testing eight powders by
 hand with videos, and Gage Erickson for sizing a glove box for the doser, discussing auger
 capacity and particle size, and suggesting the angle of repose (evidence in
-[`CREDIT.md`](CREDIT.md)). `CITATION.cff` and `.zenodo.json`, which describe the software and
-data release rather than the article, still list all six as creators: say if they should
-change too.
+[`CREDIT.md`](CREDIT.md)). `CITATION.cff` and `.zenodo.json` now list the same four authors (issue #239); the
+archived v0.1.0 on Zenodo still lists six, which the corrected v1.0.0 fixes.
 
 ### 2. Author roles (CRediT)
+
+**Update, 29 Dec 2026 (issue #239):** "funding acquisition" is removed from S.G.B.'s roles, since
+there is no funding to name (item 6).
 
 **Choose one.** The roles now read: S.C. conceptualization, methodology, investigation,
 validation, writing – original draft. W.M. investigation, validation. L.W. investigation,
@@ -94,8 +125,10 @@ who reviewed the draft should also get writing – review & editing.
 an additional affiliation, so the draft now lists it, in the form used on your Honegumi
 paper.
 
-- [x] BYU Mechanical Engineering, plus Acceleration Consortium, University of Toronto,
-  80 St George St, Toronto, ON M5S 3H6, Canada (current)
+- [ ] BYU Mechanical Engineering, plus Acceleration Consortium, University of Toronto,
+  80 St George St, Toronto, ON M5S 3H6, Canada
+- [x] Acceleration Consortium, University of Toronto, first, then BYU Mechanical Engineering
+  (Sterling, issue #239; the other three authors stay at BYU)
 - [ ] BYU Mechanical Engineering only
 
 ### 4. Sam's e-mail
@@ -119,12 +152,17 @@ currently says only "an open license (see the repository)". Code stays MIT.
 
 - [ ] Hardware: CERN-OHL-S-2.0 (strongly reciprocal: modified designs must stay open)
 - [ ] Hardware: CERN-OHL-W-2.0 (weakly reciprocal)
-- [ ] Hardware: CERN-OHL-P-2.0 (permissive, like MIT)
+- [x] Hardware: CERN-OHL-P-2.0 (permissive, like MIT) (Sterling, issue #239)
 - [ ] Hardware: keep MIT for everything
 
-- [ ] Data: CC BY 4.0
+- [x] Data: CC BY 4.0 (Sterling, issue #239)
 - [ ] Data: CC0
 - [ ] Data: keep MIT
+
+**Notes:** Applied in PR #240: `LICENSE-HARDWARE.txt` (CERN-OHL-P-2.0), `LICENSE-DATA.txt`
+(CC BY 4.0), `LICENSE` (MIT) unchanged, a README table of which files each covers, the Data
+availability statement, `CITATION.cff` and `.zenodo.json`. Zenodo takes one licence per record,
+so `.zenodo.json` gives `cern-ohl-p-2.0` and names all three in the description.
 
 ### 6. Funding
 
@@ -133,10 +171,12 @@ Grant Consortium undergraduate fellowship". Your 21 Jun note said there is no NA
 Space Grant funding, so that sentence is gone, and the paper now names no funder.
 RSC asks authors to "declare all sources of funding", with grant numbers.
 
-- [ ] No specific funding: add "This work received no specific grant funding."
+- [x] No specific funding (Sterling, issue #239). RSC gives no set wording, so the Acknowledgements
+  use the common one: "This research received no specific grant from any funding agency in the
+  public, commercial, or not-for-profit sectors."
 - [ ] Funded by (funder and grant number in Notes)
 
-**Notes:**
+**Notes:** "Funding acquisition" is removed from S.G.B.'s CRediT roles.
 
 ### 7. Safety
 
@@ -151,11 +191,17 @@ chloride, breathable dusts, AIBN and pinch points. It does not say what the team
 
 ### 8. Brand names in figures
 
+**Applied, 29 Dec 2026 (PR #240).** Every photograph in the paper was checked (the SI has none).
+`paper/v2/brand_blur.py` applies a plain Gaussian blur, with no AI, to: the balance maker's logo
+and model number (Figs. 1a and 5c), the solenoid's and a servo's makers' labels (Figs. 1a, 2a and
+3a), the balance names and two background logos in the glove-box photo (Fig. 2a), and a bottle
+label (Fig. 5b). The asset files are unchanged, and the captions say what is blurred.
+
 **Choose one.** DD: "Figures including logos, trademarks or brands names ... should not
 be used." The balance model is gone from Fig. 1e, but the photo in Fig. 1b shows a
 METTLER TOLEDO logo on the balance in the glove box. Cropping would cut the doser.
 
-- [ ] Blur the logo with a plain (non-AI) blur and say so in the caption
+- [x] Blur the logo with a plain (non-AI) blur and say so in the caption (Sterling, issue #239)
 - [ ] Use another photo or video frame without a visible logo (which one, in Notes)
 - [ ] Leave it and let the editor decide
 
@@ -171,8 +217,10 @@ return "410 Gone". This session downloaded everything still available: the job l
 log) and all 290 Claude Code session transcripts (`claude-execution-log` artifacts),
 about 760 MB. They are attached to an **unpublished draft release**,
 [AI session logs archive](https://github.com/vertical-cloud-lab/powder-doser/releases/tag/untagged-23140c2b784562c3fbb0),
-which only people with write access can see. The paper now says the April to early-July
-logs expired and the later ones are part of the archived release.
+which only people with write access can see. The paper says the April to early-July logs
+expired, and that the later ones will be archived in a separate record once a review of their
+contents is complete; it no longer says they are in the repository or its release, and it points
+to what is public now, the prompts and replies in the issue and pull-request threads (29 Dec).
 
 **Credentials found.** Job logs are masked, but artifacts are not. A scan of the
 downloads for this repository's secrets found a credential for the test Pi and an old
@@ -190,11 +238,35 @@ downloaded by any signed-in GitHub user until they expire.
 
 **Archive. Choose one.**
 
-- [x] Keep it as a draft until the Zenodo release, then upload the assets there (current)
+- [ ] Keep it as a draft until the Zenodo release, then upload the assets there
 - [ ] Publish the release now (this creates a tag) and include it in the Zenodo release
-- [ ] Other (Notes)
+- [x] Other (Notes)
 
-**Notes:**
+**Notes:** Sterling (29 Dec): the logs go in their own Zenodo record, after a re-scan that isn't
+finished, and are not part of v1.0.0. Until that record's DOI exists, the paper doesn't say the
+logs are in the repository or the release.
+
+**Update, 30 Dec 2026 (PR #240).** Sterling: "I want the AI session logs as SI". They are
+collected, redacted, reviewed and packed in one file, `powder-doser-ai-session-logs.zip`
+(43 MB): 496 Claude Code sessions run by GitHub Actions in this repository, 30 July to December
+2026, with an `index.csv` of each session's run link, starting model, every model that replied,
+counts and checksum. (Corrected later on 30 Dec: the first count, 529 sessions in 45 MB, included
+33 second copies of the same sessions; Sterling rebuilt the ZIP and recounted.) It is held
+outside the repository until Sterling approves releasing it, and is not part of v1.0.0. The
+paper, SI Section S15, the cover letter, the README, `.zenodo.json`, the release notes and both
+submission guides now say the logs are "supplied with the article as a supplementary file
+(`powder-doser-ai-session-logs.zip`)". That phrase is defined once, as `\sessionlogs` in
+`paper/ai_session_logs.tex`; to add a Zenodo DOI later, edit it there and run
+`python3 paper/submission/sync_session_logs.py`. Both guides list the ZIP as an upload; nobody
+has checked the journal's or ChemRxiv's file-size limit.
+
+**Update, later on 30 Dec 2026 (PR #240).** Sterling approved publishing the logs, and the ZIP is
+published on Zenodo under CC BY 4.0 with the four authors as creators
+([10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443), the version DOI; concept DOI
+10.5281/zenodo.25776442). It is no longer held back. `\sessionlogs` now reads "supplied with the
+article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at
+https://doi.org/10.5281/zenodo.25776443", and the data statement cites the record
+(`Charles2026SessionLogs`, reference 60), as RSC encourages for datasets.
 
 ### 10. Files the paper cites that are not on `main`
 
@@ -206,6 +278,13 @@ downloaded by any signed-in GitHub user until they expire.
 - [ ] Add the board files of the PCB on the tested rig, and a wiring diagram
 - [ ] Make the Onshape document public (it was private on 8 Oct)
 
+**Status, 29 Dec:** #74 and #170 are merged. PR #241 (open) adds the AI-modelled CAD
+(`cad/ai-modeled/`), the 27 later raw runs, and the controller and drivers that ran. No PCB
+board files or wiring diagram exist in the repository yet: the paper claims only the Gerber
+files, and asks Luke and Will for the rest. Every per-part Onshape document linked from the
+project page answers Onshape's public API without a login; only the multi-doser drafts (v7 to
+v10) are private, and the paper doesn't cite them.
+
 ### 11. Zenodo DOI and code version
 
 **Choose one.** DD wants DOIs for the current and archived code versions in the Data
@@ -215,14 +294,49 @@ archived on Zenodo" at submission, with a placeholder DOI.
 - [x] Archive at submission (current text)
 - [ ] Archive at acceptance, and say so in the statement
 
+**Notes:** v0.1.0 was archived on 9 Dec 2026 (concept DOI 10.5281/zenodo.25015652, version DOI
+10.5281/zenodo.25015653), with six creators. The Data availability statement now gives the concept
+DOI. Sterling (issue #239): a corrected v1.0.0 with the four authors comes after #97 merges; its
+notes and metadata are ready in [`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md) and `.zenodo.json`. Add its
+version DOI to the statement when it exists.
+
 ### 12. Comparison with commercial dosers
 
 **Choose one.** The DD hardware editorial (Hein and Schrier, 2024) asks for "at a
 minimum, an analysis of capabilities, cost, adaptability, and construction time". The
 draft compares cost only, and its commercial price range has no source.
 
-- [ ] Add an SI table (capabilities, dose range, price with sources, build time) and one sentence in the main text
+- [x] Add an SI table (capabilities, dose range, price with sources, build time) and one sentence in the main text (Sterling, issue #239)
 - [ ] Leave as is
+
+**Done, 29 Dec 2026 (PR #240).** SI Section "Comparison with commercial and open-source
+dosers" (Table `tbl:compare`) sets the doser beside the METTLER TOLEDO XPR automatic balance
+(formerly Quantos), CHRONECT XPR and Chemspeed CRYSTAL POWDERDOSE, using what the makers
+publish. No maker publishes a price, so the table gives US federal purchase prices from
+USAspending.gov award records, checked against its API: \$43,665 to \$78,255 for single-balance
+METTLER TOLEDO systems (2009 to 2021) and \$30,120 for a Chemspeed dispensing unit (2019). No
+source supports the old "\$30k-\$300k", so the main text, abstract and cover letter now use the
+sourced figures. **Still open:** the two open designs (Jiang *et al.* 2023; Hernández-del-Valle
+*et al.* 2024) are described in words only, because their papers sit behind a bot check that
+the runner can't pass. Someone with a browser can add their dose range, cost and build time
+as rows. **Powder Ranger, added 29 Dec 2026 (#240):** its preprint (ChemRxiv, posted 23 Dec
+2026, DOI 10.26434/chemrxiv.15014848/v1) is now cited in the Introduction and has a row in the
+SI table, taken from the abstract in its Crossref record only; its ChemRxiv page and PDF sit
+behind the same bot check, so the paper says nothing about what it lacks or did not test.
+**Corrected from its full text, 30 Dec 2026 (#240):** Sterling read the 14-page preprint in a
+browser. The author order is the preprint's (Rui Zhang first, Alán Aspuru-Guzik last; Crossref
+has Aspuru-Guzik first), and the repository (the-matter-lab/powder_ranger, MIT) is cited too.
+Dose size is no longer given as a difference: besides the 50-500 mg accuracy tests it timed
+sodium bicarbonate from 20 mg to 1 g. Its nine powders include no metal, so the abstract's
+"no open-source powder doser tested on feedstocks for laser powder bed fusion" stands. SI
+Section S3 and Table S6 now give its powders, accuracy, costs, times (beside ours, with the
+caveats) and its haptic motors, and the main text's limits section says what to take from it
+(vibration, a second helix) and where the designs differ.
+A new search for 2025-2026 open powder dosers added two more screw-based designs, cited in
+the Introduction and SI: SALSA (*Digital Discovery* 2026, 10.1039/d5dd00516g) and the
+powder-dispensing module in Pelkie *et al.* (ChemRxiv 2025, 10.26434/chemrxiv-2025-zhkrf),
+with its repository. The abstract now says "no open-source powder doser", because an
+open-source L-PBF machine exists (Kjer *et al.*, *Rapid Prototyping Journal* 2024).
 
 ### 13. A "hello world" first test
 
@@ -237,7 +351,7 @@ style example experiment".
 
 **Choose any.** The statement now reads "There are no conflicts to declare."
 
-- [ ] No free credits, early access or other ties with any tool maker (keep as is)
+- [x] No free credits, early access or other ties with any tool maker (keep as is) (Sterling, issue #239: "No conflicts to list")
 - [ ] We had free credits or early access from (tool and terms in Notes): Edison Scientific / Zoo / CADSmith / GitHub / Anthropic
 
 **Notes:**
@@ -247,9 +361,12 @@ style example experiment".
 **Choose one.** The manuscript PDFs are already public in the repository, which the
 cover letter discloses.
 
-- [x] Post on arXiv before the journal submission (Sterling, PR #97, 28 Nov 2026; bundle
-  and metadata in [`../arxiv/`](../arxiv/); licence CC BY 4.0)
-- [ ] Post on ChemRxiv at submission
+- [ ] Post on arXiv before the journal submission (Sterling, PR #97, 28 Nov 2026; bundle
+  and metadata in [`../arxiv/`](../arxiv/); licence CC BY 4.0). **Withdrawn:** the submission
+  was on hold and never posted; Sterling asked arXiv to withdraw it on 29 Dec 2026, Utah time
+  (MOD-124630).
+- [x] Post on ChemRxiv (Sterling, PR #240, 30 Dec 2026), without waiting for arXiv to confirm
+  the withdrawal; files and form fields in [`../chemrxiv/`](../chemrxiv/)
 - [ ] No preprint
 
 ### 16. Cover letter
@@ -281,7 +398,8 @@ system. The scouted list is in
 Milad Abolhasani and Joshua Schrier are DD Associate Editors, and Keith A. Brown and
 Schrier have co-authored with you, so check those for conflicts. Names (4–6) in Notes:
 
-**Notes:**
+**Notes:** The six suggested referees are in [`DD-SUBMISSION.md`](DD-SUBMISSION.md), section 4.
+Sterling (30 Dec 2026): leave them there, although the file is public.
 
 ---
 

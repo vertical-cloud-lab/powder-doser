@@ -90,7 +90,7 @@ def main() -> None:
         r"\small",
         r"\setlength{\tabcolsep}{4pt}",
         r"\caption{Test protocols as they appear in the raw records, and how many records "
-        r"each produced. Table~3 of the main text gives the same protocols in tube angles. "
+        r"each produced. Table~\ref{M-tbl:protocols} of the main text gives the same protocols in tube angles. "
         r"Here tilt is the servo setting the records store (0, 45, or 90), which the 2:1 "
         r"tilt gear turns into tube angles of 0$^\circ$, 22.5$^\circ$, and 45$^\circ$. "
         r"The firmware and the CSV files identify the protocols by the same letters, in a "

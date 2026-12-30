@@ -97,8 +97,8 @@ and Sam's replacement photo for Fig. 5d.
 cd paper/v2
 python3 make_results_figures.py     # Figs. 6 (3 panels) and 6B, 7, 7B, 7C, S2, S3; Tables 1, 3, S1
 python3 make_fig2_timeline.py       # Fig. 2 (2 panels), Fig. 3 (3 panels)
+python3 make_exploded_view.py       # SI Fig. S4 (every BOM item); also a stand-alone Fig. 1b
 python3 make_photo_figures.py       # Figs. 1 and 5 (4 panels each), 4 (Fig. 4c reads the raw serial log from git)
-python3 make_exploded_view.py       # Fig. 1b balloons and SI Fig. S4 (every BOM item)
 python3 make_si_cad_comparison.py   # SI Fig. S1
 python3 make_tables.py              # Tables 2, 4 and the failure-modes table
 python3 build_figures.py            # CAPTIONS.md + figures.tex -> figures.pdf, preview/*.png, FIGURES-AND-TABLES.md
@@ -111,12 +111,28 @@ under its figure in `figures.pdf`, renders each figure with its caption to `prev
 the caption text, with its links, under each image in `FIGURES-AND-TABLES.md`. The subfigure
 layout of each figure is in `build_figures.py`.
 
+**Order.** `make_photo_figures.py` draws the paper's Fig. 1b (`figures/doser_b_exploded.pdf`)
+through `make_exploded_view.main_panel` at its own panel size, 3.182 x 2.487 in. Run on its own,
+`make_exploded_view.py` writes Fig. 1b at its default size, 3.182 x 2.49 in, and that small
+difference moves some balloons, so run it first, as above (found on 30 Dec 2026, PR #240).
+
+**Fonts.** Every figure script sets matplotlib's `pdf.fonttype` to 42, so the labels are
+embedded as TrueType fonts; matplotlib's default, Type 3, made text extraction unreliable
+(PR #240, 30 Dec 2026).
+
 **LaTeX.** `build_figures.py` needs `pdflatex` and `pdftoppm`; MiKTeX provides `pdflatex` and
 installs the LaTeX packages it needs on first use (`subcaption`, `caption`, `newunicodechar`,
 `hyperref`, `extsizes`, `lm`). On Ubuntu 26.04 runners the MiKTeX apt package does not install
 (its build for 24.04 needs libraries 26.04 no longer has), so the 18 Nov build used MiKTeX's
 official Docker image through [`tools/pdflatex-miktex-docker.sh`](tools/pdflatex-miktex-docker.sh),
 installed as `~/bin/pdflatex` (the script says how). `pdftoppm` is in `poppler-utils`.
+Install MiKTeX's `cm-super` package too (`miktex packages install cm-super`): the RSC template's
+sans-serif text (captions, headings, footers) and `\texttt` are in the EC fonts, which MiKTeX
+otherwise renders from METAFONT as bitmaps that drop ligatures in copied text. `cm-super` has
+the same metrics, so it changes no line or page break. `paper/submission/make_dd_upload.py` and
+`paper/chemrxiv/make_chemrxiv.py` fail if a PDF they make or package has a Type 3 font. On
+30 Dec 2026 MiKTeX's default package mirror timed out; pointing it at another CTAN mirror
+worked: `initexmf --set-config-value "[MPM]RemoteRepository=https://mirrors.mit.edu/CTAN/systems/win32/miktex/tm/packages/"`.
 
 **Exploded views.** `make_exploded_view.py` places the balloons on a committed render
 (`assets/exploded/`, with a part-ID map), so it needs only matplotlib and SciPy.

@@ -14,7 +14,10 @@
 # On a fresh volume, first run (as below, with "bash -c"):
 #     miktex packages update-package-database; miktex packages update;
 #     initexmf --set-config-value '[MPM]AutoInstall=1'
+# The image's CA bundle is from 2023; on 29 Dec 2026 package downloads failed with "SSL peer
+# certificate or SSH remote key was not OK" until the runner's certificates were mounted.
+# The same command with "bibtex" in place of "pdflatex" (both places) gives ~/bin/bibtex.
 U=$(id -u); G=$(id -g)
-exec docker run --rm -v miktex:/var/lib/miktex -v "$PWD":/miktex/work -w /miktex/work \
+exec docker run --rm -v /etc/ssl/certs:/etc/ssl/certs:ro -v miktex:/var/lib/miktex -v "$PWD":/miktex/work -w /miktex/work \
   --entrypoint bash miktex/miktex:essential -c \
   "groupmod -o -g $G miktex && usermod -o -u $U -g $G miktex >/dev/null && chown -R miktex:miktex /var/lib/miktex && exec gosu miktex pdflatex \"\$@\"" pdflatex "$@"

@@ -2,7 +2,7 @@
 """Figs. 2 and 3 (v2): how the design moved between the AI agents and engineers.
 
 Fig. 2 is laid out as drawn on the 27 Oct whiteboard (sources/brainstorm-
-whiteboard-2026-10-27.png): (a) a timeline from April to November 2026 with the
+whiteboard-2026-10-27.png): (a) a timeline from April to December 2026 with the
 key AI-modelled designs above the axis and the engineers' work (hand drawings,
 conventional CAD, the built doser) below it, and (b) the agents and models on
 the same date axis.  Fig. 3 (Fig. 2b until the 11 Nov review) puts original AI
@@ -38,11 +38,14 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+matplotlib.rcParams["pdf.fonttype"] = 42  # embed fonts as TrueType (Type 42), not Type 3
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import FancyArrowPatch
 from PIL import Image
+
+from brand_blur import blur_brands   # plain blur over logos (issue #239)
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "assets" / "timeline"
@@ -77,7 +80,7 @@ def prep(name: str, crop: tuple[float, float, float, float] | None = None) -> np
     if im.mode in ("RGBA", "LA"):               # Onshape exports: transparent
         white = Image.new("RGBA", im.size, (255, 255, 255, 255))   # background
         im = Image.alpha_composite(white, im.convert("RGBA"))
-    im = im.convert("RGB")
+    im = blur_brands(im.convert("RGB"), name)   # logos and makers' labels (#239)
     if crop:                                    # fractional (l, t, r, b)
         w, h = im.size
         im = im.crop((int(crop[0] * w), int(crop[1] * h),
@@ -112,14 +115,18 @@ def prep(name: str, crop: tuple[float, float, float, float] | None = None) -> np
 # an AI agent (who = agent, tool = model); "eng" = the engineers' own work.
 TOP_ITEMS = [
     ("2026-04-24", "ai_excavator.png", None, "Powder\nexcavator", "Copilot", "Opus 4.7", "ai"),
-    ("2026-04-24", "ai_first_auger_v2_xsec_2026-04-24.png", None, "First auger", "Claude Code", "Sonnet 4.6", "ai"),
-    ("2026-05-13", "ai_whole_module_iso.png", None, "Whole module,\none request", "Copilot", "Opus 4.7", "ai"),
+    ("2026-04-24", "ai_first_auger_v2_xsec_2026-04-24.png", None, "First auger", "Claude, local", "Sonnet 4.6", "ai"),
+    ("2026-05-13", "ai_whole_module_iso.png", None, "Whole module,\nasked for at once", "Copilot", "Opus 4.7", "ai"),
     ("2026-05-14", "eng_bracket_drawing.png", None, "Drawing given\nto the agent", "Sam", "hand drawing", "eng"),
     ("2026-05-14", "ai_bracket_pr47_2026-05-14.png", None, "Bracket from\nthe drawing", "Copilot", "Opus 4.7", "ai"),
     ("2026-05-15", "ai_tap_collar_v1.png", None, "First tap collar", "Copilot", "Opus 4.7", "ai"),
-    ("2026-06-10", "ai_tap_collar_revised.png", None, "Tap collar,\nafter review", "Copilot", "Opus 4.7,\nFable 5", "ai"),
+    # The 10 Jun Fable 5 request made no commit; Opus 4.8 made both 10 Jun commits
+    # (f4f35ca, d443319) and the May commits ran under Opus 4.7 (#240 review).
+    ("2026-06-10", "ai_tap_collar_revised.png", None, "Tap collar,\nafter review", "Copilot", "Opus 4.7,\nOpus 4.8", "ai"),
     ("2026-06-16", "ai_storage_auger_xsec.png", None, "Storage auger,\nscrew cap", "Copilot", "Opus 4.8", "ai"),
-    ("2026-06-22", "ai_zoo_t2c_doser.png", (0.1, 0.18, 0.92, 0.82), "Whole doser,\n11 parts", "Zoo Text-to-CAD", "'kcl' model", "ai"),
+    # The coding agent split the one issue #104/#108 request into 11 per-part
+    # prompts (prompts/01-11 on PR #110's branch), each sent to the Zoo API.
+    ("2026-06-22", "ai_zoo_t2c_doser.png", (0.1, 0.18, 0.92, 0.82), "Whole doser, 11\nper-part prompts\nby the agent", "Zoo Text-to-CAD", "'kcl' model", "ai"),
     ("2026-10-01", "ai_onshape_assembly.png", None, "Team's parts,\nassembled", "Claude Code", "Opus 5.5,\nOnshape API", "ai"),
 ]
 DRAWING, FROM_DRAWING = 3, 4            # indices in TOP_ITEMS: the red arrow
@@ -132,26 +139,38 @@ ENG_ITEMS = [
     ("2026-08-19", "eng_multidoser_sketch.png", None, "Multi-doser\ncarriage", "Sam", "hand drawing"),
     ("2026-08-19", "eng_multidoser_onshape.png", None, "Multi-doser\ncarriages", "Sam", "Onshape"),
     ("2026-09-11", "eng_rig_2026-09-11.jpg", None, "Doser as tested", None, "photo, 11 Sep"),
+    # issue #239: the bench camera's frame of the doser in the stepped-tilt trials
+    # (19 Nov) replaces the empty "Final doser (photo to be taken)" box
+    ("2026-11-19", "eng_rig_2026-11-19.jpg", None, "Doser in the\nstepped-tilt\ntrials", None,
+     "camera, 19 Nov"),
 ]
 # Agent + model band: (row, tool, colour key, start, end, models).  Review of
 # 17 Nov, point 2.3: both Claude Code bars share a row, each with its own label.
 BAND = [
     (0, "GitHub Copilot coding agent", "copilot", "2026-04-23", "2026-06-30",
      "Claude Opus 4.7 → Opus 4.8"),
-    (1, "Claude Code, local", "claude", "2026-04-23", "2026-04-25", "Claude Sonnet 4.6"),
-    (1, "Claude Code, GitHub Actions", "claude", "2026-06-30", "2026-11-10",
-     "Opus 4.8, Fable 5, Opus 5, Opus 5.5: rig, data, Onshape assembly (Oct)"),
+    # The April commits name the model but not the tool: "Claude, local session" (#239).
+    (1, "Claude, local session", "claude", "2026-04-23", "2026-04-25", "Claude Sonnet 4.6"),
+    # Claude Code to December, and Fable 5.1 in its label (PR #240, 30 Dec: the session logs
+    # run to December, and Fable 5.1 started 5 of the 496 sessions).
+    (1, "Claude Code, GitHub Actions", "claude", "2026-06-30", "2026-12-30",
+     "Opus 4.8, Fable 5, Opus 5, Opus 5.5, Fable 5.1: rig, data, Onshape assembly (Oct)"),
     (2, "CADSmith, run by the agent", "cadsmith", "2026-05-12", "2026-06-22",
      "Claude Sonnet 4.5 / Opus 4.5"),
     (3, "Zoo Text-to-CAD API", "zoo", "2026-05-12", "2026-06-30", "'kcl' model"),
     (4, "Zoo Design Studio", "zoo", "2026-05-18", "2026-07-17", "Zookeeper agent"),
-    (5, "Engineers, conventional CAD", "people", "2026-07-02", "2026-11-10",
+    # Ends on 30 Nov (PR #240, 30 Dec): the last dated record of an engineer's own CAD of the
+    # doser is Ethan's three-auger assembly in Onshape, linked as "the current assembly" with
+    # the scale and base he had put in it (#204, comment 7292951912, 30 Nov 2026).
+    (5, "Engineers, conventional CAD", "people", "2026-07-02", "2026-11-30",
      "Fusion 360 from 2 Jul (#120); Onshape from Aug"),
 ]
 EVENTS = [("2026-04-22", "2026-04-24", "Hackathon"),
           ("2026-08-04", "2026-09-15", "Tests: 13 powders")]
 
-X0, X1 = D("2026-04-12"), D("2026-11-15")
+# to 31 Dec, so the Claude Code bar can run to December (PR #240); the axis was to 24 Nov,
+# just past the 19 Nov photo (#239).  The tick labels are "%b 2026", so it must stop in 2026.
+X0, X1 = D("2026-04-12"), D("2026-12-31")
 AX_L, AX_R = 0.05, 0.985
 
 
@@ -292,7 +311,7 @@ def fig2_timeline() -> None:
 
     # bottom row: the engineers' work
     w2, h2, y_eng = 0.104, 0.235, 0.085
-    n_eng = len(ENG_ITEMS) + 1                  # last slot: final photo
+    n_eng = len(ENG_ITEMS)
     xs = slots(n_eng, AX_L, AX_R, w2)
     eboxes = []
     for (date, name, crop, title, who, tool), x in zip(ENG_ITEMS, xs):
@@ -302,22 +321,12 @@ def fig2_timeline() -> None:
         xl = bb.x0 if (bb.x1 - bb.x0) > 0.5 * w2 else x + 0.004
         stack_label(fig, xl, y_eng - 0.008,
                     [(title, INK, "normal")] + item_label(who, tool, "eng"), above=False)
-    xp = xs[-1]
-    over.add_patch(plt.Rectangle((xp, y_eng), w2, h2, fill=False,
-                                 ls=(0, (2, 2)), lw=0.7, edgecolor=ENG_EDGE))
-    over.text(xp + w2 / 2, y_eng + h2 / 2, "Final doser\n(photo to\nbe taken)",
-              ha="center", va="center", fontsize=4.9, color=INK2, style="italic")
-    stack_label(fig, xp, y_eng - 0.008, [("Final version", INK, "normal"),
-                                          ("photo", MODEL_GREY, "italic")], above=False)
     lo2, hi2 = y_eng + h2 + 0.018, y_axis - 0.045
     levels = np.linspace(lo2, hi2, n_eng)           # leftmost runs lowest
     for (date, *_), bb, lv in zip(ENG_ITEMS, eboxes, levels):
         xd = ax_x(D(date))
         route(over, xd, y_axis - 0.004, (bb.x0 + bb.x1) / 2, bb.y1, lv, ENG_EDGE)
         over.plot(xd, y_axis, "s", ms=2.1, color=ENG_EDGE, zorder=5)
-    xd = ax_x(D("2026-11-05"))
-    route(over, xd, y_axis - 0.004, xp + w2 / 2, y_eng + h2, levels[-1], ENG_EDGE,
-          ls=(0, (2, 2)))
 
     # row labels (rotated, as on the whiteboard)
     fig.text(0.012, y_ai + h / 2, "AI", rotation=90, fontsize=7, fontweight="bold",
@@ -371,7 +380,7 @@ def fig2_band() -> None:
 PAIRS = {
     "redesign_a_tapcollar": [
         ("ai_tap_collar_v1.png", None, [("AI, 15 May", INK), ("Copilot", AI_EDGE), ("Opus 4.7", MODEL_GREY)], AI_EDGE),
-        ("ai_tap_collar_revised.png", None, [("AI, after review", INK), ("Copilot, by 10 Jun", AI_EDGE), ("Opus 4.7, Fable 5", MODEL_GREY)], AI_EDGE),
+        ("ai_tap_collar_revised.png", None, [("AI, after review", INK), ("Copilot, by 10 Jun", AI_EDGE), ("Opus 4.7, Opus 4.8", MODEL_GREY)], AI_EDGE),
         ("eng_tapcollar_rig_2026-09-11.jpg", None, [("On the rig in the tests", INK), ("Team, Fusion 360", ENG_TAG), ("photo, 11 Sep", MODEL_GREY)], ENG_EDGE),
         # Sam's photo of 17 Nov; the crop keeps the bracket and solenoid
         ("../photos/solenoid_bracket_2026-11-17.jpg", (0.195, 0.165, 0.745, 0.705),
@@ -379,10 +388,12 @@ PAIRS = {
     ],
     "redesign_b_auger": [
         # the version printed and run with NaCl on 14 May (#16); the storage auger
-        # stays in the middle because the Fusion 360 auger recreates it
+        # stays in the middle because the Fusion 360 auger recreates it.  Its render
+        # is the 90 mm bench-test tube with the cap, which has no gear band; the
+        # 250 mm version carries the 48-tooth gear (#240 review).
         ("ai_first_auger_xsec_2026-05-13.png", None, [("AI, 13 May", INK), ("Copilot", AI_EDGE), ("Opus 4.7", MODEL_GREY), ("tested 14 May", MODEL_GREY)], AI_EDGE),
-        ("ai_storage_auger_xsec.png", None, [("AI, 16 Jun", INK), ("Copilot", AI_EDGE), ("Opus 4.8", MODEL_GREY), ("16:48 gears", MODEL_GREY)], AI_EDGE),
-        ("eng_fusion_auger.png", None, [("Team, 17 Jul", INK), ("Sam, Fusion 360", ENG_TAG), ("20:44 gears", MODEL_GREY), ("in every test", MODEL_GREY)], ENG_EDGE),
+        ("ai_storage_auger_xsec.png", None, [("AI, 16 Jun", INK), ("Copilot", AI_EDGE), ("Opus 4.8", MODEL_GREY), ("90 mm, no gear", MODEL_GREY)], AI_EDGE),
+        ("eng_fusion_auger.png", None, [("Team, 17 Jul", INK), ("Sam, Fusion 360", ENG_TAG), ("20:44 gears", MODEL_GREY), ("in the tests", MODEL_GREY)], ENG_EDGE),
     ],
     "redesign_c_bracket": [
         ("eng_bracket_drawing.png", None, [("Drawing, 14 May", INK), ("Sam", ENG_TAG), ("hand drawing", MODEL_GREY)], ENG_EDGE),
@@ -393,8 +404,9 @@ PAIRS = {
         # the open C-clip on the rig behind the 44-tooth gear from Aug, through
         # the tests (PR #170 README; Sam on #117, 31 Jul)
         ("eng_flexible_bracket_original.png", None, [("Flexible C-clip, Aug", INK), ("Sam", ENG_TAG), ("Fusion 360; in the tests", MODEL_GREY)], ENG_EDGE),
-        # Ethan's Onshape version, the bracket #193 links (29 Oct)
-        ("eng_flexible_bracket_current.png", None, [("C-clip now, Oct", INK), ("Ethan", ENG_TAG), ("Onshape", MODEL_GREY)], ENG_EDGE),
+        # Ethan's Onshape version, the bracket #193 links.  #193's list was posted on 29 Oct;
+        # its edit history shows the bracket line added on 7 Nov (#240 review), so "Nov".
+        ("eng_flexible_bracket_current.png", None, [("C-clip now, Nov", INK), ("Ethan", ENG_TAG), ("Onshape", MODEL_GREY)], ENG_EDGE),
     ],
 }
 # Print sizes (inches).  (a) full width; (b) and (c) share the row below.

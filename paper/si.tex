@@ -12,6 +12,7 @@
 \usepackage{array}
 \usepackage[super,sort&compress,comma]{natbib}
 \usepackage{hyperref}
+\hypersetup{hidelinks}% no boxes around links
 \usepackage{xr}
 \externaldocument[M-]{main}% main-text labels; build main.tex once before si.tex
 \usepackage{mathptmx}
@@ -19,6 +20,9 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thesection}{S\arabic{section}}
+
+% \sessionlogs: where the AI session logs are, defined once for the paper, SI and cover letter.
+\input{ai_session_logs}
 
 \title{Supplementary Information\\[2mm]
 \large An open-source powder doser for autonomous alloy discovery, designed by
@@ -117,18 +121,22 @@ No. & Part & Qty & Type & Source & Step \\
 Table~\ref{tbl:parts} lists the printed parts of the current doser and where to
 download each one. Fig.~\ref{fgr:exploded} shows every part of the mechanical
 assembly, numbered, with its bill of materials, and Fig.~\ref{fgr:steps} shows
-the build in 19 steps. Both come from a CAD assembly of the team's part files,
-% TODO (human): the Onshape document is still private (8 Oct 2026); set it to public.
-which is also a public Onshape document
-(\url{https://cad.onshape.com/documents/ae9f107d3972fc9d390e541f}); the same
-steps are animated in the repository README. The wiring guide and firmware are
-in \texttt{hardware/} in the repository. The build, in outline (step numbers
-refer to Fig.~\ref{fgr:steps}, item numbers to Fig.~\ref{fgr:exploded}):
+the build in 19 steps. Both come from a CAD assembly of the team's part files
+(pull request \#170), and the same steps are animated on the project page
+(\url{https://vertical-cloud-lab.github.io/powder-doser/}). The current parts, and
+an assembly of them, are Onshape documents that anyone can open from the links on
+the project page; the assembly is public
+(\url{https://cad.onshape.com/documents/f866631c78fbefd61e6856e4}).
+Table~\ref{tbl:print} gives the print orientations, Table~\ref{tbl:pins} every
+signal connection to the microcontroller, and the end of this section how to flash the
+firmware. The build, in outline (step numbers refer to Fig.~\ref{fgr:steps}, item
+numbers to Fig.~\ref{fgr:exploded}):
 
 \begin{enumerate}
 \item \textbf{Print} the parts in Table~\ref{tbl:parts} in PLA (0.2~mm layers,
-four perimeters, 25\% infill). Most parts need support material. Print the
-auger upright.
+four perimeters, 25\% infill) with a nozzle of 0.4~mm or smaller, in the
+orientations of Table~\ref{tbl:print}. Most parts need support material. Print the
+auger upright, with its threaded end up.
 \item \textbf{Base} (steps 1--5): screw the baseplate to a flat board or bench
 top (the CAD assumes 38~mm, the depth its front legs are made for), fit the two
 servos into its posts, and fit a 14-tooth pinion on each servo.
@@ -148,8 +156,8 @@ its plunger strikes the tube. (A vibration motor was also planned for the
 collar but was not used in this work.)
 \item \textbf{Electronics:} wire the Pico~W, Tic T500 (serial), DRV8871,
 DRV2605L (I$^2$C), the RS-232 board (to the HR-100A balance), and the servos as
-shown in the schematic in \texttt{hardware/test-module/}, then flash the
-MicroPython firmware.
+in Table~\ref{tbl:pins}, then flash the MicroPython firmware as described at
+the end of this section.
 \item \textbf{Fill} (step 19): with the auger standing upright in the printed
 filling stand, unscrew the cap, pour the powder into the upper end of the tube,
 and screw the cap back on. There are no loading slots; the tube is its own
@@ -172,14 +180,20 @@ probably has a packed or nearly empty tube, a blocked outlet, or a slipping gear
 \centering
 \small
 \caption{Printed parts of the current doser and their design files. Every part
-except the tap-collar base was modelled by the team in Fusion~360, most of them
+except the tap-collar base and the auger brackets was modelled by the team in Fusion~360, most of them
 as recreations of AI-modelled parts, and is shared publicly with downloads
 enabled. The tap-collar base is still the AI-modelled part, written by the
-coding agent in May 2026 (pull request \#51). The auger, its cap, and the
-stepper pinion were on the rig for every test in the main text. STEP exports of
+coding agent in May 2026 (pull request \#51). The auger brackets are the open
+C-clips of Fig.~\ref*{M-fgr:v2redesign}c of the main text: a C-clip held the auger on the
+rig through the tests, and the team's Onshape version, linked here, was added to
+the parts list of issue \#193 on 7 November 2026. The CAD assembly behind
+Figs.~\ref{fgr:exploded} and~\ref{fgr:steps} predates it and still has the
+team's earlier bolted split clamp, listed at the foot of the table. The auger, its cap, and the
+stepper pinion were on the rig in the test campaign and the stepped-tilt
+trials. STEP exports of
 the Fusion~360 parts are also in the repository
 (\texttt{cad/full-assembly/components/fusion-step/}, pull request \#170), and
-the AI-modelled originals are in \texttt{cad/}.}
+the source of the AI-modelled originals is in \texttt{cad/ai-modeled/}.}
 \label{tbl:parts}
 \begin{tabular}{p{7.4cm}l}
 \toprule
@@ -188,7 +202,7 @@ Part & Design file \\
 Auger: threaded storage tube with 44-tooth gear & \url{https://a360.co/4y1oz2H} \\
 Screw-on cap & \url{https://a360.co/4w9kRE5} \\
 Stepper pinion, 20 teeth & \url{https://a360.co/4yqSHFz} \\
-Auger brackets (two) & \url{https://a360.co/46XtYN1} \\
+Auger brackets, open C-clips (two) & \href{https://cad.onshape.com/documents/5e6db88e8a8d5328b172ba6d/w/7b4b2baa5fa65b95b0004aa0/e/59890746941ebde49fa31a66}{Onshape, \emph{Flexible Bracket} (issue \#193)} \\
 Tap collar & \url{https://a360.co/4AIIgyz} \\
 Tap-collar base (AI-modelled) & \href{https://github.com/vertical-cloud-lab/powder-doser/blob/debe299/design/cad/tap-collar/mount_plate.step}{\texttt{mount\_plate.step}, pull request \#51} \\
 Mounting plate & \url{https://a360.co/4xXUj8L} \\
@@ -199,14 +213,107 @@ Servo pinions, 14 teeth (two) & \url{https://a360.co/4dcGSdF} \\
 Auger filling stand & \url{https://a360.co/4yqMPfp} \\
 Smaller auger, about 3.3~mL & \url{https://a360.co/4hxzCu5} \\
 Smaller auger, about 9.2~mL & \url{https://a360.co/47qXATc} \\
+\midrule
+\multicolumn{2}{l}{\emph{Earlier part, still in the CAD assembly}}\\
+Auger bracket, bolted split clamp (two) & \url{https://a360.co/46XtYN1} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\begin{table}[htbp]
+\centering
+\small
+\caption{Print orientations of the current parts, as the team recorded them for
+new dosers (issue \#193, 17 November 2026). Print every part with a nozzle of
+0.4~mm or smaller: an attempt to print augers with a 0.6~mm nozzle spoiled the
+surfaces of the flight. Orientations were not recorded for the other parts.}
+\label{tbl:print}
+\begin{tabular}{p{3.2cm}p{11.0cm}}
+\toprule
+Part & Orientation \\
+\midrule
+Baseplate & Posts up \\
+Mounting plate & Gear face down, standing on the edge nearest the motor mount \\
+Tap collar & As it sits when mounted on the mounting plate \\
+Auger & Upright, threaded (cap) end up; organic supports on the build plate only, up to the face of the gear \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Connections to the Raspberry Pi Pico~W, from the pin assignments in the
+firmware's \texttt{config.py} as it was on the rig (read from the Pico's flash on
+29 September 2026; now in \texttt{hardware/test-module/firmware/}). Every signal uses GP0--GP15, so the same
+firmware runs on a Pico or a Pico~W.}
+\label{tbl:pins}
+\begin{tabular}{llp{9.4cm}}
+\toprule
+Pico pin & Function & Connects to \\
+\midrule
+GP0 & I$^2$C0 SDA & DRV2605L SDA (vibration-motor driver; not used in this work) \\
+GP1 & I$^2$C0 SCL & DRV2605L SCL \\
+GP14 & Digital out, high & DRV2605L EN \\
+GP2 & PWM, 50~Hz & Tilt servo 2, signal \\
+GP15 & PWM, 50~Hz & Tilt servo 1, signal (pulses 500--2400~$\mu$s) \\
+GP4 & UART1 TX, 9600 baud & Tic T500 RX (stepper controller, serial mode) \\
+GP5 & UART1 RX & Tic T500 TX \\
+GP10 & PWM, 20~kHz & DRV8871 IN1 (solenoid driver) \\
+GP11 & Digital out & DRV8871 IN2 \\
+GP12 & UART0 TX, 19200 baud, 8N1 & RS-232 board TXD, to the balance's RXD \\
+GP13 & UART0 RX & RS-232 board RXD, from the balance's TXD \\
+3V3 & Power & RS-232 board supply (3.3~V, not 5~V) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Flashing the firmware.} The firmware is MicroPython (version 1.22 or
+later) for the Raspberry Pi Pico~W.
+\begin{enumerate}
+\item Hold the Pico's BOOTSEL button while plugging it into a computer by USB; it
+appears as a drive. Copy the MicroPython UF2 file for the Pico~W onto that drive,
+and the Pico restarts running MicroPython.
+\item Copy the firmware files to the Pico's file system, for example with
+\texttt{mpremote}: \texttt{mpremote fs cp config.py tic.py scale.py drv2605.py
+dosing.py main.py :} for the drivers and the command interface, and the dosing controller
+(\texttt{main\_three\_phase.py}, with \texttt{balance\_filter.py}) beside them. \texttt{main.py} runs at power-up
+and takes one-line commands over USB serial, among them \texttt{h} (help, which lists them all), \texttt{s} (state),
+\texttt{r} $\langle$degrees$\rangle$ (turn the auger), \texttt{t} (tap),
+\texttt{a} $\langle$degrees$\rangle$ (tilt), and \texttt{!} (stop everything).
+\item Set the Tic T500 once, with Pololu's Tic Control Center over USB: control
+mode ``Serial / I$^2$C / USB'' at 9600 baud, a current limit for the 0.67~A
+stepper, and 1/8 microstepping (\texttt{config.py} assumes 200 full steps per
+revolution and 8 microsteps).
+\item Set the balance's serial output to 19200 baud, 8 data bits, no parity, or
+change \texttt{SCALE\_BAUD}, \texttt{SCALE\_BITS} and \texttt{SCALE\_PARITY} in
+\texttt{config.py} to match the balance. On the RS-232 board, route the channel in
+use to GP12 and GP13 (its default channels use GP0/GP1 and GP4/GP5, which the
+I$^2$C bus and the Tic occupy).
+\item Check each actuator from the command interface, then run the ``hello world''
+test above.
+\end{enumerate}
+The test protocols are in \texttt{hardware/test-module/firmware/} in the repository,
+with the files they import in the versions that ran in the tests: the dosing controller
+and its drivers (\texttt{main\_three\_phase.py}, \texttt{balance\_filter.py}, \texttt{config.py},
+\texttt{tic.py}, \texttt{scale.py} and \texttt{drv2605.py}), and the command interface that was
+on the rig (\texttt{main.py} and \texttt{dosing.py}, from pull request \#100). The test-battery
+script ran in three versions, which are all in the folder with their pre-flight checks: version~1
+(\texttt{powder\_battery\_v1.py}) from 4 to 12 August, version~2
+(\texttt{powder\_battery\_v2.py}) on 20 and 21 August, and version~3
+(\texttt{powder\_battery.py}) from 3 to 15 September; the host scripts that captured them are in
+\texttt{scripts/}. The protocol settings were the same in all three. Version~2 added corrections
+for balance drift and shocks (readings taken while no actuator moved, before and after each
+trial, with disturbed trials measured again), and version~3 added the 50 and 200~mg doses of
+protocol~H. To rerun an earlier version, copy it to the Pico as \texttt{powder\_battery.py}. The folder's \texttt{PROVENANCE.md}
+names the commit each file came from, matches files to the hashes that the session logs
+record where they do, and lists the runs of each battery version from the version number
+that every run logged. Pull requests \#100 and \#166 give these steps in more detail.
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{v2/figures/figS_assembly_exploded}
-\caption{Every part of the doser. Exploded view of the current design with every item of its mechanical
+\caption{Every mechanical part of the doser. Exploded view of the current design with every item of its mechanical
 bill of materials numbered: printed parts, purchased parts, and fasteners
 (McMaster-Carr part numbers in \texttt{cad/full-assembly/BOM.md}). Item~1 is
 whatever the doser is screwed to; the CAD uses a board 38~mm thick, the depth
@@ -231,6 +338,122 @@ it is one workable order rather than a record of how the test rig was built.}
 
 \clearpage
 
+\section{Comparison with commercial and open-source dosers}
+\label{sec:compare}
+
+Table~\ref{tbl:compare} sets the doser beside three commercial gravimetric
+dosers, using only what their makers publish, and beside the open-source Powder
+Ranger. None of the three makers
+publishes a price, so the price column gives what US federal buyers paid, from
+their purchase records.
+Those prices include the system's own balance; the doser's excludes it.
+
+Open designs for dispensing solids are fewer. Jiang \textit{et al.} built an
+automated solid dispenser on a dual-arm robot, with a fuzzy-logic controller that
+mimics how researchers dispense by hand,\cite{Jiang2023Autonomous} and
+Hern\'andez-del-Valle \textit{et al.} released do-it-yourself open hardware that
+dispenses and mixes thermoplastic pellets for compounding
+nanocomposites.\cite{HernandezdelValle2024Pellet} The first relies on a
+general-purpose robot rather than printed parts, and the second handles pellets
+rather than powders, so neither is a direct counterpart of the doser. Three
+recent designs are closer, because they meter powder with a screw. SALSA, a
+low-cost add-on for screening the solubility of battery-electrolyte salts,
+doses them with a 3D-printed Archimedes screw.\cite{Zhang2026SALSA} A module
+from a collection of user-built tools for self-driving laboratories turns an
+auger with a stepper motor under feedback from a balance, with an
+interchangeable dispensing head so that each powder can have its own parts
+(US\$300 and 10~h to reproduce).\cite{Pelkie2025Democratizing,Nyeland2025Powder}
+The Powder Ranger, posted as a preprint in December 2026 with its design files
+and code,\cite{Zhang2026PowderRanger,MatterLab2026PowderRanger} is the closest
+in function. A CNC gantry carries its dosing head, which turns a double-helix
+screw and carries two haptic (vibration) motors, over a well plate on a
+Sartorius weigh cell, and a simple mass-feedback algorithm ends each dose. Of
+the nine powders it was tried on, seven dosed (sodium bicarbonate, caffeine,
+leucine, starch, coumarin, thymol, and phenylbutazone), and citric acid and
+sand jammed the screw. At targets of 50--500~mg the mean dose was within 3~mg
+of the target for six of the seven powders; coumarin's was 24, 4, and 11~mg off
+at 100, 300, and 500~mg. With starch, the haptic motors made the difference
+between almost no flow and steady dosing. Doses of sodium bicarbonate took a
+mean of 13~s at 20~mg and 62~s at 1~g, each ending once it was within 5~mg of
+its target. Our times are not directly comparable, because the powders,
+tolerances, and balances differ. In the closed-loop campaign, doses that met
+their limit took a median of 52~s at 50~mg and 185~s at 1~g, with a $\pm$5~mg
+stopping band; on the stepped-tilt procedure, a median of 27~s for 1~g of salt
+and 47~s for 2~g of AlSi10Mg, with a $\pm$1~mg band; both on a balance with
+0.1~mg readability (main text, Tables~\ref*{M-tbl:v2closedloop}
+and~\ref*{M-tbl:stepped}). The doser was built for alloy feedstocks and tested
+on gas-atomized AlSi10Mg and on Al~4047 from our own atomizer; as tested, it
+tilts and taps its auger rather than vibrating it, and like the auger module it gives
+each powder its own parts, in its case the whole auger.
+% Powder Ranger (#240, 30 Dec 2026): from its full preprint as read by S.G.B. in a browser
+% (14 pages, CC BY 4.0; ChemRxiv still returns 403 to the runner): author order, powders,
+% accuracy, costs, times, haptic motors and starch. Checked against the repository's
+% manuscript_data/ files: timetests.csv (sodium bicarbonate, 10 doses each: 13.0 s at 20 mg,
+% 30.7 s at 200 mg, 33.5 s at 500 mg, 62.2 s at 1 g) and dosing_organized.csv (mean errors of
+% the gravimetric doses: six powders within 3.2 mg; coumarin +23.9, +4.3 and +11.4 mg). Its
+% README gives the stopping rule (at least the target minus 0.005 g, overshoot not corrected),
+% the Genmitsu 4040 PRO gantry, the Arduino Uno and the MIT License. SALSA and the auger
+% module: read on 29 Dec 2026 as before (Crossref abstracts, the full Pelkie et al. preprint,
+% the two repositories). Nothing here says what any of them lacks or did not test.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{The doser beside three commercial gravimetric dosers and the
+open-source Powder Ranger. Specifications of the commercial dosers are as each
+maker publishes them (read 29 December 2026); ``not stated'' means the maker
+gives no figure. Prices are US federal purchases from USAspending.gov award
+records, with the year of purchase. The Powder Ranger row is from its
+preprint and its repository; its prices are in Canadian dollars and include
+its weigh cell.}
+\label{tbl:compare}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabular}{L{2.3cm}L{3.4cm}L{1.9cm}L{2.0cm}L{3.0cm}L{2.0cm}L{1.6cm}}
+\toprule
+System & Mechanism and capacity & Dose range & Stated accuracy & Price & Adaptability & Build or set-up \\
+\midrule
+XPR Automatic Balance, formerly Quantos (METTLER TOLEDO)\cite{MettlerQuantos2026}
+ & Dosing head on an analytical balance; one head per substance; up to 30 containers in one run
+ & From 4~mg (minimum weight as the United States Pharmacopeia defines it); balance capacity up to 320~g
+ & Not stated (readability 2~$\mu$g)
+ & No published price. Paid: \$52,442 (2009),\cite{USAspendingQuantos2009} \$72,900 (2012),\cite{USAspendingQB52012} \$43,665 (2014),\cite{USAspendingFDADosing2014} \$78,255 (2021)\cite{USAspendingXPR2021}
+ & Closed; maker's dosing heads, 250 doses suggested per head
+ & Purchased \\ \addlinespace
+CHRONECT XPR (Axel Semrau with METTLER TOLEDO)\cite{AxelSemrauChronect2026}
+ & Six-axis robot carries XPR dosing heads to the balance; up to 32 powders into up to 288 vessels
+ & ``Lower milligram range''; no figures
+ & Not stated
+ & No published price; no purchase record found
+ & Closed
+ & Purchased \\ \addlinespace
+CRYSTAL POWDERDOSE (Chemspeed)\cite{ChemspeedPowderdose2026}
+ & Benchtop gravimetric dispenser into vials and well plates; up to 48 solids with its storage extension
+ & Milligrams to 20~g
+ & Not stated (balance resolution 10~$\mu$g)
+ & No published price. A Chemspeed gravimetric solid-dispensing unit for an existing platform: \$30,120 (2019)\cite{USAspendingGDUP2019}
+ & Closed
+ & Purchased \\ \addlinespace
+Powder Ranger (preprint, 2026)\cite{Zhang2026PowderRanger,MatterLab2026PowderRanger}
+ & Dosing head with a double-helix screw and two haptic motors, carried by a CNC gantry over a well plate on a weigh cell; mass feedback; 21-vial plates in under 25~min each
+ & Tested at 50--500~mg (seven powders); sodium bicarbonate timed from 20~mg (13~s) to 1~g (62~s)
+ & Mean dose within 3~mg of the target for six of seven powders; coumarin 4--24~mg off
+ & CA\$7,657.53 in all, of which CA\$6,741 is the weigh cell and CA\$86.83 the dosing head; CA\$1,500 or less estimated with a cheaper balance
+ & Open (MIT); design files and code on GitHub
+ & Printed dosing head on a purchased CNC gantry and weigh cell \\ \addlinespace
+This work
+ & Rotating printed auger that is also the reservoir, tilted by two servos and tapped by a solenoid, on an analytical balance; one auger per powder, swapped by hand
+ & Tested at 50~mg to 2~g, and at 8~g for atomizer charges; designed for tens of milligrams to grams
+ & 1~g within $\pm$5\% on 7 of 13 powders; 2~g of AlSi10Mg: all 20 completed doses within $\pm$5\%, 11 within $\pm$1~mg
+ & Under \$200, excluding the balance and the circuit board (Table~\ref{tbl:bom})
+ & Open (CERN-OHL-P-2.0, MIT); editable parts; a new auger printed for each powder
+ & Printing under 24~h; assembly time not recorded \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
 \section{Auger and outlet geometry}
 \label{sec:auger}
 
@@ -238,8 +461,8 @@ Fig.~\ref{fgr:nozzles} shows the AI-modelled geared auger and its four
 printed outlet variants, made early in the project. The auger used in the
 tests is the team's later Fusion~360 part, shown as a cut-away in Fig.~\ref*{M-fgr:v2doser}c of the
 main text. Like the Type~4 variant, it ends in a tapered outlet with a 3~mm exit
-hole. Table~\ref{tbl:augercompare} compares it feature by feature with the first
-AI-modelled geared auger. In June 2026 the coding agent also modelled, at our
+hole. Table~\ref{tbl:augercompare} compares it feature by feature with the
+AI-modelled geared auger of Fig.~\ref{fgr:nozzles}a. In June 2026 the coding agent also modelled, at our
 request, a threaded storage version with a screw-on cap and the flight confined
 to the outlet third. The tested auger follows that design, so the team's own
 changes were the gear pair, a uniform flight at a slightly longer pitch, and the
@@ -248,11 +471,12 @@ cap thread and size.
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/figS1_nozzles}
-\caption{(a) Cross-section of the AI-modelled geared auger: the 8~mm central
+\caption{(a) Cross-section of the AI-modelled geared auger described in
+Table~\ref{tbl:augercompare} (its third version, pull request \#49, 15 May 2026): the 8~mm central
 core, the single-start helical flight (10~mm pitch) running the full length of
 the 21~mm bore, and the external gear band. (b--e) Cross-sections of
-the four outlet variants (Types~1--4), which differ in exit constriction and
-chamfer. All are parametric OpenSCAD models (\texttt{cad/auger-geared/} in the
+the four outlet variants (Types~1--4; pull request \#49, 28 May 2026), which differ in exit constriction and
+chamfer. All are parametric OpenSCAD models (\texttt{cad/ai-modeled/auger-geared/} in the
 repository) written by AI coding agents under human review; no conventional CAD
 software was used to design them. The auger used in the tests is the team's
 later Fusion~360 part (main text, Fig.~\ref*{M-fgr:v2doser}c). Its flight is 0.5~mm thick with a
@@ -274,15 +498,16 @@ CadQuery or OpenSCAD code and opened a pull request. Scripts in its session
 rendered views, exported STL and STEP files, and checked that the part was one
 closed solid (pull request~\#53) that did not overlap its neighbours (pull
 request~\#66). We reviewed the renders and replied in the pull request, often
-with marked-up screenshots. Each reply started a new agent session, with a
-median length of 11~min. We printed accepted parts, fitted them, and tested them
-on the doser, and problems went back to the agent. Issue~\#34 summed up the loop
+with marked-up screenshots. Most replies started a new agent session, with a
+median length of 11~min. We printed some of the accepted parts
+(Table~\ref{tbl:designlog}), fitted them, and ran powder through most of the
+printed augers, and problems went back to the agent. Issue~\#34 summed up the loop
 as ``AI design $\rightarrow$ printing $\rightarrow$ testing $\rightarrow$ feedback
-$\rightarrow$ AI design''. From June 2026, some parts, including the final tap
+$\rightarrow$ AI design''. From May 2026, and mostly in June, some parts, including the final tap
 collar, were modelled instead by chatting with the Zookeeper agent in Zoo Design
 Studio.
 
-Each request set out how the part met its neighbours:
+The part-by-part requests set out how each part met its neighbours, for example:
 \begin{itemize}
 \item mating parts and their files (the first auger for the bracket, pull
 request~\#47; the stepper motor of issue~\#24 for the pinion, issue~\#48);
@@ -312,7 +537,7 @@ at ``good enough'' (discussion~\#39).
 \centering
 \includegraphics[width=\textwidth]{figures/figS_workflow}
 \caption{AI-assisted CAD workflow. (a) Sketch of the auger bracket that opened
-issue~\#46 (14 May 2026), the first part-by-part request. It gives the 2~mm
+issue~\#46 (14 May 2026), an early part-by-part request. It gives the 2~mm
 clamp slot, the 10~mm thickness, the bore (auger diameter plus clearance), the
 face to print on, and a smooth collar-to-plate transition. The GitHub Copilot
 coding agent modelled it in CadQuery (pull request~\#47), and the same sketch
@@ -326,11 +551,12 @@ boxes AI steps. Each Zoo Design Studio round took about an hour.}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{v2/figures/figS_cad_comparison}
-\caption{Generative-CAD comparison. Asked for the whole doser at once, every tool
-returned parts that did not make a working assembly; one part at a time, with
-review, worked better. (a--c) The same prompt (issue~\#104, 22 June 2026) given to
+\caption{Generative-CAD comparison. Given the same whole-doser request, each of the three
+tools tried returned parts that did not make a working assembly; one part at a time, with
+review, worked better. (a--c) The same request (issue~\#104, 22 June 2026) given to
 the GitHub Copilot coding agent, CADSmith, and the Zoo Text-to-CAD API, each
-rendered from the same viewpoint. (d--f) The tap collar from the coding agent (first
+rendered from the same viewpoint. For CADSmith and Zoo, the coding agent first
+split the request into per-part prompts; for Zoo it wrote 11. (d--f) The tap collar from the coding agent (first
 version and after review) and from Zoo Design Studio (third Zookeeper iteration).
 (g, h) CADSmith's mounting plate and baseplate. (i--l) The coding agent's four
 mounting-plate iterations: out-of-date input files led to a hole, then platforms,
@@ -432,9 +658,9 @@ Revolution-to-revolution coefficient of variation against mass per revolution at
 \label{sec:bench}
 
 Protocol~A takes eight balance readings with nothing moving at the start of
-every run. Their spread sets the smallest change that run can resolve
-(Fig.~\ref{fgr:bench}). It was 0.0~mg on every run up to 12 August 2026 and
-rose to tens of milligrams from 20 August. Runs are compared against their own
+every first-round run. Their spread sets the smallest change that run can resolve
+(Fig.~\ref{fgr:bench}). It was 0.0~mg on every run up to 12 August 2026; from
+20 August it ranged from 0.0 to 88~mg and exceeded 30~mg on four of the eight runs. Runs are compared against their own
 noise floor throughout the main text.
 
 \begin{figure}[h]
@@ -472,7 +698,7 @@ than twice the noise outside it. At 200~mg, 6 of the 18 passes and 10 of the 12
 failures clear twice the noise in the same way. The failures are therefore real, while
 most 50~mg passes cannot be told apart from noise. The controller also stops at
 the first reading inside its band, so on noisy runs the recorded masses lean
-high. All small doses come from the second round, in one fume hood with
+high. All valid small doses come from the second round, in one fume hood with
 bracketed readings, so this comparison cannot be split by round or location.
 
 \begin{figure}[h]
@@ -577,8 +803,8 @@ that finished within the acceptance limit.}
 \section{Stepped-tilt trials}
 \label{sec:steppedtilt}
 
-The repeated doses of the main text (18--20 November 2026) ran up to 30
-consecutive closed-loop doses per powder, unattended, on a script that wrapped the
+The repeated doses of the main text (18--20 November 2026) ran up to 27
+closed-loop trials (24 completed doses) per powder, unattended, on a script that wrapped the
 microcontroller's own three-phase controller. A team member chose the settings
 in the repository's pull-request thread, and an AI agent wrote the script,
 ran it on the doser over the network, and logged the balance at about 9--10
@@ -611,10 +837,11 @@ same thing in both; the salt in the tube (how full, how packed, and how caked it
 was) had changed.
 
 \paragraph{Results.} Table~\ref{tbl:steppedsupp} lists the trials that did not
-reach their target and the stage in which the completed doses ended. Powder
+reach their target and the phase in which the completed doses ended. Powder
 that kept falling after the fine phase stopped the auger (a median of 28--40~mg
 for the four powders that reached that phase) exceeded the fixed 20~mg
-anticipation, so 43 doses ended in the fine phase at or above the target. The
+anticipation, so 43 doses ended in the fine phase, 41 of them above the target
+and the other two within 1~mg below it. The
 doses that reached the tap phase were the accurate ones: for AlSi10Mg, 9 of the
 11 finished within $\pm$1~mg. Every sodium sulfate dose ended in the bulk phase,
 which fed 0.36~g~s$^{-1}$ against 0.09--0.17~g~s$^{-1}$ for the others. The data
@@ -652,8 +879,9 @@ NaCl & 27 & 24 & 0 & 14 & 10 & Three as the tube ran dry \\
 The doser filled three containers with Al~4047 powder made by the laboratory's
 ultrasonic atomizer: an 8~g charge for the atomizer (30 September 2026) and two
 cups of a composition spread at 7.5 and 15 weight percent of the cup and its plug
-(19--20 October 2026). An AI agent ran every step on request in the repository
-(pull request \#166 and issue \#186). Table~\ref{tbl:al4047} lists the ten
+(19--20 October 2026). An AI agent ran the doses and the hand-driven steps on
+request in the repository (pull request \#166 and issue \#186); a team member
+cleared the auger on 20 October and weighed the cup. Table~\ref{tbl:al4047} lists the ten
 closed-loop doses, and Table~\ref{tbl:al4047charges} the three containers. The
 closed-loop doses used settings from the salt optimization campaign, first with
 the three-phase controller and then with a bulk-only mode written for this
@@ -661,7 +889,8 @@ powder (main text, Experimental). Between them the agent ran hand-driven steps
 through the same command interface: reverse turns with the tube level, stepwise
 doses with a stable reading after each step, and top-ups. These are logged as
 separate records in the same database campaign. The coarse agglomerates in this
-unsieved powder blocked the outlet twice. On 19--20 October a slow trickle of
+unsieved powder partly clogged the tube on 30 September and blocked the outlet
+on 19--20 October. On 19--20 October a slow trickle of
 about 1~mg~s$^{-1}$, then nothing at 60$^\circ$ and 75$^\circ$ with faster
 rotation and tapping, gave way after about 13 reverse turns at 0$^\circ$; the tube
 then fed 60--80~mg per turn in either direction. On 20 October the flow faded
@@ -776,7 +1005,7 @@ reader can match any row of the raw CSV files to its protocol.
 The test battery's raw records store tilt as a servo setting (0, 45, or 90)
 rather than as an angle. The tilt plate is geared 2:1, so these settings are
 tube angles of 0$^\circ$, 22.5$^\circ$, and 45$^\circ$ above horizontal, and
-45$^\circ$ is the steepest tilt reached in any test. The main text and its
+45$^\circ$ is the steepest tilt in the test battery. The main text and its
 figures report tube angles; the conversion is made
 once, in \texttt{paper/figures/make\_data\_figures.py}.
 
@@ -796,25 +1025,48 @@ text can be traced to the run it came from.
 \section{AI usage log}
 \label{sec:ailog}
 
-In line with \textit{Digital Discovery}'s guidance on the use of LLMs, all AI
-interactions are preserved publicly in the repository:
+In line with \textit{Digital Discovery}'s guidance on the use of LLMs, the
+prompts and responses exchanged with the AI tools that were kept are public, with
+their dates, mostly in the repository's issue and pull-request threads:
 
 \begin{itemize}
-\item \textbf{CAD and code generation:} every coding-agent session is recorded
-as a pull request containing the prompt (issue text and review comments), the
-generated CAD code, rendered views, and the human review thread. The raw
-session logs that GitHub Actions keeps expire after 90 days: those from April to
-early July 2026 had expired by October 2026, and the later logs and the Claude Code
-session transcripts were downloaded then and are part of the archived release.
-Table~\ref{tbl:aitools} lists each AI tool, the months it was used, and the
-models the records name.
+\item \textbf{CAD and code generation:} each GitHub Copilot coding-agent session
+is recorded in a pull request containing the prompt (issue text and review
+comments), the generated code, rendered views of CAD parts, and the human review
+thread. Claude Code sessions are recorded in the issue or pull-request thread
+that started them, with the branch they pushed; the logs of 496 of them are
+described in the next item. The prompts of the local Claude
+session at the hackathon were not kept; its commits are in pull request \#16.
+Table~\ref{tbl:aitools} lists the AI tools other than those tried for
+circuit-board layout, the months each was used, and the models the records name.
+\item \textbf{Claude Code session logs:} the logs of 496 sessions run
+by GitHub Actions in the repository from 30 July to December 2026 are \sessionlogs.
+They hold 807 prompts, 7,337 replies, and 49,445 tool calls. By starting model,
+the sessions are Claude Opus~5.5 (257), Fable~5 (147), Opus~5 (87), and
+Fable~5.1 (5); 30 sessions used more than one model, 23 of them Fable~5 with
+Opus~4.8. An index (\texttt{index.csv}, explained in a README) gives each
+session's run link, starting model, every model that replied, counts, and
+checksum. Tool results over about 5,000 characters keep their first 4,000
+and last 1,000, and images are left out. A script redacted
+credentials, contact details, share links, and the names of private devices and
+networks; AI reviewers then checked every session, reading the conversations and
+searching the tool output, and marked more for removal. The logs leave out the
+GitHub Copilot sessions of April to June 2026 and other sessions whose logs
+expired, after GitHub's 90 days, before they were
+archived (their prompts and replies are in the threads);
+one session that searched for a private individual's details; and the sessions
+from 29 December 2026 on that prepared this submission.
 \item \textbf{Design reviews and literature queries:} Edison Scientific query
 scripts, task identifiers, raw answers, and extracted references are archived
 with the corresponding branches; the consolidated bibliography, with the
 verification status of each entry, is \texttt{paper/references\_validation.md}.
-\item \textbf{Text-to-CAD evaluations:} CADSmith run artifacts and the Zoo
-Design Studio (Zookeeper agent) session transcripts and notes are preserved on
-their branches.
+\item \textbf{Text-to-CAD evaluations:} the CADSmith and Zoo Text-to-CAD
+source is in \texttt{cad/ai-modeled/}, and CADSmith's run logs are in its own
+repository (vertical-cloud-lab/CADSmith, pull request \#6). Exported Zoo Design
+Studio (Zookeeper agent) conversations are attached to issue \#92 and to a
+comment on pull request \#7, a transcript of a recorded Zoo Design Studio
+session is in \texttt{cad/ai-modeled/zoo-design-studio/}, and the team's notes on
+Zoo Design Studio are in pull request \#93.
 \item \textbf{Analysis and writing:} the data-analysis scripts behind every
 figure, and the AI-drafted revisions of this manuscript, are in
 \texttt{paper/} with their review threads.
@@ -827,7 +1079,7 @@ behaviour, good and bad, is discussion~\#39 in the repository.
 Fig.~\ref{fgr:aiusage} shows how agent use was spread over the project. Team
 members addressed the two coding agents 754 times between April and September
 2026, and the agents authored 789 of the 877 commits (90\%). The counts cover
-all work in the repository: CAD, firmware, data analysis, and writing. The team
+every kind of work in the repository: CAD, firmware, data analysis, and writing. The team
 moved from the GitHub Copilot coding agent to Claude Code at the end of June
 2026.
 
