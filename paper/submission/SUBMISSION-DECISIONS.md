@@ -281,6 +281,17 @@ sessions ran "from 30 July"; the first one started on 29 July 2026 (20:01 UTC), 
 file names begin `2026-07-30` only because the run IDs start with 30. Corrected in the paper and
 the SI.
 
+**Update, later on 30 Dec 2026 (PR #242).** From Sterling's check of the first full build: share
+links are now redacted whole (two SharePoint links had kept their ends), the printer's serial
+number is redacted, and the build stops on any leftover piece of a share link, a Net ID path, a
+printer serial or a tailnet login. Judgments of whether a named person earned authorship, with the
+agents' reviews of people's contributions made for that purpose, are left out and marked
+`[Left out: discussion of a person's contributions]`. Part 2's title page and guide, SI Section
+S15 and the README say: "Posts by people other than the authors are reproduced from the public
+repository. They remain their authors' own and are not covered by this article's license." Two
+build options are ready but not used: `--leave-out-threads` (leaving out #26, #27 and #40 to #43
+would save 19 of 1,577 pages) and `--authors-only`.
+
 ### 10. Files the paper cites that are not on `main`
 
 **Choose any.** A Zenodo archive of `main` would miss them.

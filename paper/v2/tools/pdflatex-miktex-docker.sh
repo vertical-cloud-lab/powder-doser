@@ -14,6 +14,10 @@
 # On a fresh volume, first run (as below, with "bash -c"):
 #     miktex packages update-package-database; miktex packages update;
 #     initexmf --set-config-value '[MPM]AutoInstall=1'
+# Then install cm-super and xkeyval by hand ("miktex packages install cm-super", the same for
+# xkeyval): on 30 Dec 2026 a fresh volume did not install cm-super on demand, and pdflatex
+# silently used bitmap (Type 3) fonts for the T1 text in main.pdf; xkeyval's on-demand install
+# also failed once, stopping the build with "File `xkeyval.sty' not found".
 # The image's CA bundle is from 2023; on 29 Dec 2026 package downloads failed with "SSL peer
 # certificate or SSH remote key was not OK" until the runner's certificates were mounted.
 # The same command with "bibtex" in place of "pdflatex" (both places) gives ~/bin/bibtex.
