@@ -23,7 +23,7 @@ below waits for it. If the form asks whether the work is on another preprint ser
 SI Part 2:
 
 - **File size: not checked.** Nobody has checked ChemRxiv's limit on the size of a supplementary
-  file. SI Part 2 is 21.3 MB (1,580 pages); [`../submission/dd-upload/FILES.md`](../submission/dd-upload/FILES.md)
+  file. SI Part 2 is 21.2 MB (1,577 pages); [`../submission/dd-upload/FILES.md`](../submission/dd-upload/FILES.md)
   has its checksum.
 - **Posts by other people.** Part 2's title page and reading guide say: "Posts by people other than the authors are reproduced from the public repository. They remain their authors' own and are not covered by this article's license." So the
   CC BY 4.0 license chosen below covers the authors' work, not those posts. The repository's

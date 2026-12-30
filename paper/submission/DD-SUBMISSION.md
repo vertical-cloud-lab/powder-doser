@@ -72,7 +72,7 @@ the paper says the logs are <!-- session-logs -->archived on Zenodo, with their 
   individuals, and judgments of whether a named person earned authorship, with the agents'
   reviews of people's contributions made for that purpose (Sterling, 30 Dec 2026, PR #242).
 - **File size: not checked.** Nobody has checked ScholarOne's or *Digital Discovery*'s limit on
-  the size of a file or a submission. SI Part 2 is 21.3 MB (1,580 pages) and makes the ZIP
+  the size of a file or a submission. SI Part 2 is 21.2 MB (1,577 pages) and makes the ZIP
   61.7 MB. If ScholarOne refuses the ZIP, upload `supplementary-information-part2.pdf` on its own
   as ESI, or ask the editorial office.
 - **Not uploaded:** `powder-doser-ai-session-logs.zip`. It was planned as a supplementary file
