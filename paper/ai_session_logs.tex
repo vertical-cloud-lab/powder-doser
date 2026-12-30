@@ -1,0 +1,13 @@
+% Where the AI session logs are: the one place this is said (Sterling, 30 Dec 2026, PR #240:
+% the logs go with the paper as SI). main.tex, si.tex and cover_letter/cover_letter.tex print
+% \sessionlogs, and so do the upload ZIP and the ChemRxiv version, which are built from them.
+% README.md, .zenodo.json, paper/submission/RELEASE-v1.0.0.md, DD-SUBMISSION.md and
+% paper/chemrxiv/CHEMRXIV-SUBMISSION.md carry a copy between <!-- session-logs --> markers.
+%
+% To add the Zenodo DOI later, edit the phrase below (for example, append
+% " and archived on Zenodo (DOI: 10.5281/zenodo.NNNNNNN)"), then run
+%     python3 paper/submission/sync_session_logs.py
+% and rebuild si.pdf, main.pdf, the cover letter and the upload ZIP (make_dd_upload.py, which
+% also rebuilds the ChemRxiv version). scripts/tests/test_session_logs_phrase.py fails while
+% any copy differs. The \allowbreak after each hyphen lets the file name break across lines.
+\newcommand{\sessionlogs}{supplied with the article as a supplementary file (\texttt{powder-\allowbreak doser-\allowbreak ai-\allowbreak session-\allowbreak logs.zip})}

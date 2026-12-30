@@ -20,6 +20,9 @@
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thesection}{S\arabic{section}}
 
+% \sessionlogs: where the AI session logs are, defined once for the paper, SI and cover letter.
+\input{ai_session_logs}
+
 \title{Supplementary Information\\[2mm]
 \large An open-source powder doser for autonomous alloy discovery, designed by
 engineers and modelled by AI agents}
@@ -1030,15 +1033,27 @@ their dates, mostly in the repository's issue and pull-request threads:
 is recorded in a pull request containing the prompt (issue text and review
 comments), the generated code, rendered views of CAD parts, and the human review
 thread. Claude Code sessions are recorded in the issue or pull-request thread
-that started them, with the branch they pushed. The prompts of the local Claude
-session at the hackathon were not kept; its commits are in pull request \#16. The raw
-session logs that GitHub Actions keeps expire after 90 days: those from April to
-early July 2026 had expired by October 2026. The later logs and the Claude Code
-session transcripts were downloaded then; they are not in the repository or its
-release, and will be archived in a separate record once a review of their
-contents is complete.
+that started them, with the branch they pushed; the logs of 529 of them are
+described in the next item. The prompts of the local Claude
+session at the hackathon were not kept; its commits are in pull request \#16.
 Table~\ref{tbl:aitools} lists the AI tools other than those tried for
 circuit-board layout, the months each was used, and the models the records name.
+\item \textbf{Claude Code session logs:} the logs of 529 Claude Code sessions run
+by GitHub Actions in the repository from July to December 2026 are \sessionlogs.
+They hold 866 prompts, 7,920 replies, and 52,978 tool calls. By session, the
+models were Claude Opus~5.5 (267 sessions), Fable~5 (169), Opus~5 (87), and
+Fable~5.1 (6). An index, \texttt{index.csv}, gives each session's link to its
+GitHub Actions run, model, counts, and checksum, and a README explains the
+format. Tool results longer than about 5,000 characters keep their first 4,000
+and last 1,000 characters, and images are not included. A script redacted
+credentials, contact details, share links, and the names of private devices and
+networks; AI reviewers then checked every session, reading the conversations and
+searching the tool output, and marked more for removal. The logs leave out the
+GitHub Copilot sessions of April to June 2026 and other sessions whose logs
+expired, after the 90 days for which GitHub Actions keeps them, before they were
+archived (their prompts and replies are in the issue and pull-request threads);
+one session that searched for a private individual's details; and the five
+sessions of 29 December 2026 that prepared this submission.
 \item \textbf{Design reviews and literature queries:} Edison Scientific query
 scripts, task identifiers, raw answers, and extracted references are archived
 with the corresponding branches; the consolidated bibliography, with the

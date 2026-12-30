@@ -36,7 +36,7 @@ uploaded.
 
 The workflow archives only the git tree of the tag. Checked 29 Dec: PRs #74 (design log), #131
 (test records and scripts), #170 (Fusion 360 STEP files, assembly) and #224 (four authors) are
-merged. Still open, and needed before tagging:
+merged. PR #241 has been merged since (`c60b4a1`):
 
 - PR #241: the raw test-protocol records from 11 August on (27 runs, 231 files under
   `data/battery/`), the controller and drivers in the versions that ran (`main_three_phase.py`,
@@ -50,10 +50,15 @@ merged. Still open, and needed before tagging:
   **dataset** (tested on the sandbox, records 627392 and 627395).
   `python scripts/zenodo_dataset.py upload --production --license cc-by-4.0` leaves a production
   draft with a reserved DOI for a person to publish; cite that DOI too;
-- not the AI session logs (760 MB, assets of the draft release "AI session logs archive"). Sterling
-  (29 Dec): they go in their own Zenodo record after a review that isn't finished, so they are not
-  part of v1.0.0, and the paper says only that the prompts and replies are public in the GitHub
-  threads. Add that record's DOI to the paper when it exists.
+- not the AI session logs. Sterling (30 Dec): they go with the paper as SI. They are collected,
+  redacted, reviewed and packed in `powder-doser-ai-session-logs.zip` (45 MB, 529 Claude Code
+  sessions), which is held outside the repository until Sterling approves releasing it, and they
+  are not part of v1.0.0. The paper, the cover letter, `.zenodo.json` and `README.md` all say the
+  logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`)<!-- /session-logs -->. That phrase is defined once, as `\sessionlogs` in
+  `paper/ai_session_logs.tex`. If the logs get a Zenodo DOI, add it there, run
+  `python3 paper/submission/sync_session_logs.py`, which copies the phrase into the Markdown files
+  and `.zenodo.json`, and rebuild the PDFs. The draft release "AI session logs archive" (760 MB)
+  predates the review and is not the supplementary file.
 
 ## Release title
 

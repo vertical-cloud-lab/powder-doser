@@ -12,8 +12,16 @@ option the form offers.
 |---|---|
 | Main manuscript (PDF) | [`powder-doser-chemrxiv.pdf`](powder-doser-chemrxiv.pdf) (plain one-column layout, figures next to their text, every image at 600 ppi as placed) |
 | Supplementary material | [`powder-doser-chemrxiv-SI.pdf`](powder-doser-chemrxiv-SI.pdf) (the same file as `paper/si.pdf`) |
+| Supplementary material | `powder-doser-ai-session-logs.zip` (45 MB), the logs of 529 Claude Code sessions. It is held outside the repository until Sterling approves releasing it. The paper says the logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`)<!-- /session-logs --> |
 
-Both are built from the journal source by [`make_chemrxiv.py`](make_chemrxiv.py), which reads
+The session-logs ZIP:
+
+- **File size: not checked.** Nobody has checked ChemRxiv's limit on the size of a supplementary
+  file.
+- **Public on posting.** ChemRxiv makes supplementary files public with the preprint, so posting
+  it releases the logs.
+
+The two PDFs are built from the journal source by [`make_chemrxiv.py`](make_chemrxiv.py), which reads
 the text, title block and abstract from `paper/main.tex`, so this version has no text of its
 own to keep up to date. [`SOURCES.sha256`](SOURCES.sha256) records what each build used, and
 `python3 paper/chemrxiv/make_chemrxiv.py --check` fails if `main.tex`, the SI, a table, a
@@ -33,7 +41,7 @@ rebuild `si.pdf` and `main.pdf`, then run `python3 paper/chemrxiv/make_chemrxiv.
 | Ethics | Not relevant: no human participants, human data, animals or field samples |
 | Conflicts of interest | None. (The same statement is in the paper.) |
 | Funding | None to name (the paper says the work received no specific grant) |
-| AI use | Disclosed in the text: the Acknowledgements name each tool, model, period and task; Section 2.2 and Table 5 describe the AI-assisted design; SI Section S15 lists every AI tool used |
+| AI use | Disclosed in the text: the Acknowledgements name each tool, model, period and task; Section 2.2 and Table 5 describe the AI-assisted design; SI Section S15 lists every AI tool used. The Claude Code session logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`)<!-- /session-logs --> |
 | Journal submission | Prepared for *Digital Discovery*; enter it here if the form asks and it has been submitted |
 
 **Abstract** (245 words, 1,588 characters; the same text as `main.tex`, with TeX removed;
@@ -57,6 +65,8 @@ In this order. Sam and Sterling are the corresponding authors, as in the paper.
 ## Before posting
 
 - [ ] All four authors agree to posting, and to the CC BY 4.0 license, which cannot be changed later.
+- [ ] Sterling approves releasing `powder-doser-ai-session-logs.zip`, and it is uploaded as
+  supplementary material. The paper says the logs are supplied with it.
 - [ ] The v1.0.0 release is tagged and archived on Zenodo. The Data availability statement says the
   data are "in its archived release on Zenodo" and that "the version of the code employed for
   this study is version 1.0.0"; the PDF is posted as uploaded, so these must be true first (see

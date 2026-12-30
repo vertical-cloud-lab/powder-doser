@@ -6,7 +6,9 @@ from the headings below. The content is what matters, and each field says where 
 
 Before submitting, the statements in the paper and cover letter about the repository and the
 Zenodo release have to be true. See "Before tagging" in [`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md)
-and the list in the issue #239 reply.
+and the list in the issue #239 reply. They also say the Claude Code session logs are
+supplied with the article, so `powder-doser-ai-session-logs.zip` has to be uploaded with it, and
+Sterling has to approve releasing it first (section 2).
 
 ## 1. Type, title, abstract
 
@@ -35,6 +37,18 @@ unpacks it, set each file's designation as listed in [`dd-upload/FILES.md`](dd-u
 `fig8.pdf` and `rsc-template-graphics.pdf` are the native LaTeX files RSC asks LaTeX users to
 supply with the PDF. Rebuild the ZIP after any change to the paper:
 `python3 paper/submission/make_dd_upload.py`.
+
+**Also upload `powder-doser-ai-session-logs.zip`** (45 MB), the logs of 529 Claude Code sessions,
+as Supplementary Information (ESI), in the same transaction. It is not in this repository: it is
+held outside it until Sterling approves releasing it, so `make_dd_upload.py` neither includes nor
+checks it. The paper and cover letter say the logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`)<!-- /session-logs -->, and RSC asks for "log files that
+include the inputs and outputs" of LLMs.
+
+- **File size: not checked.** Nobody has checked ScholarOne's or *Digital Discovery*'s limit on
+  the size of a file or a submission.
+- **Unpacking.** RSC allows up to five files per upload, or one ZIP of up to 20 files, which
+  ScholarOne unpacks. If ScholarOne tries to unpack this ZIP, or refuses it, ask the editorial
+  office how to supply it. Adding it to the upload ZIP as a 15th file is another option.
 
 ## 3. Authors
 
@@ -87,7 +101,7 @@ submitting.
 | Data availability | The "Data availability" section of `main.tex`, as printed in `manuscript.pdf` |
 | Preprint | `A preprint of this manuscript has been submitted to arXiv and is awaiting moderation.` Replace with the arXiv identifier once it is announced, in the cover letter too. |
 | Previously submitted to an RSC journal | No |
-| Generative AI | Declared in the cover letter, the Experimental section and the Acknowledgements (tools, models and dates) |
+| Generative AI | Declared in the cover letter, the Experimental section and the Acknowledgements (tools, models and dates). The Claude Code session logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`)<!-- /session-logs --> |
 | Licences | Hardware CERN-OHL-P-2.0, code MIT, data and documentation CC BY 4.0 (README's "Licenses" table) |
 | Open access | Settled (Sterling, issue #239); nothing to check here |
 | Cover letter | `cover-letter.pdf` in the ZIP, addressed to the Executive Editor, Anna Rulka |

@@ -14,7 +14,7 @@ main.tex includes 26 graphics files (19 figure panels and 7 RSC template graphic
 many for one ZIP, so this script writes a flattened copy, manuscript.tex, that:
   * includes one multi-page PDF per figure (page k of figN.pdf is the k-th panel of
     Fig. N) and one PDF of the template graphics (rsc-template-graphics.pdf);
-  * has the \\input tables pasted in;
+  * has the \\input tables, and the \\sessionlogs definition (ai_session_logs.tex), pasted in;
   * prints SI cross-references as numbers read from si.aux, so it needs no si.aux;
   * has every TeX comment removed (the comments hold internal notes);
   * takes its bibliography from manuscript.bbl (a copy of main.bbl), so no BibTeX run.
@@ -106,6 +106,12 @@ def main():
             die(f"table {f} not found")
         return "%\n" + f.read_text().rstrip("\n") + "\n"
     tex = re.sub(r"\\input\{(v2/tables/[A-Za-z0-9_]+)\}", inline, tex)
+    # ... and the definition of \sessionlogs, the one phrase for where the AI session logs are.
+    tex, n = re.subn(r"\\input\{ai_session_logs\}",
+                     lambda m: "%\n" + (PAPER / "ai_session_logs.tex").read_text().rstrip("\n") + "\n",
+                     tex)
+    if n != 1:
+        die(f"expected main.tex to read ai_session_logs.tex once, found {n}")
 
     # 2. Remove comments and the xr machinery; print SI cross-references as numbers.
     lines = []
@@ -273,7 +279,11 @@ def main():
     print(f"{zpath.relative_to(PAPER.parent)}: {len(order)} files, {zsize:.1f} MB; "
           f"{n_new} pages, worst page difference {worst:.3f}")
 
-    # 8. The ChemRxiv version (paper/chemrxiv/) is built from the same main.tex and si.pdf.
+    # 8. The session-logs phrase: the Markdown and JSON copies must match ai_session_logs.tex.
+    if subprocess.run([sys.executable, str(SUB / "sync_session_logs.py"), "--check"]).returncode:
+        die("a copy of the session-logs phrase is stale; run paper/submission/sync_session_logs.py")
+
+    # 9. The ChemRxiv version (paper/chemrxiv/) is built from the same main.tex and si.pdf.
     #    Rebuild it here if it is out of date, so that the two versions cannot drift apart.
     chx = PAPER / "chemrxiv" / "make_chemrxiv.py"
     if subprocess.run([sys.executable, str(chx), "--check"]).returncode != 0:
