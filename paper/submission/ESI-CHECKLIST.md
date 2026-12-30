@@ -44,7 +44,7 @@ Schrier, *Digital Discovery*, 2024, **3**, 447-448). Owners and dates refer to
 
 | | Requirement | Where | Status | Action, owner |
 |---|---|---|---|---|
-| 3.1 | Log files of LLM inputs and outputs, with model names and dates | S11, Table S12, Fig. S8; draft release | 🟡 | April to early-July Actions logs expired; later logs are in the draft release. Decide when to publish it (item 9) |
+| 3.1 | Log files of LLM inputs and outputs, with model names and dates | S15, Table S21, Fig. S11; `powder-doser-ai-session-logs.zip` | 🟡 | Sterling (30 Dec): the logs go with the paper as SI. The ZIP (529 Claude Code sessions, July to December 2026, with an index of models) is held outside the repository until Sterling approves releasing it, and has to be uploaded with the paper (`DD-SUBMISSION.md`, section 2). The April to early-July Actions logs expired; their prompts and replies are in the threads (item 9) |
 | 3.2 | AI-modelled geometry labelled as such | Figs. 2, S3; Table S3 | ✅ | None |
 | 3.3 | AI tools used for figures: licensed training data, commercial reuse allowed | cover letter | ❌ | Confirm or state not applicable (G18) |
 | 3.4 | No AI-edited photographs | Figs. 1b, 6a | 🟡 | Confirm (G18); if the Fig. 1b logo is blurred, use a plain blur (G14) |

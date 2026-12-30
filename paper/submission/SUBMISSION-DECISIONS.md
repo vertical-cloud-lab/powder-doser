@@ -226,6 +226,18 @@ downloaded by any signed-in GitHub user until they expire.
 finished, and are not part of v1.0.0. Until that record's DOI exists, the paper doesn't say the
 logs are in the repository or the release.
 
+**Update, 30 Dec 2026 (PR #240).** Sterling: "I want the AI session logs as SI". They are
+collected, redacted, reviewed and packed in one file, `powder-doser-ai-session-logs.zip`
+(45 MB): 529 Claude Code sessions run by GitHub Actions in this repository, July to December
+2026, with an `index.csv` of each session's run link, model, counts and checksum. It is held
+outside the repository until Sterling approves releasing it, and is not part of v1.0.0. The
+paper, SI Section S15, the cover letter, the README, `.zenodo.json`, the release notes and both
+submission guides now say the logs are "supplied with the article as a supplementary file
+(`powder-doser-ai-session-logs.zip`)". That phrase is defined once, as `\sessionlogs` in
+`paper/ai_session_logs.tex`; to add a Zenodo DOI later, edit it there and run
+`python3 paper/submission/sync_session_logs.py`. Both guides list the ZIP as an upload; nobody
+has checked the journal's or ChemRxiv's file-size limit.
+
 ### 10. Files the paper cites that are not on `main`
 
 **Choose any.** A Zenodo archive of `main` would miss them.
