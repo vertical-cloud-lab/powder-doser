@@ -1,0 +1,239 @@
+{
+ "threads": 235,
+ "issues": 117,
+ "pull_requests": 115,
+ "discussions": 3,
+ "posts": 3106,
+ "posts_by_people": 1883,
+ "posts_by_agents": 1223,
+ "posts_by_kind": {
+  "opening post": 235,
+  "comment": 2462,
+  "review comment": 303,
+  "review": 68,
+  "discussion comment": 17,
+  "discussion reply": 21
+ },
+ "sessions": 496,
+ "sessions_placed": 496,
+ "sessions_under_trigger": 492,
+ "sessions_trigger_deleted": 3,
+ "sessions_in_appendix": 1,
+ "replies_printed": 7330,
+ "replies_printed_once": 7,
+ "at_claude_without_log": 208,
+ "posts_addressing_copilot": 328,
+ "math": 54,
+ "math_fallback": 0,
+ "late_posts_kept": [
+  {
+   "thread": 228,
+   "post": "c8191244423",
+   "created": "2026-12-29T15:53:59Z"
+  },
+  {
+   "thread": 228,
+   "post": "c8191265991",
+   "created": "2026-12-29T15:54:45Z"
+  }
+ ],
+ "session_prompts": {
+  "left out: skill instructions": 101,
+  "left out: image-size notes": 685,
+  "noted: cut-off notice": 1,
+  "noted: interruption": 2,
+  "noted: safety-classifier notice": 4,
+  "noted: output-limit notice": 3,
+  "noted: context summary": 11,
+  "replies printed once (repeat an earlier reply)": 7
+ },
+ "omissions": {
+  "#97 comment c6059640846": 1,
+  "#97 comment c6059648935": 2,
+  "#43 comment c5063702471": 1
+ },
+ "sanitizer": {},
+ "people_other_than_authors": {
+  "ethanw-24": {
+   "name": "Ethan Webster",
+   "posts": 65
+  },
+  "brandonmunk": {
+   "name": "Brandon Munk",
+   "posts": 35
+  },
+  "XZaitzeff": {
+   "name": "Xavier Zaitzeff",
+   "posts": 30
+  },
+  "me-madsen": {
+   "name": "Marcus Madsen",
+   "posts": 27
+  },
+  "kinstonwithoutg": {
+   "name": "Kinston Ackölf",
+   "posts": 21
+  },
+  "plampkin": {
+   "name": "Philip Lampkin",
+   "posts": 10
+  },
+  "jss265": {
+   "name": "Joshua Spiesman",
+   "posts": 8
+  },
+  "devoranajjar": {
+   "name": "Devora Najjar",
+   "posts": 7
+  },
+  "carl-robison": {
+   "name": "Carl Robison",
+   "posts": 6
+  },
+  "ctrhjk": {
+   "name": "Jinkwan Han",
+   "posts": 5
+  },
+  "seth-leavitt": {
+   "name": "Seth Leavitt",
+   "posts": 3
+  },
+  "ronnie-guymon": {
+   "name": "Ronnie Guymon",
+   "posts": 2
+  },
+  "Lucasfrit": {
+   "name": null,
+   "posts": 2
+  },
+  "claytonblodgett": {
+   "name": "Clayton Blodgett",
+   "posts": 2
+  },
+  "piandersen": {
+   "name": "Paul Andersen",
+   "posts": 2
+  },
+  "danielyaa5": {
+   "name": "Daniel",
+   "posts": 1
+  },
+  "lshuldberg": {
+   "name": "Logan Shuldberg",
+   "posts": 1
+  },
+  "shefchikdesigns": {
+   "name": "Jacob Shefchik",
+   "posts": 1
+  }
+ },
+ "people_authors": {
+  "sgbaird": 851,
+  "sgbaird-alt": 48,
+  "sgbaird-yolo": 32,
+  "swcharles": 325,
+  "williamulbz": 281,
+  "lbwinters": 118
+ },
+ "compaction": {
+  "pages_compared": 1061,
+  "worst_mean_pixel_difference": 0.0022,
+  "pages_whose_text_differs_only_in_whitespace": [
+   319
+  ],
+  "bytes_before": 29074476,
+  "bytes_after": 20641009
+ },
+ "pages": 1061,
+ "bytes": 20666171,
+ "words": 1545828,
+ "type3_fonts": [],
+ "fonts_not_embedded": [],
+ "redaction_markers_in_text": 151,
+ "links": 17005,
+ "pattern_hits_in_links": {},
+ "gitleaks": [],
+ "gitleaks_allowed": [
+  {
+   "rule": "generic-api-key",
+   "file": "si_part2.txt",
+   "line": 140525
+  }
+ ],
+ "question_marks_pairs": 5,
+ "private_values_checked": 39,
+ "private_values_found_in_pdf": {},
+ "redactions_github_by_type": {
+  "e-mail address": 33,
+  "IP address": 5,
+  "share link": 15,
+  "Wi-Fi network name": 50,
+  "signed URL": 1,
+  "Net ID": 2,
+  "tailnet hostname": 3,
+  "tailnet peer name": 2,
+  "phone number": 8,
+  "database host name": 1
+ },
+ "redactions_sessions_by_type": {},
+ "redactions_github_by_location": {
+  "e-mail address": {
+   "#7 review comment": 1,
+   "#9 review comment": 1,
+   "#11 review comment": 5,
+   "#26 opening post": 1,
+   "#43 comment": 4,
+   "#97 review comment": 11,
+   "#97 comment": 2,
+   "#103 opening post": 2,
+   "#103 comment": 4,
+   "#115 comment": 1,
+   "#129 comment": 1
+  },
+  "IP address": {
+   "#7 comment": 1,
+   "#23 review comment": 1,
+   "#23 comment": 1,
+   "#116 comment": 1,
+   "#132 comment": 1
+  },
+  "share link": {
+   "#18 comment": 4,
+   "#32 comment": 2,
+   "#43 comment": 1,
+   "#76 comment": 1,
+   "#97 comment": 1,
+   "#101 comment": 1,
+   "#184 comment": 1,
+   "#214 opening post": 1,
+   "#227 comment": 3
+  },
+  "Wi-Fi network name": {
+   "#23 comment": 22,
+   "#132 comment": 27,
+   "#181 comment": 1
+  },
+  "signed URL": {
+   "#23 comment": 1
+  },
+  "Net ID": {
+   "#97 comment": 1,
+   "#184 comment": 1
+  },
+  "tailnet hostname": {
+   "#116 comment": 2,
+   "#126 comment": 1
+  },
+  "tailnet peer name": {
+   "#116 comment": 2
+  },
+  "phone number": {
+   "#129 comment": 1,
+   "#147 comment": 7
+  },
+  "database host name": {
+   "#148 comment": 1
+  }
+ },
+ "redactions_sessions_by_location": {}
+}

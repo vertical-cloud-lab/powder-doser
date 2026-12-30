@@ -65,11 +65,16 @@ def main():
     row("Discussion replies", dr, rep["posts_by_kind"].get("discussion reply", 0))
     total = len(thr) + len(discs) + len(c_in) + len(kept) + len(r_in) + len(printed) + dc + dr
     row("All posts", total, rep["posts"])
-    # the PDF text: one header tag per post, plus the three sample posts of the guide
-    tags = len(re.findall(r"\bPERSON\b", text)) + len(re.findall(r"\bAGENT\b", text))
-    agent_extra = len(re.findall(r"POSTED BY SESSION", text))
-    row("Post headers in the PDF text (PERSON or AGENT tags)", total + 3 + agent_extra, tags,
-        "the guide shows 3 sample posts, and POSTED BY SESSION tags add one AGENT each" if tags == total + 3 + agent_extra else "")
+    # the PDF text: one header per post ("PERSON · comment · 2026-07-29 20:01 UTC"), after the
+    # title page and the reading guide (which shows sample headers)
+    body = re.sub(r"\s+", " ", "\f".join(text.split("\f")[2:]))
+    kinds = "opening post|comment|review comment|review|discussion comment|discussion reply"
+    heads_re = re.compile(r"\b(PERSON|AGENT)\b(?: [^·]{1,60})? · (?:%s)\b[^·]{0,240}· \d{4}-?\d{2}-\d{2} "
+                          r"\d{2}:\d{2} UTC" % kinds)  # pdftotext drops a hyphen at a line end
+    found = heads_re.findall(body)
+    row("Post headers in the PDF text", total, len(found))
+    row("  of them by people", rep["posts_by_people"], found.count("PERSON"))
+    row("  of them by agents and bots", rep["posts_by_agents"], found.count("AGENT"))
     heads = set(re.findall(r"#(\d+) · (?:Issue|Pull request|Discussion) · ", text))
     row("Thread headings in the PDF text", len(thr) + len(discs), len(heads))
 
@@ -89,7 +94,12 @@ def main():
     row("Prompts in the ZIP (all harness or skill text)", zp, left + noted + other,
         f"{left} left out as boilerplate, {noted} replaced by one-line notes, {other} printed")
     zt = sum(int(r["tool_calls"]) for r in idx)
-    row("Tool calls (counted, not printed)", zt, zt, "")
+    flat = re.sub(r"\s+", " ", text)
+    meta = re.findall(r"Run \d+ · ([\d,]+) tool calls? · ([\d,]+) repl(?:y|ies) ·", flat)
+    row("Session boxes with a run line", len(idx), len(meta))
+    row("Tool calls, summed over the session boxes (not printed)", zt,
+        sum(int(a.replace(",", "")) for a, _ in meta))
+    row("Replies, summed over the session boxes", zr, sum(int(b.replace(",", "")) for _, b in meta))
     w = max(len(r[0]) for r in rows)
     print(f"{'':{w}}  {'source':>8}  {'PDF':>8}")
     for what, api, pdf, note in rows:

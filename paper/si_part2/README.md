@@ -36,11 +36,14 @@ KATEX_DIR=/path/to/node_modules/katex python3 paper/si_part2/build_si_part2.py \
 Needs: `pip install cmarkgfm markdown-it-py mdit-py-plugins linkify-it-py emoji beautifulsoup4
 lxml playwright pikepdf pymupdf fonttools`; Google Chrome; `npm install katex`; poppler-utils
 (pdftotext, pdftoppm, pdfinfo, pdffonts); gitleaks; fonts Noto Sans, Noto Sans Mono, Noto Sans
-Symbols, Noto Sans Symbols2 and Noto Sans Math (Ubuntu: fonts-noto-core, fonts-noto-mono), and a
+Symbols, Noto Sans Symbols2 and Noto Sans Math (Ubuntu: fonts-noto-core, fonts-noto-mono), DejaVu
+Sans and Sans Mono, Droid Sans Fallback (fonts-droid-fallback, for the few CJK characters), and a
 *static* instance of the monochrome Noto Emoji
 (`fonttools varLib.instancer "NotoEmoji[wght].ttf" wght=400 -o NotoEmoji-Regular.ttf`, into
 `~/.fonts`). Do not install Noto Color Emoji, and do not use the variable Noto Emoji: Chrome
-prints both as Type 3 fonts. The fetch reads `GITHUB_READ_TOKEN`, `DEFAULT_WORKFLOW_TOKEN` or
+prints both as Type 3 fonts. Chrome also prints Noto Sans CJK (an OpenType collection) as Type 3,
+so the stylesheet puts DejaVu and Droid Sans Fallback ahead of it; the build stops on a Type 3
+font. The fetch reads `GITHUB_READ_TOKEN`, `DEFAULT_WORKFLOW_TOKEN` or
 `GH_TOKEN` (read access); private values for redaction come from the environment
 (`redact.PRIVATE_ENV`) and from an optional `--private-terms FILE` that is never committed.
 
@@ -79,6 +82,14 @@ printed in an appendix.
   print must put every thread on the same page.
 - No Type 3 font and no font that is not embedded (pdffonts).
 - No private value (from the environment, `--private-terms`, or recovered from the ZIP's
-  redactions) in the PDF's text or in its link targets; gitleaks on both.
+  redactions) in the PDF's text or in its link targets; gitleaks on both, which must find nothing
+  but the public strings listed in `config.json` (`gitleaks_allow`: one DigiKey part number).
 - The compacted PDF renders like Chrome's on every page (40 dpi, greyscale) and extracts the
-  same text.
+  same words on every page (pdftotext may group one page's lines differently).
+
+`reconcile.py` then counts threads, posts (by people and by agents), sessions, replies and
+prompts in the API cache, the ZIP and the PDF's text, and explains each difference (the cutoff,
+empty reviews, replies printed once):
+
+    python3 paper/si_part2/reconcile.py --cache /tmp/si_part2_cache --zip <unpacked ZIP> \
+        --report paper/si_part2_report.json --pdf paper/si_part2.pdf

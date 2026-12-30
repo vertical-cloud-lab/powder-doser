@@ -268,6 +268,19 @@ article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archive
 https://doi.org/10.5281/zenodo.25776443", and the data statement cites the record
 (`Charles2026SessionLogs`, reference 60), as RSC encourages for datasets.
 
+**Update, 30 Dec 2026 (PR #242).** Sterling: the SI should hold the AI sessions *and* the
+technical discussion on GitHub as a PDF, not a ZIP, including comments that people wrote to each
+other without starting an agent. SI Part 2 (`paper/si_part2.pdf`, built by
+`paper/si_part2/build_si_part2.py`) prints every issue, pull request and discussion through
+28 December 2026 with all their posts, and each of the 496 sessions' prompts and replies under
+the comment that started it; the tool calls, their output and the thinking text stay in the ZIP
+on Zenodo. The ZIP is no longer a supplementary file: `\sessionlogs` now says the logs are
+archived on Zenodo with their tool calls and that their prompts and replies are printed in
+Part 2 with the discussion, and both guides list Part 2 as the upload. The paper said the
+sessions ran "from 30 July"; the first one started on 29 July 2026 (20:01 UTC), and the ZIP's
+file names begin `2026-07-30` only because the run IDs start with 30. Corrected in the paper and
+the SI.
+
 ### 10. Files the paper cites that are not on `main`
 
 **Choose any.** A Zenodo archive of `main` would miss them.

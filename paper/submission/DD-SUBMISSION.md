@@ -56,7 +56,7 @@ change to the paper: `python3 paper/submission/make_dd_upload.py`.
 discussion and AI sessions". It prints every issue, pull request and discussion of the
 repository through 28 December 2026, every post in full, and, under the comment that started each
 one, the replies of the 496 Claude Code sessions whose logs are on Zenodo. It is a separate file
-so that the 31-page SI stays usable. RSC asks for "log files that include the inputs and
+so that the main SI (32 pages) stays usable. RSC asks for "log files that include the inputs and
 outputs" of LLMs: Part 2 prints the inputs (the comments that started the sessions) and the
 outputs (every reply), and the Zenodo record
 ([10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443), CC BY 4.0) holds the

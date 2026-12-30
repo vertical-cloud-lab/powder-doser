@@ -47,5 +47,9 @@
       "^\\| ",
       "^\\d{2}\\.\\d{2}\\.\\d{2}\\.\\d{2}$"
     ]
-  }
+  },
+  "gitleaks_allow": [
+    {"rule": "generic-api-key", "text": "DigiKey: MMBT3904LT1GOSCT-ND",
+     "why": "a DigiKey part number (a transistor), not a key"}
+  ]
 }

@@ -22,11 +22,13 @@ AUTHOR_LOGINS = {"swcharles": "Sam Charles", "williamulbz": "Will Mulberry", "lb
 
 CSS = r"""
 @page { size: A4; margin: 13mm 13mm 14mm 13mm; }
-html { font-family: "Noto Sans", "Noto Sans Symbols", "Noto Sans Symbols2", "Noto Sans Math", "Noto Emoji", "Noto Sans CJK SC", "DejaVu Sans", sans-serif;
+/* DejaVu before any CJK font: Chrome can embed Noto Sans CJK (an OpenType collection) only as Type 3,
+   and its bold face otherwise supplies bold box-drawing characters; Droid Sans Fallback covers CJK */
+html { font-family: "Noto Sans", "Noto Sans Symbols", "Noto Sans Symbols2", "Noto Sans Math", "Noto Emoji", "DejaVu Sans", "Droid Sans Fallback", sans-serif;
        font-size: 8.6pt; line-height: 1.3; color: #111; font-synthesis: none; }
 body { margin: 0; }
 a { color: #0b4f9c; text-decoration: none; }
-code, pre, kbd, samp, tt, .mono { font-family: "Noto Sans Mono", "DejaVu Sans Mono", "Noto Sans Symbols2", "Noto Emoji", monospace; }
+code, pre, kbd, samp, tt, .mono { font-family: "Noto Sans Mono", "DejaVu Sans Mono", "Noto Sans Symbols2", "Noto Emoji", "DejaVu Sans", "Droid Sans Fallback", monospace; }
 code { font-size: 0.9em; background: #f1f1f1; padding: 0 0.15em; overflow-wrap: anywhere; }
 pre { font-size: 7.3pt; line-height: 1.22; background: #f5f5f5; border: 0.4pt solid #ddd; padding: 2.5pt 4pt; margin: 3pt 0;
       white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
@@ -531,7 +533,7 @@ starting comment was later deleted are printed in their thread at the time they 
     info["compaction"] = verify_same(pdf2, pdf3, work)
     # bookmarks
     add_outline(pdf3, out_pdf, order, sessions, by_trigger, loose, unplaced, pages2, only)
-    info.update(check_pdf(out_pdf, work, info))
+    info.update(check_pdf(out_pdf, work, info, config.get("gitleaks_allow", [])))
     # no private value may survive in the PDF's text (values are counted, never printed)
     text = (work / "si_part2.txt").read_text(encoding="utf-8", errors="replace")
     text += "\n" + (work / "si_part2_links.txt").read_text(encoding="utf-8", errors="replace")
@@ -544,6 +546,10 @@ starting comment was later deleted are printed in their thread at the time they 
     info["private_values_found_in_pdf"] = dict(leaks)
     if leaks and not only:
         B.die(f"private values left in the PDF text: {dict(leaks)}")
+    if info["gitleaks"] and not only:
+        B.die(f"gitleaks findings in the PDF text or links (rule, file, line): {info['gitleaks'][:5]}")
+    if (info["type3_fonts"] or info["fonts_not_embedded"]) and not only:
+        B.die(f"Type 3 or unembedded fonts: {info['type3_fonts']} {info['fonts_not_embedded']}")
     report = out_pdf.with_name(out_pdf.stem + "_report.json")
     rep = dict(info)
     rep["redactions_github_by_type"] = dict(R.by_category)
@@ -606,10 +612,17 @@ def print_pdf(html_path, pdf_path):
 def verify_same(a, b, work, dpi=40):
     """Every page of b renders like the same page of a, and the text extracts the same."""
     from PIL import Image, ImageChops
-    ta = subprocess.run(["pdftotext", "-enc", "UTF-8", str(a), "-"], capture_output=True).stdout
-    tb = subprocess.run(["pdftotext", "-enc", "UTF-8", str(b), "-"], capture_output=True).stdout
-    if ta != tb:
-        B.die("text differs after compaction")
+    ta, tb = (subprocess.run(["pdftotext", "-enc", "UTF-8", str(x), "-"], capture_output=True,
+                             text=True).stdout.split("\f") for x in (a, b))
+    if len(ta) != len(tb):
+        B.die("page count differs after compaction")
+    # pdftotext can group lines differently when glyph runs are merged (an extra empty line on
+    # one page of the full build); the words must be the same on every page
+    norm = lambda s: re.sub(r"\s+", " ", s).strip()
+    ws_only = [i + 1 for i, (x, y) in enumerate(zip(ta, tb)) if x != y]
+    bad = [i for i in ws_only if norm(ta[i - 1]) != norm(tb[i - 1])]
+    if bad:
+        B.die(f"text differs after compaction on pages {bad[:10]}")
     d = work / "cmp"
     shutil.rmtree(d, ignore_errors=True)
     d.mkdir()
@@ -628,6 +641,7 @@ def verify_same(a, b, work, dpi=40):
     if worst > 0.05:
         B.die(f"compaction changed a page (worst mean pixel difference {worst:.3f})")
     return {"pages_compared": len(pages), "worst_mean_pixel_difference": round(worst, 4),
+            "pages_whose_text_differs_only_in_whitespace": ws_only,
             "bytes_before": a.stat().st_size, "bytes_after": b.stat().st_size}
 
 
@@ -694,7 +708,7 @@ def add_outline(src, dst, order, sessions, by_trigger, loose, unplaced, pages, o
                  compress_streams=True)
 
 
-def check_pdf(pdf, work, info):
+def check_pdf(pdf, work, info, allow=()):
     out = {}
     r = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True)
     m = re.search(r"Pages:\s+(\d+)", r.stdout)
@@ -725,12 +739,31 @@ def check_pdf(pdf, work, info):
     probe_text = "\n".join(unquote(u) for u in uris)
     probe.redact(probe_text, "links")
     out["pattern_hits_in_links"] = dict(probe.by_category)
+    # gitleaks dir takes one path (given two, it scans the current directory): scan a folder
+    # that holds only the text and the link targets
     gl = work / "gitleaks.json"
+    scan = work / "gitleaks_scan"
+    shutil.rmtree(scan, ignore_errors=True)
+    scan.mkdir()
+    shutil.copy(txt, scan / "si_part2.txt")
+    shutil.copy(work / "si_part2_links.txt", scan / "si_part2_links.txt")
+    gl.unlink(missing_ok=True)
     r = subprocess.run(["gitleaks", "dir", "--no-banner", "--redact", "--report-format", "json",
-                        "--report-path", str(gl), str(txt), str(work / "si_part2_links.txt")],
-                       capture_output=True, text=True)
-    findings = json.loads(gl.read_text()) if gl.exists() else []
-    out["gitleaks"] = [{"rule": f["RuleID"], "file": Path(f["File"]).name, "line": f["StartLine"]}
-                       for f in findings]
+                        "--report-path", str(gl), str(scan)], capture_output=True, text=True)
+    if r.returncode not in (0, 1) or not gl.exists():
+        B.die(f"gitleaks failed: {r.stderr[-300:]}")
+    findings = json.loads(gl.read_text())
+    # a finding is allowed when its line holds a public string listed in config.json
+    # (gitleaks_allow), such as a distributor's part number
+    lines = {n: (scan / n).read_text(encoding="utf-8", errors="replace").split("\n")
+             for n in ("si_part2.txt", "si_part2_links.txt")}
+    out["gitleaks"], out["gitleaks_allowed"] = [], []
+    for f in findings:
+        name = Path(f["File"]).name
+        line = lines[name][f["StartLine"] - 1] if 0 < f["StartLine"] <= len(lines[name]) else ""
+        ok = any(a["rule"] == f["RuleID"] and a["text"] in line for a in allow)
+        (out["gitleaks_allowed"] if ok else out["gitleaks"]).append(
+            {"rule": f["RuleID"], "file": name, "line": f["StartLine"]})
+    shutil.rmtree(scan, ignore_errors=True)
     out["question_marks_pairs"] = text.count("??")
     return out

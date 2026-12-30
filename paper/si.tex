@@ -1040,10 +1040,9 @@ session at the hackathon were not kept; its commits are in pull request \#16.
 Table~\ref{tbl:aitools} lists the AI tools other than those tried for
 circuit-board layout, the months each was used, and the models the records name.
 \item \textbf{Claude Code session logs and Part~2 of the SI:} the logs of 496 sessions run
-by GitHub Actions in the repository from 30 July to December 2026 are \sessionlogs.
-The logs hold 7,337 replies and 49,445 tool calls. Their 807 prompts are all skill
-instructions or messages from the harness, such as notes on images, because the prompt of
-each session is the comment that started it, which the thread holds. By starting model,
+by GitHub Actions in the repository from 29 July to December 2026 are \sessionlogs.
+They hold 807 prompts (skill instructions and harness messages; a session's own prompt is the
+comment that started it), 7,337 replies, and 49,445 tool calls. By starting model,
 the sessions are Claude Opus~5.5 (257), Fable~5 (147), Opus~5 (87), and
 Fable~5.1 (5); 30 sessions used more than one model, 23 of them Fable~5 with
 Opus~4.8. An index (\texttt{index.csv}, explained in a README) gives each
@@ -1058,15 +1057,10 @@ expired, after GitHub's 90 days, before they were
 archived (their prompts and replies are in the threads);
 one session that searched for a private individual's details; and the sessions
 from 29 December 2026 on that prepared this submission.
-Part~2 of the SI prints the design discussion and these sessions together. It holds every
-issue, pull request and discussion opened in the repository through 28 December 2026
-(235 threads), with every post by people and by agents in full, in order and with its time,
-including review comments with the file and line they refer to; and, under the comment that
-started it, each of the 496 sessions, with its model, start time, run link, number of tool
-calls and every reply of the agent. It leaves out the tool calls, their output and the
-thinking text, which are in the logs on Zenodo, and the workflow and skill instructions. The
-redaction rules of the logs were applied to the text from GitHub too, and three passages that
-looked up details of individuals were left out; names and GitHub user names were kept.
+Part~2 of the SI prints every post in the repository's 235 issues, pull requests and
+discussions through 28 December 2026, with each session's replies (but not its tool calls or
+thinking) under the comment that started it. The same redaction rules were applied to it, and
+three passages that looked up private individuals were left out.
 \item \textbf{Design reviews and literature queries:} Edison Scientific query
 scripts, task identifiers, raw answers, and extracted references are archived
 with the corresponding branches; the consolidated bibliography, with the
