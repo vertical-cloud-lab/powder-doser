@@ -30,14 +30,16 @@ make_dd_upload.py runs the check, and rebuilds this version when it fails.
 Checks on every build: a pdflatex error, an undefined reference or citation, a missing file
 or a line more than 3 pt too wide; every main-text label numbered as in the journal build (main.aux),
 because the SI cites main-text figures and tables by number; every image in the PDF at
-300 ppi or more as placed; no journal placeholder ("Journal Name", "00.0000") in the text; and
-the title and abstract in CHEMRXIV-SUBMISSION.md the same as main.tex's (also with --check).
+300 ppi or more as placed; no journal placeholder ("Journal Name", "00.0000") in the text; no
+Type 3 fonts in the preprint or the SI (pdffonts; with MiKTeX, install the cm-super package so
+the EC fonts embed as Type 1); and the title and abstract in CHEMRXIV-SUBMISSION.md the same
+as main.tex's (also with --check).
 
 Usage, after building si.pdf and main.pdf (so that si.aux and main.aux are current):
     python3 paper/chemrxiv/make_chemrxiv.py           # build
     python3 paper/chemrxiv/make_chemrxiv.py --check   # exit 1 if the outputs are stale
 Needs pdflatex and bibtex (PDFLATEX and BIBTEX override; falls back to ~/bin, where the
-MiKTeX Docker wrappers of paper/v2/tools/ go), pdftotext and pdfimages (poppler-utils).
+MiKTeX Docker wrappers of paper/v2/tools/ go), pdftotext, pdfimages and pdffonts (poppler-utils).
 """
 import hashlib
 import os
@@ -71,6 +73,14 @@ def die(msg):
 
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def type3_fonts(pdf):
+    """Names of the Type 3 fonts in a PDF (pdffonts): bitmap fonts, such as the EC fonts that
+    pdfTeX renders from METAFONT when cm-super is missing, or matplotlib's default font
+    embedding. Text set in them extracts badly (pdftotext drops their ligatures)."""
+    out = subprocess.run(["pdffonts", str(pdf)], capture_output=True, text=True).stdout
+    return sorted({l.split()[0] for l in out.splitlines()[2:] if " Type 3 " in l})
 
 
 def rel(p):
@@ -331,6 +341,11 @@ def build():
                 low.append(f"page {f[0]} image {f[1]}: {f[12]} x {f[13]} ppi")
     if low:
         die(f"images below {MIN_PPI} ppi as placed:\n  " + "\n  ".join(low))
+    for p in (pdf, PAPER / "si.pdf"):
+        t3 = type3_fonts(p)
+        if t3:
+            die(f"Type 3 (bitmap or unscalable) fonts in {p.name}: {', '.join(t3)}. Install "
+                "cm-super for the EC fonts, and give matplotlib pdf.fonttype 42")
     ppi = sorted(min(float(l.split()[12]), float(l.split()[13])) for l in imgs.splitlines()[2:]
                  if len(l.split()) >= 14 and l.split()[2] == "image")
 

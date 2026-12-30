@@ -22,7 +22,9 @@ The text, figures and layout are otherwise those of main.tex.
 
 It then checks the ZIP: unpacks it into an empty directory, compiles manuscript.tex there
 three times with pdflatex alone, fails on an error, an undefined reference or a missing
-file, and compares every page with paper/main.pdf, rendered at 40 dpi.
+file, compares every page with paper/main.pdf, rendered at 40 dpi, and fails if any PDF
+in the ZIP has a Type 3 font (pdffonts). With MiKTeX, the cm-super package must be installed so
+that the EC fonts of the template's sans-serif text embed as Type 1 rather than as bitmaps.
 
 Last, it checks the ChemRxiv version (paper/chemrxiv/make_chemrxiv.py --check), which is built
 from the same sources, and rebuilds it if any of them has changed.
@@ -30,7 +32,7 @@ from the same sources, and rebuilds it if any of them has changed.
 Run after building main.pdf, si.pdf and cover_letter/cover_letter.pdf:
     python3 paper/submission/make_dd_upload.py
 Needs pdflatex (set PDFLATEX to override; falls back to ~/bin/pdflatex), qpdf, pdftoppm,
-pdfinfo and Pillow. Writes paper/submission/dd-upload/powder-doser-DD-upload.zip, a copy
+pdfinfo, pdffonts and Pillow. Writes paper/submission/dd-upload/powder-doser-DD-upload.zip, a copy
 of manuscript.tex for review, and FILES.md.
 """
 import hashlib
@@ -229,6 +231,16 @@ def main():
         worst = max(worst, mean)
     if worst > 0.5:
         die(f"manuscript.pdf differs from main.pdf (worst mean pixel difference {worst:.2f})")
+
+    # 6b. Scalable fonts only: no Type 3 font in any PDF of the ZIP, the manuscript compiled
+    #     from the ZIP included. Type 3 fonts are bitmaps (pdfTeX's EC fonts when cm-super is
+    #     missing) or matplotlib's default embedding, and pdftotext drops their ligatures.
+    for f in sorted(stage.glob("*.pdf")):
+        out = subprocess.run(["pdffonts", str(f)], capture_output=True, text=True).stdout
+        t3 = sorted({l.split()[0] for l in out.splitlines()[2:] if " Type 3 " in l})
+        if t3:
+            die(f"Type 3 fonts in {f.name}: {', '.join(t3)}. Install cm-super (MiKTeX: "
+                "miktex packages install cm-super) and give matplotlib pdf.fonttype 42")
 
     # 7. ZIP (flat, fixed order and timestamps) and the file list.
     order = (["manuscript.pdf", "supplementary-information.pdf", "cover-letter.pdf",

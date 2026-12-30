@@ -159,7 +159,10 @@ BAND = [
      "Claude Sonnet 4.5 / Opus 4.5"),
     (3, "Zoo Text-to-CAD API", "zoo", "2026-05-12", "2026-06-30", "'kcl' model"),
     (4, "Zoo Design Studio", "zoo", "2026-05-18", "2026-07-17", "Zookeeper agent"),
-    (5, "Engineers, conventional CAD", "people", "2026-07-02", "2026-11-10",
+    # Ends on 30 Nov (PR #240, 30 Dec): the last dated record of an engineer's own CAD of the
+    # doser is Ethan's three-auger assembly in Onshape, linked as "the current assembly" with
+    # the scale and base he had put in it (#204, comment 7292951912, 30 Nov 2026).
+    (5, "Engineers, conventional CAD", "people", "2026-07-02", "2026-11-30",
      "Fusion 360 from 2 Jul (#120); Onshape from Aug"),
 ]
 EVENTS = [("2026-04-22", "2026-04-24", "Hackathon"),
