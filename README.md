@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://vertical-cloud-lab.github.io/powder-doser/"><b>Project page</b></a> ·
-  <a href="https://github.com/vertical-cloud-lab/powder-doser/pull/209">Paper (in prep.)</a> ·
+  <a href="paper/main.pdf">Manuscript</a> ·
   <a href="https://vertical-cloud-lab.github.io/powder-doser/#build">CAD</a> ·
   <a href="https://www.youtube.com/watch?v=YmvaeqOQAU4&amp;t=514s">Talk</a> ·
   <a href="https://vertical-cloud-lab.github.io/powder-doser/#videos">Videos</a> ·
@@ -14,7 +14,7 @@
   <a href="https://vertical-cloud-lab.github.io/powder-doser/#talks">TMS 2027</a>
 </p>
 
-We built this doser at BYU's [Vertical Cloud Lab](https://github.com/vertical-cloud-lab) from 3D-printed parts and off-the-shelf electronics, for under $200 plus an analytical balance. One printed tube is both the powder reservoir and the dosing screw: the doser turns, tilts and taps it over a cup on the balance, which closes the loop, and an AI agent runs a dose when someone asks for one in a GitHub comment. Every 1 g dose on seven of the 13 powders we tested landed within ±5% of the target. **The [project page](https://vertical-cloud-lab.github.io/powder-doser/) has the rest:** the paper's figures, the CAD and firmware, the talk and videos, the poster and the TMS 2027 abstracts. The design discussion, the AI agents' work and the run data are in this repository's issues and pull requests.
+We built this doser at BYU's [Vertical Cloud Lab](https://github.com/vertical-cloud-lab) from 3D-printed parts and off-the-shelf electronics, for under $200 plus an analytical balance. One printed tube is both the powder reservoir and the dosing screw: the doser turns, tilts and taps it over a cup on the balance, which closes the loop, and an AI agent runs a dose when someone asks for one in a GitHub comment. Every 1 g dose on seven of the 13 powders we tested landed within ±5% of the target. **The [project page](https://vertical-cloud-lab.github.io/powder-doser/) has the rest:** the paper's figures, the CAD and firmware, the talk and videos, the poster and the TMS 2027 abstracts. The design discussion, the AI agents' work and the run data are in this repository's issues and pull requests, and the logs of 496 Claude Code sessions are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs -->.
 
 <p align="center"><a href="https://vertical-cloud-lab.github.io/powder-doser/"><img src="docs/readme/gifs/al4047_claude_dose.gif" alt="Animation: left, a phone's screen recording of a GitHub pull-request thread, where Claude's checklist ticks off, a follow-up to Claude is typed and Claude posts its plan and a report; right, the doser over a balance whose reading climbs" width="720"></a></p>
 
@@ -57,3 +57,30 @@ Until the paper is out, cite the software archive on Zenodo, [doi:10.5281/zenodo
   url       = {https://doi.org/10.5281/zenodo.25015652}
 }
 ```
+
+## Where things are
+
+| Folder | Contents |
+|---|---|
+| [`paper/`](paper/) | Manuscript (`main.tex`, `main.pdf`), SI (`si.tex`, `si.pdf`), bibliography, cover letter, and the submission files. Build `si.tex` before `main.tex`. |
+| [`paper/v2/`](paper/v2/) | Scripts and data behind the paper's figures and tables |
+| [`paper/figures/data/`](paper/figures/data/) | Tidy datasets: one row per dose in `doses_all.csv`, one per run in `runs_all.csv` |
+| [`cad/`](cad/), [`design/`](design/) | CAD build and render scripts, the source of the AI-modelled parts the paper shows (`cad/ai-modeled/`, with where each came from), and the current design's full assembly as STEP files (`cad/full-assembly/`). Every iteration of the AI-modelled parts is in the pull request that made it |
+| [`data/`](data/) | Raw records of the test runs, one folder per run |
+| [`scripts/`](scripts/) | Analysis, plotting and data-upload scripts |
+| [`hardware/`](hardware/) | Firmware (`test-module/`), KiCad schematics (`kicad/`), the PCB's Gerber files (`PCBs/`), and vendor files |
+| [`docs/`](docs/) | Project page, poster, and how-to notes |
+
+## Licenses
+
+Each kind of file has its own license:
+
+| What | License | File |
+|---|---|---|
+| Hardware design files: the CAD source and exports (CadQuery, OpenSCAD and KCL scripts, STEP and STL files), the KiCad schematics, and the PCB's Gerber files | CERN Open Hardware Licence v2, permissive ([CERN-OHL-P-2.0](https://ohwr.org/cern_ohl_p_v2.txt)) | [`LICENSE-HARDWARE.txt`](LICENSE-HARDWARE.txt) |
+| Code: the firmware, analysis and figure scripts, build scripts and workflows | MIT | [`LICENSE`](LICENSE) |
+| Data and documentation: test records, datasets, the design log, the manuscript, figures, photographs and videos | Creative Commons Attribution 4.0 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) | [`LICENSE-DATA.txt`](LICENSE-DATA.txt) |
+
+Third-party files keep their own licenses: the vendor boards and libraries in
+[`hardware/vendor-files/`](hardware/vendor-files/) (each folder has its `LICENSE.txt`) and the
+Royal Society of Chemistry's LaTeX template files in `paper/` (see [`paper/NOTICE`](paper/NOTICE)).

@@ -1,0 +1,151 @@
+% Cover letter for Digital Discovery (Royal Society of Chemistry), article type: Full paper.
+% Manuscript: paper/main.tex, "An open-source, 3D-printed auger powder doser designed with
+% generative artificial intelligence".
+%
+% FORMAT. This follows Sterling G. Baird's own submitted cover letter for the interp5DOF paper
+% (Computational Materials Science, 2021): https://github.com/sgbaird/interp5DOF-paper, branch
+% main, submission/cms/cover-letter.docx and .pdf, commit df720ff. That letter is one page of
+% 10 pt Times New Roman on BYU Mechanical Engineering letterhead: addressee and date; salutation;
+% a paragraph giving the title, the authors and the journal; an "In this work, we present ..."
+% paragraph with the key numbers and the expected impact; a paragraph certifying that the work
+% is unpublished, not under consideration elsewhere and approved by all co-authors and relevant
+% authorities, leading into a list of suggested reviewers; "We are looking forward to a review
+% of this paper. Please advise if you require anything to proceed."; "Sincerely,", a scanned
+% signature, and name, title, department and university.
+%
+% DEPARTURES, all required by the Digital Discovery author guidelines (saved copy in
+% paper/guidelines/; see also paper/submission/GUIDELINES-AUDIT.md, items B6 and B10):
+%   - No suggested reviewers in the letter: "Don't include preferred/non-preferred reviewers in
+%     your letter as these should be entered in the manuscript submission system only." The
+%     letter is also sent to the reviewers. The block is kept, commented out, near the end.
+%   - Added the generative-AI declaration (RSC: GenAI use "must be declared at submission within
+%     the cover letter"), the co-corresponding authors, and disclosure of earlier public posting.
+%
+% Every number in the letter is stated in main.tex. Uses only standard packages (pdflatex).
+%
+% Updated 29 Dec 2026 (issue #239): a regular Full Paper (no collection), addressed to the
+% Executive Editor as the guidelines ask, the arXiv preprint disclosed as submitted and awaiting
+% moderation, the Zenodo concept DOI, the licences, and typed names in place of signatures.
+% Updated 30 Dec 2026 (PR #240): the preprint is planned on ChemRxiv instead of arXiv, and the
+% session logs' Zenodo DOI comes in through \sessionlogs.
+
+\documentclass[11pt]{letter}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+% \sessionlogs: where the AI session logs are, defined once for the paper, SI and this letter in
+% ../ai_session_logs.tex. \input@path finds it from this folder; from paper/, build with
+% pdflatex -output-directory=cover_letter cover_letter/cover_letter.tex.
+\makeatletter\def\input@path{{../}}\makeatother
+\input{ai_session_logs}
+% Lets TeX stretch a line rather than push a long URL or DOI into the margin.
+\setlength{\emergencystretch}{1.5em}
+
+% Letterhead (optional). The example letter was printed on BYU Mechanical
+% Engineering letterhead. To do the same, save the letterhead as a full-page image in this
+% folder, add \usepackage{eso-pic} above (not yet in the runner's MiKTeX; install it with
+% "miktex packages install eso-pic"), put the line below right after \begin{document},
+% delete the \address{...} block, and set top=1.9in,bottom=1.3in in the geometry options so
+% the text clears the seal and the footer.
+%   \AddToShipoutPictureBG*{\includegraphics[width=\paperwidth,height=\paperheight]{byu-me-letterhead}}
+
+\address{Department of Mechanical Engineering\\
+Brigham Young University\\
+Provo, UT 84602, USA}
+
+% \today prints the date of compilation: rebuild the letter on the day of submission.
+\date{\today}
+
+% Signed by both co-corresponding authors (SUBMISSION-DECISIONS.md, item 16), with typed names,
+% which an electronic submission accepts. For a scanned signature, put
+% \includegraphics[height=1.2cm]{<file>} above a name. Sterling's affiliations: the Acceleration
+% Consortium first, then BYU (issue #239).
+\signature{%
+\begin{tabular}[t]{@{}l@{\hspace{3em}}l@{}}
+Sam Charles & Sterling G.\ Baird\\
+Department of Mechanical Engineering & Acceleration Consortium, University of Toronto\\
+Brigham Young University & Department of Mechanical Engineering, Brigham Young University\\
+\href{mailto:samuelwcharles@gmail.com}{samuelwcharles@gmail.com} & \href{mailto:sterling.baird@byu.edu}{sterling.baird@byu.edu}
+\end{tabular}}
+
+\begin{document}
+
+% The letter class sizes the closing block when it loads, before geometry changes the text
+% width. Reset it so the closing starts at the left margin and the signatures can use the full
+% width.
+\setlength{\longindentation}{0pt}
+\setlength{\indentedwidth}{\textwidth}
+
+% Addressee (changed 29 Dec 2026, issue #239): the guidelines say "Address your letter to the
+% relevant Associate Editor or Executive Editor", and Prof. Aspuru-Guzik, the Editor-in-Chief,
+% directs the Acceleration Consortium, now S.G.B.'s first affiliation. The RSC board page
+% (checked 29 Dec 2026) lists Anna Rulka as Executive Editor, with no title, hence "Dear Editor".
+% To address the Editor-in-Chief instead:
+%   Prof.\ Al\'an Aspuru-Guzik\\ Editor-in-Chief, \textit{Digital Discovery}\\ Royal Society of Chemistry
+\begin{letter}{Anna Rulka\\
+Executive Editor, \textit{Digital Discovery}\\
+Royal Society of Chemistry}
+
+\opening{Dear Editor,}
+
+On behalf of all authors, we submit the manuscript entitled ``An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents,'' by Sam Charles, Will Mulberry, Luke Winters, and Sterling G.\ Baird, for consideration in \textit{Digital Discovery} as a Full paper describing open-source scientific hardware.
+% A regular Full Paper, not part of a collection (Sterling, issue #239).
+
+In this work, we present a single-channel powder doser that a laboratory can print, build, and modify for under \$200, plus an analytical balance. A \$6 microcontroller turns, tilts, and taps a printed auger (a tube with a spiral inside) until the balance reads the requested mass. We tested 13 powders, seven food-safe and six relevant to alloy discovery. With one fixed set of settings, ten moved 10--231~mg per auger revolution, and three moved no measurable amount. With the balance in the loop, 24 of 39 doses of 1~g finished within $\pm$5\% of the target, including every dose on the seven fastest-flowing powders dosed; smaller doses were less reliable (14 of 30 at 50~mg and 18 of 30 at 200~mg met their limits). A revised procedure, run unattended for up to 27 trials per powder, then landed 87 of 103 doses within $\pm$5\%, including all 20 completed doses of 2~g of gas-atomized AlSi10Mg, 11 of them within $\pm$1~mg. The Supplementary Information (SI) accounts for every dose attempt, failures included.
+
+The second contribution is a documented case study of AI-assisted hardware design. AI coding agents and a chat-driven CAD tool first modelled the mechanical parts, while the engineers made the main design decisions, reviewed the models, and printed 13 of the 72 part models that the agents wrote, running powder through six of them. Asking for the whole assembly at once failed repeatedly; asking for one part at a time, against dimensioned drawings, worked better. We judged every AI route to be slower than an experienced engineer using conventional CAD, and its geometry poorer, and the engineers later redrew most of the parts that were built and tested. What the AI route gave us instead was a public, written record of most design decisions.
+
+We believe the paper suits \textit{Digital Discovery} for two reasons. First, it adds to the few open-source designs for a step that most self-driving laboratories either avoid or leave to people, in part because commercial dosing systems cost tens of thousands of dollars. Built for alloy discovery by metal 3D printing, the doser is already in use beyond the tests reported: it filled an atomizer charge with 7.993~g of AlSi10Mg for an 8~g request, and three containers with Al~4047 made by our own ultrasonic atomizer, each to within 2.5~mg of its target; an AI agent also ran it inside a glove box. Second, its design record, including a 183-entry design log, shows where generative AI helped and where it did not, although it comes from one team and one project rather than a controlled comparison.
+
+Referees can check the design and the data now, without requesting access. The SI gives the bill of materials, every part, and a construction guide in 19 steps; the current parts are Onshape documents that anyone can open from their links; and the repository at \url{https://github.com/vertical-cloud-lab/powder-doser} holds the design files, firmware, raw test records, analysis scripts, and design log, and its issue and pull-request threads hold most of the dated prompts and responses exchanged with the AI tools. The logs of 496 Claude Code sessions are \sessionlogs. A project page collects the figures, videos, and build files (\url{https://vertical-cloud-lab.github.io/powder-doser/}). Releases are archived on Zenodo (DOI: 10.5281/zenodo.25015652), and the hardware design files, code, and data are released under the CERN-OHL-P-2.0, MIT, and CC~BY~4.0 licenses. The manuscript and SI have been publicly visible in this repository while we drafted them, and we plan to post a preprint of this manuscript on ChemRxiv.
+% Preprint: ChemRxiv, not arXiv (Sterling, 30 Dec 2026, PR #240; SUBMISSION-DECISIONS.md item
+% 15). The arXiv submission was on hold and never posted; its withdrawal was requested on 29 Dec
+% 2026 (MOD-124630). If the ChemRxiv preprint is posted before you submit, replace "we plan to
+% post a preprint of this manuscript on ChemRxiv" with "a preprint of this manuscript is on
+% ChemRxiv (DOI: ...)". Talks and the poster on the project page are not a prior publication.
+
+As RSC policy requires, we declare that generative AI was both a subject of this study and an assistant in it. AI coding agents running Anthropic's Claude models (GitHub Copilot and Claude Code) wrote CAD code, firmware, and analysis and figure scripts, and drafted and revised the manuscript, the SI, and this letter. Edison Scientific searched the literature, compiled references, and ran mock reviews, and CADSmith and Zoo Design Studio served as text-to-CAD tools. The authors reviewed and edited the output and take full responsibility for the content; the Experimental section, the Acknowledgements, and the SI give the tools, models, and dates.
+% Keep this paragraph in step with the Acknowledgements and the Experimental section. DD also asks: "If using AI tools to help create figures, authors must confirm that
+% the AI tool has been trained using fully licensed datasets and the terms of the licence to use
+% the AI output allow commercial reuse" (GUIDELINES-AUDIT.md, item R13). If that applies (for
+% example to Fig. 2), check the tools' terms, then un-comment and adapt:
+% We confirm that the AI tools used to help create figures were trained on fully licensed data,
+% that their terms allow commercial reuse of their output, and that no photograph was altered
+% with AI tools.
+
+We certify that this manuscript is original, has not been published previously, and is not under consideration for publication elsewhere. It has been approved by all authors and by any relevant authorities at the locations where the work was performed. The authors declare no conflicts of interest. Sam Charles and Sterling G.\ Baird are co-corresponding authors.
+% Approval by all four authors: asked of each author in issue #239's question lists.
+% No conflicts (Sterling, issue #239; SUBMISSION-DECISIONS.md item 14).
+% Optional, given the Acceleration Consortium affiliation:
+% Because S.G.B. is also affiliated with the Acceleration Consortium at the University of
+% Toronto, we would be grateful if the manuscript were handled by an editor without ties to the
+% Consortium.
+%
+% --- Suggested reviewers: deliberately commented out (Digital Discovery rule, see header). ---
+% Six vetted reviewers, with institutional e-mail pages, are in
+% paper/submission/DD-SUBMISSION.md, for the submission system. RSC: no close collaborators and nobody from the authors'
+% institutions. AI-scouted, unvetted pool: paper/mock_review/inputs/17-suggested-reviewers.md.
+% Problems found in that pool (10 Oct 2026): Milad Abolhasani and Joshua Schrier are Digital
+% Discovery Associate Editors (RSC team page), and Keith A. Brown and Joshua Schrier have
+% co-authored with S.G.B. (GUIDELINES-AUDIT.md, item R12). Remaining names by topic: J. G.
+% Khinast and F. J. Muzzio (powder feeding); W. Chen and D. J. Thoma (alloy discovery by
+% additive manufacturing); W. Matusik and A. Schulz (AI and CAD); R. W. Bowman or J. M. Pearce
+% (open hardware); B. Maruyama (autonomous experimentation). Check each for recent co-authorship.
+% In the example letter's format:
+% Below are the names and contact information for [number] suitable reviewers:
+%
+% Dr.\ [Name] ([Institution]): [institutional e-mail]
+% Dr.\ [Name] ([Institution]): [institutional e-mail]
+% Dr.\ [Name] ([Institution]): [institutional e-mail]
+
+We look forward to a review of this paper. Please advise if you require anything to proceed.
+
+\closing{Sincerely,}
+
+\end{letter}
+
+\end{document}
