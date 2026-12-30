@@ -1,0 +1,51 @@
+{
+  "_comment": "Public settings for build_si_part2.py. No private value belongs here: private values come from the environment or from --private-terms.",
+  "session_overrides": {
+    "30573527154": {
+      "thread": 124,
+      "note": "The comment that started this session, and the progress comment the agent was given, were deleted from GitHub. The agent's first reply names the thread and the comment's author."
+    },
+    "30948949698": {
+      "thread": 116,
+      "note": "The comment that started this session was deleted from GitHub; the agent's replies say that it was retracted while the session ran.",
+      "trigger": null
+    }
+  },
+  "omissions": [
+    {
+      "post": "c6059640846",
+      "whole": true,
+      "note": "Left out: a request to look up a private individual's details. The reading guide says why."
+    },
+    {
+      "post": "c6059648935",
+      "start": "^### Ron is most likely",
+      "end": "^### Why the Pi wasn't used",
+      "note": "Left out: the agent's search for a private individual's details. The reading guide says why."
+    },
+    {
+      "post": "c6059648935",
+      "start": "^Sources: ",
+      "end": "$",
+      "note": "Left out: the sources of that search."
+    },
+    {
+      "post": "c5063702471",
+      "start": "^### LinkedIn — profile found",
+      "end": "^### Suggested order",
+      "note": "Left out: the agent's search for an individual's personal profile, employer and place of residence. The reading guide says why."
+    }
+  ],
+  "discovery_skip": {
+    "_comment": "Values the session-log ZIP redacted that are not private in the GitHub text: a table row and a number that its patterns caught.",
+    "categories": [
+      "staging-drop",
+      "high-entropy"
+    ],
+    "patterns": [
+      "^\\+\\d{1,3} \\d{2}-\\d{2}$",
+      "^\\| ",
+      "^\\d{2}\\.\\d{2}\\.\\d{2}\\.\\d{2}$"
+    ]
+  }
+}

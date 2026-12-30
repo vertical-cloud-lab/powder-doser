@@ -29,7 +29,11 @@ that the EC fonts of the template's sans-serif text embed as Type 1 rather than 
 Last, it checks the ChemRxiv version (paper/chemrxiv/make_chemrxiv.py --check), which is built
 from the same sources, and rebuilds it if any of them has changed.
 
-Run after building main.pdf, si.pdf and cover_letter/cover_letter.pdf:
+SI Part 2 (paper/si_part2.pdf, "design discussion and AI sessions", built by
+paper/si_part2/build_si_part2.py) goes in as a second ESI file, supplementary-information-part2.pdf
+(Sterling, 30 Dec 2026, PR #242: the prompts, replies and discussion go in the SI as a PDF).
+
+Run after building main.pdf, si.pdf, si_part2.pdf and cover_letter/cover_letter.pdf:
     python3 paper/submission/make_dd_upload.py
 Needs pdflatex (set PDFLATEX to override; falls back to ~/bin/pdflatex), qpdf, pdftoppm,
 pdfinfo, pdffonts and Pillow. Writes paper/submission/dd-upload/powder-doser-DD-upload.zip, a copy
@@ -95,7 +99,7 @@ def resolve_graphic(name):
 
 
 def main():
-    for f in ("main.tex", "main.bbl", "main.aux", "main.pdf", "si.aux", "si.pdf",
+    for f in ("main.tex", "main.bbl", "main.aux", "main.pdf", "si.aux", "si.pdf", "si_part2.pdf",
               "cover_letter/cover_letter.pdf"):
         if not (PAPER / f).exists():
             die(f"paper/{f} missing: build the manuscript, SI and cover letter first")
@@ -188,6 +192,7 @@ def main():
         if r.returncode not in (0, 3):  # 3 = warnings only
             die(f"qpdf failed for {out}: {r.stderr}")
     shutil.copy(PAPER / "si.pdf", stage / "supplementary-information.pdf")
+    shutil.copy(PAPER / "si_part2.pdf", stage / "supplementary-information-part2.pdf")
     shutil.copy(PAPER / "cover_letter" / "cover_letter.pdf", stage / "cover-letter.pdf")
 
     # 5. Compile manuscript.tex alone, from the staged files only.
@@ -243,7 +248,8 @@ def main():
                 "miktex packages install cm-super) and give matplotlib pdf.fonttype 42")
 
     # 7. ZIP (flat, fixed order and timestamps) and the file list.
-    order = (["manuscript.pdf", "supplementary-information.pdf", "cover-letter.pdf",
+    order = (["manuscript.pdf", "supplementary-information.pdf",
+              "supplementary-information-part2.pdf", "cover-letter.pdf",
               "manuscript.tex", "manuscript.bbl"]
              + sorted([f for f in pages if f.startswith("fig")],
                       key=lambda s: int(re.sub(r"\D", "", s)))
@@ -263,6 +269,8 @@ def main():
     what = {
         "manuscript.pdf": "Main document (PDF of the manuscript with all figures)",
         "supplementary-information.pdf": "Supplementary Information (ESI) for review",
+        "supplementary-information-part2.pdf": ("Supplementary Information (ESI), Part 2: design "
+                                                "discussion and AI sessions"),
         "cover-letter.pdf": "Cover letter",
         "manuscript.tex": "LaTeX source of the manuscript (native file)",
         "manuscript.bbl": "Bibliography for manuscript.tex (native file)",

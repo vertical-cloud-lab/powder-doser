@@ -18,16 +18,19 @@ below waits for it. If the form asks whether the work is on another preprint ser
 |---|---|
 | Main manuscript (PDF) | [`powder-doser-chemrxiv.pdf`](powder-doser-chemrxiv.pdf) (plain one-column layout, figures next to their text, every image at 600 ppi as placed) |
 | Supplementary material | [`powder-doser-chemrxiv-SI.pdf`](powder-doser-chemrxiv-SI.pdf) (the same file as `paper/si.pdf`) |
-| Supplementary material | `powder-doser-ai-session-logs.zip` (43 MB), the logs of 496 Claude Code sessions: the file published on Zenodo under CC BY 4.0 on 30 Dec 2026 ([10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443); concept DOI 10.5281/zenodo.25776442). Download it from there. The paper says the logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs --> |
+| Supplementary material | [`../si_part2.pdf`](../si_part2.pdf), "Supplementary Information, Part 2: design discussion and AI sessions": every issue, pull request and discussion of the repository through 28 December 2026, and the replies of the 496 Claude Code sessions archived on Zenodo, each under the comment that started it. Its title page names no journal, so the journal and the preprint use the same file. |
 
-The session-logs ZIP:
+SI Part 2:
 
 - **File size: not checked.** Nobody has checked ChemRxiv's limit on the size of a supplementary
-  file.
-- **Already public.** Sterling approved publishing the logs (30 Dec 2026), and they are on
-  Zenodo, so uploading the ZIP here releases nothing new. Upload it anyway: the paper says it is
-  supplied as a supplementary file. If the form will not take a 43 MB file, that phrase is not
-  true of the preprint, and readers reach the logs through the Zenodo DOI the paper gives.
+  file. Its size is in [`../submission/dd-upload/FILES.md`](../submission/dd-upload/FILES.md).
+- **Built by** [`../si_part2/build_si_part2.py`](../si_part2/build_si_part2.py), from the GitHub API
+  and the session-log ZIP on Zenodo, not by `make_chemrxiv.py`. Rebuild it only if the threads
+  or the redaction rules change.
+- **Not uploaded:** `powder-doser-ai-session-logs.zip`. The paper no longer says it is supplied
+  with the article (Sterling, 30 Dec 2026, PR #242). The complete logs are on Zenodo
+  ([10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443); concept DOI
+  10.5281/zenodo.25776442), and the paper says they are <!-- session-logs -->archived on Zenodo, with their tool calls, at <https://doi.org/10.5281/zenodo.25776443>, and their prompts and replies are printed in Part 2 of the SI, with the discussion in the repository's issue, pull-request and discussion threads<!-- /session-logs -->.
 
 The two PDFs are built from the journal source by [`make_chemrxiv.py`](make_chemrxiv.py), which reads
 the text, title block and abstract from `paper/main.tex`, so this version has no text of its
@@ -49,7 +52,7 @@ rebuild `si.pdf` and `main.pdf`, then run `python3 paper/chemrxiv/make_chemrxiv.
 | Ethics | Not relevant: no human participants, human data, animals or field samples |
 | Conflicts of interest | None. (The same statement is in the paper.) |
 | Funding | None to name (the paper says the work received no specific grant) |
-| AI use | Disclosed in the text: the Acknowledgements name each tool, model, period and task; Section 2.2 and Table 5 describe the AI-assisted design; SI Section S15 lists every AI tool used. The Claude Code session logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs --> |
+| AI use | Disclosed in the text: the Acknowledgements name each tool, model, period and task; Section 2.2 and Table 5 describe the AI-assisted design; SI Section S15 lists every AI tool used. The Claude Code session logs are <!-- session-logs -->archived on Zenodo, with their tool calls, at <https://doi.org/10.5281/zenodo.25776443>, and their prompts and replies are printed in Part 2 of the SI, with the discussion in the repository's issue, pull-request and discussion threads<!-- /session-logs --> |
 | Journal submission | Prepared for *Digital Discovery*; enter it here if the form asks and it has been submitted |
 
 **Abstract** (245 words, 1,588 characters; the same text as `main.tex`, with TeX removed;
@@ -75,7 +78,8 @@ In this order. Sam and Sterling are the corresponding authors, as in the paper.
 - [ ] All four authors agree to posting, and to the CC BY 4.0 license, which cannot be changed later.
 - [x] Sterling approves releasing `powder-doser-ai-session-logs.zip` (30 Dec 2026; published on
   Zenodo, [10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443)).
-- [ ] The ZIP is uploaded as supplementary material. The paper says the logs are supplied with it.
+- [ ] SI Part 2 ([`../si_part2.pdf`](../si_part2.pdf)) is uploaded as supplementary material. The
+  paper says the prompts, replies and discussion are printed in it.
 - [x] The v1.0.0 release is tagged and archived on Zenodo (30 Dec 2026): tag `v1.0.0` on `main`
   at `0c5f113` (PR #97's merge), version DOI
   [10.5281/zenodo.25778515](https://doi.org/10.5281/zenodo.25778515), four creators,

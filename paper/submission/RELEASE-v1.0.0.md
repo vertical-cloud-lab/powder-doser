@@ -70,7 +70,7 @@ and its Zenodo file: everything below that belongs in the tag is in it.
   sessions), which Sterling approved releasing: it is published on Zenodo as its own record
   under CC BY 4.0 (version DOI 10.5281/zenodo.25776443, concept DOI 10.5281/zenodo.25776442,
   30 Dec 2026), and the logs are not part of v1.0.0. The paper, the cover letter, `.zenodo.json` and `README.md` all say the
-  logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs -->. That phrase is defined once, as `\sessionlogs` in
+  logs are <!-- session-logs -->archived on Zenodo, with their tool calls, at <https://doi.org/10.5281/zenodo.25776443>, and their prompts and replies are printed in Part 2 of the SI, with the discussion in the repository's issue, pull-request and discussion threads<!-- /session-logs -->. That phrase is defined once, as `\sessionlogs` in
   `paper/ai_session_logs.tex`. To change it, edit it there, run
   `python3 paper/submission/sync_session_logs.py`, which copies the phrase into the Markdown files
   and `.zenodo.json`, and rebuild the PDFs. The draft release "AI session logs archive" (760 MB)

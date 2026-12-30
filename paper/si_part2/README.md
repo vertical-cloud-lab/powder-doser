@@ -1,0 +1,84 @@
+# SI Part 2: design discussion and AI sessions
+
+[`../si_part2.pdf`](../si_part2.pdf) is "Supplementary Information, Part 2: design discussion and
+AI sessions", the second file of the paper's SI (Sterling, 30 Dec 2026, PR #242). It prints:
+
+- every issue, pull request and discussion of this repository opened through 28 December 2026,
+  oldest first, with every post in full: opening posts, comments, reviews, and review comments
+  with the file, line and commit they refer to, by people and by bots;
+- under the comment that started each one, the 496 Claude Code sessions of the session-log ZIP
+  ([10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443)): model, start time, run
+  link, number of tool calls, and every reply of the agent.
+
+Left out, and said so in the PDF's guide: the tool calls, their output and the thinking text
+(they are in the ZIP); workflow and skill instructions, and the harness's notes on images and
+context summaries; images (each is replaced by its caption and link). The PDF is journal-neutral,
+so the journal upload and the ChemRxiv preprint use the same file.
+
+[`../si_part2_report.json`](../si_part2_report.json) is the build's record: counts of threads,
+posts, sessions and replies, redactions by type and location (never a value), omissions, the
+people whose posts appear, pages, size, words and the checks below.
+
+## Rebuilding
+
+```bash
+# 1. the threads (unredacted, so the cache stays outside the repository)
+python3 paper/si_part2/fetch_threads.py --cache /tmp/si_part2_cache
+# 2. the session logs, from Zenodo, unpacked into their own directory
+curl -L -o /tmp/logs.zip "https://zenodo.org/api/records/25776443/files/powder-doser-ai-session-logs.zip/content"
+mkdir -p /tmp/logs && unzip -q /tmp/logs.zip -d /tmp/logs
+python3 paper/si_part2/fetch_threads.py --cache /tmp/si_part2_cache --runs /tmp/logs/index.csv
+# 3. the PDF
+KATEX_DIR=/path/to/node_modules/katex python3 paper/si_part2/build_si_part2.py \
+    --cache /tmp/si_part2_cache --zip /tmp/logs
+```
+
+Needs: `pip install cmarkgfm markdown-it-py mdit-py-plugins linkify-it-py emoji beautifulsoup4
+lxml playwright pikepdf pymupdf fonttools`; Google Chrome; `npm install katex`; poppler-utils
+(pdftotext, pdftoppm, pdfinfo, pdffonts); gitleaks; fonts Noto Sans, Noto Sans Mono, Noto Sans
+Symbols, Noto Sans Symbols2 and Noto Sans Math (Ubuntu: fonts-noto-core, fonts-noto-mono), and a
+*static* instance of the monochrome Noto Emoji
+(`fonttools varLib.instancer "NotoEmoji[wght].ttf" wght=400 -o NotoEmoji-Regular.ttf`, into
+`~/.fonts`). Do not install Noto Color Emoji, and do not use the variable Noto Emoji: Chrome
+prints both as Type 3 fonts. The fetch reads `GITHUB_READ_TOKEN`, `DEFAULT_WORKFLOW_TOKEN` or
+`GH_TOKEN` (read access); private values for redaction come from the environment
+(`redact.PRIVATE_ENV`) and from an optional `--private-terms FILE` that is never committed.
+
+To append Part 2 to the SI as one file later: `qpdf --empty --pages paper/si.pdf
+paper/si_part2.pdf -- si_with_part2.pdf` (the bookmarks of Part 2 are then lost; pikepdf can
+copy them).
+
+## Files
+
+| File | What it does |
+|---|---|
+| [`fetch_threads.py`](fetch_threads.py) | GitHub REST and GraphQL: issues, pull requests, comments, reviews, review comments, discussions, user names; `--runs`: the Actions run of each session |
+| [`build_si_part2.py`](build_si_part2.py) | Matches each session to the comment that started it, redacts, and calls the layout |
+| [`si2_html.py`](si2_html.py) | Markdown to HTML (cmark-gfm for posts, markdown-it-py for replies), KaTeX, the layout, printing with Chrome (two passes for the contents' page numbers), bookmarks, checks |
+| [`compact_text.py`](compact_text.py) | Merges Chrome's one-operator-per-glyph text into TJ arrays (about 30% smaller); the build checks that every page renders and extracts as before |
+| [`redact.py`](redact.py) | The redaction rules; tests in [`../../scripts/tests/test_si_part2_redact.py`](../../scripts/tests/test_si_part2_redact.py) |
+| [`config.json`](config.json) | Public settings: sessions whose starting comment was deleted, passages left out, and values of the ZIP's redaction that are not private in the GitHub text |
+
+## How each session finds its comment
+
+The workflow posts a progress comment that links the run (`actions/runs/<id>`), so the run
+identifies the thread. The Actions API gives the run's event, start time and the person who
+started it. The comment that started it is that person's latest post in the thread that
+mentions `@claude` and was made (or edited) up to 30 minutes (3 for edits) before the run
+started; for an `issues` event it is the opening post, and for a `pull_request_review` event the
+review. Of the 496 sessions, 492 match this way. Three started from comments that were later
+deleted (in #116, #124 and #172); the progress comment or the agent's replies name the thread,
+so they are printed in it at their start time, with a note (two are set in `config.json`). One
+(S234, 25 Sep 2026, which stopped at once on a usage limit) left no trace on GitHub, so it is
+printed in an appendix.
+
+## Checks run by the build
+
+- Every session of the ZIP is printed once; every thread, post and reply is counted in the report.
+- The contents' page numbers are read from the first print's named destinations, and the second
+  print must put every thread on the same page.
+- No Type 3 font and no font that is not embedded (pdffonts).
+- No private value (from the environment, `--private-terms`, or recovered from the ZIP's
+  redactions) in the PDF's text or in its link targets; gitleaks on both.
+- The compacted PDF renders like Chrome's on every page (40 dpi, greyscale) and extracts the
+  same text.

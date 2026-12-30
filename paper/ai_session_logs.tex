@@ -1,16 +1,20 @@
-% Where the AI session logs are: the one place this is said (Sterling, 30 Dec 2026, PR #240:
-% the logs go with the paper as SI). main.tex, si.tex and cover_letter/cover_letter.tex print
-% \sessionlogs, and so do the upload ZIP and the ChemRxiv version, which are built from them.
-% README.md, .zenodo.json, paper/submission/RELEASE-v1.0.0.md, DD-SUBMISSION.md and
-% paper/chemrxiv/CHEMRXIV-SUBMISSION.md carry a copy between <!-- session-logs --> markers.
+% Where the AI session logs are: the one place this is said. main.tex, si.tex and
+% cover_letter/cover_letter.tex print \sessionlogs, and so do the upload ZIP and the ChemRxiv
+% version, which are built from them. README.md, .zenodo.json, paper/submission/RELEASE-v1.0.0.md,
+% DD-SUBMISSION.md and paper/chemrxiv/CHEMRXIV-SUBMISSION.md carry a copy between
+% <!-- session-logs --> markers.
 %
-% Zenodo (Sterling, 30 Dec 2026, PR #240): the logs are published there under CC BY 4.0, with the
-% paper's four authors as creators; 10.5281/zenodo.25776443 is the version DOI (v1.0.0), and
-% 10.5281/zenodo.25776442 the concept DOI. The data statement in main.tex also cites the record
-% (Charles2026SessionLogs in references.bib). The DOI is printed as a full URL, as RSC asks
-% for datasets in a data availability statement. To change the phrase, edit it below, then run
+% History: Sterling, 30 Dec 2026, PR #240: the logs go with the paper as SI, as a ZIP, and are
+% published on Zenodo under CC BY 4.0 (10.5281/zenodo.25776443 is the version DOI, v1.0.0;
+% 10.5281/zenodo.25776442 the concept DOI). Sterling, 30 Dec 2026, PR #242: the prompts, the
+% replies and the design discussion on GitHub go in the SI as a PDF, SI Part 2 (si_part2.pdf,
+% built by si_part2/build_si_part2.py), and the complete logs, with the tool calls, stay on
+% Zenodo; the ZIP is no longer a supplementary file. The data statement in main.tex also cites
+% the Zenodo record (Charles2026SessionLogs in references.bib). The DOI is printed as a full URL,
+% as RSC asks for datasets in a data availability statement. To change the phrase, edit it
+% below, then run
 %     python3 paper/submission/sync_session_logs.py
 % and rebuild si.pdf, main.pdf, the cover letter and the upload ZIP (make_dd_upload.py, which
 % also rebuilds the ChemRxiv version). scripts/tests/test_session_logs_phrase.py fails while
-% any copy differs. The \allowbreak after each hyphen lets the file name break across lines.
-\newcommand{\sessionlogs}{supplied with the article as a supplementary file (\texttt{powder-\allowbreak doser-\allowbreak ai-\allowbreak session-\allowbreak logs.zip}) and archived on Zenodo at \url{https://doi.org/10.5281/zenodo.25776443}}
+% any copy differs. The phrase follows "are" in every sentence that prints it.
+\newcommand{\sessionlogs}{archived on Zenodo, with their tool calls, at \url{https://doi.org/10.5281/zenodo.25776443}, and their prompts and replies are printed in Part~2 of the SI, with the discussion in the repository's issue, pull-request and discussion threads}
