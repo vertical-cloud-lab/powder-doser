@@ -6,8 +6,8 @@ tube on 2026-11-18, 0.45 s landing lag, 0.16 s balance lag, 5 Hz datum).
 Everything else -- ``main_three_phase.ThreePhaseDoser``, ``balance_filter``
 and ``scale.ScaleReading`` -- is the deployed code, so this needs a folder
 with the Pico's copies of main_three_phase.py, config.py, scale.py, tic.py
-and balance_filter.py (``mpremote fs cp :<file> <dir>/``; they are not on
-this branch).
+and balance_filter.py. hardware/test-module/firmware/ holds those versions
+(see PROVENANCE.md there), so that folder can be passed as the first argument.
 
 usage: python3 sim_three_phase_tilt_trials.py <dir with the Pico files> \
            hardware/test-module/firmware/three_phase_tilt_trials.py [seed] [n_trials] > sim.log

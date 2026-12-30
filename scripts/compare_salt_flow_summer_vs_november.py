@@ -77,9 +77,16 @@ for k, (ts, ms, rp) in sorted(by.items()):
     rows.append(("summer", "2026-08-17", "KF stop, auger only", 55.0, rp[0], mpr,
                  longest_dry(ts, ms), "tube likely refilled, not weighed"))
 
-# --- November: the 12 stepped-tilt trials, bulk stage split by commanded angle
+# --- November: the 12 stepped-tilt trials, bulk stage split by commanded angle.
+# Only the three tap-free 55 rpm sessions the committed CSV was built from
+# (2026-11-19 20:25 UTC).  The later 11-19 sessions (bulk taps from 19b,
+# 80 rpm bulk from 19d) match the glob too, but their bulk had taps.
+NOV_SESSIONS = ("2026-11-18_salt_tilt-schedule", "2026-11-18_salt_tilt-schedule-50-30deg",
+                "2026-11-19_salt_tilt-schedule-new-auger")
 for f in sorted(glob.glob("data/stepped-tilt-trials/salt/2026-11-1*_salt_tilt-schedule*/launch*/trial_*.csv")):
     sess = f.split("stepped-tilt-trials/salt/")[1].split("/")[0]
+    if sess not in NOV_SESSIONS:
+        continue
     tube = "new tube" if "new-auger" in sess else "old tube"
     day = sess[:10]
     if "50-30" in sess:
