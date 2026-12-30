@@ -64,6 +64,13 @@ complete logs, with the tool calls. It is built by
 [`../si_part2/build_si_part2.py`](../si_part2/build_si_part2.py), which says how to rebuild it;
 the paper says the logs are <!-- session-logs -->archived on Zenodo, with their tool calls, at <https://doi.org/10.5281/zenodo.25776443>, and their prompts and replies are printed in Part 2 of the SI, with the discussion in the repository's issue, pull-request and discussion threads<!-- /session-logs -->.
 
+- **Posts by other people.** Part 2's title page and reading guide say: "Posts by people other than the authors are reproduced from the public repository. They remain their authors' own and are not covered by this article's license." The
+  repository's README says the same under "Licenses", and SI Section S15 too. Nothing in the
+  paper, the SI or this guide says otherwise: the paper's licences cover the repository's files,
+  and the README names this exception (checked 30 Dec 2026, PR #242).
+- **Left out of Part 2,** each marked in place: three passages that looked up private
+  individuals, and judgments of whether a named person earned authorship, with the agents'
+  reviews of people's contributions made for that purpose (Sterling, 30 Dec 2026, PR #242).
 - **File size: not checked.** Nobody has checked ScholarOne's or *Digital Discovery*'s limit on
   the size of a file or a submission. SI Part 2 is 21.3 MB (1,580 pages) and makes the ZIP
   61.7 MB. If ScholarOne refuses the ZIP, upload `supplementary-information-part2.pdf` on its own
@@ -123,7 +130,7 @@ table here.
 | Preprint | `We plan to post a preprint of this manuscript on ChemRxiv.` (the cover letter's wording). If it is posted before you submit, give its DOI instead, in the cover letter too. There is no arXiv preprint to declare: the arXiv submission was on hold, never posted, and its withdrawal was requested on 29 Dec 2026 (MOD-124630). |
 | Previously submitted to an RSC journal | No |
 | Generative AI | Declared in the cover letter, the Experimental section and the Acknowledgements (tools, models and dates). The Claude Code session logs are <!-- session-logs -->archived on Zenodo, with their tool calls, at <https://doi.org/10.5281/zenodo.25776443>, and their prompts and replies are printed in Part 2 of the SI, with the discussion in the repository's issue, pull-request and discussion threads<!-- /session-logs --> |
-| Licences | Hardware CERN-OHL-P-2.0, code MIT, data and documentation CC BY 4.0 (README's "Licenses" table) |
+| Licences | Hardware CERN-OHL-P-2.0, code MIT, data and documentation CC BY 4.0 (README's "Licenses" table). Posts by people other than the authors, reproduced in SI Part 2, remain their authors' own and are not covered (Part 2's title page and guide, SI Section S15, and the README) |
 | Open access | Settled (Sterling, issue #239); nothing to check here |
 | Cover letter | `cover-letter.pdf` in the ZIP, addressed to the Executive Editor, Anna Rulka |
 

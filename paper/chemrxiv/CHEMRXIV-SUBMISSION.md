@@ -25,6 +25,13 @@ SI Part 2:
 - **File size: not checked.** Nobody has checked ChemRxiv's limit on the size of a supplementary
   file. SI Part 2 is 21.3 MB (1,580 pages); [`../submission/dd-upload/FILES.md`](../submission/dd-upload/FILES.md)
   has its checksum.
+- **Posts by other people.** Part 2's title page and reading guide say: "Posts by people other than the authors are reproduced from the public repository. They remain their authors' own and are not covered by this article's license." So the
+  CC BY 4.0 license chosen below covers the authors' work, not those posts. The repository's
+  README and SI Section S15 say the same, and nothing in the paper, the SI or this guide says
+  otherwise (checked 30 Dec 2026, PR #242).
+- **Left out of Part 2,** each marked in place: three passages that looked up private
+  individuals, and judgments of whether a named person earned authorship, with the agents'
+  reviews of people's contributions made for that purpose.
 - **Built by** [`../si_part2/build_si_part2.py`](../si_part2/build_si_part2.py), from the GitHub API
   and the session-log ZIP on Zenodo, not by `make_chemrxiv.py`. Rebuild it only if the threads
   or the redaction rules change.
@@ -49,7 +56,7 @@ rebuild `si.pdf` and `main.pdf`, then run `python3 paper/chemrxiv/make_chemrxiv.
 | Title | `An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents` |
 | Keywords | powder dosing; open-source hardware; self-driving laboratories; laser powder bed fusion; alloy discovery; AI-assisted design; generative CAD |
 | Subject areas (suggested) | Materials Science; Chemical Engineering and Industrial Chemistry; Analytical Chemistry (automated weighing); Theoretical and Computational Chemistry (artificial intelligence), if the form offers it as a subject |
-| License | CC BY 4.0 |
+| License | CC BY 4.0 (SI Part 2 says that posts by people other than the authors are not covered; see "SI Part 2" above) |
 | Ethics | Not relevant: no human participants, human data, animals or field samples |
 | Conflicts of interest | None. (The same statement is in the paper.) |
 | Funding | None to name (the paper says the work received no specific grant) |
