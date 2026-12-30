@@ -1,0 +1,64 @@
+% Plain one-column preamble for the ChemRxiv version. make_chemrxiv.py puts this file at the
+% top of powder-doser-chemrxiv.tex, then a title block and the body, both read from
+% ../main.tex. No journal template, header, logo, journal name, dates box or DOI box.
+% The text is 6.75 in wide, so every figure, laid out for the journal's 18.6 cm text width,
+% still fits at its own size (no rescaling, so its images keep their 600 ppi). Floats are
+% placed here, at the top or bottom of a page, or on a float page, near their first mention.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.75in,top=1in,bottom=1in]{geometry}
+\usepackage[super,sort&compress,comma]{natbib}
+\usepackage[version=3]{mhchem}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx}
+\usepackage[format=plain,justification=justified,singlelinecheck=false,labelfont=bf,labelsep=period]{caption}
+\DeclareCaptionFont{capsize}{\fontsize{10}{12}\selectfont}
+\captionsetup{font=capsize}
+\usepackage{float}
+\usepackage[labelformat=parens,labelfont=bf,font=footnotesize,justification=centering]{subcaption}
+\usepackage[english]{babel}
+\usepackage{array}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{etoolbox}
+\usepackage{adjustbox}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=MidnightBlue, citecolor=MidnightBlue, urlcolor=MidnightBlue}
+
+\makeatletter
+\renewcommand\@biblabel[1]{#1.}
+\makeatother
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\addto\captionsenglish{\renewcommand{\figurename}{Fig.}}
+\setcounter{secnumdepth}{5}
+\titleformat*{\section}{\Large\bfseries}
+\titleformat*{\subsection}{\large\bfseries}
+\titleformat*{\subsubsection}{\normalsize\bfseries\itshape}
+\setstretch{1.15}
+\setlength{\parskip}{0pt}
+\setlength\bibsep{1pt}
+% Floats: allow larger floats and fewer text lines on a page, so that figures stay near the
+% paragraph that first cites them instead of collecting at the end.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\makeatletter
+\setlength{\@fptop}{0pt}% float pages start at the top, not centred
+\setlength{\@fpsep}{14pt plus 2fil}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+% Tables keep the journal's layout: \small is the journal's 8 pt inside them, each tabular*
+% is set at the journal's text width (make_chemrxiv.py rewrites its width) and is scaled
+% down to the text width here when it is wider.
+\newlength{\journaltextwidth}
+\setlength{\journaltextwidth}{528.93675pt}
+\AtBeginEnvironment{table}{\renewcommand\small{\fontsize{8}{9.5}\selectfont}}
+\pagestyle{plain}

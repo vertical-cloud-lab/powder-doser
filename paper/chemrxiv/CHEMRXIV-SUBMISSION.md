@@ -1,0 +1,66 @@
+# ChemRxiv: what to enter in the submission form
+
+Prepared 30 Dec 2026 (PR #240). **Nothing has been posted.** ChemRxiv posts the PDF exactly as
+uploaded, asks authors not to use journal templates or logos, and asks that any use of AI be
+disclosed in the text. The runner cannot open chemrxiv.org (403), so the form's exact prompts
+and pick-lists below are from the request in PR #240, not read off the form; use the closest
+option the form offers.
+
+## Files
+
+| Upload as | File |
+|---|---|
+| Main manuscript (PDF) | [`powder-doser-chemrxiv.pdf`](powder-doser-chemrxiv.pdf) (plain one-column layout, figures next to their text, every image at 600 ppi as placed) |
+| Supplementary material | [`powder-doser-chemrxiv-SI.pdf`](powder-doser-chemrxiv-SI.pdf) (the same file as `paper/si.pdf`) |
+
+Both are built from the journal source by [`make_chemrxiv.py`](make_chemrxiv.py), which reads
+the text, title block and abstract from `paper/main.tex`, so this version has no text of its
+own to keep up to date. [`SOURCES.sha256`](SOURCES.sha256) records what each build used, and
+`python3 paper/chemrxiv/make_chemrxiv.py --check` fails if `main.tex`, the SI, a table, a
+figure or the bibliography has changed since; `make_dd_upload.py` and
+`scripts/tests/test_chemrxiv_in_sync.py` run that check. After any change to the paper,
+rebuild `si.pdf` and `main.pdf`, then run `python3 paper/chemrxiv/make_chemrxiv.py`.
+
+## Fields
+
+| Field | Enter |
+|---|---|
+| Content type | Working paper |
+| Title | `An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents` |
+| Keywords | powder dosing; open-source hardware; self-driving laboratories; laser powder bed fusion; alloy discovery; AI-assisted design; generative CAD |
+| Subject areas (suggested) | Materials Science; Chemical Engineering and Industrial Chemistry; Analytical Chemistry (automated weighing); Theoretical and Computational Chemistry (artificial intelligence), if the form offers it as a subject |
+| License | CC BY 4.0 |
+| Ethics | Not relevant: no human participants, human data, animals or field samples |
+| Conflicts of interest | None. (The same statement is in the paper.) |
+| Funding | None to name (the paper says the work received no specific grant) |
+| AI use | Disclosed in the text: the Acknowledgements name each tool, model, period and task; Section 2.2 and Table 5 describe the AI-assisted design; SI Section S15 lists every AI tool used |
+| Journal submission | Prepared for *Digital Discovery*; enter it here if the form asks and it has been submitted |
+
+**Abstract** (245 words, 1,588 characters; the same text as `main.tex`, with TeX removed;
+`make_chemrxiv.py` checks that it still matches):
+
+```
+Additive manufacturing of aerospace alloys depends on rapid, reproducible exploration of powder feedstocks, yet metering and blending dry metal powders remains largely manual in research laboratories. Commercial dispensers are costly and closed to modification, and we found no open-source powder doser tested on feedstocks for laser powder bed fusion (L-PBF). We developed an open-source, low-cost, modular powder doser for a self-driving materials-discovery loop in which dosed powders feed ultrasonic atomization and L-PBF. The first module, a single channel built from 3D-printed parts and off-the-shelf electronics, cost under $200 plus an analytical balance, whereas commercial dosing systems cost tens of thousands of dollars. In closed loop, every 1 g dose on seven of 13 tested powders landed within ±5% of the target; smaller doses were less reliable. With a revised procedure that steps the tilt down as the cup fills, all 20 completed 2 g doses of AlSi10Mg landed within ±5%, 11 of them within ±1 mg. The doser also ran in a glove box under an AI agent's control, and filled atomizer charges with AlSi10Mg and with Al 4047 from our own atomizer. Its parts were designed by engineers and, from April to July 2026, modelled by AI agents (GitHub Copilot, mostly with Claude Opus 4.7–4.8; Zoo Design Studio's Zookeeper): engineers supplied dimensions, sketches, and manufacturing constraints; AI modelled the parts as editable parametric scripts; and engineers reviewed, printed, and iterated. AI was most effective as a modelling assistant rather than an autonomous design agent.
+```
+
+## Authors
+
+In this order. Sam and Sterling are the corresponding authors, as in the paper.
+
+| # | Name | E-mail | Institution(s), in order | ORCID |
+|---|---|---|---|---|
+| 1 | Sam Charles | samuelwcharles@gmail.com | Department of Mechanical Engineering, Brigham Young University, Provo, UT, USA | Ask Sam |
+| 2 | Will Mulberry | Ask Will | Department of Mechanical Engineering, Brigham Young University, Provo, UT, USA | Ask Will |
+| 3 | Luke Winters | Ask Luke | Department of Mechanical Engineering, Brigham Young University, Provo, UT, USA | Ask Luke |
+| 4 | Sterling G. Baird | sterling.baird@byu.edu | 1. Acceleration Consortium, University of Toronto, Toronto, ON, Canada; 2. Department of Mechanical Engineering, Brigham Young University, Provo, UT, USA | 0000-0002-4491-6876 |
+
+## Before posting
+
+- [ ] All four authors agree to posting, and to the CC BY 4.0 license, which cannot be changed later.
+- [ ] The v1.0.0 release is tagged and archived on Zenodo. The Data availability statement says the
+  data are "in its archived release on Zenodo" and that "the version of the code employed for
+  this study is version 1.0.0"; the PDF is posted as uploaded, so these must be true first (see
+  [`../submission/RELEASE-v1.0.0.md`](../submission/RELEASE-v1.0.0.md)).
+- [ ] `python3 paper/chemrxiv/make_chemrxiv.py --check` passes.
+- [ ] If the paper has been submitted to *Digital Discovery*, tell the journal about the preprint
+  and give its DOI.

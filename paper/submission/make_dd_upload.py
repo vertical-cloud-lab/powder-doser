@@ -24,6 +24,9 @@ It then checks the ZIP: unpacks it into an empty directory, compiles manuscript.
 three times with pdflatex alone, fails on an error, an undefined reference or a missing
 file, and compares every page with paper/main.pdf, rendered at 40 dpi.
 
+Last, it checks the ChemRxiv version (paper/chemrxiv/make_chemrxiv.py --check), which is built
+from the same sources, and rebuilds it if any of them has changed.
+
 Run after building main.pdf, si.pdf and cover_letter/cover_letter.pdf:
     python3 paper/submission/make_dd_upload.py
 Needs pdflatex (set PDFLATEX to override; falls back to ~/bin/pdflatex), qpdf, pdftoppm,
@@ -269,6 +272,14 @@ def main():
         "|---|---|---|---|\n" + "\n".join(rows) + "\n")
     print(f"{zpath.relative_to(PAPER.parent)}: {len(order)} files, {zsize:.1f} MB; "
           f"{n_new} pages, worst page difference {worst:.3f}")
+
+    # 8. The ChemRxiv version (paper/chemrxiv/) is built from the same main.tex and si.pdf.
+    #    Rebuild it here if it is out of date, so that the two versions cannot drift apart.
+    chx = PAPER / "chemrxiv" / "make_chemrxiv.py"
+    if subprocess.run([sys.executable, str(chx), "--check"]).returncode != 0:
+        print("make_dd_upload: rebuilding the ChemRxiv version")
+        if subprocess.run([sys.executable, str(chx)]).returncode != 0:
+            die("the ChemRxiv build failed")
     for d in (stage, check, cmp_dir):
         shutil.rmtree(d, ignore_errors=True)
 
