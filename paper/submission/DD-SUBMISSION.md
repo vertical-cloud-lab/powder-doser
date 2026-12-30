@@ -7,8 +7,15 @@ from the headings below. The content is what matters, and each field says where 
 Before submitting, the statements in the paper and cover letter about the repository and the
 Zenodo release have to be true. See "Before tagging" in [`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md)
 and the list in the issue #239 reply. They also say the Claude Code session logs are
-supplied with the article, so `powder-doser-ai-session-logs.zip` has to be uploaded with it, and
-Sterling has to approve releasing it first (section 2).
+supplied with the article, so `powder-doser-ai-session-logs.zip` has to be uploaded with it
+(section 2). Sterling approved releasing the logs, and they are on Zenodo (30 Dec 2026).
+
+**Preprint.** The arXiv submission was on hold and was never posted. Sterling asked arXiv to
+withdraw it on 29 December 2026, Utah time (request MOD-124630), and decided on 30 Dec to post
+the paper on ChemRxiv without waiting for arXiv to confirm the withdrawal
+([`../chemrxiv/CHEMRXIV-SUBMISSION.md`](../chemrxiv/CHEMRXIV-SUBMISSION.md)). The cover letter
+says the authors plan to post a preprint on ChemRxiv; change it if the preprint is posted first
+(section 5).
 
 ## 1. Type, title, abstract
 
@@ -39,9 +46,10 @@ supply with the PDF. Rebuild the ZIP after any change to the paper:
 `python3 paper/submission/make_dd_upload.py`.
 
 **Also upload `powder-doser-ai-session-logs.zip`** (43 MB), the logs of 496 Claude Code sessions,
-as Supplementary Information (ESI), in the same transaction. It is not in this repository: it is
-held outside it until Sterling approves releasing it, so `make_dd_upload.py` neither includes nor
-checks it. The paper and cover letter say the logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs -->, and RSC asks for "log files that
+as Supplementary Information (ESI), in the same transaction. It is not in this repository, so
+`make_dd_upload.py` neither includes nor checks it: download it from its Zenodo record,
+[10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443), published under CC BY 4.0 on
+30 Dec 2026 with Sterling's approval. The paper and cover letter say the logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs -->, and RSC asks for "log files that
 include the inputs and outputs" of LLMs.
 
 - **File size: not checked.** Nobody has checked ScholarOne's or *Digital Discovery*'s limit on
@@ -89,8 +97,8 @@ hardware (OpenFlexure).
 Notes: Thoma has published with Jason Hattrick-Simpers (University of Toronto), an indirect
 link only. The paper cites Pearce's work, which is not a conflict. Left out: everyone on the
 *Digital Discovery* editorial and advisory boards, and Sterling's co-authors since 2021.
-Opposed referees: none. This file is public, so consider deleting this table after
-submitting.
+Opposed referees: none. This file is public; Sterling decided on 30 Dec 2026 to leave this
+table here.
 
 ## 5. Statements
 
@@ -99,7 +107,7 @@ submitting.
 | Funding | `This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.` (FundRef: no funder) |
 | Conflicts of interest | `There are no conflicts to declare.` |
 | Data availability | The "Data availability" section of `main.tex`, as printed in `manuscript.pdf` |
-| Preprint | `A preprint of this manuscript has been submitted to arXiv and is awaiting moderation.` Replace with the arXiv identifier once it is announced, in the cover letter too. |
+| Preprint | `We plan to post a preprint of this manuscript on ChemRxiv.` (the cover letter's wording). If it is posted before you submit, give its DOI instead, in the cover letter too. There is no arXiv preprint to declare: the arXiv submission was on hold, never posted, and its withdrawal was requested on 29 Dec 2026 (MOD-124630). |
 | Previously submitted to an RSC journal | No |
 | Generative AI | Declared in the cover letter, the Experimental section and the Acknowledgements (tools, models and dates). The Claude Code session logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs --> |
 | Licences | Hardware CERN-OHL-P-2.0, code MIT, data and documentation CC BY 4.0 (README's "Licenses" table) |

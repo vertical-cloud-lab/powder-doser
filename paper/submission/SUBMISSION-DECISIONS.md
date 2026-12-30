@@ -13,6 +13,26 @@ commit straight to the branch. Then ask `@claude` on PR #97 to implement it.
 The background for most items is the guidelines audit,
 [`GUIDELINES-AUDIT.md`](GUIDELINES-AUDIT.md). **Item 9 is urgent** (credentials in public files). Items 1, 5, 10 and 16 matter most after that.
 
+> **Decided, 30 Dec 2026 (Sterling, PR #240).**
+>
+> - **AI session logs (item 9):** approved for publication. They are published on Zenodo under
+>   CC BY 4.0, with the paper's four authors as creators: version DOI 10.5281/zenodo.25776443,
+>   concept DOI 10.5281/zenodo.25776442. `\sessionlogs` gives the version DOI, and the data
+>   statement cites the record (reference 60).
+> - **Preprint (item 15):** withdraw from arXiv and post on ChemRxiv. The arXiv submission was on
+>   hold and was never posted; Sterling asked arXiv to withdraw it on 29 December 2026, Utah time
+>   (request MOD-124630). Post on ChemRxiv without waiting for arXiv to confirm the withdrawal.
+>   The cover letter now says the authors plan to post a preprint on ChemRxiv. `paper/arxiv/` is
+>   left as it is.
+> - **Acknowledgements:** they stay as written. Sterling: "we don't need permission from Xavier
+>   and Brandon".
+> - **AI and images:** the statement that no images were generated or edited with AI is right. AI
+>   was used only for 3D modelling; the figures show renders of that geometry, which the team
+>   could make itself ("We're just using it for actual 3D modeling. Something we could render
+>   ourselves."). DD's confirmation for AI tools used to create figures does not apply, so the
+>   cover letter's optional confirmation stays commented out.
+> - **Suggested referees (item 16):** they stay where they are, in the public `DD-SUBMISSION.md`.
+
 > **Decided, 29 Dec 2026 (Sterling, issue #239).** Submit to *Digital Discovery* as a regular
 > Full Paper; the arXiv hold doesn't block it. Item 3: the Acceleration Consortium first for
 > Sterling, then BYU. Item 5: CERN-OHL-P-2.0 (hardware), CC BY 4.0 (data), MIT (code). Item 6: no
@@ -240,6 +260,14 @@ submission guides now say the logs are "supplied with the article as a supplemen
 `python3 paper/submission/sync_session_logs.py`. Both guides list the ZIP as an upload; nobody
 has checked the journal's or ChemRxiv's file-size limit.
 
+**Update, later on 30 Dec 2026 (PR #240).** Sterling approved publishing the logs, and the ZIP is
+published on Zenodo under CC BY 4.0 with the four authors as creators
+([10.5281/zenodo.25776443](https://doi.org/10.5281/zenodo.25776443), the version DOI; concept DOI
+10.5281/zenodo.25776442). It is no longer held back. `\sessionlogs` now reads "supplied with the
+article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at
+https://doi.org/10.5281/zenodo.25776443", and the data statement cites the record
+(`Charles2026SessionLogs`, reference 60), as RSC encourages for datasets.
+
 ### 10. Files the paper cites that are not on `main`
 
 **Choose any.** A Zenodo archive of `main` would miss them.
@@ -333,9 +361,12 @@ style example experiment".
 **Choose one.** The manuscript PDFs are already public in the repository, which the
 cover letter discloses.
 
-- [x] Post on arXiv before the journal submission (Sterling, PR #97, 28 Nov 2026; bundle
-  and metadata in [`../arxiv/`](../arxiv/); licence CC BY 4.0)
-- [ ] Post on ChemRxiv at submission
+- [ ] Post on arXiv before the journal submission (Sterling, PR #97, 28 Nov 2026; bundle
+  and metadata in [`../arxiv/`](../arxiv/); licence CC BY 4.0). **Withdrawn:** the submission
+  was on hold and never posted; Sterling asked arXiv to withdraw it on 29 Dec 2026, Utah time
+  (MOD-124630).
+- [x] Post on ChemRxiv (Sterling, PR #240, 30 Dec 2026), without waiting for arXiv to confirm
+  the withdrawal; files and form fields in [`../chemrxiv/`](../chemrxiv/)
 - [ ] No preprint
 
 ### 16. Cover letter
@@ -367,7 +398,8 @@ system. The scouted list is in
 Milad Abolhasani and Joshua Schrier are DD Associate Editors, and Keith A. Brown and
 Schrier have co-authored with you, so check those for conflicts. Names (4–6) in Notes:
 
-**Notes:**
+**Notes:** The six suggested referees are in [`DD-SUBMISSION.md`](DD-SUBMISSION.md), section 4.
+Sterling (30 Dec 2026): leave them there, although the file is public.
 
 ---
 

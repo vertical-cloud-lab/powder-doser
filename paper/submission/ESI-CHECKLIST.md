@@ -44,10 +44,10 @@ Schrier, *Digital Discovery*, 2024, **3**, 447-448). Owners and dates refer to
 
 | | Requirement | Where | Status | Action, owner |
 |---|---|---|---|---|
-| 3.1 | Log files of LLM inputs and outputs, with model names and dates | S15, Table S21, Fig. S11; `powder-doser-ai-session-logs.zip` | 🟡 | Sterling (30 Dec): the logs go with the paper as SI. The ZIP (496 Claude Code sessions, 30 July to December 2026, with an index of each session's starting model and every model that replied) is held outside the repository until Sterling approves releasing it, and has to be uploaded with the paper (`DD-SUBMISSION.md`, section 2). The April to early-July Actions logs expired; their prompts and replies are in the threads (item 9) |
+| 3.1 | Log files of LLM inputs and outputs, with model names and dates | S15, Table S21, Fig. S11; `powder-doser-ai-session-logs.zip` | 🟡 | Sterling (30 Dec): the logs go with the paper as SI. The ZIP (496 Claude Code sessions, 30 July to December 2026, with an index of each session's starting model and every model that replied) is published on Zenodo (10.5281/zenodo.25776443, CC BY 4.0; Sterling approved, 30 Dec), and has to be uploaded with the paper (`DD-SUBMISSION.md`, section 2). The April to early-July Actions logs expired; their prompts and replies are in the threads (item 9) |
 | 3.2 | AI-modelled geometry labelled as such | Figs. 2, S3; Table S3 | ✅ | None |
-| 3.3 | AI tools used for figures: licensed training data, commercial reuse allowed | cover letter | ❌ | Confirm or state not applicable (G18) |
-| 3.4 | No AI-edited photographs | Figs. 1b, 6a | 🟡 | Confirm (G18); if the Fig. 1b logo is blurred, use a plain blur (G14) |
+| 3.3 | AI tools used for figures: licensed training data, commercial reuse allowed | cover letter | ✅ | Not applicable (Sterling, 30 Dec 2026): AI was used only for 3D modelling, and the figures show renders of that geometry, which the team could make itself (`SUBMISSION-DECISIONS.md`) |
+| 3.4 | No AI-edited photographs | Figs. 1b, 6a | ✅ | Confirmed (Sterling, 30 Dec 2026); logos are blurred with a plain Gaussian blur (`paper/v2/brand_blur.py`) |
 
 ## 4. For the data reviewer
 

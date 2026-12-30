@@ -52,10 +52,11 @@ merged. PR #241 has been merged since (`c60b4a1`):
   draft with a reserved DOI for a person to publish; cite that DOI too;
 - not the AI session logs. Sterling (30 Dec): they go with the paper as SI. They are collected,
   redacted, reviewed and packed in `powder-doser-ai-session-logs.zip` (43 MB, 496 Claude Code
-  sessions), which is held outside the repository until Sterling approves releasing it, and they
-  are not part of v1.0.0. The paper, the cover letter, `.zenodo.json` and `README.md` all say the
+  sessions), which Sterling approved releasing: it is published on Zenodo as its own record
+  under CC BY 4.0 (version DOI 10.5281/zenodo.25776443, concept DOI 10.5281/zenodo.25776442,
+  30 Dec 2026), and the logs are not part of v1.0.0. The paper, the cover letter, `.zenodo.json` and `README.md` all say the
   logs are <!-- session-logs -->supplied with the article as a supplementary file (`powder-doser-ai-session-logs.zip`) and archived on Zenodo at <https://doi.org/10.5281/zenodo.25776443><!-- /session-logs -->. That phrase is defined once, as `\sessionlogs` in
-  `paper/ai_session_logs.tex`. If the logs get a Zenodo DOI, add it there, run
+  `paper/ai_session_logs.tex`. To change it, edit it there, run
   `python3 paper/submission/sync_session_logs.py`, which copies the phrase into the Markdown files
   and `.zenodo.json`, and rebuild the PDFs. The draft release "AI session logs archive" (760 MB)
   predates the review and is not the supplementary file.
@@ -69,7 +70,7 @@ v1.0.0: the hardware paper's release (four authors)
 ## Release notes
 
 ```
-The release that accompanies "An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents" (Charles, Mulberry, Winters and Baird; submitted to Digital Discovery, preprint submitted to arXiv). This study used this version.
+The release that accompanies "An open-source powder doser for autonomous alloy discovery, designed by engineers and modelled by AI agents" (Charles, Mulberry, Winters and Baird; submitted to Digital Discovery, preprint to be posted on ChemRxiv). This study used this version.
 
 Changes since v0.1.0:
 - Authors: the four authors of the paper (Sam Charles, Will Mulberry, Luke Winters, Sterling G. Baird). v0.1.0 listed six; Carl Robison and Gage Erickson are thanked in the paper's Acknowledgements.

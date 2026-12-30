@@ -43,13 +43,13 @@ something that is not yet true. "No" means it can wait for revision or is option
 | G9 | Confirm the collection: its exact title and the 13 Nov deadline, from the invitation or call. No public DD page lists it (checked 10 Oct). | cover letter | 14 Oct | Yes |
 | G10 | Cover letter: addressee (Editor-in-Chief or Executive Editor; the Consortium tie), title line, signature | item 16; cover letter | 6 Nov | Yes |
 | G11 | Vet 4-6 suggested reviewers (drop DD Associate Editors and recent co-authors) and collect institutional e-mails | item 16; GUIDELINES-AUDIT R12 | 6 Nov | Yes (entered in ScholarOne) |
-| G12 | ✅ **Done 28 Nov:** arXiv preprint before the journal submission (`paper/arxiv/`). Put the arXiv identifier in the cover letter once it is announced. | item 15; cover letter | 30 Nov | No |
+| G12 | ✅ **Changed 30 Dec:** ChemRxiv instead of arXiv (`paper/chemrxiv/`). The arXiv submission was on hold and never posted; its withdrawal was requested on 29 Dec (MOD-124630), and Sterling posts on ChemRxiv without waiting for arXiv's confirmation. Put the ChemRxiv DOI in the cover letter if it is posted before the journal submission. | item 15; cover letter | 30 Dec | No |
 | G13 | Zenodo: tag `v1.0.0`, archive it, add the version DOI to `Charles2026Release` (DD requires the DOIs by acceptance; the draft says archived at submission) | item 11; `main.tex:413` | 9 Nov | No (yes if the text keeps "at submission") |
 | G14 | Fig. 1b shows a METTLER TOLEDO logo: blur, swap the photo, or leave it to the editor | item 8 | 23 Oct | No |
 | G15 | Commercial comparison table and a "hello world" test in the SI (DD hardware editorial): yes or no | items 12, 13 | 14 Oct | Partly (editorial asks for both) |
 | G16 | Confirm "Jacob" in the 24 July glove-box notes is Jacob J. Lessard | `main.tex:422-425` | 23 Oct | No |
 | G17 | Name the hackathon (POSE 2026, UW Machine Agency) in §2.2, or leave it unnamed | `main.tex:188` | 23 Oct | No |
-| G18 | AI-in-figures confirmation for Fig. 2 (tools trained on licensed data, output reusable commercially), and confirm no photo was edited with AI | GUIDELINES-AUDIT R13; cover letter | 6 Nov | Yes if it applies |
+| G18 | ✅ **Done 30 Dec:** not applicable. AI was used only for 3D modelling; no image was generated or edited with AI (Sterling, `SUBMISSION-DECISIONS.md`) | GUIDELINES-AUDIT R13; cover letter | 6 Nov | No |
 | G19 | ORCID for the submitting author, open-access licence (CC BY or CC BY-NC), £2,200 APC or a BYU agreement | GUIDELINES-AUDIT R14 | 6 Nov | ORCID at revision; APC at acceptance |
 | G20 | Close PR #150 once you're happy with the SI table that replaces it | this session | 14 Oct | No |
 
