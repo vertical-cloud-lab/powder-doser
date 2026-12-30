@@ -79,6 +79,19 @@ In this order. Sam and Sterling are the corresponding authors, as in the paper.
   data are "in its archived release on Zenodo" and that "the version of the code employed for
   this study is version 1.0.0"; the PDF is posted as uploaded, so these must be true first (see
   [`../submission/RELEASE-v1.0.0.md`](../submission/RELEASE-v1.0.0.md)).
+  **If you post before the release** (checked 30 Dec 2026), these parts of the PDF and SI do not
+  hold yet. The concept DOI 10.5281/zenodo.25015652 resolves, but its only version is v0.1.0
+  (9 Dec 2026, six creators), which has none of the paper's data; and `main` does not yet have
+  PR #97's `paper/` folder or the hardware and data licence files.
+  - Data availability: the data "in its archived release on Zenodo", the code "at the same
+    repository and release", "version 1.0.0", and reference 59's "this study used version 1.0.0".
+  - Data availability: CERN-OHL-P-2.0 and CC BY 4.0 and "the repository's README says which files
+    each license covers" (`main` has only the MIT `LICENSE`).
+  - Every file under `paper/` that the PDF or SI names (4 sentences in the main text and 15 in the
+    SI, for example `paper/figures/data/doses_all.csv` and `paper/v2/`). They are public on PR
+    #97's branch, not on `main`.
+  - The project page resolves, but it is built from `main`, so it still shows the 24 Nov Fig. 2
+    ("April to November 2026").
 - [ ] `python3 paper/chemrxiv/make_chemrxiv.py --check` passes.
 - [ ] If the paper has been submitted to *Digital Discovery*, tell the journal about the preprint
   and give its DOI.
