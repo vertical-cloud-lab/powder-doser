@@ -1,0 +1,15 @@
+{
+ "mounting_plate_gears_flat": {
+  "source": "stl/mounting-plate-as-exported.stl (Onshape Mounting plate, Part Studio 1, microversion 02734c8f4dd1f49dc126f29b)",
+  "orientation": "rotated -90 deg about Y, as on 2026-11-13: the hinge axis and both 28T gears' axes vertical, the -X gear face and the plate's -X edge on the bed",
+  "extent_mm": [
+   54.72,
+   149.46,
+   108.2
+  ],
+  "on_bed_mm2": 1238.8,
+  "overhang_45_mm2": 3167.7,
+  "volume_cm3": 91.489,
+  "watertight": true
+ }
+}
