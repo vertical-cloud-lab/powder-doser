@@ -1,0 +1,118 @@
+id,doc,line,paper_text,quantity,paper_value,recomputed_value,status,rawest_source,method,notes
+B01,si.tex,58,NEMA-11 ... (11HS18-0674S) & 1 & 14,stepper price (USD),14,13-15 (midpoint 14),match,hardware/vibration-motor-and-solenoid.md item 10,read vendor table,10 N*cm as in hardware/vendor-files/stepperonline-11hs18-0674s/SPECS.md; the current StepperOnline URL in cad/full-assembly/BOM.md says 9.5 N*cm
+B02,si.tex,59,Pololu Tic T500 ... & 1 & 33,Tic T500 price,33,32.95,rounding,hardware/vibration-motor-and-solenoid.md item 11,read vendor table,
+B03,si.tex,60,Pololu 33 V shunt regulator & 1 & 15,shunt price,15,14.95,rounding,hardware/vibration-motor-and-solenoid.md item 18,read vendor table,
+B04,si.tex,61,"12 V push-pull solenoid, JF-0530B type & 1 & 7.50",solenoid price,7.50,7.50,match,hardware/vibration-motor-and-solenoid.md item 4,read vendor table,"hardware doc and config.py docstring still call #412 a 5 V solenoid; cad/full-assembly/BOM.md and commit 2dd6bd4 say 12 V (stale comments, not a paper error)"
+B05,si.tex,62,DRV8871 ... & 1 & 7.50,DRV8871 price,7.50,7.50,match,hardware/vibration-motor-and-solenoid.md item 5,read vendor table,
+B06,si.tex,63,ERM coin vibration motor & 1 & 1.95,ERM price,1.95,1.95,match,hardware/vibration-motor-and-solenoid.md item 2,read vendor table,
+B07,si.tex,64,DRV2605L ... & 1 & 7.95,DRV2605L price,7.95,7.95,match,hardware/vibration-motor-and-solenoid.md item 1,read vendor table,
+B08,si.tex,65,MG996R-class metal-gear servo (tilt) & 2 & 24,servo line price,24 (for 2),no vendor record,untraceable,"git show 2dd6bd4 (previous row: qty 1, $12)",git history,"24 is the line total for two ($12 each); the total only works that way (as a per-unit price the total is 209.90). The Price column mixes line and unit prices; hardware/ has no MG996R price or link (cad/full-assembly/BOM.md links a Kenyan retailer, no price)"
+B09,si.tex,66,"Fasteners (M3), bulk capacitors & --- & 5",fastener + capacitor line,5 (M3 only),8.19 pro rata for the 52 fasteners of Table S2 alone; 112.98 for the smallest McMaster pack of each of the 12 part numbers,mismatch,cad/full-assembly/components/mcmaster/catalog_rows.json (McMaster catalog rows read 2 Oct 2026),check_cost_build.py section 5,"Label says M3 but Table S2 also needs 6 #10 wood screws, 2 M5x45, 2 M5 locknuts, 4 M2.5x8; capacitors not priced anywhere. Small in pro-rata terms (+$3.19), large at pack prices (+$108)"
+B10,si.tex,69,Raspberry Pi Pico W & 1 & 6,Pico W price,6,no vendor record in repo,untraceable,-,grep hardware/,Matches Raspberry Pi list price (general knowledge); hardware/ BOM is for a Pi Zero 2 W
+B11,si.tex,70,Waveshare Pico-2CH-RS232 ... & 1 & 9 & Waveshare 19979,RS-232 board price and SKU,9; SKU 19979,"SKU 19979 confirmed; web price $6.99 (waveshare.com, read 2027-01-01)",untraceable,waveshare.com/pico-2ch-rs232.htm (not in repo),web fetch,"$9 not recorded in repo; current price is lower, so the total would fall"
+B12,si.tex,71,"Mean Well GST60A12-P1J ... supply, cord, and pigtail & 1 & 26",PSU+cord+pigtail,26,18.60+5+2.50 = 26.10,rounding,"hardware/vibration-motor-and-solenoid.md items 13, 13a, 13b",check_cost_build.py,
+B13,si.tex,72,Pololu D24V22F5 ... & 1 & 19,buck price,19,18.95,rounding,hardware/vibration-motor-and-solenoid.md item 15,read vendor table,
+B14,si.tex,73,Headers and wiring & --- & 10,headers/wiring,10,no record,untraceable,git show 2dd6bd4,git history,"Was ""Breadboard/protoboard, headers, wiring"" $10 before 2dd6bd4; the breadboard that the caption says can replace the PCB is now not priced"
+B15,si.tex,75,"Total, single-channel platform & approx 185",BOM total,~185,185.90 (printed prices); 185.85 (unrounded vendor prices),rounding,paper/si.tex Table S1 + hardware/vibration-motor-and-solenoid.md,check_cost_build.py section 1,"Both sums round to 186, not 185 (truncated). Mock review r3 already noted 185.90"
+B16,si.tex,40,Prices are single-unit US dollars as of September 2026,price date,Sept 2026,hardware/ prices dated 2026-Q2; no Sept 2026 price record,untraceable,"hardware/vibration-motor-and-solenoid.md (""as of 2026-Q2"")",read,"Table set in commit 2dd6bd4 (25 Sep 2026) citing issue threads #115, #128 (not read)"
+B17,si.tex,41,vendor links are kept in hardware/ in the repository,vendor links,all items,"no link in hardware/ for Pico W, Waveshare board, MG996R servos",overstatement,hardware/vibration-motor-and-solenoid.md,check_cost_build.py section 1 (bom-trace),Wording only; the MG996R link is in cad/full-assembly/BOM.md
+B18,si.tex,48,about 260 g of PLA per channel,PLA mass,260 g,no record (earlier draft: 350 g),untraceable,DESIGN-LOG.md e150/e156 (partial masses only),grep; git show 2dd6bd4,"Only partial masses in repo: auger ~67 g (1,680 g/25 augers, 0.6 mm nozzle), mounting plate + gears 66 g"
+B19,si.tex,49,under $10,PLA cost,< $10,260 g x ~$20/kg ~ $5 (assumed PLA price),untraceable,-,arithmetic with an assumed price,Plausible; no PLA price in repo
+B20,si.tex,50,"A&D HR-100A, 0.1 mg readability",balance readability,0.1 mg,0.1 mg,match,hardware/test-module/firmware/config.py comment,read,maker spec not re-checked
+M01,si.tex,83,25 line items,line items,25,25,match,cad/full-assembly/BOM.md (from assembly_bom.py),check_cost_build.py section 2,
+M02,si.tex,83,11 printed parts,printed pieces,11,11 pieces (9 line items),match,cad/full-assembly/BOM.md,check_cost_build.py,Caption mixes line items (25) with piece counts (11+4+52+1 = 68); wording
+M03,si.tex,83,4 purchased parts,purchased pieces,4,4 (3 line items),match,cad/full-assembly/BOM.md,check_cost_build.py,
+M04,si.tex,83,52 fasteners,fastener pieces,52,52,match,cad/full-assembly/BOM.md,check_cost_build.py,
+M05,si.tex,83,one board supplied by the user,board,1,1,match,cad/full-assembly/BOM.md,check_cost_build.py,
+M06,si.tex,89-113,"Table S2 rows (No., Qty, Type, McMaster PN, Step)",25 rows,as printed,all 25 rows identical,match,cad/full-assembly/BOM.md,check_cost_build.py section 2,summary-level source (BOM.md is generated from the CAD assembly by assembly_bom.py)
+M07,si.tex,124,shows the build in 19 steps,assembly steps,19,19,match,cad/full-assembly/BOM.md build steps,check_cost_build.py,"also main.tex:390, si.tex:332"
+M08,main.tex,201,with the 13 main parts numbered,numbered parts in Fig. 1b,13,13,match,main.tex caption item numbers vs BOM.md,check_cost_build.py,
+M09,si.tex,141,the CAD assumes 38 mm,board thickness,38 mm (1.5 in),38 mm (1.5 in = 38.1 mm),match,cad/full-assembly/BOM.md item 1,read,"also si.tex:89, 319"
+C01,si.tex,136,"0.2 mm layers, four perimeters, 25% infill",print settings,0.2 mm / 4 perimeters / 25%,"no record for the tested parts; recorded slices (PR #181) used 3 walls, 25% infill",untraceable,"DESIGN-LOG.md e150 (3 walls, 25%), e156 (0.24 mm, 3 walls, 25%)",grep,"Also main.tex:398. The only recorded slices in the repo used 3 walls, not 4"
+C02,si.tex,137,nozzle of 0.4 mm or smaller; 0.6 mm nozzle spoiled the flight,nozzle,<=0.4 mm,team record: 0.4 mm at most,match,DESIGN-LOG.md e156 (issue #193),read,also si.tex:227-229
+C03,si.tex,142,14-tooth pinion ... 28-tooth gears (2:1),tilt gear teeth/ratio,"14, 28, 2:1","14 T (BOM.md), 28 T (DESIGN-LOG e150), 28/14 = 2; firmware PLATE_GEAR_RATIO = 2.0",match,hardware/test-module/firmware/main_three_phase.py; cad/full-assembly/BOM.md,check_cost_build.py,
+C04,si.tex,150,44-tooth gear meshes with the stepper pinion (2.2:1),auger gear,"44 T, 20 T, 2.2:1",44 teeth counted on STL; AUGER_GEAR_RATIO = 44/20 = 2.2,match,cad/full-assembly/components/fusion/threaded-auger-final.stl; main_three_phase.py,measure_auger_stl.py; check_cost_build.py,"also si.tex:147, 202, 204; main.tex:191, 398"
+C05,si.tex,168,fill an auger with about 50 g of table salt,fill mass,about 50 g,no record,untraceable,-,-,
+C06,si.tex,169,"tilt it to 22.5 deg, six single revolutions at 30 rpm (protocol C)",protocol C settings,"22.5 deg, 6 rev, 30 rpm",setting 45 -> 22.5 deg tube; ROTATION_RPM = 30; 6 per tilt (Table protocols),match,hardware/test-module/firmware/powder_battery.py,check_cost_build.py,
+C07,si.tex,171,each revolution delivered 146 +/- 11 mg,salt mg/rev at 22.5 deg,146 +/- 11,146 +/- 11 (table),summary-only,paper/v2/tables/table_open_loop.md,read,raw data left to the open-loop auditor
+C08,si.tex,173,all six 1 g salt doses within +/-5%; 23 of 24 ... median of 27 s,closed-loop/stepped-tilt,6/6; 23/24; 27 s,-,not-checked,-,-,left to the closed-loop and stepped-tilt auditors; 27 s also at si.tex:381
+C09,si.tex,247,read from the Pico's flash on 29 September 2026,config.py provenance,29 Sep 2026,29 Sep (commit a10a647),match,hardware/test-module/firmware/PROVENANCE.md,read,
+C10,si.tex,248,Every signal uses GP0-GP15,GPIO range,GP0-GP15,"GPIOs 0,1,2,4,5,10-15",match,hardware/test-module/firmware/config.py,check_cost_build.py section 3,
+P01,si.tex,255,GP0 I2C0 SDA -> DRV2605L SDA,pin,GP0,PIN_I2C_SDA = 0,match,"config.py (sha256 69a463bb..., PR #166 a10a647)",check_cost_build.py,
+P02,si.tex,256,GP1 I2C0 SCL -> DRV2605L SCL,pin,GP1,PIN_I2C_SCL = 1,match,config.py,check_cost_build.py,
+P03,si.tex,257,"GP14 Digital out, high -> DRV2605L EN",pin,GP14 high,"PIN_HAPT_EN = 14; main.py _out(PIN_HAPT_EN, 1)",match,config.py; main.py,check_cost_build.py,
+P04,si.tex,258,GP2 PWM 50 Hz -> Tilt servo 2,pin,"GP2, 50 Hz",PIN_SERVO_SIG2 = 2; freq=50,match,config.py; main.py,check_cost_build.py,
+P05,si.tex,259,GP15 PWM 50 Hz -> Tilt servo 1 (pulses 500-2400 us),pin,"GP15, 500-2400 us",PIN_SERVO_SIG = 15; 500/2400 us; freq=50,match,config.py; main.py,check_cost_build.py,config.py comments name HD-1810MG servos; paper/BOM say MG996R-class (stale comment)
+P06,si.tex,260,"GP4 UART1 TX, 9600 baud -> Tic RX",pin,"GP4, UART1, 9600",PIN_TIC_TX = 4; TIC_UART_ID = 1; TIC_BAUD = 9600,match,config.py,check_cost_build.py,
+P07,si.tex,261,GP5 UART1 RX <- Tic TX,pin,GP5,PIN_TIC_RX = 5,match,config.py,check_cost_build.py,
+P08,si.tex,262,GP10 PWM 20 kHz -> DRV8871 IN1,pin,"GP10, 20 kHz","PIN_SOL_IN1 = 10; freq=20_000 (main.py, main_three_phase.py)",match,config.py; main.py,check_cost_build.py,
+P09,si.tex,263,GP11 Digital out -> DRV8871 IN2,pin,GP11,PIN_SOL_IN2 = 11,match,config.py,check_cost_build.py,
+P10,si.tex,264,"GP12 UART0 TX, 19200 baud, 8N1 -> board TXD",pin,"GP12, UART0, 19200 8N1",PIN_SCALE_TX = 12; SCALE_UART_ID = 0; 19200/8/none/1,match,config.py,check_cost_build.py,
+P11,si.tex,265,GP13 UART0 RX <- board RXD,pin,GP13,PIN_SCALE_RX = 13,match,config.py,check_cost_build.py,
+P12,si.tex,266,"3V3 -> RS-232 board supply (3.3 V, not 5 V)",power,3V3,config.py: power the module from 3V3 (NOT 5 V),match,config.py comment,check_cost_build.py,
+C11,si.tex,271,MicroPython (version 1.22 or later),firmware version,>=1.22,"main.py docstring ""MicroPython 1.22+""; rig logs show v1.28.0",match,hardware/test-module/firmware/main.py; data/opt/production-salt/zero/*.log,check_cost_build.py,"requirement asserted by the firmware, not tested on 1.22"
+C12,si.tex,278,mpremote fs cp config.py tic.py scale.py drv2605.py dosing.py main.py,files needed by main.py,6 files,"main.py imports config, dosing, drv2605, scale, tic",match,main.py,check_cost_build.py,
+C13,si.tex,281,"commands h, s, r, t, a, !",CLI commands,h s r t a !,all six handled in main.py Rig.handle,match,main.py,check_cost_build.py,
+C14,si.tex,285,"Tic 9600 baud, 0.67 A, 1/8 microstepping, 200 full steps, 8 microsteps",Tic settings,9600; 8; 200,TIC_BAUD 9600; STEPPER_MICROSTEPS 8; STEPPER_FULL_STEPS_REV 200; 670 mA in comment,match,config.py,check_cost_build.py,
+C15,si.tex,288,"balance 19200 baud, 8 data bits, no parity",scale serial,19200 8N1,"SCALE_BAUD 19200, BITS 8, PARITY 0",match,config.py,check_cost_build.py,
+C16,si.tex,291,default channels use GP0/GP1 and GP4/GP5,Waveshare defaults,"GP0/1, GP4/5",config.py comment says the same,summary-only,config.py comment,read,Waveshare wiki not checked
+C17,si.tex,301,"v1 4-12 Aug, v2 20-21 Aug, v3 3-15 Sep",battery version dates,as printed,"data/battery folder dates 0804-0812, 0820-0821, 0903-0915",match,data/battery/ folder names; PROVENANCE.md,ls,
+C18,si.tex,305,The protocol settings were the same in all three,battery constants,same,"TILTS_DEG, ROTATION_RPM, SPEED_*, TAP_TILTS etc. identical in v1, v2, v3",match,"powder_battery_v1.py, _v2.py, powder_battery.py",grep + hash of constant lines,only the module-level constants compared
+K01,si.tex,420,"$52,442 (2009)",Quantos purchase,"52,442","52,442.00 (signed 2009-09-16)",match,USAspending award W81XWH09P0848 (api.usaspending.gov),API read 2027-01-01,description QUANTOS DOSING SYSTEM
+K02,si.tex,420,"$72,900 (2012)",QB5 purchase,"72,900","72,900.25 (2012-02-03)",rounding,USAspending W81XWH12F0057,API,
+K03,si.tex,420,"$43,665 (2014)",FDA dosing system,"43,665","43,664.57 (2014-08-29)",rounding,USAspending HHSF223201400712P,API,"base and all options 49,760.57; obligated 43,664.57"
+K04,si.tex,420,"$78,255 (2021)",XPR purchase,"78,255","78,254.52 (2021-08-18)",rounding,USAspending 140G0221P0220,API,
+K05,si.tex,434,"$30,120 (2019)",Chemspeed GDU-P,"30,120","30,120.00 (2019-09-23)",match,USAspending 75F40119P10695,API,description includes BUILT-IN BALANCE
+K06,main.tex,176,"US$43,665-78,255 (2009-2021)",METTLER range,"43,665-78,255; 2009-2021","43,665-78,255; 2009-2021",match,paper/references.bib + USAspending,check_cost_build.py section 4,also main.tex:392
+K07,main.tex,392,"US$30,120 for a Chemspeed dispensing unit that adds to an existing platform",Chemspeed price,"30,120","30,120",match,USAspending 75F40119P10695,API,
+K08,main.tex,145,commercial dosing systems cost tens of thousands of dollars,commercial price scale,tens of thousands,"30,120-78,255",match,USAspending (5 awards),check_cost_build.py,also main.tex:191
+K09,main.tex,392,the difference is more than two orders of magnitude,price ratio,>100x,"150.6x (30,120/200) to 421x (78,255/185.90)",match,USAspending; Table S1,check_cost_build.py section 4,"Falls to ~99x for the Chemspeed unit if fasteners are bought as the smallest McMaster packs (30,120/303.88)"
+K10,main.tex,145,cost under $200 plus an analytical balance,doser cost,< $200,185.90 + PLA (<10) < 195.90 on the paper's own table; 189.09 + PLA with fasteners pro rata; ~294-304 with the smallest McMaster packs,overstatement,Table S1; cad/full-assembly/components/mcmaster/catalog_rows.json,check_cost_build.py sections 1 and 5,Holds only with fasteners costed pro rata (margin of a few dollars); abstract also omits that the PCB (or the breadboard replacing it) is excluded
+K11,main.tex,178,"built ... for under $200, plus an analytical balance",doser cost,< $200,as K10,overstatement,as K10,check_cost_build.py,same issue as K10
+K12,main.tex,191,"The parts cost under $200 for a single channel, excluding the balance",doser cost,< $200,as K10,overstatement,as K10,check_cost_build.py,same issue as K10
+K13,main.tex,392,"costs under $200 in single quantities, excluding the balance ... and the custom circuit board",doser cost,< $200,"as K10; ""single quantities"" of McMaster fasteners = packs (+$108)",overstatement,as K10,check_cost_build.py,same issue as K10; breadboard no longer priced
+K14,main.tex,427,for under $200 plus a balance,doser cost,< $200,as K10,overstatement,as K10,check_cost_build.py,same issue as K10
+K15,si.tex,448,"Under $200, excluding the balance and the circuit board",doser cost,< $200,as K10,overstatement,as K10,check_cost_build.py,same issue as K10
+K16,main.tex,191,a $6 Raspberry Pi Pico W,Pico W price,$6,$6 (Table S1),untraceable,-,-,see B10
+K17,main.tex,176,research-grade performance at 1-10% of the commercial price,OSH cost fraction,1-10%,-,not-checked,Pearce2020Economic etc.,-,literature claim; not verified (see FINDINGS)
+K18,si.tex,418,From 4 mg (USP minimum weight); up to 320 g; readability 2 ug; 30 containers; 250 doses per head,METTLER specs,as printed,-,not-checked,mt.com page,web fetch blocked (bot check),
+K19,si.tex,424,"up to 32 powders into up to 288 vessels; ""Lower milligram range""",CHRONECT specs,32; 288,"32; 288; ""lower milligram range""",match,axelsemrau.de/en/productdetails/chronect-xpr,web fetch 2027-01-01,
+K20,si.tex,431,up to 48 solids with its storage extension; Milligrams to 20 g; balance resolution 10 ug,Chemspeed specs,48; mg-20 g; 10 ug,48; milligrams to 20 g; 10 ug,match,chemspeed.com/crystal-powderdose,web fetch 2027-01-01,"page also says ""54 solid dispensing containers in total with the Storage Extension"""
+K21,si.tex,346,None of the three makers publishes a price,price availability,none,"Axel Semrau and Chemspeed pages: no price (""Get an offer"")",match,maker pages,web fetch,METTLER page not read
+K22,si.tex,373,mean dose within 3 mg of the target for six of the seven powders,Powder Ranger accuracy,<=3 mg,max |mean error| 3.2 mg (starch 500 mg -3.2; phenylbutazone 100 mg +3.2),rounding,github.com/the-matter-lab/powder_ranger @5b5e9b8 manuscript_data/dosing_organized.csv,recomputed means,"also main.tex:176, si.tex:440; ""within about 3 mg"" or ""3.2 mg"" would be exact"
+K23,si.tex,374,"coumarin's was 24, 4, and 11 mg off at 100, 300, and 500 mg",coumarin errors,"24, 4, 11","23.9, 4.3, 11.4",match,dosing_organized.csv,recomputed,"si.tex:440 ""4-24 mg"""
+K24,si.tex,373,At targets of 50-500 mg,Powder Ranger targets,50-500 mg,"0.05 (phenylbutazone), 0.1, 0.3, 0.5 g",match,dosing_organized.csv,read,
+K25,si.tex,376,13 s at 20 mg and 62 s at 1 g,Powder Ranger times,13; 62,13.0; 62.2 (10 doses each),match,manuscript_data/timetests.csv,read,also si.tex:439
+K26,si.tex,441,"CA$7,657.53 ... CA$6,741 weigh cell ... CA$86.83 dosing head; CA$1,500 or less",Powder Ranger costs,as printed,not in repo or README,untraceable,Zhang2026PowderRanger preprint,-,weigh cell = 88% of total; internally consistent
+K27,si.tex,438,21-vial plates in under 25 min each,Powder Ranger throughput,21; <25 min,-,untraceable,preprint,-,
+K28,si.tex,365,(US$300 and 10 h to reproduce),auger-module cost/time,300; 10 h,not in the module README,untraceable,Pelkie2025Democratizing preprint,-,
+K29,si.tex,442,Open (MIT),Powder Ranger licence,MIT,"MIT (README, LICENSE)",match,powder_ranger README,web fetch,
+K30,si.tex,449,"Open (CERN-OHL-P-2.0, MIT)",this work licence,"CERN-OHL-P-2.0, MIT",LICENSE-HARDWARE.txt: CERN-OHL-P v2; LICENSE: MIT,match,LICENSE-HARDWARE.txt; LICENSE,read,
+K31,si.tex,446,"Tested at 50 mg to 2 g, and at 8 g for atomizer charges",tested range,50 mg-2 g; 8 g,consistent with main.tex:427 (7.993 g for 8 g),match,main.tex,consistency,Al 4047 targets not checked
+K32,si.tex,447,1 g within +/-5% on 7 of 13 powders; all 20 ... 11 within +/-1 mg,accuracy summary,7/13; 20/20; 11,"consistent with main.tex:145, 427",match,main.tex,consistency only,data left to other auditors
+K33,si.tex,380,median of 52 s at 50 mg and 185 s at 1 g ... 27 s ... 47 s,times,52; 185; 27; 47,"main.tex:338 (52, 185); main.tex:353 (47 s); si.tex:174 (27 s)",match,main.tex,consistency only,
+K34,si.tex,450,Printing under 24 h,print time,< 24 h,no record of a full-set print time,untraceable,DESIGN-LOG.md e150 (mounting plate 95 min),grep,also main.tex:390
+D01,main.tex,189,25 mm outer diameter,tube OD,25 mm,25.0 mm,match,threaded-auger-final.stl,measure_auger_stl.py,also main.tex:398
+D02,main.tex,189,21 mm bore,bore,21 mm,21.0 mm,match,threaded-auger-final.stl,measure_auger_stl.py,
+D03,main.tex,189,250 mm long,length,250 mm,250.0 mm,match,threaded-auger-final.stl,measure_auger_stl.py,
+D04,main.tex,189,Along the third of its length nearest the outlet,flighted fraction,1/3,83.8/250 = 0.335,match,threaded-auger-final.stl,measure_auger_stl.py,
+D05,main.tex,189,10.4 mm pitch,flight pitch,10.4 mm,10.42 mm,match,threaded-auger-final.stl,measure_auger_stl.py,also main.tex:398
+D06,main.tex,189,an 8 mm central core,core,8 mm,8.0 mm,match,threaded-auger-final.stl,measure_auger_stl.py,
+D07,main.tex,191,so 45 deg of tilt is 90 deg at the servo,tilt gearing,2:1,PLATE_GEAR_RATIO 2.0; setting 90 -> 45 deg,match,main_three_phase.py; powder_battery.py,check_cost_build.py,
+D08,main.tex,191,The hinge axis runs about 12 mm behind the outlet,hinge offset,about 12 mm,not found,untraceable,CAD assembly (not measured),grep,
+D09,main.tex,191,test protocols used tilts of 0-45 deg,tilt range,0-45,battery 0/22.5/45; three-phase 45/22.5/0,match,powder_battery.py,check_cost_build.py,
+D10,main.tex,191,repeated doses ... started at 60 deg,stepped-tilt start,60 deg,"BULK_TILTS = (60, 55, 50, 45, 40)",match,hardware/test-module/firmware/three_phase_tilt_trials.py,grep,
+D11,main.tex,191,one attempt to clear a clog went to 75 deg,max tilt used,75 deg,60 and 75 deg tilts (issue #186),summary-only,DESIGN-LOG.md (issue #186 entry),grep,
+D12,main.tex,191,ran in a bench test in June 2026,ERM bench test,June 2026,-,not-checked,-,-,
+D13,main.tex,398,"single-start flight, 0.5 mm thick",flight thickness,0.5 mm,0.52 mm,match,threaded-auger-final.stl,measure_auger_stl.py,
+D14,main.tex,398,run along the 83 mm nearest the outlet,flighted length,83 mm,83.8 mm,match,threaded-auger-final.stl,measure_auger_stl.py,auger_comparison.csv says 0-83 mm
+D15,main.tex,398,tapers to a 3 mm exit hole,exit hole,3 mm,3.0 mm,match,threaded-auger-final.stl,measure_auger_stl.py,
+D16,main.tex,398,A 44-tooth gear (module 1) ... 78-88 mm from the outlet,gear,"44 T, m1, 78-88 mm","44 teeth, tip 46.0 mm -> m 1.0, 78.3-88.3 mm",match,threaded-auger-final.stl,measure_auger_stl.py,
+D17,main.tex,398,augers printed on a Bambu Lab H2D and caps on an A1 mini,printers,H2D; A1 mini,same,summary-only,DESIGN-LOG.md (issue #134 entry),grep,
+D18,main.tex,398,"first AI-modelled geared auger: flight along its whole length, four loading slots, 16:48 (3:1)",AI auger,"16:48, 3:1, 4 slots","48/16 = 3; auger_comparison.csv: 16 T, 48 T, four slots",summary-only,paper/figures/data/auger_comparison.csv (from branch copilot/add-new-auger-design),arithmetic,branch files not re-read
+D19,main.tex,398,two MG996R-class servos ... 12 V push-pull solenoid ... HR-100A,purchased parts,as listed,consistent with Table S1 and BOM.md,match,cad/full-assembly/BOM.md,read,config.py docstring still says HD-1810MG and 5 V solenoid (stale)
+D20,main.tex,408,read over RS-232 through an SP3232 transceiver board,transceiver,SP3232,SP3232EEN (config.py; waveshare.com),match,config.py,read,
+D21,main.tex,408,"the battery's three tilts are tube angles of 0, 22.5, and 45 deg",tilt conversion,0/22.5/45,"[0,45,90]/2",match,powder_battery.py,check_cost_build.py,
+D22,main.tex,408,(3.94 against 4.00 s),protocol-D period,3.94 vs 4.00 s,4.00 = 60/15 rpm; 3.94 only in a README,summary-only,paper/figures/rate_eda/README.md,check_cost_build.py,autocorrelation not recomputed
+D23,main.tex,408,Gerber files are in the repository (hardware/PCBs/),Gerbers,present,POWDER_DOSER_V2.zip contains Gerber_*.G?? files,match,hardware/PCBs/POWDER_DOSER_V2.zip,unzip -l,
+D24,main.tex,390,print in under 24 h on a consumer printer,print time,< 24 h,-,untraceable,-,-,see K34

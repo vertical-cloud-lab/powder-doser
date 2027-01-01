@@ -1,0 +1,184 @@
+paper/si.tex:15: [no] \hypersetup{hidelinks}% no boxes around links
+paper/si.tex:40: [every,only] needs only once whatever its number of channels, and Table~\ref{tbl:mechbom} lists every mechanical part and fastener. Prices are single-unit US
+paper/si.tex:51: [most] which most laboratories already own.}
+paper/si.tex:87: [no] No. & Part & Qty & Type & Source & Step \\
+paper/si.tex:122: [every] download each one. Fig.~\ref{fgr:exploded} shows every part of the mechanical
+paper/si.tex:130: [every] Table~\ref{tbl:print} gives the print orientations, Table~\ref{tbl:pins} every
+paper/si.tex:138: [most] orientations of Table~\ref{tbl:print}. Most parts need support material. Print the
+paper/si.tex:144: [so] with M5 screws and locknuts, so that the servo pinions mesh with the plate's
+paper/si.tex:149: [so] onto the tube from the outlet end, lower the auger onto the plate so that its
+paper/si.tex:152: [so] The collar's ears rest against the raised stop on its base, so the collar
+paper/si.tex:154: [so] \item \textbf{Solenoid} (step 18): screw the solenoid to the tap collar so that
+paper/si.tex:163: [no] and screw the cap back on. There are no loading slots; the tube is its own
+paper/si.tex:168: [first] \item \textbf{First test (``hello world''):} fill an auger with about 50~g of
+paper/si.tex:173: [all] three-phase settings (protocol~G): all six of our 1~g salt doses finished within
+paper/si.tex:182: [every] \caption{Printed parts of the current doser and their design files. Every part
+paper/si.tex:183: [most] except the tap-collar base and the auger brackets was modelled by the team in Fusion~360, most of them
+paper/si.tex:227: [every] new dosers (issue \#193, 17 November 2026). Print every part with a nozzle of
+paper/si.tex:238: [only] Auger & Upright, threaded (cap) end up; organic supports on the build plate only, up to the face of the gear \\
+paper/si.tex:248: [every,so] 29 September 2026; now in \texttt{hardware/test-module/firmware/}). Every signal uses GP0--GP15, so the same
+paper/si.tex:281: [all] and takes one-line commands over USB serial, among them \texttt{h} (help, which lists them all), \texttt{s} (state),
+paper/si.tex:288: [no] \item Set the balance's serial output to 19200 baud, 8 data bits, no parity, or
+paper/si.tex:301: [all] script ran in three versions, which are all in the folder with their pre-flight checks: version~1
+paper/si.tex:305: [all] \texttt{scripts/}. The protocol settings were the same in all three. Version~2 added corrections
+paper/si.tex:306: [no] for balance drift and shocks (readings taken while no actuator moved, before and after each
+paper/si.tex:311: [every] that every run logged. Pull requests \#100 and \#166 give these steps in more detail.
+paper/si.tex:316: [every] \caption{Every mechanical part of the doser. Exploded view of the current design with every item of its mechanical
+paper/si.tex:345: [only] dosers, using only what their makers publish, and beside the open-source Powder
+paper/si.tex:346: [none] Ranger. None of the three makers
+paper/si.tex:347: [so] publishes a price, so the price column gives what US federal buyers paid, from
+paper/si.tex:356: [first] nanocomposites.\cite{HernandezdelValle2024Pellet} The first relies on a
+paper/si.tex:358: [so] rather than powders, so neither is a direct counterpart of the doser. Three
+paper/si.tex:359: [because] recent designs are closer, because they meter powder with a screw. SALSA, a
+paper/si.tex:364: [so] interchangeable dispensing head so that each powder can have its own parts
+paper/si.tex:376: [no] between almost no flow and steady dosing. Doses of sodium bicarbonate took a
+paper/si.tex:378: [because] its target. Our times are not directly comparable, because the powders,
+paper/si.tex:406: [no] gives no figure. Prices are US federal purchases from USAspending.gov award
+paper/si.tex:420: [no] & No published price. Paid: \$52,442 (2009),\cite{USAspendingQuantos2009} \$72,900 (2012),\cite{USAspendingQB52012} \$43,665 (2014),\cite{USAspendingFDADosing2014} \$78,255 (2021)\cite{USAspendingXPR2021}
+paper/si.tex:425: [no] & ``Lower milligram range''; no figures
+paper/si.tex:427: [no] & No published price; no purchase record found
+paper/si.tex:434: [no] & No published price. A Chemspeed gravimetric solid-dispensing unit for an existing platform: \$30,120 (2019)\cite{USAspendingGDUP2019}
+paper/si.tex:441: [all] & CA\$7,657.53 in all, of which CA\$6,741 is the weigh cell and CA\$86.83 the dosing head; CA\$1,500 or less estimated with a cheaper balance
+paper/si.tex:447: [all] & 1~g within $\pm$5\% on 7 of 13 powders; 2~g of AlSi10Mg: all 20 completed doses within $\pm$5\%, 11 within $\pm$1~mg
+paper/si.tex:467: [so] to the outlet third. The tested auger follows that design, so the team's own
+paper/si.tex:479: [all] chamfer. All are parametric OpenSCAD models (\texttt{cad/ai-modeled/auger-geared/} in the
+paper/si.tex:480: [no] repository) written by AI coding agents under human review; no conventional CAD
+paper/si.tex:483: [only] 10.4~mm pitch and covers only the third of the tube nearest the outlet, the tube
+paper/si.tex:501: [most] with marked-up screenshots. Most replies started a new agent session, with a
+paper/si.tex:503: [most] (Table~\ref{tbl:designlog}), fitted them, and ran powder through most of the
+paper/si.tex:512: [first] \item mating parts and their files (the first auger for the bracket, pull
+paper/si.tex:523: [first,no] \item checks to run first (no interference and no floating bodies, issue~\#65).
+paper/si.tex:525: [all] Material was rarely stated, and all parts were printed in PLA.
+paper/si.tex:527: [no] We wrote no formal acceptance criteria but applied four in practice. The agent's
+paper/si.tex:532: [because] example, became the main design after a bench test (issue~\#48). Because each
+paper/si.tex:556: [better] review, worked better. (a--c) The same request (issue~\#104, 22 June 2026) given to
+paper/si.tex:558: [first] rendered from the same viewpoint. For CADSmith and Zoo, the coding agent first
+paper/si.tex:559: [first] split the request into per-part prompts; for Zoo it wrote 11. (d--f) The tap collar from the coding agent (first
+paper/si.tex:580: [first] Parts that do not fit together & Whole-module prompts; first tap collar; bracket with unconnected plates (Fig.~\ref{fgr:v2cadcompare}a--d) & Asking for one part at a time, with interfaces listed \\
+paper/si.tex:581: [every] Unrequested changes & Fixing one defect altered an unrelated feature & Full re-inspection of rendered views at every iteration \\
+paper/si.tex:583: [only] Sub-millimetre errors & Height mismatch of one print layer & Only the failed print \\
+paper/si.tex:585: [no] No sense of ``finished'' & Late iterations disturbed features that were already right & The team freezing the geometry \\
+paper/si.tex:596: [most] most common defect (19), followed by designs built around missing or
+paper/si.tex:597: [all] out-of-date inputs (7) and changes nobody had asked for (6). All 41 were in
+paper/si.tex:598: [so] AI-modelled entries. The log was compiled afterwards from the repository, so
+paper/si.tex:605: [every] \section{Open-loop delivery for every powder}
+paper/si.tex:609: [all] figure on delivery per revolution and per tap, at all three tilts, and
+paper/si.tex:615: [every] \caption{Open-loop delivery for every powder (protocols C and E, round 1, one
+paper/si.tex:622: [only] noise of their run; $^\dagger$fumed silica's only run failed screening.}
+paper/si.tex:648: [most] \caption{Variation between revolutions. Most powders varied by 2--18\% from one
+paper/si.tex:649: [most] revolution to the next; white rice flour, at 37\%, varied most.
+paper/si.tex:661: [every,first] every first-round run. Their spread sets the smallest change that run can resolve
+paper/si.tex:662: [every] (Fig.~\ref{fgr:bench}). It was 0.0~mg on every run up to 12 August 2026; from
+paper/si.tex:669: [every,first] \caption{Balance noise floor for every first-round run: the spread (maximum
+paper/si.tex:678: [so] The controller acts on readings taken 1.5~s after it moves, so we also measured
+paper/si.tex:681: [only] the change between consecutive tap-phase readings. Tapping adds only a few
+paper/si.tex:682: [so] milligrams per cycle and the cup cannot lose mass, so on the noisier runs this
+paper/si.tex:683: [because] scatter is balance noise. On quiet runs it is an upper bound, because it also
+paper/si.tex:685: [all,first,most] most 0.9~mg in all six first-round runs with a tap phase, but 5--19~mg in five
+paper/si.tex:686: [first] of the ten second-round runs with small doses. On those same runs, the first
+paper/si.tex:687: [most,so] reading of each dose, taken at rest, scattered by at most 0.4~mg, so the
+paper/si.tex:695: [more than,only] within the limit, only one lies more than twice its run's noise inside it, and
+paper/si.tex:698: [therefore] failures clear twice the noise in the same way. The failures are therefore real, while
+paper/si.tex:699: [most] most 50~mg passes cannot be told apart from noise. The controller also stops at
+paper/si.tex:700: [first,so] the first reading inside its band, so on noisy runs the recorded masses lean
+paper/si.tex:701: [all] high. All valid small doses come from the second round, in one fume hood with
+paper/si.tex:702: [so] bracketed readings, so this comparison cannot be split by round or location.
+paper/si.tex:708: [every] (a) Filled markers: noise after actuation for every run with a closed-loop tap
+paper/si.tex:711: [first] horizontal. Open markers apply the same statistic at rest, to the first reading
+paper/si.tex:712: [never] of each dose minus its tare reading. Fine silicon and barium chloride never
+paper/si.tex:713: [so] reached the tap phase, so their values come from fine-phase steps that
+paper/si.tex:715: [no] excluded from the dose analysis. Above the dashed lines, no 50~mg or 200~mg dose
+paper/si.tex:716: [more than] can pass by more than twice the noise. (b, c) Error of each valid 50 and 200~mg dose against the
+paper/si.tex:727: [every] Table~\ref{tbl:operator} lists every task a person did in the test campaign,
+paper/si.tex:729: [every,so] acted between doses. Every run was started unattended, so the firmware's 137
+paper/si.tex:733: [most] faults, most of which involved the balance or its surroundings. Each powder had
+paper/si.tex:742: [every] Table~\ref{tbl:doseaccount} accounts for every closed-loop dose attempt in both
+paper/si.tex:744: [never] and target that were never run. A dose is valid when its run passed quality
+paper/si.tex:747: [because,first,no] first excluded because the firmware logged no auger revolution, but their serial
+paper/si.tex:748: [so] logs show a short continuous spin that delivered 62 and 55~mg, so we count them
+paper/si.tex:757: [more than] free-flowing powder added a median of 46~mg (range 8--100~mg), more than the
+paper/si.tex:758: [so] whole $\pm$5~mg acceptance band, so a dose could step right over it. On the slow
+paper/si.tex:759: [most] powders the last step added at most 9~mg, and doses stopped near the lower edge
+paper/si.tex:762: [because] whenever the tared reading sat a fraction of a milligram below zero, because the
+paper/si.tex:777: [more than] axes differ. In (a), the second 45$^\circ$ turn added 58~mg, more than the whole
+paper/si.tex:778: [first] target. In (b), a first reading just below zero triggered a brief bulk spin.
+paper/si.tex:780: [first] first reading inside the $\pm$5~mg band. Panels (a--e) are from September 2026,
+paper/si.tex:813: [every] \paragraph{Procedure.} Bulk: auger at 80~rpm with one 60~ms solenoid tap every
+paper/si.tex:824: [only] chloride), and 2~g (AlSi10Mg, calcium lactate, and xanthan gum); only the target
+paper/si.tex:843: [so] anticipation, so 43 doses ended in the fine phase, 41 of them above the target
+paper/si.tex:846: [every] 11 finished within $\pm$1~mg. Every sodium sulfate dose ended in the bulk phase,
+paper/si.tex:848: [all] are in \texttt{paper/v2/data/stepped\_tilt/}: \texttt{trials.csv} (all 133
+paper/si.tex:850: [every] summaries from the run folders, which also hold every per-trial balance record,
+paper/si.tex:857: [none] Development trials on salt (17, none completed) are not included.}
+paper/si.tex:865: [none] Sodium sulfate & 23 & 23 & 23 & 0 & 0 & None; stopped at the beaker cap \\
+paper/si.tex:866: [none] Calcium lactate & 18 & 18 & 0 & 12 & 6 & None; stopped at the beaker cap \\
+paper/si.tex:868: [none] Xanthan gum & 18 & 18 & 0 & 8 & 10 & None; stopped at the beaker cap \\
+paper/si.tex:886: [first] closed-loop doses used settings from the salt optimization campaign, first with
+paper/si.tex:887: [only] the three-phase controller and then with a bulk-only mode written for this
+paper/si.tex:894: [faster] about 1~mg~s$^{-1}$, then nothing at 60$^\circ$ and 75$^\circ$ with faster
+paper/si.tex:899: [every] in \texttt{paper/v2/data/al4047/}, with the location of every source record.
+paper/si.tex:913: [no] 3e7490c2 & 8~g charge & 40$^\circ$, 100 rpm, 2 taps/s & 8.0000 & 3.4905 & no result & A telemetry memory error ended the dose 100~s into the bulk phase \\
+paper/si.tex:915: [only] 56a01060 & 8~g charge & bulk only, 40$^\circ$ & 0.3189 & 0.3199 & ok & 65~s; the charge totalled 8.0010~g \\
+paper/si.tex:916: [only] a5fdadaa & 7.5~wt\% cup & bulk only, 40$^\circ$ & 2.9904 & 0.2028 & stalled & 86~mg in 6~s, then about 1~mg~s$^{-1}$: outlet blocked \\
+paper/si.tex:917: [faster] b13e5997 & 7.5~wt\% cup & 60$^\circ$, 109 rpm, 3.5 taps/s & 0.5000 & 0.0025 & stalled & Steeper and faster did not clear the outlet \\
+paper/si.tex:919: [only] cb3096e9 & 15~wt\% cup & bulk only, 40$^\circ$ & 6.4674 & 2.2421 & stalled & Flow fell to about 1~mg~s$^{-1}$ in 2--3~min; reversing at 0$^\circ$ then added 0.4302~g \\
+paper/si.tex:920: [only] d737cec5 & 15~wt\% cup & bulk only, 40$^\circ$ & 3.7951 & 2.2496 & timeout & 300~s limit \\
+paper/si.tex:921: [only,slower] 9480b818 & 15~wt\% cup & bulk only, 40$^\circ$ & 1.5455 & 0.3901 & stalled & Each restart began slower; a team member then cleared the auger \\
+paper/si.tex:922: [only] 5851b6d6 & 15~wt\% cup & bulk only, 40$^\circ$ & 1.1012 & 1.1028 & ok & 48~s; a stepwise top-up at 40$^\circ$ added 0.0981~g \\
+paper/si.tex:939: [none] 8~g atomizer charge & 30 Sep 2026 & 8.0000 & 8.0010 & +1.0 & 3 & none \\
+paper/si.tex:956: [first] changes to first order by
+paper/si.tex:962: [every] Mass fractions follow by setting every $M$ to one. For pure elements,
+paper/si.tex:963: [every] $\delta x_i=x_i(\varepsilon_i-\sum_j x_j\varepsilon_j)$. If every error sits at a
+paper/si.tex:964: [least] common limit $L$ with the least favourable signs, $|\delta x_i|=2x_i(1-x_i)L$.
+paper/si.tex:971: [only] and 500~g, the range planned for our alloy work. Batch size only decides which
+paper/si.tex:972: [so] limit applies, so the dosing columns barely change with it. With uniform errors,
+paper/si.tex:977: [worst] Al-5Mn-2Cr-2Zr-0.5Ti, stay near 0.4 atomic percent even in the worst case. The
+paper/si.tex:980: [so] The balance also records each delivered mass, so the composition actually dosed
+paper/si.tex:989: [therefore] dosing limits are therefore suited to screening compositions. They do not by
+paper/si.tex:1002: [so] records store them, and counts the runs and records behind each one, so that a
+paper/si.tex:1006: [so] rather than as an angle. The tilt plate is geared 2:1, so these settings are
+paper/si.tex:1017: [every] Table~\ref{tbl:runs} lists every run recorded in the two test rounds, including
+paper/si.tex:1018: [so] runs that were aborted, postponed, or excluded, so that each number in the main
+paper/si.tex:1047: [more than] Fable~5.1 (5); 30 sessions used more than one model, 23 of them Fable~5 with
+paper/si.tex:1049: [every] session's run link, starting model, every model that replied, counts, and
+paper/si.tex:1050: [first] checksum. Tool results over about 5,000 characters keep their first 4,000
+paper/si.tex:1053: [every] networks; AI reviewers then checked every session, reading the conversations and
+paper/si.tex:1060: [every] Part~2 of the SI prints every post in the repository's 235 issues, pull requests and
+paper/si.tex:1077: [every] \item \textbf{Analysis and writing:} the data-analysis scripts behind every
+paper/si.tex:1089: [every] every kind of work in the repository: CAD, firmware, data analysis, and writing. The team
+paper/si.tex:1099: [most] the Copilot coding agent opened when assigned an issue. Most such requests
+paper/si.tex:1100: [all,so] started one agent session, so the count is an approximate measure of use. (b) Commits on all branches by author; commits that were later
+paper/figures/data/ai_tools_table.tex:12: [every] commit hashes for every entry are in
+paper/figures/data/ai_tools_table.tex:22: [most] Opus~4.8 (most tagged requests); Haiku~4.5, Sonnet~4.6, and Fable~5 (a few) &
+paper/figures/data/ai_tools_table.tex:25: [first] Claude, local session & First auger, written at the April hackathon
+paper/figures/data/ai_tools_table.tex:35: [all] Opus~4.5 for all agents & PR~\#59; CADSmith fork PRs~\#2 and \#6 \\
+paper/figures/data/ai_tools_table.tex:47: [only] data, and drafts & Apr--Oct & Job types only: Literature, Analysis, and
+paper/figures/data/auger_comparison_table.tex:26: [only] Core & 8~mm across, 3.5--244~mm from the outlet & 8~mm across, 0--83~mm; tapers to 0.8~mm at the exit & Outlet third only; carried down to the exit$^a$ \\
+paper/figures/data/auger_comparison_table.tex:27: [every] Flight thickness & 2~mm across the blade in the code; 0.3--0.8~mm along the axis, thinnest at the wall & 0.5~mm along the axis, the same at every radius & Uniform; about the same at mid-radius (0.44~mm in the AI model) \
+paper/figures/data/auger_comparison_table.tex:29: [only] Flighted length & 3.5--244~mm (24 turns) & 0--83~mm (8 turns) & Outlet third only$^a$ \\
+paper/figures/data/auger_comparison_table.tex:35: [all,no] Reservoir & No plain section; the flight fills the bore (66~mL open volume) & Plain bore above the flight (58~mL; 79~mL open volume in all) & Plain reservoir added$^a$ \\
+paper/figures/data/auger_comparison_table.tex:36: [none] Cap & None; the closed top end has an M3 hole for a spindle & Screw-on, 29~mm across and 27~mm long; thread of 3.5~mm pitch, 26~mm over the crests, on the top 27~mm of the tube & Cap added$^a$ \\
+paper/figures/data/composition_error_table.tex:6: [every,worst] \caption{Composition error added by dosing, given as the largest absolute error of any element in the blend. Each feedstock is dosed within its acceptance limit ($\pm$10\% of its mass below 100~mg, $\pm$5\% at or above).
+paper/figures/data/composition_error_table.tex:12: [worst] & Batch & Smallest & Worst & Worst & SD, & SD, & 0.1~mg & 5~mg \\
+paper/figures/data/design_log_cad_table.tex:5: [all,first,no] \caption{CAD entries in the design log, by part family. Coding rules: an entry counts if it made or changed a 3D part model; each is coded from its log text and linked thread, and each recorded defect is credited to what
+paper/figures/data/design_log_cad_table.tex:15: [none] Sieve cups (A--H) & 10 & agent~10 & 0 & 0 & 0 & 0 & 9 & 1 & 0 & none recorded & -- \\
+paper/figures/data/design_log_cad_table.tex:22: [none] Multi-doser & 1 & team~1 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & none recorded & -- \\
+paper/figures/data/dose_accounting_table.tex:5: [all,every,more than,so] \caption{Accounting for every closed-loop dose attempt in both test rounds, by powder and target mass. \emph{Attempts} counts every dose the controller started. A dose is \emph{valid} when its run passed screening, it en
+paper/figures/data/dose_accounting_table.tex:33: [all] \emph{All powders} & 42 & 30 & 14 & 14 & 10 & 5 & 0 & 1 & balance could not be read (6); outlet misaligned (3); powder caked in the tube (3) \\
+paper/figures/data/dose_accounting_table.tex:50: [all] \emph{All powders} & 42 & 30 & 18 & 16 & 4 & 5 & 1 & 4 & balance could not be read (6); outlet misaligned (3); powder caked in the tube (3) \\
+paper/figures/data/dose_accounting_table.tex:67: [all] \emph{All powders} & 52 & 39 & 24 & 13 & 2 & 18 & 6 & 0 & nothing delivered, auger suspected (6); tilt servo failed (3); powder caked in the tube (3); demonstration run (1) \\
+paper/figures/data/dose_accounting_table.tex:72: [all] \emph{All attempts} & 139 & 99 & 56 & 43 & 16 & 28 & 7 & 5 & balance could not be read (12); powder caked in the tube (9); nothing delivered, auger suspected (6); outlet misaligned (6); demonstration run (4); tilt servo 
+paper/figures/data/dose_summary_table.tex:3: [every] \caption{Closed-loop dose summary for every valid dose (protocol G at 1~g; protocol H at 50 and 200~mg). Error is delivered minus requested mass. \emph{Within limit}: doses inside the acceptance limit ($\pm$10\% at 50~mg
+paper/figures/data/operator_tasks_table.tex:5: [every,no,so] \caption{Human tasks in the test campaign (37 recorded runs and 137 closed-loop doses in two rounds, 4--21~August and 3--15~September 2026). Counts come from the raw serial logs where the firmware recorded the task, and 
+paper/figures/data/operator_tasks_table.tex:11: [all,because,every,no] Empty the collection cup & Every dose & Asked for before all 137 closed-loop doses and before 57 protocol C tilts. No request was answered, because every run was unattended: earlier powder stayed in the cup, and each dos
+paper/figures/data/operator_tasks_table.tex:15: [every,least] Fill and label an auger; top it up & Every run or powder change & At least 14 of the 16 printed augers were filled: one per powder, plus a second for brown rice flour. Top-ups were recorded at least 3 times. The firmware
+paper/figures/data/operator_tasks_table.tex:19: [because,no] Position the outlet over the cup; level the balance &  & Done by eye, with no fixture. Levelling was recorded 3 times, after moves of the rig. One run was excluded because the outlet missed the cup (8~Sep). & A kinematic
+paper/figures/data/operator_tasks_table.tex:21: [least,no] Check the outlet and feed before a run &  & A scripted feed check (five auger revolutions) is recorded for at least 30 of the 37 runs, 2 of which went no further, and camera frames were checked remotely. It also filled t
+paper/figures/data/operator_tasks_table.tex:23: [least] Empty and clean the cup; dispose of powder; wipe up spills &  & By hand between runs, but powder stayed in the cup across a run or a powder change at least 3 times. A beaker broke, and 3 more vessels were tried before on
+paper/figures/data/operator_tasks_table.tex:31: [because] Restore the control link; confirm that a run ended &  & The Pi was power-cycled by hand once (7~Aug), and 2 network drops cleared on their own. The operator asked 9 times whether a run had ended, because the AI agent's r
+paper/figures/data/post_actuation_noise_table.tex:4: [all] \caption{Pass/fail calls of the valid 50 and 200~mg doses compared with the balance noise after actuation in their own runs (Fig.~\ref{fgr:noiseact}). The margin is the acceptance limit minus the absolute dose error, and
+paper/figures/data/protocol_records_table.tex:6: [because,every,no] \caption{Test protocols as they appear in the raw records, and how many records each produced. Table~\ref{M-tbl:protocols} of the main text gives the same protocols in tube angles. Here tilt is the servo setting the reco
+paper/figures/data/protocol_records_table.tex:14: [no] A & Balance baseline & tilt 45; 8 reads; no actuator & 19 & 0 & 19 & 152 & 112 \\
+paper/figures/data/run_inventory_table.tex:3: [every,never] \caption{Every recorded run in both test rounds, in date order. \emph{Protocols} lists the test protocols the run requested (Table~\ref{M-tbl:protocols} of the main text; protocol F never produced data); \emph{Doses} is 
+paper/figures/data/run_inventory_table.tex:33: [only] 2026-09-04 00:18 & 2 & NaCl & G & fume hood 2 & 1 & demonstration only \\
+paper/figures/data/run_inventory_table.tex:46: [only] 2026-09-15 16:42 & 2 & NaCl & G & fume hood 2 & 1 & demonstration only \\

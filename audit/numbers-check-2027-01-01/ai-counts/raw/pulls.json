@@ -1,0 +1,1311 @@
+[
+ {
+  "number": 243,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-12-31T13:00:16Z",
+  "merged_at": null,
+  "head_ref": "claude/hide-stream-keys",
+  "base_ref": "main"
+ },
+ {
+  "number": 242,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-12-30T05:17:24Z",
+  "merged_at": "2026-12-30T20:25:10Z",
+  "head_ref": "claude/issue-239-20261230-0508",
+  "base_ref": "main"
+ },
+ {
+  "number": 241,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-12-29T21:11:38Z",
+  "merged_at": "2026-12-30T00:22:00Z",
+  "head_ref": "claude/paper-repo-gaps-20261229",
+  "base_ref": "main"
+ },
+ {
+  "number": 240,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-12-29T19:06:32Z",
+  "merged_at": "2026-12-30T04:36:57Z",
+  "head_ref": "claude/issue-239-20261229-1900",
+  "base_ref": "copilot/draft-base-manuscript"
+ },
+ {
+  "number": 238,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-12-28T19:48:44Z",
+  "merged_at": "2026-12-28T20:02:52Z",
+  "head_ref": "claude/standard-seats",
+  "base_ref": "main"
+ },
+ {
+  "number": 237,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-12-17T15:52:02Z",
+  "merged_at": "2026-12-17T15:56:07Z",
+  "head_ref": "claude/pool-add-5-premium",
+  "base_ref": "main"
+ },
+ {
+  "number": 235,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-12-09T07:42:12Z",
+  "merged_at": "2026-12-09T14:56:34Z",
+  "head_ref": "zenodo-release-archive",
+  "base_ref": "main"
+ },
+ {
+  "number": 234,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-12-09T05:53:30Z",
+  "merged_at": null,
+  "head_ref": "claude/three-auger-page",
+  "base_ref": "main"
+ },
+ {
+  "number": 233,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-12-06T06:38:22Z",
+  "merged_at": "2026-12-07T23:54:41Z",
+  "head_ref": "claude/encrypt-transcript-artifacts",
+  "base_ref": "main"
+ },
+ {
+  "number": 232,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-12-05T17:15:17Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-210-20261205-1704",
+  "base_ref": "claude/issue-210-20261201-1718"
+ },
+ {
+  "number": 231,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-12-05T17:08:04Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-210-20261201-1718",
+  "base_ref": "main"
+ },
+ {
+  "number": 230,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-12-05T06:24:07Z",
+  "merged_at": "2026-12-05T16:05:27Z",
+  "head_ref": "claude/print-youtube-upload",
+  "base_ref": "main"
+ },
+ {
+  "number": 229,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-12-04T23:01:41Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-228-20261204-2219",
+  "base_ref": "main"
+ },
+ {
+  "number": 227,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-12-04T21:17:18Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-225-20261202-0133",
+  "base_ref": "main"
+ },
+ {
+  "number": 224,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-11-28T20:41:01Z",
+  "merged_at": "2026-12-29T20:02:20Z",
+  "head_ref": "claude/four-authors-main",
+  "base_ref": "main"
+ },
+ {
+  "number": 223,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-11-27T19:06:16Z",
+  "merged_at": "2026-11-27T20:01:47Z",
+  "head_ref": "claude/seat-pool",
+  "base_ref": "main"
+ },
+ {
+  "number": 222,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-11-27T17:42:40Z",
+  "merged_at": "2026-11-27T17:42:54Z",
+  "head_ref": "claude/youtube-uploads",
+  "base_ref": "main"
+ },
+ {
+  "number": 221,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-11-24T22:06:30Z",
+  "merged_at": "2026-11-25T00:33:59Z",
+  "head_ref": "claude/issue-214-20261124-2141",
+  "base_ref": "main"
+ },
+ {
+  "number": 220,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-11-24T21:52:02Z",
+  "merged_at": "2026-11-25T06:42:50Z",
+  "head_ref": "claude/issue-214-20261124-2129",
+  "base_ref": "main"
+ },
+ {
+  "number": 219,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-11-24T21:39:54Z",
+  "merged_at": "2026-11-24T22:35:41Z",
+  "head_ref": "claude/push-new-branch",
+  "base_ref": "main"
+ },
+ {
+  "number": 218,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-11-24T18:27:12Z",
+  "merged_at": "2026-11-24T18:28:03Z",
+  "head_ref": "actions-node24",
+  "base_ref": "main"
+ },
+ {
+  "number": 217,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-11-22T04:05:53Z",
+  "merged_at": "2026-11-22T04:06:14Z",
+  "head_ref": "claude/issue-214-20261120-1749",
+  "base_ref": "main"
+ },
+ {
+  "number": 216,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-11-20T17:07:31Z",
+  "merged_at": "2026-11-20T17:18:34Z",
+  "head_ref": "claude/timeout-360",
+  "base_ref": "main"
+ },
+ {
+  "number": 215,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-11-20T15:44:35Z",
+  "merged_at": "2026-11-24T18:20:35Z",
+  "head_ref": "claude/issue-214-20261120-1525",
+  "base_ref": "main"
+ },
+ {
+  "number": 213,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-11-14T00:50:47Z",
+  "merged_at": "2026-11-17T22:26:38Z",
+  "head_ref": "claude/restrict-untrusted-prs-bot",
+  "base_ref": "main"
+ },
+ {
+  "number": 212,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-11-13T21:13:48Z",
+  "merged_at": "2026-11-13T23:15:57Z",
+  "head_ref": "claude/nozzle-rule-used-nozzles",
+  "base_ref": "main"
+ },
+ {
+  "number": 209,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-11-10T20:08:49Z",
+  "merged_at": "2026-11-27T19:05:28Z",
+  "head_ref": "claude/figures-tables-v2",
+  "base_ref": "copilot/draft-base-manuscript"
+ },
+ {
+  "number": 208,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-11-10T05:30:13Z",
+  "merged_at": "2026-11-10T05:30:16Z",
+  "head_ref": "claude/onshape-cleanup-notes",
+  "base_ref": "main"
+ },
+ {
+  "number": 207,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-11-10T04:58:15Z",
+  "merged_at": "2026-11-10T05:09:10Z",
+  "head_ref": "claude/onshape-browser-login",
+  "base_ref": "main"
+ },
+ {
+  "number": 206,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-11-09T22:57:10Z",
+  "merged_at": "2026-11-09T23:07:37Z",
+  "head_ref": "claude/claude-print-rotation-list",
+  "base_ref": "main"
+ },
+ {
+  "number": 205,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-11-09T22:41:27Z",
+  "merged_at": null,
+  "head_ref": "claude/in-house-tests-20261109",
+  "base_ref": "main"
+ },
+ {
+  "number": 201,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-11-03T05:42:44Z",
+  "merged_at": "2026-11-03T05:42:58Z",
+  "head_ref": "claude/print-onshape-keys",
+  "base_ref": "main"
+ },
+ {
+  "number": 200,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-11-03T05:38:49Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-197-20261103-0056",
+  "base_ref": "main"
+ },
+ {
+  "number": 199,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-11-03T00:03:21Z",
+  "merged_at": "2026-11-03T00:03:24Z",
+  "head_ref": "claude-print-timeout-360",
+  "base_ref": "main"
+ },
+ {
+  "number": 198,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "created_at": "2026-11-02T21:39:53Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-160-20260909-1550",
+  "base_ref": "main"
+ },
+ {
+  "number": 196,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-10-31T02:14:57Z",
+  "merged_at": null,
+  "head_ref": "claude/physics-sims-20261031",
+  "base_ref": "main"
+ },
+ {
+  "number": 195,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-10-31T01:52:35Z",
+  "merged_at": "2026-11-27T18:59:55Z",
+  "head_ref": "claude/overview-figure-20261031",
+  "base_ref": "claude/issue-179-20261015-2206"
+ },
+ {
+  "number": 192,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-10-29T16:42:45Z",
+  "merged_at": "2026-10-29T16:42:48Z",
+  "head_ref": "claude/tailscale-action-v4",
+  "base_ref": "main"
+ },
+ {
+  "number": 190,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-10-28T21:55:02Z",
+  "merged_at": null,
+  "head_ref": "claude/powder-test-animations-20261028",
+  "base_ref": "main"
+ },
+ {
+  "number": 189,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-10-28T02:45:15Z",
+  "merged_at": "2026-10-28T02:53:34Z",
+  "head_ref": "claude/plate-wait-90s",
+  "base_ref": "main"
+ },
+ {
+  "number": 188,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-10-27T19:47:51Z",
+  "merged_at": null,
+  "head_ref": "claude/pr-185-calculix-fea-20261027",
+  "base_ref": "claude/issue-128-20261013-2050"
+ },
+ {
+  "number": 187,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-10-27T19:29:06Z",
+  "merged_at": "2026-10-27T22:24:39Z",
+  "head_ref": "claude/nozzle-diameter-check",
+  "base_ref": "main"
+ },
+ {
+  "number": 185,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-10-16T12:47:38Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-128-20261013-2050",
+  "base_ref": "main"
+ },
+ {
+  "number": 184,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-10-15T22:11:37Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-179-20261015-2206",
+  "base_ref": "main"
+ },
+ {
+  "number": 183,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-10-15T16:23:42Z",
+  "merged_at": "2026-10-15T16:24:29Z",
+  "head_ref": "claude/bambu-print-approval",
+  "base_ref": "main"
+ },
+ {
+  "number": 182,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-10-15T15:57:32Z",
+  "merged_at": null,
+  "head_ref": "claude/onshape-secrets-env",
+  "base_ref": "main"
+ },
+ {
+  "number": 181,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-10-15T03:48:15Z",
+  "merged_at": null,
+  "head_ref": "claude/new-doser-getting-started",
+  "base_ref": "main"
+ },
+ {
+  "number": 180,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-10-10T16:16:59Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-158-20261010-0534",
+  "base_ref": "main"
+ },
+ {
+  "number": 178,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-10-08T11:50:19Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-171-20261008-1123",
+  "base_ref": "main"
+ },
+ {
+  "number": 176,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-10-05T20:51:42Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-172-20261003-2216",
+  "base_ref": "main"
+ },
+ {
+  "number": 175,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-10-05T11:22:17Z",
+  "merged_at": null,
+  "head_ref": "claude/opt-results-slides-20261005",
+  "base_ref": "claude/issue-164-20260922-1928"
+ },
+ {
+  "number": 174,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-10-04T05:54:13Z",
+  "merged_at": null,
+  "head_ref": "claude/slide-video-al4047-20261004",
+  "base_ref": "main"
+ },
+ {
+  "number": 173,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-10-04T05:02:51Z",
+  "merged_at": null,
+  "head_ref": "claude/versatility-figure-gif",
+  "base_ref": "copilot/draft-base-manuscript"
+ },
+ {
+  "number": 170,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-10-01T20:02:33Z",
+  "merged_at": "2026-12-29T19:08:29Z",
+  "head_ref": "claude/issue-165-20261001-1931",
+  "base_ref": "main"
+ },
+ {
+  "number": 169,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-09-27T01:16:31Z",
+  "merged_at": "2026-09-27T02:51:24Z",
+  "head_ref": "claude/printer-secrets-env",
+  "base_ref": "main"
+ },
+ {
+  "number": 168,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-09-26T17:14:45Z",
+  "merged_at": "2026-09-26T17:14:49Z",
+  "head_ref": "claude/fix-bare-claude-model",
+  "base_ref": "main"
+ },
+ {
+  "number": 167,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-09-26T11:56:34Z",
+  "merged_at": "2026-09-26T14:59:51Z",
+  "head_ref": "claude/token-refresh-and-opus-alias",
+  "base_ref": "main"
+ },
+ {
+  "number": 166,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "created_at": "2026-09-22T20:59:38Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-164-20260922-1928",
+  "base_ref": "main"
+ },
+ {
+  "number": 162,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-09-09T23:04:21Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-161-20260909-2256",
+  "base_ref": "main"
+ },
+ {
+  "number": 154,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-09-03T21:26:24Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-153-20260903-2040",
+  "base_ref": "main"
+ },
+ {
+  "number": 150,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-09-01T21:09:31Z",
+  "merged_at": null,
+  "head_ref": "claude/test-protocol-table",
+  "base_ref": "copilot/draft-base-manuscript"
+ },
+ {
+  "number": 149,
+  "user": {
+   "login": "claude[bot]",
+   "type": "Bot"
+  },
+  "created_at": "2026-09-01T20:54:29Z",
+  "merged_at": null,
+  "head_ref": "claude/jargon-audit",
+  "base_ref": "main"
+ },
+ {
+  "number": 147,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-08-20T19:17:29Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-146-20260820-1750",
+  "base_ref": "main"
+ },
+ {
+  "number": 136,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-07-29T20:15:49Z",
+  "merged_at": null,
+  "head_ref": "copilot/add-on-device-characterization-sweep",
+  "base_ref": "claude/issue-130-20260721-1807"
+ },
+ {
+  "number": 131,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "created_at": "2026-07-21T19:04:44Z",
+  "merged_at": "2026-12-29T19:08:34Z",
+  "head_ref": "claude/issue-130-20260721-1807",
+  "base_ref": "main"
+ },
+ {
+  "number": 124,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "created_at": "2026-07-07T18:47:22Z",
+  "merged_at": null,
+  "head_ref": "claude/issue-123-20260707-1841",
+  "base_ref": "main"
+ },
+ {
+  "number": 118,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "created_at": "2026-06-30T21:50:32Z",
+  "merged_at": "2026-06-30T21:51:10Z",
+  "head_ref": "add-claude-github-actions-1782856221888",
+  "base_ref": "main"
+ },
+ {
+  "number": 115,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-25T12:37:34Z",
+  "merged_at": null,
+  "head_ref": "copilot/vertical-cloud-labpowder-doser-114-bill-of-materia",
+  "base_ref": "main"
+ },
+ {
+  "number": 112,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-22T20:32:15Z",
+  "merged_at": null,
+  "head_ref": "copilot/design-powder-dispensing-system-another-one",
+  "base_ref": "main"
+ },
+ {
+  "number": 110,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-22T19:23:43Z",
+  "merged_at": null,
+  "head_ref": "copilot/design-powder-dispensing-system-again",
+  "base_ref": "main"
+ },
+ {
+  "number": 107,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-22T19:16:04Z",
+  "merged_at": null,
+  "head_ref": "copilot/design-powder-dispensing-system",
+  "base_ref": "main"
+ },
+ {
+  "number": 105,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-22T17:48:09Z",
+  "merged_at": null,
+  "head_ref": "copilot/powder-doser-prompt-iteration",
+  "base_ref": "main"
+ },
+ {
+  "number": 103,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-20T18:03:32Z",
+  "merged_at": null,
+  "head_ref": "copilot/draft-base-manuscript-digital-discovery",
+  "base_ref": "copilot/draft-base-manuscript"
+ },
+ {
+  "number": 100,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-12T23:17:10Z",
+  "merged_at": null,
+  "head_ref": "copilot/integrate-scale-feedback-loop",
+  "base_ref": "main"
+ },
+ {
+  "number": 97,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-11T20:48:24Z",
+  "merged_at": "2026-12-30T04:42:51Z",
+  "head_ref": "copilot/draft-base-manuscript",
+  "base_ref": "main"
+ },
+ {
+  "number": 93,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-08T16:51:04Z",
+  "merged_at": null,
+  "head_ref": "copilot/zoo-design-studio-multi-doser",
+  "base_ref": "main"
+ },
+ {
+  "number": 91,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-05T16:32:27Z",
+  "merged_at": null,
+  "head_ref": "copilot/determine-journals-editors-reviewers",
+  "base_ref": "main"
+ },
+ {
+  "number": 89,
+  "user": {
+   "login": "lbwinters",
+   "type": "User"
+  },
+  "created_at": "2026-06-04T23:12:21Z",
+  "merged_at": null,
+  "head_ref": "lbwinters-patch-1",
+  "base_ref": "main"
+ },
+ {
+  "number": 86,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-04T22:40:51Z",
+  "merged_at": null,
+  "head_ref": "copilot/battery-power-possibilities",
+  "base_ref": "main"
+ },
+ {
+  "number": 83,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-04T21:37:22Z",
+  "merged_at": null,
+  "head_ref": "copilot/test-flux-ai-pcb-generation",
+  "base_ref": "main"
+ },
+ {
+  "number": 81,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-03T22:06:00Z",
+  "merged_at": null,
+  "head_ref": "copilot/measuring-auger-volume",
+  "base_ref": "main"
+ },
+ {
+  "number": 79,
+  "user": {
+   "login": "lbwinters",
+   "type": "User"
+  },
+  "created_at": "2026-06-03T19:17:03Z",
+  "merged_at": null,
+  "head_ref": "automations/copilot-respond-1",
+  "base_ref": "main"
+ },
+ {
+  "number": 78,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "created_at": "2026-06-03T18:25:04Z",
+  "merged_at": null,
+  "head_ref": "abstracts/utah-ai-2026",
+  "base_ref": "main"
+ },
+ {
+  "number": 76,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-02T20:29:09Z",
+  "merged_at": null,
+  "head_ref": "copilot/literature-search-generative-pcb-design",
+  "base_ref": "main"
+ },
+ {
+  "number": 74,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-06-01T17:27:54Z",
+  "merged_at": "2026-12-29T20:03:52Z",
+  "head_ref": "copilot/record-of-designs",
+  "base_ref": "main"
+ },
+ {
+  "number": 70,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-19T22:45:27Z",
+  "merged_at": null,
+  "head_ref": "copilot/explore-ocp-cad-viewer-extension",
+  "base_ref": "main"
+ },
+ {
+  "number": 68,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-19T21:35:47Z",
+  "merged_at": null,
+  "head_ref": "copilot/fix-geared-auger-exit-hole",
+  "base_ref": "main"
+ },
+ {
+  "number": 66,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-19T19:26:44Z",
+  "merged_at": null,
+  "head_ref": "copilot/add-servo-angle-control",
+  "base_ref": "main"
+ },
+ {
+  "number": 63,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-18T17:23:53Z",
+  "merged_at": null,
+  "head_ref": "copilot/design-mounting-plate",
+  "base_ref": "main"
+ },
+ {
+  "number": 61,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-18T17:01:43Z",
+  "merged_at": null,
+  "head_ref": "copilot/set-up-test-module-electronics",
+  "base_ref": "main"
+ },
+ {
+  "number": 59,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-15T20:01:45Z",
+  "merged_at": null,
+  "head_ref": "copilot/design-mounting-plate-cadsmith",
+  "base_ref": "main"
+ },
+ {
+  "number": 57,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-15T19:58:42Z",
+  "merged_at": null,
+  "head_ref": "copilot/design-mounting-plate-for-powder-doser",
+  "base_ref": "main"
+ },
+ {
+  "number": 55,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-15T19:34:03Z",
+  "merged_at": null,
+  "head_ref": "copilot/design-simple-bracket-cadsmith",
+  "base_ref": "main"
+ },
+ {
+  "number": 53,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-15T19:31:24Z",
+  "merged_at": null,
+  "head_ref": "copilot/design-bracket-for-auger",
+  "base_ref": "main"
+ },
+ {
+  "number": 51,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-15T19:22:13Z",
+  "merged_at": null,
+  "head_ref": "copilot/design-tap-collar",
+  "base_ref": "main"
+ },
+ {
+  "number": 49,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-14T21:42:02Z",
+  "merged_at": null,
+  "head_ref": "copilot/add-new-auger-design",
+  "base_ref": "main"
+ },
+ {
+  "number": 47,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-14T19:46:40Z",
+  "merged_at": null,
+  "head_ref": "copilot/part-by-part-powder-doser",
+  "base_ref": "main"
+ },
+ {
+  "number": 45,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-13T17:42:58Z",
+  "merged_at": null,
+  "head_ref": "copilot/brainstorming-electrical-software-systems",
+  "base_ref": "main"
+ },
+ {
+  "number": 43,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-12T20:54:36Z",
+  "merged_at": null,
+  "head_ref": "copilot/determine-helpful-contacts",
+  "base_ref": "main"
+ },
+ {
+  "number": 41,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-12T20:39:50Z",
+  "merged_at": null,
+  "head_ref": "copilot/determine-helpful-individuals-organizations",
+  "base_ref": "main"
+ },
+ {
+  "number": 37,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-12T16:51:05Z",
+  "merged_at": null,
+  "head_ref": "copilot/design-channel-sealing-cap",
+  "base_ref": "main"
+ },
+ {
+  "number": 35,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-12T16:25:48Z",
+  "merged_at": null,
+  "head_ref": "copilot/modular-single-channel-powder-doser-design",
+  "base_ref": "main"
+ },
+ {
+  "number": 33,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-12T13:06:37Z",
+  "merged_at": null,
+  "head_ref": "copilot/get-quotes-for-powder-dosing",
+  "base_ref": "main"
+ },
+ {
+  "number": 31,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-08T16:58:44Z",
+  "merged_at": "2026-07-21T00:32:38Z",
+  "head_ref": "copilot/brainstorming-design-possibilities",
+  "base_ref": "main"
+ },
+ {
+  "number": 29,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-07T22:20:47Z",
+  "merged_at": "2026-07-21T00:31:40Z",
+  "head_ref": "copilot/research-powder-dispensing-generative-cad",
+  "base_ref": "main"
+ },
+ {
+  "number": 27,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-07T20:31:53Z",
+  "merged_at": "2026-07-21T00:31:20Z",
+  "head_ref": "copilot/create-latex-template-for-proposal",
+  "base_ref": "main"
+ },
+ {
+  "number": 25,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-07T20:01:13Z",
+  "merged_at": "2026-07-21T00:30:16Z",
+  "head_ref": "copilot/identify-vibration-motor-solenoid-parts",
+  "base_ref": "main"
+ },
+ {
+  "number": 23,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-06T22:14:02Z",
+  "merged_at": null,
+  "head_ref": "copilot/programmatic-access-bambu-h2d",
+  "base_ref": "main"
+ },
+ {
+  "number": 21,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-06T19:38:03Z",
+  "merged_at": "2026-05-07T00:52:33Z",
+  "head_ref": "copilot/suggest-repository-names",
+  "base_ref": "main"
+ },
+ {
+  "number": 19,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-05-06T19:33:44Z",
+  "merged_at": "2026-07-21T00:27:48Z",
+  "head_ref": "copilot/identify-characteristic-powders",
+  "base_ref": "main"
+ },
+ {
+  "number": 18,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-04-24T23:24:49Z",
+  "merged_at": null,
+  "head_ref": "copilot/use-marp-create-project-wrapup-presentation",
+  "base_ref": "main"
+ },
+ {
+  "number": 16,
+  "user": {
+   "login": "devoranajjar",
+   "type": "User"
+  },
+  "created_at": "2026-04-24T19:00:18Z",
+  "merged_at": "2026-07-21T00:25:52Z",
+  "head_ref": "feature/archimedes-auger-attachment",
+  "base_ref": "main"
+ },
+ {
+  "number": 14,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-04-24T05:57:05Z",
+  "merged_at": "2026-04-24T19:36:00Z",
+  "head_ref": "copilot/sub-pr-5",
+  "base_ref": "copilot/design-bimodal-compliant-mechanism"
+ },
+ {
+  "number": 13,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-04-24T05:55:25Z",
+  "merged_at": null,
+  "head_ref": "copilot/consider-alternative-powder-dosing",
+  "base_ref": "main"
+ },
+ {
+  "number": 11,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-04-24T01:40:48Z",
+  "merged_at": null,
+  "head_ref": "copilot/search-commercial-powder-dispensing-solutions",
+  "base_ref": "main"
+ },
+ {
+  "number": 9,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-04-24T01:39:25Z",
+  "merged_at": "2026-04-25T04:52:58Z",
+  "head_ref": "copilot/create-latex-template",
+  "base_ref": "main"
+ },
+ {
+  "number": 7,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-04-24T00:27:27Z",
+  "merged_at": null,
+  "head_ref": "copilot/explore-meta-tools-for-cad",
+  "base_ref": "main"
+ },
+ {
+  "number": 5,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-04-23T23:34:03Z",
+  "merged_at": null,
+  "head_ref": "copilot/design-bimodal-compliant-mechanism",
+  "base_ref": "main"
+ },
+ {
+  "number": 2,
+  "user": {
+   "login": "Copilot",
+   "type": "Bot"
+  },
+  "created_at": "2026-04-23T20:32:08Z",
+  "merged_at": "2026-07-21T00:23:41Z",
+  "head_ref": "copilot/initial-prototyping-mini-excavator",
+  "base_ref": "main"
+ }
+]

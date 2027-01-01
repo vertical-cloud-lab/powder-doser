@@ -1,0 +1,296 @@
+doc,line,row,quantity,paper_value,recomputed_value,status,notes
+paper/figures/data/dose_summary_table.tex,10,AlSi10Mg 50 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,10,AlSi10Mg 50 mg,mean error (mg),21.5,21.47,match,unrounded 21.47
+paper/figures/data/dose_summary_table.tex,10,AlSi10Mg 50 mg,SD (mg),26.7,26.71,match,
+paper/figures/data/dose_summary_table.tex,10,AlSi10Mg 50 mg,within limit,1,1,match,
+paper/figures/data/dose_summary_table.tex,10,AlSi10Mg 50 mg,firmware ok,1,1,match,
+paper/figures/data/dose_summary_table.tex,10,AlSi10Mg 50 mg,median time (s),15,15.0,match,
+paper/figures/data/dose_summary_table.tex,10,AlSi10Mg 50 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,11,Si ($-$110/+200 mesh) 50 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,11,Si ($-$110/+200 mesh) 50 mg,mean error (mg),2.5,2.47,match,unrounded 2.47
+paper/figures/data/dose_summary_table.tex,11,Si ($-$110/+200 mesh) 50 mg,SD (mg),4.1,4.14,match,
+paper/figures/data/dose_summary_table.tex,11,Si ($-$110/+200 mesh) 50 mg,within limit,2,2,match,
+paper/figures/data/dose_summary_table.tex,11,Si ($-$110/+200 mesh) 50 mg,firmware ok,2,2,match,
+paper/figures/data/dose_summary_table.tex,11,Si ($-$110/+200 mesh) 50 mg,median time (s),10,10.0,match,
+paper/figures/data/dose_summary_table.tex,11,Si ($-$110/+200 mesh) 50 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,12,Sodium sulfate 50 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,12,Sodium sulfate 50 mg,mean error (mg),28.9,28.9,match,
+paper/figures/data/dose_summary_table.tex,12,Sodium sulfate 50 mg,SD (mg),15.7,15.74,match,
+paper/figures/data/dose_summary_table.tex,12,Sodium sulfate 50 mg,within limit,0,0,match,
+paper/figures/data/dose_summary_table.tex,12,Sodium sulfate 50 mg,firmware ok,0,0,match,
+paper/figures/data/dose_summary_table.tex,12,Sodium sulfate 50 mg,median time (s),10,10.0,match,
+paper/figures/data/dose_summary_table.tex,12,Sodium sulfate 50 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,13,Calcium lactate 50 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,13,Calcium lactate 50 mg,mean error (mg),10.6,10.6,match,
+paper/figures/data/dose_summary_table.tex,13,Calcium lactate 50 mg,SD (mg),11.2,11.23,match,
+paper/figures/data/dose_summary_table.tex,13,Calcium lactate 50 mg,within limit,1,1,match,
+paper/figures/data/dose_summary_table.tex,13,Calcium lactate 50 mg,firmware ok,1,1,match,
+paper/figures/data/dose_summary_table.tex,13,Calcium lactate 50 mg,median time (s),12,12.0,match,
+paper/figures/data/dose_summary_table.tex,13,Calcium lactate 50 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,14,Xanthan gum 50 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,14,Xanthan gum 50 mg,mean error (mg),17.8,17.8,match,
+paper/figures/data/dose_summary_table.tex,14,Xanthan gum 50 mg,SD (mg),36.4,36.38,match,
+paper/figures/data/dose_summary_table.tex,14,Xanthan gum 50 mg,within limit,2,2,match,
+paper/figures/data/dose_summary_table.tex,14,Xanthan gum 50 mg,firmware ok,2,2,match,
+paper/figures/data/dose_summary_table.tex,14,Xanthan gum 50 mg,median time (s),37,37.0,match,
+paper/figures/data/dose_summary_table.tex,14,Xanthan gum 50 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,15,NaCl 50 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,15,NaCl 50 mg,mean error (mg),4.2,4.2,match,
+paper/figures/data/dose_summary_table.tex,15,NaCl 50 mg,SD (mg),4.8,4.75,match,
+paper/figures/data/dose_summary_table.tex,15,NaCl 50 mg,within limit,2,2,match,
+paper/figures/data/dose_summary_table.tex,15,NaCl 50 mg,firmware ok,2,2,match,
+paper/figures/data/dose_summary_table.tex,15,NaCl 50 mg,median time (s),17,17.0,match,
+paper/figures/data/dose_summary_table.tex,15,NaCl 50 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,16,CMC 50 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,16,CMC 50 mg,mean error (mg),-2.2,-2.17,match,unrounded -2.17
+paper/figures/data/dose_summary_table.tex,16,CMC 50 mg,SD (mg),2.4,2.4,match,
+paper/figures/data/dose_summary_table.tex,16,CMC 50 mg,within limit,3,3,match,
+paper/figures/data/dose_summary_table.tex,16,CMC 50 mg,firmware ok,3,3,match,
+paper/figures/data/dose_summary_table.tex,16,CMC 50 mg,median time (s),211,211.0,match,
+paper/figures/data/dose_summary_table.tex,16,CMC 50 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,17,White rice flour 50 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,17,White rice flour 50 mg,mean error (mg),-4.7,-4.67,match,unrounded -4.67
+paper/figures/data/dose_summary_table.tex,17,White rice flour 50 mg,SD (mg),0.6,0.58,match,
+paper/figures/data/dose_summary_table.tex,17,White rice flour 50 mg,within limit,3,3,match,
+paper/figures/data/dose_summary_table.tex,17,White rice flour 50 mg,firmware ok,3,3,match,
+paper/figures/data/dose_summary_table.tex,17,White rice flour 50 mg,median time (s),136,136.0,match,
+paper/figures/data/dose_summary_table.tex,17,White rice flour 50 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,18,Sodium alginate 50 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,18,Sodium alginate 50 mg,mean error (mg),-19.6,-19.6,match,
+paper/figures/data/dose_summary_table.tex,18,Sodium alginate 50 mg,SD (mg),8.3,8.25,match,
+paper/figures/data/dose_summary_table.tex,18,Sodium alginate 50 mg,within limit,0,0,match,
+paper/figures/data/dose_summary_table.tex,18,Sodium alginate 50 mg,firmware ok,0,0,match,
+paper/figures/data/dose_summary_table.tex,18,Sodium alginate 50 mg,median time (s),561,561.0,match,
+paper/figures/data/dose_summary_table.tex,18,Sodium alginate 50 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,19,Si ($-$325 mesh) 50 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,19,Si ($-$325 mesh) 50 mg,mean error (mg),-50.0,-50.03,match,unrounded -50.03
+paper/figures/data/dose_summary_table.tex,19,Si ($-$325 mesh) 50 mg,SD (mg),0.1,0.06,match,
+paper/figures/data/dose_summary_table.tex,19,Si ($-$325 mesh) 50 mg,within limit,0,0,match,
+paper/figures/data/dose_summary_table.tex,19,Si ($-$325 mesh) 50 mg,firmware ok,0,0,match,
+paper/figures/data/dose_summary_table.tex,19,Si ($-$325 mesh) 50 mg,median time (s),31,31.0,match,
+paper/figures/data/dose_summary_table.tex,19,Si ($-$325 mesh) 50 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,21,AlSi10Mg 200 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,21,AlSi10Mg 200 mg,mean error (mg),-0.3,-0.27,match,unrounded -0.27
+paper/figures/data/dose_summary_table.tex,21,AlSi10Mg 200 mg,SD (mg),2.7,2.72,match,
+paper/figures/data/dose_summary_table.tex,21,AlSi10Mg 200 mg,within limit,3,3,match,
+paper/figures/data/dose_summary_table.tex,21,AlSi10Mg 200 mg,firmware ok,3,3,match,
+paper/figures/data/dose_summary_table.tex,21,AlSi10Mg 200 mg,median time (s),214,214.0,match,
+paper/figures/data/dose_summary_table.tex,21,AlSi10Mg 200 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,22,Si ($-$110/+200 mesh) 200 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,22,Si ($-$110/+200 mesh) 200 mg,mean error (mg),9.8,9.77,match,unrounded 9.77
+paper/figures/data/dose_summary_table.tex,22,Si ($-$110/+200 mesh) 200 mg,SD (mg),19.8,19.77,match,
+paper/figures/data/dose_summary_table.tex,22,Si ($-$110/+200 mesh) 200 mg,within limit,2,2,match,
+paper/figures/data/dose_summary_table.tex,22,Si ($-$110/+200 mesh) 200 mg,firmware ok,2,2,match,
+paper/figures/data/dose_summary_table.tex,22,Si ($-$110/+200 mesh) 200 mg,median time (s),34,34.0,match,
+paper/figures/data/dose_summary_table.tex,22,Si ($-$110/+200 mesh) 200 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,23,Sodium sulfate 200 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,23,Sodium sulfate 200 mg,mean error (mg),10.8,10.77,match,unrounded 10.77
+paper/figures/data/dose_summary_table.tex,23,Sodium sulfate 200 mg,SD (mg),17.7,17.72,match,
+paper/figures/data/dose_summary_table.tex,23,Sodium sulfate 200 mg,within limit,2,2,match,
+paper/figures/data/dose_summary_table.tex,23,Sodium sulfate 200 mg,firmware ok,1,1,match,
+paper/figures/data/dose_summary_table.tex,23,Sodium sulfate 200 mg,median time (s),30,30.0,match,
+paper/figures/data/dose_summary_table.tex,23,Sodium sulfate 200 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,24,Calcium lactate 200 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,24,Calcium lactate 200 mg,mean error (mg),-16.5,-16.47,match,unrounded -16.47
+paper/figures/data/dose_summary_table.tex,24,Calcium lactate 200 mg,SD (mg),16.6,16.61,match,
+paper/figures/data/dose_summary_table.tex,24,Calcium lactate 200 mg,within limit,2,2,match,
+paper/figures/data/dose_summary_table.tex,24,Calcium lactate 200 mg,firmware ok,1,1,match,
+paper/figures/data/dose_summary_table.tex,24,Calcium lactate 200 mg,median time (s),464,463.5,mismatch,"paper = median of the 2 logged times (220, 707 s); the 3rd valid dose (reconstructed) was still running at elapsed 551 s when the log broke, so the median of all 3 is 551-707 s"
+paper/figures/data/dose_summary_table.tex,24,Calcium lactate 200 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,25,Xanthan gum 200 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,25,Xanthan gum 200 mg,mean error (mg),2.9,2.87,match,unrounded 2.87
+paper/figures/data/dose_summary_table.tex,25,Xanthan gum 200 mg,SD (mg),0.6,0.55,match,
+paper/figures/data/dose_summary_table.tex,25,Xanthan gum 200 mg,within limit,3,3,match,
+paper/figures/data/dose_summary_table.tex,25,Xanthan gum 200 mg,firmware ok,3,3,match,
+paper/figures/data/dose_summary_table.tex,25,Xanthan gum 200 mg,median time (s),89,89.0,match,
+paper/figures/data/dose_summary_table.tex,25,Xanthan gum 200 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,26,NaCl 200 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,26,NaCl 200 mg,mean error (mg),2.8,2.77,match,unrounded 2.77
+paper/figures/data/dose_summary_table.tex,26,NaCl 200 mg,SD (mg),9.2,9.2,match,
+paper/figures/data/dose_summary_table.tex,26,NaCl 200 mg,within limit,2,2,match,
+paper/figures/data/dose_summary_table.tex,26,NaCl 200 mg,firmware ok,2,2,match,
+paper/figures/data/dose_summary_table.tex,26,NaCl 200 mg,median time (s),53,53.0,match,
+paper/figures/data/dose_summary_table.tex,26,NaCl 200 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,27,CMC 200 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,27,CMC 200 mg,mean error (mg),-22.6,-22.57,match,unrounded -22.57
+paper/figures/data/dose_summary_table.tex,27,CMC 200 mg,SD (mg),23.4,23.4,match,
+paper/figures/data/dose_summary_table.tex,27,CMC 200 mg,within limit,1,1,match,
+paper/figures/data/dose_summary_table.tex,27,CMC 200 mg,firmware ok,1,1,match,
+paper/figures/data/dose_summary_table.tex,27,CMC 200 mg,median time (s),903,903.0,match,
+paper/figures/data/dose_summary_table.tex,27,CMC 200 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,28,White rice flour 200 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,28,White rice flour 200 mg,mean error (mg),-4.9,-4.9,match,
+paper/figures/data/dose_summary_table.tex,28,White rice flour 200 mg,SD (mg),0.1,0.1,match,
+paper/figures/data/dose_summary_table.tex,28,White rice flour 200 mg,within limit,3,3,match,
+paper/figures/data/dose_summary_table.tex,28,White rice flour 200 mg,firmware ok,3,3,match,
+paper/figures/data/dose_summary_table.tex,28,White rice flour 200 mg,median time (s),766,766.0,match,
+paper/figures/data/dose_summary_table.tex,28,White rice flour 200 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,29,Sodium alginate 200 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,29,Sodium alginate 200 mg,mean error (mg),-101.5,-101.5,match,
+paper/figures/data/dose_summary_table.tex,29,Sodium alginate 200 mg,SD (mg),73.3,73.28,match,
+paper/figures/data/dose_summary_table.tex,29,Sodium alginate 200 mg,within limit,0,0,match,
+paper/figures/data/dose_summary_table.tex,29,Sodium alginate 200 mg,firmware ok,0,0,match,
+paper/figures/data/dose_summary_table.tex,29,Sodium alginate 200 mg,median time (s),903,903.0,match,
+paper/figures/data/dose_summary_table.tex,29,Sodium alginate 200 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,30,Si ($-$325 mesh) 200 mg,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,30,Si ($-$325 mesh) 200 mg,mean error (mg),-199.7,-199.73,match,unrounded -199.73
+paper/figures/data/dose_summary_table.tex,30,Si ($-$325 mesh) 200 mg,SD (mg),0.5,0.46,match,
+paper/figures/data/dose_summary_table.tex,30,Si ($-$325 mesh) 200 mg,within limit,0,0,match,
+paper/figures/data/dose_summary_table.tex,30,Si ($-$325 mesh) 200 mg,firmware ok,0,0,match,
+paper/figures/data/dose_summary_table.tex,30,Si ($-$325 mesh) 200 mg,median time (s),31,31.0,match,
+paper/figures/data/dose_summary_table.tex,30,Si ($-$325 mesh) 200 mg,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,32,AlSi10Mg 1 g,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,32,AlSi10Mg 1 g,mean error (mg),1.9,1.87,match,unrounded 1.87
+paper/figures/data/dose_summary_table.tex,32,AlSi10Mg 1 g,SD (mg),6.6,6.57,match,
+paper/figures/data/dose_summary_table.tex,32,AlSi10Mg 1 g,within limit,3,3,match,
+paper/figures/data/dose_summary_table.tex,32,AlSi10Mg 1 g,firmware ok,2,2,match,
+paper/figures/data/dose_summary_table.tex,32,AlSi10Mg 1 g,median time (s),65,65.0,match,
+paper/figures/data/dose_summary_table.tex,32,AlSi10Mg 1 g,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,33,Si ($-$110/+200 mesh) 1 g,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,33,Si ($-$110/+200 mesh) 1 g,mean error (mg),0.2,0.2,match,
+paper/figures/data/dose_summary_table.tex,33,Si ($-$110/+200 mesh) 1 g,SD (mg),2.8,2.82,match,
+paper/figures/data/dose_summary_table.tex,33,Si ($-$110/+200 mesh) 1 g,within limit,3,3,match,
+paper/figures/data/dose_summary_table.tex,33,Si ($-$110/+200 mesh) 1 g,firmware ok,3,3,match,
+paper/figures/data/dose_summary_table.tex,33,Si ($-$110/+200 mesh) 1 g,median time (s),128,128.0,match,
+paper/figures/data/dose_summary_table.tex,33,Si ($-$110/+200 mesh) 1 g,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,34,Sodium sulfate 1 g,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,34,Sodium sulfate 1 g,mean error (mg),-4.2,-4.17,match,unrounded -4.17
+paper/figures/data/dose_summary_table.tex,34,Sodium sulfate 1 g,SD (mg),1.1,1.1,match,
+paper/figures/data/dose_summary_table.tex,34,Sodium sulfate 1 g,within limit,3,3,match,
+paper/figures/data/dose_summary_table.tex,34,Sodium sulfate 1 g,firmware ok,3,3,match,
+paper/figures/data/dose_summary_table.tex,34,Sodium sulfate 1 g,median time (s),86,86.0,match,
+paper/figures/data/dose_summary_table.tex,34,Sodium sulfate 1 g,round,2,2,match,
+paper/figures/data/dose_summary_table.tex,35,Calcium lactate 1 g,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,35,Calcium lactate 1 g,mean error (mg),-26.5,-26.5,match,
+paper/figures/data/dose_summary_table.tex,35,Calcium lactate 1 g,SD (mg),9.9,9.95,match,
+paper/figures/data/dose_summary_table.tex,35,Calcium lactate 1 g,within limit,3,3,match,
+paper/figures/data/dose_summary_table.tex,35,Calcium lactate 1 g,firmware ok,0,0,match,
+paper/figures/data/dose_summary_table.tex,35,Calcium lactate 1 g,median time (s),263,263.0,match,
+paper/figures/data/dose_summary_table.tex,35,Calcium lactate 1 g,round,1,1,match,
+paper/figures/data/dose_summary_table.tex,36,Xanthan gum 1 g,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,36,Xanthan gum 1 g,mean error (mg),-32.9,-32.9,match,
+paper/figures/data/dose_summary_table.tex,36,Xanthan gum 1 g,SD (mg),9.6,9.61,match,
+paper/figures/data/dose_summary_table.tex,36,Xanthan gum 1 g,within limit,3,3,match,
+paper/figures/data/dose_summary_table.tex,36,Xanthan gum 1 g,firmware ok,0,0,match,
+paper/figures/data/dose_summary_table.tex,36,Xanthan gum 1 g,median time (s),193,193.0,match,
+paper/figures/data/dose_summary_table.tex,36,Xanthan gum 1 g,round,1,1,match,
+paper/figures/data/dose_summary_table.tex,37,NaCl 1 g,n valid,6,6,match,
+paper/figures/data/dose_summary_table.tex,37,NaCl 1 g,mean error (mg),-1.9,-1.95,match,unrounded -1.95
+paper/figures/data/dose_summary_table.tex,37,NaCl 1 g,SD (mg),5.3,5.3,match,
+paper/figures/data/dose_summary_table.tex,37,NaCl 1 g,within limit,6,6,match,
+paper/figures/data/dose_summary_table.tex,37,NaCl 1 g,firmware ok,5,5,match,
+paper/figures/data/dose_summary_table.tex,37,NaCl 1 g,median time (s),186,186.0,match,
+paper/figures/data/dose_summary_table.tex,37,NaCl 1 g,round,1,1,match,
+paper/figures/data/dose_summary_table.tex,38,CMC 1 g,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,38,CMC 1 g,mean error (mg),-43.2,-43.17,match,unrounded -43.17
+paper/figures/data/dose_summary_table.tex,38,CMC 1 g,SD (mg),5.4,5.43,match,
+paper/figures/data/dose_summary_table.tex,38,CMC 1 g,within limit,3,3,match,
+paper/figures/data/dose_summary_table.tex,38,CMC 1 g,firmware ok,0,0,match,
+paper/figures/data/dose_summary_table.tex,38,CMC 1 g,median time (s),668,668.0,match,
+paper/figures/data/dose_summary_table.tex,38,CMC 1 g,round,1,1,match,
+paper/figures/data/dose_summary_table.tex,39,White rice flour 1 g,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,39,White rice flour 1 g,mean error (mg),-137.9,-137.87,match,unrounded -137.87
+paper/figures/data/dose_summary_table.tex,39,White rice flour 1 g,SD (mg),23.5,23.54,match,
+paper/figures/data/dose_summary_table.tex,39,White rice flour 1 g,within limit,0,0,match,
+paper/figures/data/dose_summary_table.tex,39,White rice flour 1 g,firmware ok,0,0,match,
+paper/figures/data/dose_summary_table.tex,39,White rice flour 1 g,median time (s),822,822.0,match,
+paper/figures/data/dose_summary_table.tex,39,White rice flour 1 g,round,1,1,match,
+paper/figures/data/dose_summary_table.tex,40,Sodium alginate 1 g,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,40,Sodium alginate 1 g,mean error (mg),-291.5,-291.47,match,unrounded -291.47
+paper/figures/data/dose_summary_table.tex,40,Sodium alginate 1 g,SD (mg),18.2,18.22,match,
+paper/figures/data/dose_summary_table.tex,40,Sodium alginate 1 g,within limit,0,0,match,
+paper/figures/data/dose_summary_table.tex,40,Sodium alginate 1 g,firmware ok,0,0,match,
+paper/figures/data/dose_summary_table.tex,40,Sodium alginate 1 g,median time (s),840,840.0,match,
+paper/figures/data/dose_summary_table.tex,40,Sodium alginate 1 g,round,1,1,match,
+paper/figures/data/dose_summary_table.tex,41,Brown rice flour 1 g,n valid,3,3,match,
+paper/figures/data/dose_summary_table.tex,41,Brown rice flour 1 g,mean error (mg),-999.1,-999.13,match,unrounded -999.13
+paper/figures/data/dose_summary_table.tex,41,Brown rice flour 1 g,SD (mg),0.9,0.9,match,
+paper/figures/data/dose_summary_table.tex,41,Brown rice flour 1 g,within limit,0,0,match,
+paper/figures/data/dose_summary_table.tex,41,Brown rice flour 1 g,firmware ok,0,0,match,
+paper/figures/data/dose_summary_table.tex,41,Brown rice flour 1 g,median time (s),7,7.0,match,
+paper/figures/data/dose_summary_table.tex,41,Brown rice flour 1 g,round,1,1,match,
+paper/figures/data/dose_summary_table.tex,42,Si ($-$325 mesh) 1 g,n valid,6,6,match,
+paper/figures/data/dose_summary_table.tex,42,Si ($-$325 mesh) 1 g,mean error (mg),-999.5,-999.52,match,unrounded -999.52
+paper/figures/data/dose_summary_table.tex,42,Si ($-$325 mesh) 1 g,SD (mg),0.7,0.65,match,
+paper/figures/data/dose_summary_table.tex,42,Si ($-$325 mesh) 1 g,within limit,0,0,match,
+paper/figures/data/dose_summary_table.tex,42,Si ($-$325 mesh) 1 g,firmware ok,0,0,match,
+paper/figures/data/dose_summary_table.tex,42,Si ($-$325 mesh) 1 g,median time (s),8,8.0,match,
+paper/figures/data/dose_summary_table.tex,42,Si ($-$325 mesh) 1 g,round,"1,2","1,2",match,
+paper/figures/data/dose_accounting_table.tex,19,AlSi10Mg 50 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/1/1/2/0/0/0,3/3/1/1/2/0/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,20,Si ($-$110/+200 mesh) 50 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/2/2/1/0/0/0,3/3/2/2/1/0/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,21,Sodium sulfate 50 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/0/0/3/0/0/0,3/3/0/0/3/0/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,22,Calcium lactate 50 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/1/1/2/0/0/0,3/3/1/1/2/0/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,23,Barium chloride 50 mg,attempts/valid/within/ok/over/stall/budget/time,3/0/--/--/--/--/--/--,3/0/0/0/0/0/0/0,match,exclusions paper: 'powder caked in the tube (3)'; recomputed: 'powder caked in the tube (3)'
+paper/figures/data/dose_accounting_table.tex,24,Xanthan gum 50 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/2/2/1/0/0/0,3/3/2/2/1/0/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,25,NaCl 50 mg,attempts/valid/within/ok/over/stall/budget/time,9/3/2/2/1/0/0/0,9/3/2/2/1/0/0/0,match,exclusions paper: 'balance could not be read (6)'; recomputed: 'balance could not be read (6)'
+paper/figures/data/dose_accounting_table.tex,26,CMC 50 mg,attempts/valid/within/ok/over/stall/budget/time,6/3/3/3/0/0/0/0,6/3/3/3/0/0/0/0,match,exclusions paper: 'outlet misaligned (3)'; recomputed: 'outlet misaligned (3)'
+paper/figures/data/dose_accounting_table.tex,27,White rice flour 50 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/3/3/0/0/0/0,3/3/3/3/0/0/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,28,Sodium alginate 50 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/0/0/0/2/0/1,3/3/0/0/0/2/0/1,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,29,Si ($-$325 mesh) 50 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/0/0/0/3/0/0,3/3/0/0/0/3/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,30,Brown rice flour 50 mg,attempts/valid/within/ok/over/stall/budget/time,0/--/--/--/--/--/--/--,0/0/0/0/0/0/0/0,match,exclusions paper: 'not run: delivered almost nothing in round 1'; recomputed: 'not run'
+paper/figures/data/dose_accounting_table.tex,31,Fumed silica 50 mg,attempts/valid/within/ok/over/stall/budget/time,0/--/--/--/--/--/--/--,0/0/0/0/0/0/0/0,match,exclusions paper: 'not run: delivered almost nothing in round 1'; recomputed: 'not run'
+paper/figures/data/dose_accounting_table.tex,36,AlSi10Mg 200 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/3/3/0/0/0/0,3/3/3/3/0/0/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,37,Si ($-$110/+200 mesh) 200 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/2/2/1/0/0/0,3/3/2/2/1/0/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,38,Sodium sulfate 200 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/2/1/2/0/0/0,3/3/2/1/2/0/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,39,Calcium lactate 200 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/2/1/0/1/1/0,3/3/2/1/0/1/1/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,40,Barium chloride 200 mg,attempts/valid/within/ok/over/stall/budget/time,3/0/--/--/--/--/--/--,3/0/0/0/0/0/0/0,match,exclusions paper: 'powder caked in the tube (3)'; recomputed: 'powder caked in the tube (3)'
+paper/figures/data/dose_accounting_table.tex,41,Xanthan gum 200 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/3/3/0/0/0/0,3/3/3/3/0/0/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,42,NaCl 200 mg,attempts/valid/within/ok/over/stall/budget/time,9/3/2/2/1/0/0/0,9/3/2/2/1/0/0/0,match,exclusions paper: 'balance could not be read (6)'; recomputed: 'balance could not be read (6)'
+paper/figures/data/dose_accounting_table.tex,43,CMC 200 mg,attempts/valid/within/ok/over/stall/budget/time,6/3/1/1/0/0/0/2,6/3/1/1/0/0/0/2,match,exclusions paper: 'outlet misaligned (3)'; recomputed: 'outlet misaligned (3)'
+paper/figures/data/dose_accounting_table.tex,44,White rice flour 200 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/3/3/0/0/0/0,3/3/3/3/0/0/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,45,Sodium alginate 200 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/0/0/0/1/0/2,3/3/0/0/0/1/0/2,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,46,Si ($-$325 mesh) 200 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/0/0/0/3/0/0,3/3/0/0/0/3/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,47,Brown rice flour 200 mg,attempts/valid/within/ok/over/stall/budget/time,0/--/--/--/--/--/--/--,0/0/0/0/0/0/0/0,match,exclusions paper: 'not run: delivered almost nothing in round 1'; recomputed: 'not run'
+paper/figures/data/dose_accounting_table.tex,48,Fumed silica 200 mg,attempts/valid/within/ok/over/stall/budget/time,0/--/--/--/--/--/--/--,0/0/0/0/0/0/0/0,match,exclusions paper: 'not run: delivered almost nothing in round 1'; recomputed: 'not run'
+paper/figures/data/dose_accounting_table.tex,53,AlSi10Mg 1000 mg,attempts/valid/within/ok/over/stall/budget/time,6/3/3/2/1/0/0/0,6/3/3/2/1/0/0/0,match,exclusions paper: 'tilt servo failed (3)'; recomputed: 'tilt servo failed (3)'
+paper/figures/data/dose_accounting_table.tex,54,Si ($-$110/+200 mesh) 1000 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/3/3/0/0/0/0,3/3/3/3/0/0/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,55,Sodium sulfate 1000 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/3/3/0/0/0/0,3/3/3/3/0/0/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,56,Calcium lactate 1000 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/3/0/0/3/0/0,3/3/3/0/0/3/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,57,Barium chloride 1000 mg,attempts/valid/within/ok/over/stall/budget/time,3/0/--/--/--/--/--/--,3/0/0/0/0/0/0/0,match,exclusions paper: 'powder caked in the tube (3)'; recomputed: 'powder caked in the tube (3)'
+paper/figures/data/dose_accounting_table.tex,58,Xanthan gum 1000 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/3/0/0/3/0/0,3/3/3/0/0/3/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,59,NaCl 1000 mg,attempts/valid/within/ok/over/stall/budget/time,7/6/6/5/1/0/0/0,7/6/6/5/1/0/0/0,match,exclusions paper: 'demonstration run (1)'; recomputed: 'demonstration run (1)'
+paper/figures/data/dose_accounting_table.tex,60,CMC 1000 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/3/0/0/3/0/0,3/3/3/0/0/3/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,61,White rice flour 1000 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/0/0/0/0/3/0,3/3/0/0/0/0/3/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,62,Sodium alginate 1000 mg,attempts/valid/within/ok/over/stall/budget/time,3/3/0/0/0/0/3/0,3/3/0/0/0/0/3/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,63,Si ($-$325 mesh) 1000 mg,attempts/valid/within/ok/over/stall/budget/time,6/6/0/0/0/6/0/0,6/6/0/0/0/6/0/0,match,exclusions paper: ''; recomputed: ''
+paper/figures/data/dose_accounting_table.tex,64,Brown rice flour 1000 mg,attempts/valid/within/ok/over/stall/budget/time,9/3/0/0/0/3/0/0,9/3/0/0/0/3/0/0,match,"exclusions paper: 'nothing delivered, auger suspected (6)'; recomputed: 'nothing delivered, auger suspected (6)'"
+paper/figures/data/dose_accounting_table.tex,65,Fumed silica 1000 mg,attempts/valid/within/ok/over/stall/budget/time,0/--/--/--/--/--/--/--,0/0/0/0/0/0/0/0,match,exclusions paper: 'not run: delivered almost nothing in round 1'; recomputed: 'not run'
+paper/v2/tables/table_powders.tex,10,AlSi10Mg (gas-atomized) 50 mg,within limit / valid,1/3,1/3,match,attempts 3
+paper/v2/tables/table_powders.tex,10,AlSi10Mg (gas-atomized) 200 mg,within limit / valid,3/3,3/3,match,attempts 3
+paper/v2/tables/table_powders.tex,10,AlSi10Mg (gas-atomized) 1000 mg,within limit / valid,3/3,3/3,match,attempts 6
+paper/v2/tables/table_powders.tex,11,"Silicon, $-$110/+200 mesh 50 mg",within limit / valid,2/3,2/3,match,attempts 3
+paper/v2/tables/table_powders.tex,11,"Silicon, $-$110/+200 mesh 200 mg",within limit / valid,2/3,2/3,match,attempts 3
+paper/v2/tables/table_powders.tex,11,"Silicon, $-$110/+200 mesh 1000 mg",within limit / valid,3/3,3/3,match,attempts 3
+paper/v2/tables/table_powders.tex,12,Sodium sulfate 50 mg,within limit / valid,0/3,0/3,match,attempts 3
+paper/v2/tables/table_powders.tex,12,Sodium sulfate 200 mg,within limit / valid,2/3,2/3,match,attempts 3
+paper/v2/tables/table_powders.tex,12,Sodium sulfate 1000 mg,within limit / valid,3/3,3/3,match,attempts 3
+paper/v2/tables/table_powders.tex,13,Calcium lactate 50 mg,within limit / valid,1/3,1/3,match,attempts 3
+paper/v2/tables/table_powders.tex,13,Calcium lactate 200 mg,within limit / valid,2/3,2/3,match,attempts 3
+paper/v2/tables/table_powders.tex,13,Calcium lactate 1000 mg,within limit / valid,3/3,3/3,match,attempts 3
+paper/v2/tables/table_powders.tex,14,Barium chloride 50 mg,within limit / valid,--,--,match,attempts 3
+paper/v2/tables/table_powders.tex,14,Barium chloride 200 mg,within limit / valid,--,--,match,attempts 3
+paper/v2/tables/table_powders.tex,14,Barium chloride 1000 mg,within limit / valid,--,--,match,attempts 3
+paper/v2/tables/table_powders.tex,15,Xanthan gum 50 mg,within limit / valid,2/3,2/3,match,attempts 3
+paper/v2/tables/table_powders.tex,15,Xanthan gum 200 mg,within limit / valid,3/3,3/3,match,attempts 3
+paper/v2/tables/table_powders.tex,15,Xanthan gum 1000 mg,within limit / valid,3/3,3/3,match,attempts 3
+paper/v2/tables/table_powders.tex,16,Sodium chloride (NaCl) 50 mg,within limit / valid,2/3,2/3,match,attempts 9
+paper/v2/tables/table_powders.tex,16,Sodium chloride (NaCl) 200 mg,within limit / valid,2/3,2/3,match,attempts 9
+paper/v2/tables/table_powders.tex,16,Sodium chloride (NaCl) 1000 mg,within limit / valid,6/6,6/6,match,attempts 7
+paper/v2/tables/table_powders.tex,17,Carboxymethyl cellulose (CMC) 50 mg,within limit / valid,3/3,3/3,match,attempts 6
+paper/v2/tables/table_powders.tex,17,Carboxymethyl cellulose (CMC) 200 mg,within limit / valid,1/3,1/3,match,attempts 6
+paper/v2/tables/table_powders.tex,17,Carboxymethyl cellulose (CMC) 1000 mg,within limit / valid,3/3,3/3,match,attempts 3
+paper/v2/tables/table_powders.tex,18,White rice flour 50 mg,within limit / valid,3/3,3/3,match,attempts 3
+paper/v2/tables/table_powders.tex,18,White rice flour 200 mg,within limit / valid,3/3,3/3,match,attempts 3
+paper/v2/tables/table_powders.tex,18,White rice flour 1000 mg,within limit / valid,0/3,0/3,match,attempts 3
+paper/v2/tables/table_powders.tex,19,Sodium alginate 50 mg,within limit / valid,0/3,0/3,match,attempts 3
+paper/v2/tables/table_powders.tex,19,Sodium alginate 200 mg,within limit / valid,0/3,0/3,match,attempts 3
+paper/v2/tables/table_powders.tex,19,Sodium alginate 1000 mg,within limit / valid,0/3,0/3,match,attempts 3
+paper/v2/tables/table_powders.tex,20,Brown rice flour 50 mg,within limit / valid,--,--,match,
+paper/v2/tables/table_powders.tex,20,Brown rice flour 200 mg,within limit / valid,--,--,match,
+paper/v2/tables/table_powders.tex,20,Brown rice flour 1000 mg,within limit / valid,0/3,0/3,match,attempts 9
+paper/v2/tables/table_powders.tex,21,"Silicon, $-$325 mesh 50 mg",within limit / valid,0/3,0/3,match,attempts 3
+paper/v2/tables/table_powders.tex,21,"Silicon, $-$325 mesh 200 mg",within limit / valid,0/3,0/3,match,attempts 3
+paper/v2/tables/table_powders.tex,21,"Silicon, $-$325 mesh 1000 mg",within limit / valid,0/6,0/6,match,attempts 6
+paper/v2/tables/table_powders.tex,22,Fumed silica 50 mg,within limit / valid,--,--,match,
+paper/v2/tables/table_powders.tex,22,Fumed silica 200 mg,within limit / valid,--,--,match,
+paper/v2/tables/table_powders.tex,22,Fumed silica 1000 mg,within limit / valid,--,--,match,

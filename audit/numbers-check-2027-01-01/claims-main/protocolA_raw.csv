@@ -1,0 +1,20 @@
+run,n,after_range_mg,before_range_mg,all16_range_mg,delta_range_mg,source
+20260804T204316Z_brown-rice-flour,8,0.0,0.0,0.0,0.0,raw serial log
+20260804T211422Z_white-rice-flour,8,0.0,0.0,0.0,0.0,raw serial log
+20260804T224937Z_brown-rice-flour,8,0.0,0.0,0.0,0.0,trials CSV (no raw log)
+20260805T145725Z_sodium-alginate,8,0.0,0.0,0.0,0.0,raw serial log
+20260805T185305Z_brown-rice-flour,8,0.0,0.0,0.0,0.0,trials CSV (no raw log)
+20260805T200002Z_calcium-lactate,8,0.0,0.0,0.0,0.0,raw serial log
+20260805T215252Z_carboxymethyl-cellulose,8,0.0,0.0,0.0,0.0,raw serial log
+20260806T140254Z_xanthan-gum,8,0.0,0.0,0.0,0.0,raw serial log
+20260806T145120Z_salt,8,0.0,0.0,0.0,0.0,raw serial log
+20260811T183043Z_alsi10mg,8,0.0,0.0,0.0,0.0,raw serial log
+20260812T215154Z_salt,8,0.0,0.0,0.0,0.0,raw serial log
+20260820T175631Z_salt,8,30.3,23.9,31.9,33.9,raw serial log
+20260820T192224Z_sodium-sulfate,8,11.2,57.7,57.7,65.5,raw serial log
+20260820T214823Z_silicon-110-200,8,13.9,58.4,58.4,57.1,raw serial log
+20260821T151337Z_alsi10mg,8,20.3,75.9,75.9,88.2,trials CSV (no raw log)
+20260821T161838Z_silicon-325,8,0.0,0.0,0.0,0.0,raw serial log
+20260821T170712Z_barium-chloride,8,0.0,0.0,0.0,0.0,raw serial log
+20260821T182705Z_fumed-silica,8,5.7,15.1,15.1,10.5,raw serial log
+20260821T192031Z_salt,8,5.0,12.0,12.0,9.4,raw serial log

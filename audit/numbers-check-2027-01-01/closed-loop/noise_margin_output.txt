@@ -1,0 +1,18 @@
+20260903T214049Z_salt                         noise  18.68 mg (tap, n=24)  /sqrt2  13.21
+20260904T190011Z_white-rice-flour             noise   0.30 mg (tap, n=385)  /sqrt2   0.21
+20260904T203727Z_xanthan-gum                  noise  15.57 mg (tap, n=86)  /sqrt2  11.01
+20260908T194201Z_carboxymethyl-cellulose      noise   5.34 mg (tap, n=406)  /sqrt2   3.77
+20260909T185352Z_sodium-alginate              noise   0.59 mg (tap, n=391)  /sqrt2   0.42
+20260909T225206Z_calcium-lactate              noise   1.93 mg (tap, n=410)  /sqrt2   1.36
+20260910T133932Z_sodium-sulfate               noise   0.89 mg (tap, n=76)  /sqrt2   0.63
+20260910T194447Z_alsi10mg                     noise  15.27 mg (tap, n=173)  /sqrt2  10.80
+20260910T212920Z_silicon-325                  noise   0.00 mg (fine, n=34)  /sqrt2   0.00
+20260915T025556Z_silicon-110-200              noise   7.71 mg (tap, n=71)  /sqrt2   5.45
+
+--- noise = robust SD of changes ---
+50 mg: passes 14: >2 noise inside 1; within 1 noise of limit 12 | fails 16: >2 noise outside 13
+200 mg: passes 18: >2 noise inside 6; within 1 noise of limit 9 | fails 12: >2 noise outside 10
+
+--- noise = robust SD of changes / sqrt(2) ---
+50 mg: passes 14: >2 noise inside 2; within 1 noise of limit 11 | fails 16: >2 noise outside 13
+200 mg: passes 18: >2 noise inside 6; within 1 noise of limit 9 | fails 12: >2 noise outside 10

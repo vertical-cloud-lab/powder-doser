@@ -1,0 +1,1465 @@
+[
+ {
+  "id": 5591886106,
+  "pr_number": 184,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-10-20T21:45:02Z",
+  "state": "COMMENTED",
+  "body": "@sgbaird, @claude  Here are a few initial questions I have about where we are going with this paper. I would love to hear your thoughts and/or answers to any of the questions below."
+ },
+ {
+  "id": 5230535000,
+  "pr_number": 162,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-09-17T03:06:50Z",
+  "state": "COMMENTED",
+  "body": "@claude, review and answer my comments attached to this review"
+ },
+ {
+  "id": 4686995648,
+  "pr_number": 124,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-07-13T17:15:22Z",
+  "state": "COMMENTED",
+  "body": "@claude, inform me on what would need to be done to make these recommended changes happen in the code, don't do anything yet"
+ },
+ {
+  "id": 5252718251,
+  "pr_number": 124,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-09-18T21:21:32Z",
+  "state": "COMMENTED",
+  "body": "@claude please see below"
+ },
+ {
+  "id": 4604336321,
+  "pr_number": 118,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-06-30T21:52:11Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4492267222,
+  "pr_number": 100,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-06-14T01:25:10Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4489324977,
+  "pr_number": 97,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-06-12T22:21:50Z",
+  "state": "COMMENTED",
+  "body": "@copilot don't apply these changes until @sgbaird reviews them and tells you to."
+ },
+ {
+  "id": 4489819268,
+  "pr_number": 97,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "submitted_at": "2026-06-12T23:25:16Z",
+  "state": "COMMENTED",
+  "body": ""
+ },
+ {
+  "id": 4489826709,
+  "pr_number": 97,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "submitted_at": "2026-06-12T23:27:02Z",
+  "state": "COMMENTED",
+  "body": ""
+ },
+ {
+  "id": 4489834576,
+  "pr_number": 97,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "submitted_at": "2026-06-12T23:28:55Z",
+  "state": "COMMENTED",
+  "body": ""
+ },
+ {
+  "id": 4490011933,
+  "pr_number": 97,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-06-13T00:11:54Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4490816493,
+  "pr_number": 97,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-06-13T03:46:58Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4490816498,
+  "pr_number": 97,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-06-13T03:46:58Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4422014392,
+  "pr_number": 78,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-06-03T19:34:29Z",
+  "state": "COMMENTED",
+  "body": "@swcharles for copilot"
+ },
+ {
+  "id": 4422493740,
+  "pr_number": 78,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-06-03T20:43:41Z",
+  "state": "COMMENTED",
+  "body": "@copilot address Will's and my comments and provide a new iteration of this document."
+ },
+ {
+  "id": 4425246630,
+  "pr_number": 78,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "submitted_at": "2026-06-04T05:58:45Z",
+  "state": "COMMENTED",
+  "body": "This is getting me thinking, it would be really good to quickly move to the target alloy powders from https://github.com/vertical-cloud-lab/digital-alloy-lab-private/pull/88, after testing the non-hazardous ones. I'm not sure how soon we could get and test other powder types, but we could at least do AlSi10Mg and a couple types of silicon. Maybe stainless steel, too."
+ },
+ {
+  "id": 4425275818,
+  "pr_number": 78,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "submitted_at": "2026-06-04T06:05:25Z",
+  "state": "COMMENTED",
+  "body": "@copilot apply the suggested edits according to your discretion from review.answer.md, providing placeholders where appropriate. Mention also development of a machine learning-based calibration algorithm and a parameter sweep for the various parameters. Describe more specifics of the powder doser in terms of volume, solenoid vs. servo tilt angle vs. vibration motor vs. stepper motor and the motivation behind the design to accommodate a wide range of powders while being flexible to both small and larger dispense volumes (i.e., by adjusting diameter and width of the auger)"
+ },
+ {
+  "id": 4430913516,
+  "pr_number": 78,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-06-04T19:50:21Z",
+  "state": "COMMENTED",
+  "body": ""
+ },
+ {
+  "id": 4431022937,
+  "pr_number": 78,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "submitted_at": "2026-06-04T19:59:12Z",
+  "state": "COMMENTED",
+  "body": "See changes below"
+ },
+ {
+  "id": 4490845603,
+  "pr_number": 76,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-06-13T03:51:33Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4330241789,
+  "pr_number": 68,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-20T16:11:34Z",
+  "state": "COMMENTED",
+  "body": "@copilot This is good! I think we're nearly there! I'm concerned that the whole from the screw to the funnel at the bottom is too small. See the picture below for context; it's a screengrab of the auger in a slicer, on layer 13. The only gap from the screw to the funnel is that tiny ring. You can download and use a slicer to see for yourself if you feel you need to.\n\nTry opening that up that gap a bit more. I still like the screw continuing down as the auger funnels, and a bit more of an opening would make it better. Be careful not to change anything else--this design is already good; we just need this small adjustment.\n\n<img width=\"1129\" height=\"864\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/4c4e3915-4e6d-4dff-9dba-65affd20da9c\" />"
+ },
+ {
+  "id": 4330577754,
+  "pr_number": 68,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-20T17:05:08Z",
+  "state": "COMMENTED",
+  "body": "@copilot This is great! We'll print and test this version.\n\nI want to iterate a bit more. I liked the aspect of the last design that included a tapering screw, i.e. the screw continued through the funnel. Can we try a version where, instead of cutting off, the middle post tapers with the funnel? Kind of a mix of all the versions. Another way to look at it is the current version, but the screw continues to the end.\n\nSo as shown in this picture of the current design (left) and previous design (right), the screw would continue like on the right, but the middle pole would taper, like on the left. Try that.\n\n<img width=\"1285\" height=\"1012\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/90bfd1b3-f946-437a-b1f1-1bd16bb821f6\" />"
+ },
+ {
+  "id": 4330645601,
+  "pr_number": 68,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-20T17:15:57Z",
+  "state": "COMMENTED",
+  "body": "@copilot this is great! My favorite so far. I love the funnel exit, and I love the screw, but you have a mismatch between them--it seems like you just added to the previous design, but didn't match up the screws, so they start at different places. Try again, and make the screw continuous from top to funneled bottom. You're getting it just right, except for this mismatch\n\nTry again, and include a cross sectional image where the taper starts (looking down isometrically, cross section parallel to the ground/build plate)"
+ },
+ {
+  "id": 4323227699,
+  "pr_number": 66,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-19T21:11:58Z",
+  "state": "COMMENTED",
+  "body": ""
+ },
+ {
+  "id": 4324118999,
+  "pr_number": 66,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-19T23:45:18Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4499015935,
+  "pr_number": 66,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-06-15T15:57:07Z",
+  "state": "COMMENTED",
+  "body": "@copilot you didn't update the kcl files to match the new design. Update the kcl files to match, returning kcl files consistent with the most recent baseplate, including relevant changes to the params file. You can use the API key to use zoo.dev if you need to."
+ },
+ {
+  "id": 4509355231,
+  "pr_number": 66,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-06-16T18:47:40Z",
+  "state": "COMMENTED",
+  "body": "@copilot this is close! Shorten the length even more, chamfer the back corners (like in the drawing) and move the mounting holes to match the placements of the green holes in the drawing. Note that the drawing has a top, side, and front view. Check your views against the drawing when you're done, make sure they are consistent\n\nRight now, the triangular supports are floating far behind the part. Move them up to be right underneath the servo mounts; they should be intersecting the flanges and the base plate. If you need to, you can put them in line with the front edge in between the hinges. But they have to be intersecting the flanges. The horizontal mounting hole should be on the support, not on the flange, i.e. it should be parallel to the auger at a 0 degree position. \n\nAlso, we don't need the mounting plate to be that long. The front half is great (especially the mirrored gear--nicely done!), but move the back bracket up until it's just behind the servo mount and cut off the excess behind it--it should be a little more than half the previous length."
+ },
+ {
+  "id": 4365660459,
+  "pr_number": 61,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-26T17:45:16Z",
+  "state": "COMMENTED",
+  "body": "@swcharles for copilot, just a few changes are needed that I know of at the moment"
+ },
+ {
+  "id": 4366242301,
+  "pr_number": 61,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-26T18:02:01Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4366242948,
+  "pr_number": 61,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-26T18:02:07Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4366243599,
+  "pr_number": 61,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-26T18:02:13Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4366244299,
+  "pr_number": 61,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-26T18:02:21Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4374638209,
+  "pr_number": 61,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-27T17:35:56Z",
+  "state": "COMMENTED",
+  "body": ""
+ },
+ {
+  "id": 4374674650,
+  "pr_number": 61,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-27T17:41:47Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4375369740,
+  "pr_number": 61,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-27T19:18:04Z",
+  "state": "COMMENTED",
+  "body": ""
+ },
+ {
+  "id": 4375267577,
+  "pr_number": 61,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-27T19:29:24Z",
+  "state": "COMMENTED",
+  "body": ""
+ },
+ {
+  "id": 4391671795,
+  "pr_number": 61,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-29T17:44:57Z",
+  "state": "COMMENTED",
+  "body": "Instead of using circuit python to run our tests, lets switch over to micropython on vs code with the micropico extension. We still want to use keystrokes to control everything, just adjust the code and instructions to run properly off this setup."
+ },
+ {
+  "id": 4314040386,
+  "pr_number": 57,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-18T21:21:24Z",
+  "state": "COMMENTED",
+  "body": "@copilot this design has diverged significantly from the original drawing. Note that on the original drawing, one side of the plate was completely clear, while the other side hosted all components. While dimensions between elements can change to accommodate the various elements, relative placement of elements must stay the same. No changing order or layout. \n\nAdditionally, you should be using the most recent version of each component, including the auger with the gear from #48, interfacing with the motor gear. Note as well that the motor is mounted such that its motor axis is parallel with the plate. \n\nThe hinges aren't aligned with the same axis, and the axis of rotation isn't aligned with the dosing point at the end of the auger. The whole point is that the point at which the auger dispenses powder does not move. Also, you moved them to the bottom of the plate, as opposed to keeping them on top. Here is the same drawing with an added isometric view without components. Keep very close to this design.\n\n<img width=\"1319\" height=\"1353\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/2b356ab5-d659-45bb-adb3-6c3148238bf6\" />"
+ },
+ {
+  "id": 4314329233,
+  "pr_number": 57,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-18T22:10:51Z",
+  "state": "COMMENTED",
+  "body": "@copilot This is the best version yet! Here are soem notes:\n\nI just realized that you were trying to mount the NEMA motor on its front face. I think that's better, so let's do it--I was trying to mount it from the back. You have permission to mount it from the front. The new drawing below includes a New Motor Mount diagram from the side. \n\nThere drawing below shows a top view of the mounting plate with no components. I didn't include dimensions because I don't know the exact numbers, but the placements of holes and mounts are approximately correct and should only be shifted about a centimeter, maximum. There is an opening in the front of the mounting plate, in between the two sets of hinges. This is meant to be open. It does mean that the end of the auger will overhang a little bit in midair. That's intentional. Other than that gap, there should be no gaps in the perimeter. Other than mounting holes, there should be no other gaps or holes in the mounting plate.\n\nThe hinges are split into two, one on each side. This is because teh auger is in the middle, and any pins or hinges that cross through the middle interfere with the auger. Thus we have two separate hinges, one on each side of the auger. The baseplate will have complementary hinge parts, one on each side as well, along with a corresponding gap.\n\nAdditionally, have a ramp up to the hinges for more support. This ramp should take up most of the front of the mounting plate, covering the entire front face, except for the gap where the auger goes. Additionally, the axis of rotation should be one centimeter in front of the front edge of the base plate, connected by the ramps.\n\nTry again. Good luck!\n\n<img width=\"1298\" height=\"1022\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/586bb07e-f017-4fe1-9814-e40ee60221d8\" />"
+ },
+ {
+  "id": 4314491753,
+  "pr_number": 57,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-18T22:46:44Z",
+  "state": "COMMENTED",
+  "body": "@copilot Best version so far! Arrange it so the auger goes in the middle, not off to one side (and thus the gap in the middle), you can expand the plate if you need to. The hinges should be equal in size, and you can make them a bit thicker, too. Also, remove the blocks where the brackets go and the feature on the bottom. "
+ },
+ {
+  "id": 4320428756,
+  "pr_number": 57,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-19T15:26:30Z",
+  "state": "COMMENTED",
+  "body": "@copilot This is good! A few notes for the next version:\n\nUse the most updated brackets from #46. These brackets should be lifted up off the ground enough that there doesn't need to be a gap in the mounting plate or extra blocks under the brackets. There should also be an updated tap collar to use in #50/#51\n\nMove the motor mount so the motor gear is perfectly aligned with the auger gear. Right now it's a little offset, meaning we lose some support and torque.\n\nI want the bracket, tap collar, and auger gear to be touching. No gap is needed between them, you can put them right next to each other (maybe some small clearance, like 1mm is fine, but no more than that). Gravity should push them against each other and keep them all smushed together. \n\nThe hinges are your best yet. However, I don't just want one contact point for each side, I want two. Sandwich the counterpart, i.e. instead of a pin through one layer of each, I want a layer of mounting plate, the layer of base plate, and then another layer of mounting plate. Additionally, stretch it out proportionally to the sides so the hinges each cover their whole front sections. For example, left side, the first third of the ramp would be attached to the mounting plate, then the next third would be attached to the base plate, and then the next third would be attached to the mounting plate again, sandwiching the base plate's layer. Thus a pin through all three sections produces a strong joint. And repeat on the other side.\n\nTry again with these comments"
+ },
+ {
+  "id": 4321661072,
+  "pr_number": 57,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-19T18:00:33Z",
+  "state": "COMMENTED",
+  "body": "@swcharles for copilot:"
+ },
+ {
+  "id": 4321740506,
+  "pr_number": 57,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-19T18:07:18Z",
+  "state": "COMMENTED",
+  "body": ""
+ },
+ {
+  "id": 4321799754,
+  "pr_number": 57,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-19T18:13:19Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4311155265,
+  "pr_number": 51,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-18T14:42:43Z",
+  "state": "COMMENTED",
+  "body": "@copilot this design doesn't work, but it's close.\n\nThe biggest issue is that the collar interferes with the mounting plate. The hardstop on the mounting plate can be much smaller--it should hit the tabs as they rotate. Right now it is taller than the whole collar and interferes directly--not only could you not actually attach the tap collar, you couldn't even implement the auger with the hardstop interference. You can make the hardstop curved or hollow to allow for the mounting screw while still hitting the collar tabs. Make the hardstop contact the collar tabs when they are parallel with the mounting plate, i.e. pointing to the side. \n\nAdditionally, the collar is currently too thin to accommodate the whole servo. Right now, the screw holes move half into midair. You can lengthen it to hold the servo. Along with that, the mounting points for the servo and coin motor are just plates attached to the circle. This is fine, but a little fragile for a tap collar. Fill in the gaps between those mounting points and the collar.\n\nAddress these comments and try again"
+ },
+ {
+  "id": 4311869631,
+  "pr_number": 51,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-18T16:15:45Z",
+  "state": "COMMENTED",
+  "body": "@copilot this is much better! The hardstop is perfect, especially with the mounting hole through it. Consider adding a countersink for the mounting screw so the hardstop top is flat.\n\nThe mounting plate still interferes with the collar. Make a space in the mounting plate for the collar, using the same tolerance as the brackets in #46. Thus the collar should be able to freely rotate in that space. There should be a collar-shaped cutout in the mounting plate; remove the intersecting space, with some clearance.\n\nAdditionally, the coin and solenoid mounting plates aren't reinforced the way I intended. I meant that directly at the intersection of the plates and the collar circle there is a weak point. You can fill in all that space, i.e. make it look like the mounting plates are coming out of the collar. Make it a rectangle, not a line and a circle. This is similar to the bracket design from #46 and #47, in which the intersection between the bracket and the mounting plate was reinforced. You can use that as a template."
+ },
+ {
+  "id": 4471145908,
+  "pr_number": 51,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-06-10T19:55:16Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4471171879,
+  "pr_number": 51,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-06-10T19:59:13Z",
+  "state": "COMMENTED",
+  "body": "This will absolutely not work. The solenoid axis runs parallel to the mounting plate (and to the plane of its mounting points), meaning that in the current design, the solenoid will run parallel to the current mounting plane and thus to the auger; in this configuration, it won't hit the auger--its axis is parallel to the auger, not perpendicular like it should be. This will likely require a new face and a potential widening of the tap collar. Re-check the diagram. \nAdditionally, the tip of the solenoid when extended should be 3mm into the auger (interfering). That way, when extended, it will hit the auger with some force. \n@copilot using Opus 4.8, apply these changes and any relevant changes from your review"
+ },
+ {
+  "id": 4293058659,
+  "pr_number": 47,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-14T20:06:46Z",
+  "state": "COMMENTED",
+  "body": "@swcharles "
+ },
+ {
+  "id": 4293064506,
+  "pr_number": 47,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-14T20:07:26Z",
+  "state": "COMMENTED",
+  "body": ""
+ },
+ {
+  "id": 4293100640,
+  "pr_number": 47,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-14T20:12:58Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4293146618,
+  "pr_number": 47,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-14T20:19:39Z",
+  "state": "COMMENTED",
+  "body": ""
+ },
+ {
+  "id": 4293166289,
+  "pr_number": 47,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-14T20:22:39Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4276591970,
+  "pr_number": 41,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T22:09:19Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4291096350,
+  "pr_number": 37,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-14T15:16:26Z",
+  "state": "COMMENTED",
+  "body": "@copilot I like these ideas! I want to print them! However, the 3D models are close, but still imperfect, and in some cases impossible. Here are some notes, and then I want you to try each of them again.\n\nThe bayonet cap insert looks good, but the housing holes are blocked and aren't big enough. Maybe try assembling them together and running an interference check. The idea is good though; the execution just needs some help.\n\nThe spring-hatch design doesn't make a lot of sense to me, particularly when looking at the stl files. How are they supposed to fit together?\n\nI see a common axis in the twist shutter design, but not a clear way to put them together. What do you see going there? A screw? Otherwise it's just two plates put together, so they fall apart instantly. Design or recommend something to fix that \n\nFor all 3 designs, complete the following:\n1) Include an assembly of the pieces interfacing as intended\n2) Include a diagram showing the process of using each design, including (but not limited to) step by step diagrams, at least an open, process, and closed example.\nThis will help me better understand your designs and catch problems\n\n\n"
+ },
+ {
+  "id": 4274628757,
+  "pr_number": 35,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-12T18:35:48Z",
+  "state": "COMMENTED",
+  "body": "@swcharles here are my comments for now, there is a lot to review and update on this pull request. I will continue to add things as i find more. "
+ },
+ {
+  "id": 4275313890,
+  "pr_number": 35,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T19:00:01Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4275409331,
+  "pr_number": 35,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T19:14:35Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4275410032,
+  "pr_number": 35,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T19:14:40Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4275410688,
+  "pr_number": 35,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T19:14:46Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4275411442,
+  "pr_number": 35,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T19:14:53Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4275412251,
+  "pr_number": 35,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T19:15:00Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4275413369,
+  "pr_number": 35,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T19:15:09Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4275413916,
+  "pr_number": 35,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T19:15:14Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4275414920,
+  "pr_number": 35,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T19:15:23Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4275415659,
+  "pr_number": 35,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T19:15:29Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4275416623,
+  "pr_number": 35,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T19:15:38Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4275417553,
+  "pr_number": 35,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T19:15:46Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4276136447,
+  "pr_number": 35,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-12T20:53:25Z",
+  "state": "COMMENTED",
+  "body": "v2-specific Notes:\nMost of the parts here don't work, for a myriad of reasons:\n- Several of them are mechanically nonsensical, like a mounting bracket where the two mounting plates don't touch, meaning there is no mechanical connection there and it's useless. Several parts \"clip\" into each other with no place to mount or attach, like the large plates.\n- Some of them obstruct flow, like the belt drive directly under the cartridge or the coin motor in the middle of the collar. \n- Some of them are unnecessary, like the large plates extending out from the main housing. That is a waste of resources and poor design.\n- Many things aren't actually coupled when they should be. For example, the motor doesn't attach to anything--it looks like an exploded view when it should be connected.\n\nThe powder flow diagrams are vital to understanding this design. Include a continuous arrow to show where the powder flows. Maybe you can add nodes to show the process, like a node for the cartridge and then the arrow flows continuously to the next stop in its journey.\n\nIn order to change the angle in an automated process, I think you will need to add another motor. I don't see any other way to change the angle of the auger without human intervention. For v3, include an image of the auger at 90, 45, and 0 degrees.\n\nBe careful of size as well. The auger is remarkably small, so the parts you've designed are very small as well, which leads to concerns over stability, 3D-printability, and usability, among other things like wear and tear. \n\nIt's more important to have a working idea/design than to have an accurate bill of materials. In this next version, include a generic cup and scale for context.\n\nGeneral Notes and Feedback:\nA few important notes on part and assembly creation for all future designs (refer to #29 comments about spatial reasoning issues)\n\u00a0- no singular part should have floating, unattached bodies. Everything needs to be connected, otherwise 3-D printing and assembly will not work\n\u00a0- when assembling, parts need to connect through some form of fastener or designed fit. Parts should not be intercepting each other's geometry, or free floating unattached to relevant parts.\n\n@copilot For this next version, before you do anything, review your work in v2. Run through every piece of the design, and check it to make sure it fits the project parameters, laws of physics, etc. Give your work a review to inform v3 so you don't make the same mistakes. Then apply these comments and give us v3. This may require a departure from your original design, but that's okay--whichever design will serve the project the best.\n\nThere are certain checks you can run to make sure your designs are working. These are things like \"does it meet all the design criteria?\" or \"can the auger rotate, vibrate, tap, and change its angle?\" Run through a part's necessary functions and ensure it can fulfill them before moving on. Here are some specific checks that would be good to check every time you make a part. This should allow you to give yourself feedback and produce better parts.\nChecks to run:\n- if you intended the part to be a single object (i.e. a bracket, a bearing, etc.), then there should be only one body in the file.\n- Are any parts too small? Check thicknesses and widths throughout the project, and think about their real size. Is this part realistically 3D printable? Would a part this size be strong enough to support this mechanism?\n- Can powder get through all the necessary places? Follow the path and see if you run into anything.\n- Are there any superfluous aspects of this design? Can any parts be shrunk, trimmed, or removed altogether? Is there a more efficient shape?\n- Are all the things coupled that should be coupled? Are motors fastened to moving pieces? Can anything move independently that should be coupled? Are there fasteners in relevant holes?\n- Is anything coupled that shouldn't be? Are the things that need to move free to move in their degrees of freedom? \n- Are there any clear tension points, or places where breakage is likely?\n\nFeel free to create your own checks for yourself, and we will likely add more as this process continues. Good luck with v3!"
+ },
+ {
+  "id": 4283013832,
+  "pr_number": 35,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-13T15:18:54Z",
+  "state": "COMMENTED",
+  "body": "@copilot this is a list of commands and requests to implement. These are not merely suggestions. Take these instructions and implement them in the next version (v4, I believe). The next version is what you should produce and return from this review. Additionally, continue conducting your own reviews and catching yourself using the checks mentioned previously. Checks will continue to be an important way to improve design quality.\n\nIn the future, also include an stl of the assembly so we can better understand how the pieces all fit together. If you have time, it would be helpful to include an animation of each process working. This is, however, lower priority, so accomplish all other tasks before attempting an animation. However, if you have time, an animation would be helpful.\n\nThe motor bracket is somewhat better--the mounting pieces are touching--but the triangular crossbars are not, resulting in 3 bodies in what should be a single-body part. You consistently have trouble with that kind of reasoning. Provide a list of ways to combat that--simulation, other LLMs, etc. How can we avoid that problem in the future?\n\nCurrently, the pivot point for the tilt mechanism is pretty high up on the body of the auger. As shown in your tilt_sweep diagram, this means that the bottom of the auger swings wildly as its angle changes, requiring the cup to be moved manually at every change. Additionally, the higher the end of the auger gets, the farther the powder stream has to fall, and thus the more likely it will spill. Instead, keep the mouth of the auger as close as possible to the base so we don't need to manually move the cup and so that the powder drop is consistent and small. This will require moving the pivot point closer to the mouth of the auger.\n\nI'm confused about the right and left cheeks. The auger and mechanism is not between them--do they move relative to each other? They appear to be rigidly attached--where are the moving, and how? If the spine is between them, how does it attach to the auger and motors, and all the other components that need to be moving? Additionally, it is unclear where the motor is. Provide a diagram labeling each component with its intended function/why it needs to be there. Make sure not to lay text over other text--that makes it unreadable. Also, if the auger extends below the base plate, then how does it turn? Won't it hit the sides of he base plate hole? \n- along with this, note that, while it is unclear, it looks like the motor that turns the whole mechanism interfaces directly through the auger. This would requires a hole in the auger, definitively lock the auger in place (no rotation), and block powder flow. Impossible placement that does not meet design requirements.\n\nThe belt drive for the auger looks good. However, I have a few concerns:\n     1) the belt is clipping (3D models intersecting) into the auger. The placement looks promising, but the execution is impossible. \n     2) There is no way for the belt to interface with the auger other than purely friction. Consider making a new version of the auger with a row of teeth on the outside to fit into a belt drive system.\n     3) remember sizing constraints. These parts are very small, so make sure the belt is strong enough even while being so small. Consider sizing it up a bit. \n\nAs an example, we will be using an A&D scale, as mentioned by Sterling [here](https://github.com/vertical-cloud-lab/powder-doser/pull/31#issuecomment-4423553706). Add this as a component into your designs so we have context. This also brings up that, while there is a base plate, there is nothing underneath it--it is currently just floating in midair. Use the scale (and a cup) for context and provide a way for us to actually use this mechanism, more than just floating in midair (impossible). If you already had an intended solution for this, just list it, but it's time to address it.\n- if, in a render that includes both the scale and mechanism, the scale is too large relative to the mechanism to accurately see the mechanism (thus rendering the image unhelpful), include one image of the relative scales (a larger overview of the setup) and continue with images of just the mechanism.\n\nI like the powder flow diagram. That makes the overall function much clearer. Continue providing powder flow diagrams. Similarly, the tilt diagram is very helpful. If a function is difficult to communicate, consider adding a diagram for each function to showcase configurations and how it is intended to work. As mentioned above, an animation would also be helpful, but in lieu of time, more diagrams like the tilt sweep and powder flow are very helpful, communicating to us the intention in your design, which is not always easy to see from a CAD model.\n\nGood luck with the next version!"
+ },
+ {
+  "id": 4330829911,
+  "pr_number": 33,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-20T17:44:22Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4265422312,
+  "pr_number": 31,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-11T17:33:34Z",
+  "state": "COMMENTED",
+  "body": "@swcharles @sgbaird see my comments below, feel free to specify which ones you want copilot to acknowledge. "
+ },
+ {
+  "id": 4267643053,
+  "pr_number": 31,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-11T21:48:10Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4267643240,
+  "pr_number": 31,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-11T21:48:12Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4267643437,
+  "pr_number": 31,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-11T21:48:15Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4267643656,
+  "pr_number": 31,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-11T21:48:18Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4267643859,
+  "pr_number": 31,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-11T21:48:22Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4267644060,
+  "pr_number": 31,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-11T21:48:25Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4267886095,
+  "pr_number": 31,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-11T22:34:07Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4268943935,
+  "pr_number": 31,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-12T03:40:52Z",
+  "state": "COMMENTED",
+  "body": ""
+ },
+ {
+  "id": 4268975407,
+  "pr_number": 31,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T03:50:59Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4268963521,
+  "pr_number": 29,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T03:47:12Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4247663425,
+  "pr_number": 27,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-07T20:55:03Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4253218535,
+  "pr_number": 27,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-08T15:32:10Z",
+  "state": "COMMENTED",
+  "body": "@swcharles here are a few ideas i had while looking over the proposal in its current state"
+ },
+ {
+  "id": 4253232628,
+  "pr_number": 27,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-08T16:57:06Z",
+  "state": "COMMENTED",
+  "body": "@copilot Make all the edits, then send it to Edison Scientific in analysis mode and ask for specific edits to ensure high readability for a non-domain expert technical audience\n\nI'd like this to be shorter, more like your 3-page template. Trim/narrow it down so it fits into max 4 pages, ideally 3.\n\nIn answer to your TODO, #28 (and the accompanying pull request #29) is done now! Pull sources and information from there to educate the proposal and replace/change all source placeholders to complete that TODO\n\nWe'd like to have figures:\n\n1. Add in the am alloy workflow figure from this repository with a caption explaining the cycles. The figure has letters accompanying pictures, namely:\na) powder dispensing\nb) ultrasonic atomization\nc) L-PBF\nd) example 3d-printed aerospace part\nIt might be helpful at the beginning explaining how powder dispensing fits into the larger process, or wherever you think it would be helpful.\n\n2. Add in the pose tube figure in this repository with a caption. It has letters accompanying pictures, including:\na) during rotation (xanthan gum clearly being dispensed)\nb) not during rotation (xanthan gum not being dispensed)\nThis figure also includes a cross section of the tube geometry.\nThis figure is of the tube created in POSE, so, pulling from this repository, add a (very) brief description of how it was created and why it's relevant to include. Include this in the caption or in the body text, wherever makes more sense."
+ },
+ {
+  "id": 4247630510,
+  "pr_number": 25,
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-07T21:07:47Z",
+  "state": "COMMENTED",
+  "body": "@copilot See comments below. The biggest concern is the diagram. Mae sure you're downloading and committing the files and boards required for KiCad. See Sterling's comment in the PR, too."
+ },
+ {
+  "id": 4247645620,
+  "pr_number": 25,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-07T21:08:32Z",
+  "state": "COMMENTED",
+  "body": "@swcharles See comments below"
+ },
+ {
+  "id": 4247828261,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-07T21:23:06Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4247828893,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-07T21:23:16Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4247829520,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-07T21:23:21Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4247860390,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-07T21:29:41Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4247861284,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-07T21:29:53Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4248013579,
+  "pr_number": 25,
+  "user": {
+   "login": "williamulbz",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-07T22:08:32Z",
+  "state": "COMMENTED",
+  "body": "@swcharles a quick review of the kicad schematic, feel free to add anything else"
+ },
+ {
+  "id": 4255252849,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-08T20:47:51Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4268971260,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T03:49:51Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4286174468,
+  "pr_number": 25,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "submitted_at": "2026-05-14T00:02:36Z",
+  "state": "COMMENTED",
+  "body": "@copilot address comments below"
+ },
+ {
+  "id": 4286255826,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-14T00:11:44Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4286256188,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-14T00:11:50Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4286256660,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-14T00:11:56Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4286257039,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-14T00:12:02Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4286257390,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-14T00:12:10Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4286257699,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-14T00:12:16Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4286258114,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-14T00:12:26Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4286258478,
+  "pr_number": 25,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-14T00:12:34Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4241487272,
+  "pr_number": 23,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-07T06:09:38Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4269221079,
+  "pr_number": 23,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T04:50:09Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4240527595,
+  "pr_number": 21,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-07T00:52:33Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4269151832,
+  "pr_number": 19,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-05-12T04:31:34Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4174538396,
+  "pr_number": 18,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-25T02:10:30Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4174957027,
+  "pr_number": 18,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-25T04:06:28Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4168425517,
+  "pr_number": 13,
+  "user": {
+   "login": "sgbaird-alt",
+   "type": "User"
+  },
+  "submitted_at": "2026-04-24T06:43:14Z",
+  "state": "COMMENTED",
+  "body": "Overall, I like the ideas here."
+ },
+ {
+  "id": 4173022010,
+  "pr_number": 13,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-24T19:49:33Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4172963980,
+  "pr_number": 11,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-24T19:37:31Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4167810337,
+  "pr_number": 9,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-24T04:19:46Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4168344217,
+  "pr_number": 9,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-24T06:27:01Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4168337743,
+  "pr_number": 7,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-24T06:25:44Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4167732370,
+  "pr_number": 5,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-24T03:58:07Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4166271941,
+  "pr_number": 2,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "submitted_at": "2026-04-23T21:52:04Z",
+  "state": "COMMENTED",
+  "body": "@copilot see comments below. Once done, send another edison analysis query with all context/files uploaded"
+ },
+ {
+  "id": 4166379150,
+  "pr_number": 2,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-23T22:03:45Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4166379335,
+  "pr_number": 2,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-23T22:03:48Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4166379539,
+  "pr_number": 2,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-23T22:03:50Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4166379765,
+  "pr_number": 2,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-23T22:03:53Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4166380013,
+  "pr_number": 2,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-23T22:03:55Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4166380236,
+  "pr_number": 2,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-23T22:03:58Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4166398905,
+  "pr_number": 2,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "submitted_at": "2026-04-23T22:11:27Z",
+  "state": "COMMENTED",
+  "body": "@copilot see comments below"
+ },
+ {
+  "id": 4166457022,
+  "pr_number": 2,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-23T22:23:52Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4166457510,
+  "pr_number": 2,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-23T22:24:02Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4166621470,
+  "pr_number": 2,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "submitted_at": "2026-04-23T23:32:58Z",
+  "state": "COMMENTED",
+  "body": "@copilot see especially the comment from before. Let's also start considering how to incorporate feedback mechanisms with the CAD-esque tools that were mentioned before (something open that you can install and run). Also, run 3 iterations of edison analysis feedback cycles, sending all files from this repository and getting feedback on how to do our powder dispensing task under the constraint that we have a gantry system and would like to avoid installing a second axis"
+ },
+ {
+  "id": 4166898849,
+  "pr_number": 2,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-23T23:51:47Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4166899569,
+  "pr_number": 2,
+  "user": {
+   "login": "copilot-swe-agent[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-23T23:51:57Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4167009809,
+  "pr_number": 2,
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "submitted_at": "2026-04-24T00:23:33Z",
+  "state": "COMMENTED",
+  "body": "@copilot see comments below"
+ },
+ {
+  "id": 4167852765,
+  "pr_number": 2,
+  "user": {
+   "login": "copilot-pull-request-reviewer[bot]",
+   "type": "Bot"
+  },
+  "submitted_at": "2026-04-24T04:35:40Z",
+  "state": "COMMENTED",
+  "body": null
+ },
+ {
+  "id": 4168337497,
+  "pr_number": 2,
+  "user": {
+   "login": "sgbaird-alt",
+   "type": "User"
+  },
+  "submitted_at": "2026-04-24T06:25:40Z",
+  "state": "COMMENTED",
+  "body": "@copilot are the cam ramp and the slot board the same thing?"
+ }
+]

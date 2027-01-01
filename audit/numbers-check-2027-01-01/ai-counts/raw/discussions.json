@@ -1,0 +1,369 @@
+[
+ {
+  "number": 39,
+  "title": "High-level thoughts about AI throughout this process",
+  "created_at": "2026-05-12T19:21:30Z",
+  "user": {
+   "login": "swcharles",
+   "type": "User"
+  },
+  "body": "This is a space to journal our perceptions and observations of AI throughout this process. Hopefully, this discussion can also inform our paper at the conclusion of this project. ",
+  "comments": [
+   {
+    "created_at": "2026-05-12T19:23:22Z",
+    "user": {
+     "login": "swcharles",
+     "type": "User"
+    },
+    "body": "The first actual CAD model we've reviewed is the Tap Collar - hilariously bad. The part itself looks like an amalgamation of separate pieces and functions. The main body isn't connected to its mounting points. Made me laugh.\r\nI feel much better about my job security now. Hopefully someday this will speed up our workflows, but right now it's slowing us down.\r\nThe tap collar would be a good image/\"bad example\" to include in the paper.",
+    "replies": []
+   },
+   {
+    "created_at": "2026-05-12T19:24:14Z",
+    "user": {
+     "login": "williamulbz",
+     "type": "User"
+    },
+    "body": "We are finding that generative AI in its current state can actually increase the workload of the managing engineer. When a part is designed by AI, careful examination of each part is required. There is little confidence that AI can produce a part that meets all expectations without any feedback, whereas a trained design engineer knows what will work and what won\u2019t. The feedback loop requires much less iterations with an actual person than it seems to with AI currently. ",
+    "replies": []
+   },
+   {
+    "created_at": "2026-05-12T19:56:11Z",
+    "user": {
+     "login": "swcharles",
+     "type": "User"
+    },
+    "body": "We're realizing that we have to go more basic--we can't assume it knows how to model something in 3D.\r\n\r\nSimilarly, we're realizing that checks will be very helpful, i.e. if you're designing a single part, there should only be one body in the file. Then it can check itself and catch mistakes, rather than giving us things like a bracket where the two mounting plates aren't even connected.",
+    "replies": []
+   },
+   {
+    "created_at": "2026-05-12T21:26:13Z",
+    "user": {
+     "login": "sgbaird",
+     "type": "User"
+    },
+    "body": "@swcharles @williamulbz sounds both hilarious and frustrating. Thank you for your patience \ud83d\ude4f\ud83c\udffb \r\n\r\nI've been reading through the following and found it helpful: https://github.com/vertical-cloud-lab/powder-doser/blob/dd48aa6de02d1e84c75bd7d523ed875763454296/paper/background/05-llm-cad-spatial-reasoning-mitigation.md; I think some of the mitigation strategies there could be helpful. I also think at some point it would be worth discussing some of the articles from there.\r\n\r\nThe most immediately actionable item I can think of is to have it send Edison Scientific Analysis queries as the \"Judge\" analysis step, per https://arxiv.org/abs/2603.26512\r\n\r\nIn the conclusion, it's noted:\r\n> Three fixed isometric views are not always sufficient to detect small-scale geometric errors such as gaps at joints or incomplete boolean unions.\r\n\r\npointing out the difficulty of multi-part assemblies.",
+    "replies": []
+   },
+   {
+    "created_at": "2026-05-13T16:21:09Z",
+    "user": {
+     "login": "williamulbz",
+     "type": "User"
+    },
+    "body": "The issue we are currently running into is that we suggest several changes to several parts of an entire assembly, and generative AI seems to have trouble meeting all of our standards without introducing new issues. Sometimes, it completely ignores the critique we give it and creates something with the exact same errors as before. We hypothesize that AI will perform better if we take a part-by-part approach to creating the powder doser system. In addition, we could give the ai a very specific design for what needs to be created.",
+    "replies": [
+     {
+      "created_at": "2026-05-19T22:16:51Z",
+      "user": {
+       "login": "sgbaird",
+       "type": "User"
+      },
+      "body": "Could you link to the PR comments that led to this post?"
+     },
+     {
+      "created_at": "2026-05-21T15:47:12Z",
+      "user": {
+       "login": "swcharles",
+       "type": "User"
+      },
+      "body": "#34 is a good place to see these examples, and looking through #35. [This comment](https://github.com/vertical-cloud-lab/powder-doser/pull/35#pullrequestreview-4274628757) is a good example of several things going wrong at the same time and a long review being needed."
+     }
+    ]
+   },
+   {
+    "created_at": "2026-05-14T21:12:27Z",
+    "user": {
+     "login": "williamulbz",
+     "type": "User"
+    },
+    "body": "Providing feedback on AI designs is often difficult. It can be challenging to describe what the AI designed incorrectly without providing some visuals (ie. an image of the design with drawn arrows). Doing a part-by-part design is proving to be more successful, but we are still looking for better ways to provide helpful feedback.",
+    "replies": [
+     {
+      "created_at": "2026-05-18T21:46:31Z",
+      "user": {
+       "login": "sgbaird-alt",
+       "type": "User"
+      },
+      "body": "I wonder if it might help to ask for annotations/call-outs to specific parts and features (e.g., hole 3 from baseplate.stl or similar) as well as labeled axes with directions (e.g., mounting-plate.stl needs to be moved in the -x direction to be flush with <other part>). It would be helpful if this were available in the GitHub viewer render; however, perhaps even more powerful is the use of OnShape to upload the files, get a view link, and be able to provide more direct feedback/do section analysis/see parts better. @swcharles maybe you could comment on this a bit since you were there when I showed you.\r\n\r\nSee https://github.com/vertical-cloud-lab/powder-doser/pull/7#issuecomment-4482580394"
+     },
+     {
+      "created_at": "2026-05-19T22:16:21Z",
+      "user": {
+       "login": "sgbaird",
+       "type": "User"
+      },
+      "body": "@williamulbz could you link to specific places in the repo that highlight this challenge and your switch to part-by-part design?"
+     },
+     {
+      "created_at": "2026-05-20T16:06:04Z",
+      "user": {
+       "login": "swcharles",
+       "type": "User"
+      },
+      "body": "Yeah, I think the main helpful piece of using OnShape links is that it's an actual CAD editor, so you have access to all your tools, i.e. section views, etc. Because all we typically use is gtihub's STL viewer, we've recently resorted to using bambu studio to slice our auger designs to see inside. It's been helpful, but we're using a tool for something it's not made for. OnShape links would have fixed that. \r\n\r\nHere's a screengrab I took today of two auger designs, showcasing where they're different using a slicer. It works fine, but not a typical tool.\r\n[Auger on the left](https://github.com/vertical-cloud-lab/powder-doser/blob/f2fce434ad17a7d50fc9fbb193eccbca2b58c69e/cad/auger-geared/archimedes-auger-geared.stl)\r\n[Auger on the right](https://github.com/vertical-cloud-lab/powder-doser/blob/5965950dde76ae1b5b39c34302f6bb3d45fdf129/cad/auger/archimedes-auger.stl)\r\nComparison in Bambu: \r\n<img width=\"643\" height=\"514\" alt=\"image\" src=\"https://github.com/user-attachments/assets/8ea714d1-7320-43a3-93d1-243a01d8d621\" />\r\n"
+     },
+     {
+      "created_at": "2026-05-20T17:07:47Z",
+      "user": {
+       "login": "swcharles",
+       "type": "User"
+      },
+      "body": "> @williamulbz could you link to specific places in the repo that highlight this challenge and your switch to part-by-part design?\r\n\r\nThe official switch to part-by-part design started in a new issue, #46.\r\n\r\n"
+     },
+     {
+      "created_at": "2026-05-20T20:47:47Z",
+      "user": {
+       "login": "williamulbz",
+       "type": "User"
+      },
+      "body": "> @williamulbz could you link to specific places in the repo that highlight this challenge and your switch to part-by-part design?\r\n\r\nOur attempts at having AI design an entire system can be seen in #34 where we had it take one of the architecture ideas it developed from #30 and create a physical assembly of components"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-05-19T21:02:50Z",
+    "user": {
+     "login": "swcharles",
+     "type": "User"
+    },
+    "body": "In iterating with ai, it kept coming back to the same designs and beating around the metaphorical bush. I told it not to add a weird, seemingly random gap, and then it added some other raised features instead. Only through reverse engineering its solutions did I realize that it was using some of the wrong parts, so a gear was poking through the plate, requiring a hole or other raised sections. It was ai's fault that it hadn't grabbed the most recent files to use, but it was my fault for not recognizing the problem it was solving. AI was doing a good job solving these problems and, with the resources it had, the fixes I was asking for were impossible, resulting in some more creative thinking. A good recognition of ai's capabilities and engineers' limitations. \r\n\r\nHere's a walkthrough of the process. For context, we are mostly looking at the area under the gear:\r\n\r\n1)\r\nFirst iteration: A hole in the plate. (note that it still has some other issues, like attaching the auger the wrong way. Ironically, it got the gap right)\r\n[My comment that initiated this iteration](https://github.com/vertical-cloud-lab/powder-doser/pull/57#pullrequestreview-4314040386)\r\n[mounting plate with hole stl](https://github.com/vertical-cloud-lab/powder-doser/blob/fe9b82c1e11f9efac9135baeb27e65ae6f98656a/cad/mounting-plate-assembly/stl/mounting_plate.stl)\r\nTop View:\r\n![](https://github.com/vertical-cloud-lab/powder-doser/blob/fe9b82c1e11f9efac9135baeb27e65ae6f98656a/cad/mounting-plate-assembly/assembly/assembly_top.png?raw=true)\r\n\r\n2)\r\nSecond Iteration: Raised platforms under the brackets\r\nI told it not to have any gaps, so it made raised platforms instead, fulfilling the request while accommodating the geometry it had. Creative solution, in my opinion.\r\n[My comment that initiated this iteration](https://github.com/vertical-cloud-lab/powder-doser/pull/57#pullrequestreview-4314329233)\r\n[mounting plate with raised platforms stl](https://github.com/vertical-cloud-lab/powder-doser/blob/0e8361b3ca2189aaf7ef3cb1f2772b3ba03b125b/cad/mounting-plate-assembly/stl/mounting_plate.stl)\r\nIsometric View:\r\n![](https://github.com/vertical-cloud-lab/powder-doser/blob/0e8361b3ca2189aaf7ef3cb1f2772b3ba03b125b/cad/mounting-plate-assembly/assembly/assembly_iso.png?raw=true)\r\n\r\n3)\r\nThird Iteration: A Gap, not a Hole\r\nI told it that there should not be any holes in the plate, along with removing the raised platforms. To accommodate the geometry, it produced this gap. No holes or raised platforms, but still protecting the plate from interfering with the gear. Note that ai's changes here introduced other problems, like the motor mounting plate is now floating, and that raised no alarm bells to the ai.\r\n[My comment that initiated this iteration](https://github.com/vertical-cloud-lab/powder-doser/pull/57#pullrequestreview-4314491753)\r\n[mounting plate with gap stl](https://github.com/vertical-cloud-lab/powder-doser/blob/a8bd0db6a3f7d04694c544db200b5c7a2442c7c0/cad/mounting-plate-assembly/stl/mounting_plate.stl)\r\nTop view of one example of the plate and the weird gaps:\r\n\r\n![](https://github.com/vertical-cloud-lab/powder-doser/blob/a8bd0db6a3f7d04694c544db200b5c7a2442c7c0/cad/mounting-plate-assembly/assembly/assembly_top.png?raw=true)\r\n\r\nIsometric view of it raised:\r\n\r\n![](https://github.com/vertical-cloud-lab/powder-doser/blob/a8bd0db6a3f7d04694c544db200b5c7a2442c7c0/cad/mounting-plate-assembly/assembly/assembly_90deg_iso.png?raw=true)\r\n\r\n4) \r\nFourth Iteration: Correct parts added (raised brackets from when we addressed this in a separate issue) so no gap necessary\r\nAfter realizing the issue, I gave it the correct parts instead of just telling it to fill in the gap. Then it came up with this, which is the final version as far as the gap and layout are concerned (we made some other changes to other aspects):\r\n[My comment that initiated this iteration](https://github.com/vertical-cloud-lab/powder-doser/pull/57#pullrequestreview-4320428756)\r\n[gapless mounting plate stl](https://github.com/vertical-cloud-lab/powder-doser/blob/eaf528aa3335752ca9ef8904adda80e89510b97c/cad/mounting-plate-assembly/stl/mounting_plate.stl)\r\nTop View:\r\n![](https://github.com/vertical-cloud-lab/powder-doser/blob/eaf528aa3335752ca9ef8904adda80e89510b97c/cad/mounting-plate-assembly/assembly/assembly_top.png?raw=true)\r\nIsometric View (raised):\r\n![](https://github.com/vertical-cloud-lab/powder-doser/blob/eaf528aa3335752ca9ef8904adda80e89510b97c/cad/mounting-plate-assembly/assembly/assembly_90deg_iso.png?raw=true)\r\n\r\nI was trying to solve the wrong problem for a while, and because of my misunderstanding, ai did its best (in creative and remarkably problem-solving ways) to accommodate my repetitive requests around a problem it saw but I did not. Once I realized the actual problem--wrong files--then it was simple and easy to fix, and ai had no problems with it.\r\n\r\nIn the future, I wonder if there's a way to have ai document more of its design process, i.e. asking it to explain the changes its making and its reasoning along with actually making changes. If it says \"I raised the brackets so the gear won't hit the mounting plate\" or \"I put a hole/gap here because without it the gear is interfering\" then I wouldn't have assumed it was a hallucination and said \"that's weird, I wonder why it added those--get rid of them.\"\r\n\r\n That is also assuming I would read its comments carefully, which brings up the point that a _really_ thorough analysis would have caught that reasoning anyways. I often find myself assuming that I understand the problem better than it does, while also constantly asking for more diagrams to explain the problem better. Maybe some patience and humility on my part could have solved this earlier.",
+    "replies": [
+     {
+      "created_at": "2026-05-19T22:14:51Z",
+      "user": {
+       "login": "sgbaird",
+       "type": "User"
+      },
+      "body": "For clarity, highlighting the gap you're talking about in semi-transparent red:\r\n\r\n<img width=\"150\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7a946dbc-d56b-4c63-a556-38ef998b1776\" />\r\n\r\n<img width=\"200\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ec9b28fe-a3c6-4239-bdcf-8f73e0279b33\" />\r\n"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-05-19T22:08:25Z",
+    "user": {
+     "login": "sgbaird",
+     "type": "User"
+    },
+    "body": "In relation to https://github.com/vertical-cloud-lab/powder-doser/pull/57#discussion_r3268455442, I'm also wondering if a certain principle \"AI can get you X% of the way\" might apply here. When I'm making scientific figures such as overview figures for proposals, which requires spatial reasoning and a strong awareness of the overall project, I might iterate a lot with AI early on during the brainstorming and feedback stage, but at some point I generally end up recreating the figure from scratch in PowerPoint, which I'm embarrassingly good at making figures with (I probably should have switched to Inkscape years ago). This then lets me make a variety of manual tweaks to get it \"just right\". I notice diminishing returns with AI when it's crunch time or nearing finalization for two reasons:\r\n1. Even having a few minutes between feedback cycles with AI becomes quite cumbersome, especially as the scope of edits gets significantly reduced (move this to the right by 30 pixels)\r\n2. It tends to start introducing changes to things that were already highly refined and at their optima. In other words, it doesn't realize how closely converged it is, and so it makes changes that actually move it further away from the optimum, even if it's done OK at the exact thing you're asking it to.\r\n\r\nIn both cases, seemingly small errors (such as having a gap between two parts which then makes it non-physical in the case of CAD or text overlapping with itself in a scientific figure, arrows pointing to the wrong thing) can make or break a design or figure.\r\n\r\nAt the beginning, when things are left fairly free form, I've found the *generative* advantage of generative AI has been compelling many times. In the case of a scientific figure I made for a proposal, even though the AI-generated figure looked terrible and I initially scrapped it in favor of making it manually, I ended up reusing the general structure that had been proposed, and I think this was a significant value add to that proposal in terms of conveying the overall message.\r\n\r\n\"Recreating the figure from scratch\" is also in line with Jean-luc Doumont principles. Rather than stay locked into the mindset of \"the plotting program I'm using won't let me do that\", recreating something from scratch when space is very limited and it needs to be \"just right\" (e.g., 12-minute conference presentation to a large audience) can be well worth it.\r\n\r\nI wonder if a similar principle would apply here. Perhaps we're nearing the stage, at least for some of these designs, where it makes sense to recreate it in a traditional format (i.e., likely Fusion 360) and make the final edits and adjustments there.\r\n\r\nWhat triggered these thoughts for me is Will's comment in https://github.com/vertical-cloud-lab/powder-doser/pull/57#discussion_r3268455442, \"The overall assembly is starting to look really good\", and Sam's comments just above: https://github.com/vertical-cloud-lab/powder-doser/discussions/39#discussioncomment-16981654",
+    "replies": [
+     {
+      "created_at": "2026-05-20T19:46:33Z",
+      "user": {
+       "login": "williamulbz",
+       "type": "User"
+      },
+      "body": "Here's a good example why this idea might prove to be useful in future designing. \r\n<img width=\"478\" height=\"380\" alt=\"Screen Shot 2026-05-20 at 1 41 02 PM\" src=\"https://github.com/user-attachments/assets/03d71dc2-4fbc-4381-a959-1f1107156ae4\" />\r\nThis is an assembly for our mounting plate with all the auger mounts attached, while it is attached to the baseplate. Everything about the assembly is working except for this minor interference between parts. If we had editing access to these parts, this is something we could fix in about 30 seconds. Using AI to refine would require 5-10 minutes of attaching photos and writing out a detailed explanation of the issue so that it is properly understood, followed by another 10 minutes of waiting for the new design to come out, and then potentially not even fully fixing the problem. "
+     }
+    ]
+   },
+   {
+    "created_at": "2026-05-28T17:49:32Z",
+    "user": {
+     "login": "swcharles",
+     "type": "User"
+    },
+    "body": "Similar to [Sterling's comment that maybe AI can get you X% of the way](https://github.com/vertical-cloud-lab/powder-doser/discussions/39#discussioncomment-16982131), I realized today that any model I make with AI will only ever be \"good enough,\" because a) it will always start/be different from what I wanted and b) I don't care enough (and it's not important enough) to get it exactly the way I want. The little things I would have done differently won't be fixed, even if it would improve performance or efficiency, because it doesn't really matter. It's probably \"strong enough,\" even if my original design would have been stronger. Additionally, with every new prompt there's a danger that unrelated things will be changed, pushing me to limit the number of iterations we go through and stop at \"good enough.\" We're only going to get out \"good enough\" parts.\r\n\r\nQuick example of this is the notches on the hinges of the [mounting plate](https://github.com/vertical-cloud-lab/powder-doser/blob/e46b48dc277b12835937defc7143afe1c3eccfdc/cad/mounting-plate-assembly/stl/mounting_plate.stl). Why did it make those little flares? unclear. A better example is [Will's comment above](https://github.com/vertical-cloud-lab/powder-doser/discussions/39#discussioncomment-16995102)",
+    "replies": [
+     {
+      "created_at": "2026-05-28T19:14:00Z",
+      "user": {
+       "login": "swcharles",
+       "type": "User"
+      },
+      "body": "> Additionally, with every new prompt there's a danger that unrelated things will be changed,\r\n\r\nOne example (of many) of this concept that ai might at any point alter other parts of the design. \r\n\r\nWe've made 4 nozzle types, designated as Type 1, Type 2, etc., and we want miniature versions of them for testing. Ai did it, but swapped Type 1 and 2. Its documentation keeps them accurate, but the actual files it gave are swapped. Everything else is awesome, but if we tested based solely on what ai gave us, we would get totally inaccurate results, swapped exactly between 1 and 2.\r\nhttps://github.com/vertical-cloud-lab/powder-doser/pull/49#issuecomment-4566569489\r\n\r\nThis uncertainty means that, not only are we scared to ask it to make changes, but we have to thoroughly check every iteration to make sure it didn't mess anything else up, wasting time and energy. And if it did mess anything up, any corrections we ask for could also mess something else up in turn."
+     }
+    ]
+   },
+   {
+    "created_at": "2026-06-02T17:20:28Z",
+    "user": {
+     "login": "williamulbz",
+     "type": "User"
+    },
+    "body": "We ran into another issue yesterday that we wanted to discuss. In printing the baseplate, we noticed a few layers into the print that it looked like the print peeled off the print board at a specific spot. In closer examination of the stl file though, we discovered that the extrusion where the servo is mounted on the board is one layer line less than the rest of the board's right edge. \r\n\r\nThis resulted in us having to restart our print and find a new print orientation to accommodate this seemingly random design choice. The issue with designing through AI cad is that in places where human engineers can use common sense in part design, AI seems to need a laundry list of design constraints and reminders in order for it to produce something useable. Once a full command is sent, there is no real chance to provide feedback in the middle of its actions. \r\n\r\nWhen humans are using CAD design, it is often during the process that they are reminded of specific requirements and features that will make a better design. They can implement it without having to first complete the design with errors and wait for feedback. \r\n\r\nI guess the main issue is how do we instill this design \"common sense\" into AI to reduce the number of feedback iterations needed for a good design.\r\n\r\n<img width=\"947\" height=\"648\" alt=\"Screen Shot 2026-06-01 at 1 57 56 PM\" src=\"https://github.com/user-attachments/assets/8f45cfb2-7a8d-4ed6-9280-27f57756da14\" />\r\n\r\n<img width=\"832\" height=\"836\" alt=\"Screen Shot 2026-06-01 at 1 55 18 PM\" src=\"https://github.com/user-attachments/assets/cd831a46-3380-4062-9a8c-b3261defb47e\" />\r\n\r\n\r\n\r\n",
+    "replies": [
+     {
+      "created_at": "2026-06-02T22:28:41Z",
+      "user": {
+       "login": "sgbaird",
+       "type": "User"
+      },
+      "body": "Super random.. that seems really annoying. In tandem with your comments above, I wonder if we'll be able to use the travel log of this repository to help create a set of instructions of those gotchas and common sense items. By extension, a resource like that might help us be able to use lower-tier models, especially given increasing prices for the frontier models like Claude Opus. It's also interesting that the slicer didn't flag this with a warning, which maybe points to the fact that even slicers aren't expecting some of the wild things generative AI will do with designs."
+     }
+    ]
+   },
+   {
+    "created_at": "2026-06-09T18:24:43Z",
+    "user": {
+     "login": "swcharles",
+     "type": "User"
+    },
+    "body": "Thoughts and video on Zoo Design Studio (from Sam): [Zoo Design Studio Debrief](https://github.com/vertical-cloud-lab/powder-doser/issues/92#issuecomment-4662748474)",
+    "replies": [
+     {
+      "created_at": "2026-06-12T22:08:48Z",
+      "user": {
+       "login": "swcharles",
+       "type": "User"
+      },
+      "body": "As I have tried designing a new tap collar (#50) with Copilot and Zoo, I have gravitated towards zoo and left copilot entirely behind. While Zoo iterations take longer, the results are actually usable. Three iterations got me to a final design in zoo. Three iterations didn't even get Copilot to put the solenoid on the right axis. I will be using zoo in the future--it has won me over as the best tool right now, despite its imperfections."
+     },
+     {
+      "created_at": "2026-06-13T00:02:14Z",
+      "user": {
+       "login": "sgbaird",
+       "type": "User"
+      },
+      "body": "Sounds good! We can also keep in mind Zoo's API and CADSmith as alternatives, noting that whatever the approach, it would be good to record screenshots and export transcripts. What might be even better is to try to screen record anytime we're using Zoo Design Studio, especially now that this is going to play a greater role in the final designs."
+     }
+    ]
+   },
+   {
+    "created_at": "2026-06-10T19:33:58Z",
+    "user": {
+     "login": "lbwinters",
+     "type": "User"
+    },
+    "body": "Some thoughts on AI's role in the PCB design process:\r\n\r\nWe ran into an interesting problem where copilot was using the schematic designed just for connections as a literal guide to the spatial orientation of the board. Because of this our generated design ended up much bigger than it should have been with the components spaced far away from eachother. This shows an interesting property of AI's spatial reasoning: it has the knowledge (because of our guidance) that we need the components separate from eachother, but it has no real intuition about how far that distance should be. Because of that it went off of whatever source it could find (the connection diagram) to determine the spacing of components on the PCB.",
+    "replies": [
+     {
+      "created_at": "2026-06-10T19:37:16Z",
+      "user": {
+       "login": "sgbaird",
+       "type": "User"
+      },
+      "body": "xref:\r\n- https://github.com/vertical-cloud-lab/powder-doser/pull/76#issuecomment-4673764107\r\n- https://github.com/vertical-cloud-lab/powder-doser/issues/94#issuecomment-4673626032"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-06-16T23:32:14Z",
+    "user": {
+     "login": "swcharles",
+     "type": "User"
+    },
+    "body": "As it currently stands, most ai CAD platforms are okay within their own sphere, but remarkably bad across platforms. For example, zoo.dev has a really hard time recognizing/understanding stl or step files because they're not written in zoo's self-developed kcl language. Similarly, copilot has such a hard time translating its own designs into kcl that zoo can't read them. The biggest roadblock at this stage is not the ai, it's the ai's ability to communicate across platforms. We're trying to move to zoo, but we started all these parts in copilot, so it's been a really difficult transition. Still not totally sure what we're going to do about it, but we might just recreate them from scratch in zoo, or keep some in copilot. Once again, we'll be using subpar parts because it's way too much effort to actually make them the way you want.",
+    "replies": []
+   },
+   {
+    "created_at": "2026-06-29T19:14:47Z",
+    "user": {
+     "login": "sgbaird",
+     "type": "User"
+    },
+    "body": "@swcharles @williamulbz @lbwinters maybe you guys could chat about next steps with introduction of more traditional CAD workflows (i.e., Fusion 360 or OnShape) into the rest of the process and put some of that conversation here.",
+    "replies": [
+     {
+      "created_at": "2026-06-30T18:22:21Z",
+      "user": {
+       "login": "swcharles",
+       "type": "User"
+      },
+      "body": "Yeah! So we've decided that we gave AI a good run, and now we are free to use whatever tools available to us, including ai but not limited to it. In order to get the prototype \"release-ready,\" we are going to recreate the most recent version in Fusion manually. This will not only give us the best, most completed parts (100% there, not AI's 80%), but also provide us with traditional files, e.g. with an editable feature tree, that we can edit manually and refine in the future.\r\n\r\nOne huge problem in working with AI as we have is the transfers between platforms. Not only can Copilot not talk to zoo.dev, but their filetypes can't be read (or read well) by the other. It's an even bigger problem that most of the filetypes can't be used by the engineers! If Copilot makes great parts but only returns stl files, then the files can't be edited outside of prompts to AI. We've been saying [\"AI can get you 80% of the way,\"](https://github.com/vertical-cloud-lab/powder-doser/discussions/39#discussioncomment-16982131) but if you can't do anything to get that last 20%, then you're stuck at uncompleted, poorly-designed parts and impossible geometries.\r\n\r\nIn talks with @williamulbz, we agreed that a typical workflow going forward would use AI tools for electronics design (especially system-level circuit design, component selection, etc.) but would leave the spatial reasoning and system-level planning (design thinking, 3D modeling, and PCB layouts) to the engineers. AI could be used in an advisory capacity, i.e. to find correct tolerances and references, but not for any design or spatial reasoning. \r\n\r\nHonestly, we are very excited to start this and are having to stop ourselves from making lots of other changes based on what we initially wanted. We'll just make small tweaks to make these pieces more useable--not starting from scratch or anything. Just officially noting the breath of relief in the team when we decided we could do things manually again.\r\n\r\nNote that OnShape is great for viewing these files and can still be used by uploading STEP files from Fusion."
+     },
+     {
+      "created_at": "2026-06-30T18:34:06Z",
+      "user": {
+       "login": "sgbaird",
+       "type": "User"
+      },
+      "body": "Thank you! Also noting that this has some intentionality behind it. We've hit a point of diminishing returns with AI usage. The electrical systems, the code, the documentation, the design thinking and provenance, are all captured well, but small tweaks are increasingly difficult to make on the mechanical design. When I've hit similar points with preparing graphics for proposals, I now plan from the beginning to eventually recreate the figure in PowerPoint which I'm most comfortable with (should have learned Inkscape or Designer earlier..) for the final changes (i.e., dozens or hundreds of surgical micro-feedback cycles that are too slow and nuanced to do with AI)."
+     },
+     {
+      "created_at": "2026-07-01T15:37:38Z",
+      "user": {
+       "login": "sgbaird",
+       "type": "User"
+      },
+      "body": "@swcharles @williamulbz so, what do you think, keep the zoo.dev subscription for another month or cancel? Random aside: I'm trying with it in the browser rather than the desktop app"
+     }
+    ]
+   },
+   {
+    "created_at": "2026-09-08T21:34:24Z",
+    "user": {
+     "login": "swcharles",
+     "type": "User"
+    },
+    "body": "We're running into this problem where Claude is the only way we communicate with the powder Doser, which is often great, but when Claude doesn't work we have no recourse but to ping Claude and ask it to do it again. For example, the way we know a run is done is because Claude updates the relevant comment...except sometimes it doesn't, so we just have to ask it again, did the run finish and can we move on to the next experiment? As seen here: https://github.com/vertical-cloud-lab/powder-doser/issues/116#issuecomment-5592074517",
+    "replies": [
+     {
+      "created_at": "2026-09-08T23:24:27Z",
+      "user": {
+       "login": "sgbaird",
+       "type": "User"
+      },
+      "body": "> For example, the way we know a run is done is because Claude updates the relevant comment...except sometimes it doesn't\r\n\r\nThis has been a recurring problem with jobs that last more than an hour. I've been working out a fix for this, but this is really good to know so I can try to address this more fully. I updated CLAUDE.md and added a file under `scripts/` to help with the 1-hr token expiration, which has been an issue in the past.\r\n\r\n> We're running into this problem where Claude is the only way we communicate with the powder Doser\r\n\r\nNot to say it should remain this way, but just that the specific issue about the app token is something I've been working to address over the last month or two, but I haven't propagated to every repo we're working in."
+     }
+    ]
+   },
+   {
+    "created_at": "2026-09-16T19:33:34Z",
+    "user": {
+     "login": "williamulbz",
+     "type": "User"
+    },
+    "body": "This example is a bit more anecdotal, but in working on the powder dosing optimization problem, Claude had determined that there would need to be 2 different values for measurement noise when designing the Kalman filter: one when no actuation is occurring and one when there is actuation. The scale has a resolution of +-.1mg, and I knew that the vibrations from these actuations would not be enough to affect the scale's readings on their own. I mentioned this to Claude, but it insisted that we at least test this hypothesis so that things will be as accurate as possible. \r\n\r\nI should note that the scale had drift and noise issues for a few weeks due to powders getting past the dust plate and the plate becoming misaligned (it was resting against the weighing element). After fixing these issues, the scale was working well and was much more stable\r\n\r\nI had Claude run noise tests on this fixed scale, and the data showed that despite all the doser actuation, there was no change in the scale reading. Instead of accepting that the doser controls indeed do NOT impact scale noise, it concluded that something is wrong with the scale, which is causing it to output false stable readings. \r\n\r\nThis is another example of why it is important that we, as engineers, have practical knowledge and common sense to work alongside AI. A lot of time could have been saved had AI been able to trust my assumptions from the beginning, rather than working out all of these tests only to assume that the test was flawed, not their hypothesis.",
+    "replies": []
+   }
+  ]
+ },
+ {
+  "number": 71,
+  "title": "Record of designs throughout the repo",
+  "created_at": "2026-05-20T16:17:32Z",
+  "user": {
+   "login": "sgbaird",
+   "type": "User"
+  },
+  "body": "@williamulbz 's [message on slack](https://verticalcloudlabbyu.slack.com/archives/C0B3CGGV4VC/p1779206354076499): \r\n\r\n> I was thinking of just creating an issue where we put all pictures of our 3-D prints with links to where the design command was given for each specific print. Do we want to do that or just post each print photo in their respective issues?\r\n\r\nMy response: \r\n> Respective issues would be best, but we can have an issue or discussion where we add links to the specific comments on respective issues\r\n\r\nPer @williamulbz 's suggestion, creating this discussion so we can have a main roster of all designs in this project. Please include a direct link to the PR/issue comment in the repository and embed or create a copy of an image of it along with any follow-up text or analysis. Maybe best to also include direct quote from the corresponding comment if brief.",
+  "comments": [
+   {
+    "created_at": "2026-05-21T15:59:00Z",
+    "user": {
+     "login": "swcharles",
+     "type": "User"
+    },
+    "body": "@copilot we want this discussion to be a record of every design we have collectively made so far in this repository, i.e. any design you have made/iterated based on a user comment or review, etc. This includes every commit, every design after every comment, every issue and pull request, etc. Go through all the activity in this repository from its inception and create comments here to chronologically document all designs from this repository. This means you will have to go through every issue, pull request, comment, and commit, etc. We want it chronological, not project based, i.e. make comments for and list all designs in order of creation, don't put all augers together or all mounting plates together.\r\n\r\nMake one comment for each design. Each comment should include 1-3 good visuals of the design and a 1-2 sentence summary of the design, what changed, and why the changes were made (based on the comments and/or review that started the new session and design). This can include diagrams and even drawing I've supplied but should specifically include render views to accurately communicate designs. This will be a lot of comments and a lot of images, which is the point--a full record we can scroll through to quickly and simply see the progress of design throughout this process. We recognize that this will include many repetitions of objects, for example, while we only have one issue/PR for the bracket design, I want every iteration of the bracket design on here, placed correctly in the chronological list of when they were created.\r\n\r\nIf for any reason you are unable to complete this request, return a short but detailed explanation why.",
+    "replies": [
+     {
+      "created_at": "2026-05-22T01:43:16Z",
+      "user": {
+       "login": "sgbaird",
+       "type": "User"
+      },
+      "body": "Oh, sorry! Copilot can't interact in discussions. You will need to make a new issue, and it would probably be best to ask it to update a markdown file."
+     },
+     {
+      "created_at": "2026-06-01T17:29:50Z",
+      "user": {
+       "login": "swcharles",
+       "type": "User"
+      },
+      "body": "Moved to Issue #73 (and PR #74)"
+     },
+     {
+      "created_at": "2026-06-01T18:32:18Z",
+      "user": {
+       "login": "sgbaird",
+       "type": "User"
+      },
+      "body": "Read through it. Nice! I think this will be a good resource, especially as we bridge into manuscript writing and reflections."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "number": 38,
+  "title": "Welcome to powder-doser Discussions!",
+  "created_at": "2026-05-12T18:14:13Z",
+  "user": {
+   "login": "sgbaird-yolo",
+   "type": "User"
+  },
+  "body": "<!--\r\n    \u270f\ufe0f Optional: Customize the content below to let your community know what you intend to use Discussions for.\r\n-->\r\n## \ud83d\udc4b Welcome!\r\n  We\u2019re using Discussions as a place to connect with other members of our community. We hope that you:\r\n  * Ask questions you\u2019re wondering about.\r\n  * Share ideas.\r\n  * Engage with other community members.\r\n  * Welcome others and are open-minded. Remember that this is a community we\r\n  build together \ud83d\udcaa.\r\n\r\n  To get started, comment below with an introduction of yourself and tell us about what you do with this community.\r\n\r\n<!--\r\n  For the maintainers, here are some tips \ud83d\udca1 for getting started with Discussions. We'll leave these in Markdown comments for now, but feel free to take out the comments for all maintainers to see.\r\n\r\n  \ud83d\udce2 **Announce to your community** that Discussions is available! Go ahead and send that tweet, post, or link it from the website to drive traffic here.\r\n\r\n  \ud83d\udd17 If you use issue templates, **link any relevant issue templates** such as questions and community conversations to Discussions. Declutter your issues by driving community content to where they belong in Discussions. If you need help, here's a [link to the documentation](https://docs.github.com/github/building-a-strong-community/configuring-issue-templates-for-your-repository#configuring-the-template-chooser).\r\n\r\n  \u27a1\ufe0f You can **convert issues to discussions** either individually or bulk by labels. Looking at you, issues labeled \u201cquestion\u201d or \u201cdiscussion\u201d.\r\n-->\r\n",
+  "comments": []
+ }
+]
