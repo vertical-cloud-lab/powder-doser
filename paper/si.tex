@@ -934,15 +934,17 @@ doses with a stable reading after each step, and top-ups. These are logged as
 separate records in the same database campaign. The coarse agglomerates in this
 unsieved powder partly clogged the tube on 30 September and blocked the outlet
 on 19--20 October. On 19--20 October a slow trickle of
-about 1~mg~s$^{-1}$, then nothing at 60$^\circ$ and 75$^\circ$ with faster
+about 1~mg~s$^{-1}$, then 2.5 and 7.9~mg at 60$^\circ$ and 75$^\circ$ with faster
 rotation and tapping, gave way after about 13 reverse turns at 0$^\circ$; the tube
-then fed 50--70~mg per turn in either direction (50.4, 61.2, 61.2, and 68.0~mg
-in an A/B test of the two directions). Most of the 7.5~wt\% cup (2.8192 of
-3.0432~g) came from a stepwise reverse dose that followed. On 20 October the flow
-in the 15~wt\% cup faded again over three doses; reverse turns at 0$^\circ$ added
-0.3286~g but did not restore the flow, and a team member cleared the larger
-particles from the auger, after which a single dose fed 1.10~g at about
-25~mg~s$^{-1}$. The records are in \texttt{data/opt/}, copied unchanged from the
+then fed 50--70~mg per turn in either direction (in an A/B test, 50.45 and
+61.25~mg forward, 61.17 and 68.03~mg in reverse). Most of the 7.5~wt\% cup
+(2.8192 of 3.0432~g) came from these hand-driven steps: 0.6689~g from the reverse
+turns, 0.6104~g from the A/B test, and 1.5399~g from a stepwise reverse dose. On
+20 October the flow in the 15~wt\% cup faded again. The first dose stalled; after
+reverse turns at 0$^\circ$ (0.3287~g), rocking, and forward turns at 25$^\circ$,
+the next fed 2.2496~g before it timed out, and the third stalled at 0.3901~g. A
+team member then cleared the larger particles from the auger, after which a
+single dose fed 1.10~g at about 25~mg~s$^{-1}$. The records are in \texttt{data/opt/}, copied unchanged from the
 branches they were made on (\texttt{data/opt/PROVENANCE.md}), and
 \texttt{paper/v2/data/al4047/} holds the tables built from them.
 
@@ -963,51 +965,9 @@ recorded.
 % and update Table tbl:al4047charges, the main-text alloy paragraph, the conclusions and the
 % cover letter to match.
 
-\begin{table}[htbp]
-\small
-\caption{The ten closed-loop Al~4047 doses. Aim is the mass the dose was asked
-for (often 100~mg short of the remainder, to be finished by hand-driven steps);
-delivered is the mass over the dose's own tare. Tilt, auger speed, and tap rate
-are those of the bulk phase.}
-\label{tbl:al4047}
-\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llp{2.3cm}cccp{4.4cm}}
-\toprule
-Dose & Container & Settings & Aim (g) & Delivered (g) & Status & What happened \\
-\midrule
-3e7490c2 & 8~g charge & 40$^\circ$, 100 rpm, 2 taps/s & 8.0000 & 3.4905 & no result & A telemetry memory error ended the dose 100~s after it started \\
-de4dd913 & 8~g charge & 40$^\circ$, 100 rpm, 2 taps/s & 4.5095 & 4.1906 & cycle budget & The bulk fed 11~mg~s$^{-1}$ on average; at the shallower fine and tap tilts a partial clog let through only 17~mg \\
-56a01060 & 8~g charge & bulk only, 40$^\circ$ & 0.3189 & 0.3199 & ok & 65~s; the charge totalled 8.0010~g \\
-a5fdadaa & 7.5~wt\% cup & bulk only, 40$^\circ$ & 2.9904 & 0.2028 & stalled & 86~mg in 6~s, then about 1~mg~s$^{-1}$: outlet blocked \\
-b13e5997 & 7.5~wt\% cup & 60$^\circ$, 109 rpm, 3.5 taps/s & 0.5000 & 0.0025 & stalled & Steeper and faster did not clear the outlet \\
-f6a3403f & 7.5~wt\% cup & 75$^\circ$, 109 rpm, 4.2 taps/s & 0.5000 & 0.0079 & stalled & Then 13 reverse turns at 0$^\circ$ freed the outlet; a stepwise reverse dose added 2.8192~g \\
-cb3096e9 & 15~wt\% cup & bulk only, 40$^\circ$ & 6.4674 & 2.2421 & stalled & Flow fell to about 1~mg~s$^{-1}$ in 2--3~min; hand-driven steps then added 0.4302~g, 0.3286~g of it from reverse turns \\
-d737cec5 & 15~wt\% cup & bulk only, 40$^\circ$ & 3.7951 & 2.2496 & timeout & 300~s limit \\
-9480b818 & 15~wt\% cup & bulk only, 40$^\circ$ & 1.5455 & 0.3901 & stalled & Each restart began slower; a team member then cleared the auger \\
-5851b6d6 & 15~wt\% cup & bulk only, 40$^\circ$ & 1.1012 & 1.1028 & ok & 48~s; a stepwise top-up at 40$^\circ$ added 0.0981~g \\
-\bottomrule
-\end{tabular*}
-\end{table}
+\input{v2/tables/table_al4047}
 
-\begin{table}[htbp]
-\small
-\caption{The three Al~4047 containers. The composition targets follow the
-spread's definition, powder / (cup + plug + powder); the 7.5~wt\% cup's plug mass
-is a computed value, and the 15~wt\% cup was weighed with its plug. Each net mass
-carries about $\pm$1--2~mg. The 15~wt\% cup's total counts 76.5~mg on the
-balance as powder; without it, the cup holds 6.4911~g ($-$76.3~mg).}
-\label{tbl:al4047charges}
-\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc p{3.2cm}}
-\toprule
-Container & Date & Target (g) & Powder in it (g) & Error (mg) & Closed-loop doses & Hand-driven steps \\
-\midrule
-8~g atomizer charge & 30 Sep 2026 & 8.0000 & 8.0010 & +1.0 & 3 & none \\
-7.5~wt\% cup & 19--20 Oct 2026 & 3.0407 & 3.0432 & +2.5 & 3 & reverse turns, stepwise dose \\
-15~wt\% cup & 20 Oct 2026 & 6.5674 & 6.5676 & +0.2 & 4 & reverse turns, top-up \\
-\bottomrule
-\end{tabular*}
-\end{table}
+\input{v2/tables/table_al4047_charges}
 
 \clearpage
 

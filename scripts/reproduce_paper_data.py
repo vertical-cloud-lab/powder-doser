@@ -90,8 +90,7 @@ STEPS = [
     Step("Table 4 (AI tools)", f"{V}/make_tables.py"),
     Step("Fig. 8 data (stepped tilt, gawk)", f"{V}/data/stepped_tilt/build.sh", argv=("bash", "build.sh"),
          tool_output=("pdflatex", f"{V}/figures/steppedtilt.pdf", "Fig. 8 figure (pdflatex)")),
-    Step("SI Tables of the Al 4047 trials and charges", f"{V}/data/al4047/build_al4047.py",
-         optional=True),
+    Step("SI Tables of the Al 4047 trials and charges", f"{V}/data/al4047/build_al4047.py"),
     Step("SI Fig. of AI usage: its data (ai_usage_weekly.csv)", f"{D}/build_ai_usage.py",
          skip="needs an authenticated gh and the network; the SI figure is rebuilt "
               "from the committed CSV snapshot (make_data_figures.py above)"),

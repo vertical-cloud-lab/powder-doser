@@ -123,7 +123,7 @@ BLOCKS = (
     # of the runner (booted at 0 deg, README.md:238), so it is measured from the stable read at the
     # takeover, as manual_trial_20261020b.json's hand_added_note says.
     BlockSpec("10-20b", "75wt", "serial_readback_20261020b.log", "02:33:59", "02:48:31",
-              "first-stable", 0, "reverse turns, stepwise dose",
+              "first-stable", 0, "reverse and forward turns, stepwise dose",
               (("reverse turns at 0 deg", "02:34:35", "02:36:51"),
                ("A/B test of forward and reverse turns at 0 deg", "02:40:59", "02:40:59"),
                ("stepwise reverse dose", "02:45:38", "02:48:31"))),
@@ -131,7 +131,7 @@ BLOCKS = (
     # Measured from the dose's RESULT final_g, as manual_trial_20261020c.json's note says, so it
     # includes what fell while the plate was at 40 deg and was eased to 0 deg.
     BlockSpec("10-20c", "15wt", "serial_readback_20261020c.log", "21:13:25", "21:29:13",
-              "cb3096e9", 40, "reverse turns"),
+              "cb3096e9", 40, "reverse and forward turns, rocking"),
     # 20 Oct 22:17-22:21 UTC, over 5851b6d6's tare: the top-up at the dose's 40 deg, then the plate
     # eased to 0 deg.  Measured from the dose's RESULT final_g (manual_trial_20261020d.json).
     BlockSpec("10-20d", "15wt", "serial_readback_20261020d.log", "22:17:25", "22:21:02",
