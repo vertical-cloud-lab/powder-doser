@@ -71,6 +71,15 @@ Until the paper is out, cite the software archive on Zenodo, [doi:10.5281/zenodo
 | [`hardware/`](hardware/) | Firmware (`test-module/`), KiCad schematics (`kicad/`), the PCB's Gerber files (`PCBs/`), and vendor files |
 | [`docs/`](docs/) | Project page, poster, and how-to notes |
 
+## Rebuilding the paper's data figures and tables
+
+```bash
+pip install numpy pandas matplotlib pillow scipy trimesh shapely networkx cascadio pymupdf
+python scripts/reproduce_paper_data.py
+```
+
+[`scripts/reproduce_paper_data.py`](scripts/reproduce_paper_data.py) copies the repository's files to a temporary folder and runs there every script that makes a figure or table from data, with the network blocked and git disabled, so each script can only read committed files. It then compares what each script wrote with the committed file: CSV and TeX byte for byte, PDFs by their text and by their pages rendered at 100 dpi, and PNGs by their pixels. It prints one line per figure or table (same, differs, failed, or skipped and why) and exits 1 if anything differs or failed. Your own copy of the repository isn't changed. Two things are skipped: the count of AI-agent requests, which needs the GitHub API (the SI figure is rebuilt from its committed CSV), and the Fig. 8 PDF where `pdflatex` isn't installed (its CSVs are still rebuilt). The stepped-tilt data also need `gawk`. Add `--keep` to keep the copy and the logs.
+
 ## Licenses
 
 Each kind of file has its own license:
