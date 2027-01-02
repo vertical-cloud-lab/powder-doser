@@ -1,9 +1,12 @@
-"""Flatten the issue #116 battery runs into tidy CSVs for manuscript figures.
+"""Flatten the issue #116 round-1 battery runs into tidy CSVs for manuscript figures.
 
-The raw per-run artifacts (``data/battery/<timestamp>_<powder>/run_*.json``) live
-on the ``claude/issue-116-*`` branches and total ~37 MB.  This script distils
-them into four small CSVs that are committed alongside the figure script, so the
-candidate figures rebuild without the raw tree:
+The raw per-run artifacts (``data/battery/<timestamp>_<powder>/run_*.json``) came
+from the ``claude/issue-116-*`` branches and total ~37 MB.  This script distils
+the round-1 runs (August 2026: every run whose protocol list includes any of the
+open-loop protocols A-E) into small CSVs that are committed alongside the figure
+script, so the candidate figures rebuild without the raw tree.  Round-2 runs
+(September, closed-loop protocols G and H only) are skipped; they are tabulated
+by paper/figures/data/build_closed_loop_doses.py.
 
     runs.csv     one row per battery run (metadata + QC verdict)
     feed.csv     block C/D/E per-condition means (feed factor, tap quantum)
@@ -12,12 +15,13 @@ candidate figures rebuild without the raw tree:
     polls.csv    block D streaming balance polls (mass-vs-time traces)
 
 Usage:
-    python build_dataset.py /path/to/data/battery
+    python build_dataset.py /path/to/data/battery     # default: data/battery
 """
 
 from __future__ import annotations
 
 import csv
+import io
 import json
 import sys
 from pathlib import Path
@@ -81,24 +85,38 @@ def poolable(run: dict) -> bool:
     return ratio is None or 0.74 <= ratio <= 1.12
 
 
+OPEN_LOOP = set("ABCDE")   # protocols that only the round-1 runs include
+
+
 def load_runs(root: Path) -> list[dict]:
-    runs = []
+    runs, skipped = [], []
     for run_dir in sorted(p for p in root.iterdir() if p.is_dir()):
         candidates = list(run_dir.glob("run_*.json"))
         if not candidates:
             continue
         run = json.load(open(candidates[0]))
+        if not OPEN_LOOP & set(str((run.get("parameters") or {}).get("blocks", ""))):
+            skipped.append(run_dir.name)          # round 2: protocols G/H only
+            continue
         run["_dir"] = run_dir.name
         runs.append(run)
+    if skipped:
+        print(f"skipped {len(skipped)} runs without protocols A-E (round 2)")
     return runs
 
 
-def write(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
+def render(fieldnames: list[str], rows: list[dict]) -> str:
+    buf = io.StringIO(newline="")
+    writer = csv.DictWriter(buf, fieldnames=fieldnames)
+    writer.writeheader()
+    writer.writerows(rows)
+    return buf.getvalue()
+
+
+def write(path: Path, text: str, n_rows: int) -> None:
     with open(path, "w", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(rows)
-    print(f"  {path.name:<12} {len(rows):>5} rows")
+        fh.write(text)
+    print(f"  {path.name:<12} {n_rows:>5} rows")
 
 
 def main(raw_root: Path, out_dir: Path) -> None:
@@ -164,26 +182,27 @@ def main(raw_root: Path, out_dir: Path) -> None:
         for poll in run.get("polls") or []:
             poll_rows.append({"run_id": run_id, "powder_id": pid, **poll})
 
-    write(out_dir / "runs.csv", list(run_rows[0]), run_rows)
-    write(out_dir / "feed.csv", list(feed_rows[0]), feed_rows)
-    write(
-        out_dir / "trials.csv",
-        ["run_id", "powder_id", "block", "tilt_deg", "phase", "trial", "action",
-         "rpm", "before_g", "after_g", "delta_g", "flag", "t_ms", "sigma_g",
-         "drift_g", "shock_g", "retries", "quality"],
-        trial_rows,
-    )
-    write(
-        out_dir / "doses.csv",
-        ["run_id", "powder_id", "n", "target_g", "dispensed_g", "error_g",
-         "status", "elapsed_s", "auger_rev", "taps", "phase_cycles", "t_ms"],
-        dose_rows,
-    )
-    write(
-        out_dir / "polls.csv",
-        ["run_id", "powder_id", "block", "tilt_deg", "rpm", "t_ms", "grams", "stable"],
-        poll_rows,
-    )
+    tables = [
+        ("runs.csv", list(run_rows[0]), run_rows),
+        ("feed.csv", list(feed_rows[0]), feed_rows),
+        ("trials.csv",
+         ["run_id", "powder_id", "block", "tilt_deg", "phase", "trial", "action",
+          "rpm", "before_g", "after_g", "delta_g", "flag", "t_ms", "sigma_g",
+          "drift_g", "shock_g", "retries", "quality"],
+         trial_rows),
+        ("doses.csv",
+         ["run_id", "powder_id", "n", "target_g", "dispensed_g", "error_g",
+          "status", "elapsed_s", "auger_rev", "taps", "phase_cycles", "t_ms"],
+         dose_rows),
+        ("polls.csv",
+         ["run_id", "powder_id", "block", "tilt_deg", "rpm", "t_ms", "grams", "stable"],
+         poll_rows),
+    ]
+    # Every table is rendered before any file is written, so a row that does not
+    # fit its columns stops the script before it has replaced anything.
+    texts = [(name, render(fields, rows), len(rows)) for name, fields, rows in tables]
+    for name, text, n_rows in texts:
+        write(out_dir / name, text, n_rows)
 
 
 if __name__ == "__main__":

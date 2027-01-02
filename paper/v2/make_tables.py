@@ -6,10 +6,13 @@
                         dates and with which models).  Condensed from
                         paper/figures/data/ai_tools_timeline.csv, which keeps
                         the evidence (runs, PRs, commit trailers) for each row.
-    table_protocols     Table 2: test protocols A-H, carried unchanged from
-                        main.tex (tbl:protocols).
-    table_ai_failures   candidate table for the lessons-learned discussion,
-                        carried unchanged from main.tex (tbl:aifail).
+
+tables/table_protocols.* and tables/table_ai_failures.* were copied out of
+main.tex by carry() while Table 2 and the failure-mode table were drafted
+there.  Only the v2 preview (figures.tex) inputs them.  The paper now has
+Table 2 inline in main.tex (tbl:protocols) and the failure-mode table in
+si.tex (tbl:aifail), so carry() is no longer called and the copies stay as
+committed (older than both tables in the paper).
 
 Usage:  python3 make_tables.py
 """
@@ -123,5 +126,3 @@ def carry(label: str, stem: str) -> None:
 if __name__ == "__main__":
     TABLES.mkdir(exist_ok=True)
     table_ai_tools()
-    carry(r"\label{tbl:protocols}", "table_protocols")
-    carry(r"\label{tbl:aifail}", "table_ai_failures")

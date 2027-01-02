@@ -1,0 +1,18 @@
+section,part,qty,unit_usd,line_usd,vendor,vendor_part,price_read,source,note
+per channel,"NEMA-11 bipolar stepper, 0.67 A (11HS18-0674S)",1,10.44,10.44,StepperOnline,11HS18-0674S,2026-05-03 (archived),https://web.archive.org/web/20260503042152/https://www.omc-stepperonline.com/nema-11-stepper-motor,"The vendor's site blocks automated reads, so the price is the last archived one; no archived page from Jul-Dec 2026"
+per channel,Pololu Tic T500 stepper controller,1,32.95,32.95,Pololu,3135,2027-01-02,https://www.pololu.com/product/3135,$32.95 also on 2026-10-02 (archived)
+per channel,Pololu 33 V shunt regulator,1,11.49,11.49,Pololu,3776,2027-01-02,https://www.pololu.com/product/3776,$11.49 in every archived 2026 page; the earlier $15 (hardware/vibration-motor-and-solenoid.md) never matched
+per channel,"12 V push-pull solenoid, small",1,7.50,7.50,Adafruit,412,2027-01-02,https://www.adafruit.com/product/412,$7.50 also on 2026-09-19 (archived)
+per channel,DRV8871 H-bridge breakout,1,7.50,7.50,Adafruit,3190,2027-01-02,https://www.adafruit.com/product/3190,$7.50 also on 2026-09-19 (archived)
+per channel,"ERM coin vibration motor, 10 mm",1,1.95,1.95,Adafruit,1201,2027-01-02,https://www.adafruit.com/product/1201,$1.95 also on 2026-09-19 (archived)
+per channel,DRV2605L haptic driver breakout,1,7.95,7.95,Adafruit,2305,2027-01-02,https://www.adafruit.com/product/2305,$7.95 also on 2026-09-19 (archived)
+per channel,MG996R metal-gear servo,2,4.99,9.98,Waveshare,15299,2027-01-02,https://www.waveshare.com/mg996r-servo.htm,"Generic part: RobotShop sells the same servo for $6.26 and Adeept a pair for $13.99 (Tindie); the earlier $12 each had no recorded source"
+per channel,Fasteners of Table S2 (52 pieces of 12 McMaster-Carr part numbers),52,,8.19,McMaster-Carr,see Table S2,2026-10-02,cad/full-assembly/components/mcmaster/catalog_rows.json,"Pro rata: quantity used times pack price over pack quantity; one smallest pack of each part number costs $112.98"
+per channel,"Bulk capacitor, 100 uF 25 V electrolytic",2,0.48,0.96,Digi-Key,P14413-ND (Panasonic EEU-FR1E101),2027-01-02,https://www.digikey.com/en/products/detail/panasonic-electronic-components/EEU-FR1E101/2433547,"The schematic has C1 100 uF/10 V and C2 100 uF/25 V (hardware/kicad/powder_doser_actuators.kicad_sch); one 25 V part is priced for both"
+shared,Raspberry Pi Pico W,1,6.00,6.00,Raspberry Pi,Pico W,2027-01-02,https://www.raspberrypi.com/products/raspberry-pi-pico/,"""available now for $6""; same wording on 2026-09-28 (archived)"
+shared,Waveshare Pico-2CH-RS232 board,1,6.99,6.99,Waveshare,19979,2027-01-02,https://www.waveshare.com/pico-2ch-rs232.htm,$6.99 also on 2026-06-26 (archived)
+shared,Mean Well GST60A12-P1J 12 V / 5 A supply,1,19.40,19.40,Digi-Key,1866-2149-ND,2027-01-02,https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712,
+shared,"Power cord, Qualtek 312007-01",1,7.14,7.14,Digi-Key,Qualtek 312007-01,2027-01-02,https://www.digikey.com/en/products/detail/qualtek/312007-01/183381,
+shared,"Barrel-jack pigtail, Adafruit 368",1,2.00,2.00,Adafruit,368,2027-01-02,https://www.adafruit.com/product/368,$2.00 also on 2026-09-16 (archived); Digi-Key resells it as 1528-1386-ND
+shared,Pololu D24V22F5 5 V buck regulator,1,26.95,26.95,Pololu,2858,2027-01-02,https://www.pololu.com/product/2858,$18.95 on 2026-09-18 and $26.95 from 2026-10-18 (archived)
+shared,Headers and jumper wires,1,8.90,8.90,Adafruit,392 and 758,2027-01-02,https://www.adafruit.com/product/392,"An example, not a record of what was used: headers #392 ($4.95) and jumper wires #758 ($3.95)"
