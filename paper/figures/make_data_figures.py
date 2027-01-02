@@ -621,7 +621,11 @@ def fig5_closed_loop() -> None:
     for pid in REP.powder_id:
         mg, _, _ = per_turn(REP_RUN[pid], 45.0)
         rank[pid] = -1 if pid in DID_NOT_CONVEY else mg
-    order = sorted(set(d.powder_id), key=lambda p: rank.get(p, -1))
+    # Ties (the powders that did not convey) in the order of DID_NOT_CONVEY, so
+    # the rows do not depend on Python's string hashing (as in the v2 Fig. 7).
+    order = sorted(set(d.powder_id),
+                   key=lambda p: (rank.get(p, -1), DID_NOT_CONVEY.index(p)
+                                  if p in DID_NOT_CONVEY else 0))
     ypos = {p: i for i, p in enumerate(order)}
     lim = 35.0
 

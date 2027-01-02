@@ -428,8 +428,8 @@ def report(records, meas):
 
 def main():
     records, meas = analyse()
+    write_tex(records, meas)          # before the CSV, so a failure leaves both as they were
     write_csv(records)
-    write_tex(records, meas)
     report(records, meas)
     print(f"\nwrote {OUT_CSV.name} ({len(records)} rows) and {OUT_TEX.name}")
 

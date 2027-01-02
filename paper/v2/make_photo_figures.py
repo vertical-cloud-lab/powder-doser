@@ -16,7 +16,7 @@ From the 27 Oct whiteboard (sources/brainstorm-whiteboard-2026-10-27.png):
 
 Photographs and video frames are in assets/photos/ (SOURCES.json: comment URL,
 author, date).  CAD renders come from PR #170 and paper/figures/assets/.  The
-dose trace is read from the raw serial log in git by
+dose trace is read from the run's raw serial log in data/battery/ by
 paper/figures/data/build_dose_traces.py.  Per-powder numbers come from the
 same loaders as the results figures.
 

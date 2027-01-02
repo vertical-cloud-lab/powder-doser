@@ -21,6 +21,12 @@ trimesh and checked against the dimensions that build_auger_section.py wrote
 to assets/auger_section.json.  Lengths along the tube are measured from the
 outlet (z = 0).
 
+Every file is read from its copy in this repository, byte-identical to the
+branch file (blob hashes compared 2027-01-02): PR #49's OpenSCAD files from
+cad/ai-modeled/auger-geared/ (see cad/ai-modeled/README.md), its STL from
+cad/auger-geared/ (README.md there), and PR #170's STLs and STEP from the same
+paths on main.  The branch names stay in the CSV as the sources.
+
 Writes auger_comparison.csv (every value, with the AI threaded storage
 variant and the sources) and auger_comparison_table.tex (SI table,
 label tbl:augercompare).
@@ -37,7 +43,6 @@ import json
 import math
 import pathlib
 import re
-import subprocess
 import sys
 
 import numpy as np
@@ -51,7 +56,9 @@ from build_auger_section import FUSION_DIR  # noqa: E402
 
 AI_BRANCH = "origin/copilot/add-new-auger-design"      # pull request #49
 AI_DIR = "cad/auger-geared"
+AI_SCAD_COPY = "cad/ai-modeled/auger-geared"           # where main keeps PR #49's .scad files
 STEP_DIR = "cad/full-assembly/components/fusion-step"
+REPO = HERE.parents[2]
 CSV_OUT = HERE / "auger_comparison.csv"
 TEX_OUT = HERE / "auger_comparison_table.tex"
 
@@ -60,8 +67,14 @@ TEX_OUT = HERE / "auger_comparison_table.tex"
 # sources
 # ----------------------------------------------------------------------------
 def _blob(branch: str, path: str) -> bytes:
-    return subprocess.run(["git", "show", f"{branch}:{path}"], check=True,
-                          capture_output=True, cwd=HERE).stdout
+    """Bytes of ``branch:path``, from its copy in this repository."""
+    if branch == AI_BRANCH and path.endswith(".scad"):
+        local = REPO / AI_SCAD_COPY / pathlib.PurePosixPath(path).name
+    else:
+        local = REPO / path                          # same path as on the branch
+    if not local.is_file():
+        raise SystemExit(f"missing input {local.relative_to(REPO)} (a copy of {branch}:{path})")
+    return local.read_bytes()
 
 
 def _mesh(branch: str, path: str) -> trimesh.Trimesh:

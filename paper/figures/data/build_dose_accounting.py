@@ -333,9 +333,9 @@ def main() -> None:
     d = load()
     df = build(d)
     check(df, d)
+    write_tex(df, facts(d, df))       # before the CSV, so a failure leaves both as they were
     df.to_csv(OUT_CSV, index=False)
     print(f"wrote {OUT_CSV.name} ({len(df)} rows)")
-    write_tex(df, facts(d, df))
     tot = df[df.row_type == "total"]
     for _, r in tot.iterrows():
         print(f"{r.display:28s} attempts {r.attempts:3d}  valid {r.valid:3d}  within "

@@ -2,11 +2,11 @@
 """Closed-loop dose traces: per-dose phase times and the SI trace figure.
 
 Every closed-loop dose logs one balance reading per controller step to the
-Pico's serial port.  This script reads those raw serial logs straight out of
-git (``git show REF:data/battery/<run>/raw_serial_<powder>.log``, the same
-REF as build_closed_loop_doses.py), so the working tree is never touched,
-splits them into doses, and matches each dose to its row in doses_all.csv by
-(run, block, dose number).
+Pico's serial port.  This script reads those raw serial logs from the
+repository (``data/battery/<run>/raw_serial_<powder>.log``, byte-identical to
+the campaign branch build_closed_loop_doses.py names; ``--ref REF`` reads them
+out of git instead), splits them into doses, and matches each dose to its row
+in doses_all.csv by (run, block, dose number).
 
 Outputs
 -------
@@ -102,7 +102,7 @@ HERE = Path(__file__).resolve().parent            # paper/figures/data
 FIGDIR = HERE.parent                              # paper/figures
 PREVIEW = FIGDIR / "preview"
 DEFAULT_REPO = str(HERE.parents[2])
-DEFAULT_REF = "origin/claude/issue-116-20260915-1622"
+DEFAULT_REF = None        # None: data/battery/ in the working tree; or a git ref
 DOSES_CSV = HERE / "doses_all.csv"
 OUT_CSV = HERE / "dose_phase_summary.csv"
 STEM = "figS_dose_traces"
@@ -154,8 +154,15 @@ def git(repo: str, *args: str) -> str:
     return out.stdout.decode("utf-8", "replace")
 
 
-def raw_log(repo: str, ref: str, run_id: str) -> str | None:
+def raw_log(repo: str, ref: str | None, run_id: str) -> str | None:
     base = f"data/battery/{run_id}"
+    if not ref:
+        run_dir = Path(repo) / base
+        if not run_dir.is_dir():
+            raise FileNotFoundError(f"no run directory {run_dir}")
+        raw = sorted(n.name for n in run_dir.iterdir()
+                     if n.name.startswith("raw_serial_") and n.name.endswith(".log"))
+        return (run_dir / raw[0]).read_bytes().decode("utf-8", "replace") if raw else None
     try:
         names = git(repo, "ls-tree", "--name-only", f"{ref}:{base}").split()
     except subprocess.CalledProcessError:
@@ -576,17 +583,20 @@ def fig_traces(doses: pd.DataFrame, parsed: dict) -> list[dict]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--repo", default=DEFAULT_REPO)
-    ap.add_argument("--ref", default=DEFAULT_REF)
+    ap.add_argument("--ref", default=DEFAULT_REF,
+                    help="read the logs from this git ref (default: the working tree)")
     a = ap.parse_args()
     doses = pd.read_csv(DOSES_CSV)
     parsed, missing = load_all(a.repo, a.ref, doses)
     print("runs without a serial log:", ", ".join(missing) or "none")
     summary = build_summary(doses, parsed)
-    summary.to_csv(OUT_CSV, index=False, float_format="%.6g")
-    print(f"wrote {OUT_CSV.name} ({len(summary)} valid doses)")
     print_medians(summary)
     for p in fig_traces(doses, parsed):
         print("plotted:", p)
+    # Written last, so a run that fails (for example with a log missing) leaves
+    # the committed table alone.
+    summary.to_csv(OUT_CSV, index=False, float_format="%.6g")
+    print(f"wrote {OUT_CSV.name} ({len(summary)} valid doses)")
 
 
 if __name__ == "__main__":

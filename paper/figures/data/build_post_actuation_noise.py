@@ -9,7 +9,8 @@ and asks whether the pass/fail call of every valid 50 mg and 200 mg dose is
 larger than that noise.
 
 Inputs (read only; the working tree is never modified outside OUT)
-  git REF:data/battery/<run>/raw_serial_<powder>.log   per-cycle controller lines
+  data/battery/<run>/raw_serial_<powder>.log           per-cycle controller lines
+                                                        (--ref REF: from git REF)
   data/doses_all.csv, data/runs_all.csv                 tidy dose and run tables
                                                         (build_closed_loop_doses.py)
   candidates/data/trials.csv, candidates/data/runs.csv  round-1 protocols A, B, E;
@@ -96,7 +97,7 @@ from matplotlib.patches import Patch
 HERE = Path(__file__).resolve().parent
 FIG_DIR = HERE.parent
 DEFAULT_REPO = str(HERE.parents[2])
-DEFAULT_REF = "origin/claude/issue-116-20260915-1622"
+DEFAULT_REF = None        # None: data/battery/ in the working tree; or a git ref
 
 MIN_N = 8               # changes needed for a robust SD (one protocol-E set)
 READABILITY_MG = 0.1    # A&D HR-100A
@@ -138,6 +139,21 @@ NUDGE = re.compile(r"^\[phase (\d) (\w+)\] lip empty; nudging auger")
 def git(repo: str, *args: str) -> str:
     out = subprocess.run(["git", "-C", repo, *args], check=True, capture_output=True)
     return out.stdout.decode("utf-8", "replace")
+
+
+def raw_serial(repo: str, ref: str | None, run_id: str) -> str | None:
+    """The run's raw serial log, from the working tree or from git ``ref``."""
+    base = f"data/battery/{run_id}"
+    if not ref:
+        run_dir = Path(repo) / base
+        if not run_dir.is_dir():
+            raise FileNotFoundError(f"no run directory {run_dir}")
+        files = sorted(f.name for f in run_dir.iterdir()
+                       if f.name.startswith("raw_serial_") and f.name.endswith(".log"))
+        return (run_dir / files[0]).read_bytes().decode("utf-8", "replace") if files else None
+    files = [f for f in git(repo, "ls-tree", "--name-only", f"{ref}:{base}").splitlines()
+             if f.startswith("raw_serial_") and f.endswith(".log")]
+    return git(repo, "show", f"{ref}:{base}/{files[0]}") if files else None
 
 
 def robust_sd(x) -> float:
@@ -232,12 +248,10 @@ def build(repo: str, ref: str):
 
     cyc_rows, dose_ctx = [], {}
     for run_id in runs.run_id:
-        base = f"data/battery/{run_id}"
-        files = [f for f in git(repo, "ls-tree", "--name-only", f"{ref}:{base}").splitlines()
-                 if f.startswith("raw_serial_") and f.endswith(".log")]
-        if not files:
+        text = raw_serial(repo, ref, run_id)
+        if text is None:
             continue
-        doses = parse_log(git(repo, "show", f"{ref}:{base}/{files[0]}"))
+        doses = parse_log(text)
         assign_unclosed(doses)
         for k, d in enumerate(doses):
             d["next"] = doses[k + 1] if k + 1 < len(doses) else None
@@ -606,17 +620,20 @@ def report(per_run: pd.DataFrame, per_dose: pd.DataFrame) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--repo", default=DEFAULT_REPO)
-    ap.add_argument("--ref", default=DEFAULT_REF)
+    ap.add_argument("--ref", default=DEFAULT_REF,
+                    help="read the logs from this git ref (default: the working tree)")
     a = ap.parse_args()
     per_run, per_dose = build(a.repo, a.ref)
     num = per_run.select_dtypes("number").columns
     per_run[num] = per_run[num].round(3)
+    # The figure first: it is the step most likely to fail, and nothing has
+    # been written yet if it does.
+    make_figure(per_run, per_dose)
+    write_table(per_dose, per_run, HERE / "post_actuation_noise_table.tex")
     per_run.to_csv(HERE / "post_actuation_noise.csv", index=False)
     per_dose.round(3).to_csv(HERE / "post_actuation_noise_doses.csv", index=False)
     print(f"wrote post_actuation_noise.csv ({len(per_run)} runs), "
           f"post_actuation_noise_doses.csv ({len(per_dose)} doses)")
-    write_table(per_dose, per_run, HERE / "post_actuation_noise_table.tex")
-    make_figure(per_run, per_dose)
     report(per_run, per_dose)
 
 

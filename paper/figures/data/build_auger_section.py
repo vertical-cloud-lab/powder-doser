@@ -15,8 +15,8 @@ threads interleave); the measured dimensions are unaffected, and
 build_auger_comparison.py checks them against its own measurements.
 
 Usage:
-    python3 build_auger_section.py                      # read the STLs from PR #170's branch
-    python3 build_auger_section.py AUGER.stl CAP.stl    # or from local files
+    python3 build_auger_section.py                      # the STLs in cad/full-assembly/components/fusion/
+    python3 build_auger_section.py AUGER.stl CAP.stl    # or other files
 
 Requires trimesh, shapely, networkx and numpy.
 """
@@ -26,7 +26,6 @@ from __future__ import annotations
 import io
 import json
 import pathlib
-import subprocess
 import sys
 
 import numpy as np
@@ -35,6 +34,9 @@ from shapely.geometry import LineString, Polygon
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent / "assets" / "auger_section.json"
+REPO = HERE.parents[2]
+# PR #170 committed the STLs on this branch; main has them at the same paths,
+# byte-identical (blob hashes compared 2027-01-02), and they are read from there.
 BRANCH = "origin/claude/issue-165-20261001-1931"
 FUSION_DIR = "cad/full-assembly/components/fusion"
 CAP_SEAT_Z = 250.0  # the cap's open end seats at the tube end (z = 250 mm)
@@ -43,8 +45,7 @@ CAP_SEAT_Z = 250.0  # the cap's open end seats at the tube end (z = 250 mm)
 def _load(arg: str | None, name: str) -> trimesh.Trimesh:
     if arg:
         return trimesh.load(arg)
-    blob = subprocess.run(["git", "show", f"{BRANCH}:{FUSION_DIR}/{name}"],
-                          check=True, capture_output=True).stdout
+    blob = (REPO / FUSION_DIR / name).read_bytes()
     return trimesh.load(io.BytesIO(blob), file_type="stl")
 
 
