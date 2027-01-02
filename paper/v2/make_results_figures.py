@@ -736,7 +736,7 @@ BEHAVIOUR = {  # observed behaviour, carried from main.tex Table 2 (#116, #157)
     "silicon-110-200": "Free-flowing",
     "sodium-sulfate": "Free-flowing; overshoots small targets",
     "calcium-lactate": "Free-flowing; largest tap increment",
-    "barium-chloride": "Stopped feeding in round 2; appeared caked (hygroscopic)",
+    "barium-chloride": "Stopped feeding in round 2; appeared caked in the tube",
     "xanthan-gum": "Flows under rotation; can clog after bursts",
     "salt": "Free-flowing baseline (control)",
     "carboxymethyl-cellulose": "Slow; charges electrostatically",
