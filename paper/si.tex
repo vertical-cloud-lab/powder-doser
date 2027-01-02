@@ -39,7 +39,8 @@ engineers and modelled by AI agents}
 Table~\ref{tbl:bom} lists the electronics and purchased parts for one channel, plus the items a platform
 needs only once whatever its number of channels, and Table~\ref{tbl:mechbom} lists every mechanical part and fastener. Prices are US
 dollars read from the vendors' pages on 2 January 2027 (the stepper's from an
-archived page of May 2026) and should be checked at order time;
+archived page of May 2026, and the fasteners' from McMaster-Carr's catalog as
+read on 2 October 2026) and should be checked at order time;
 \texttt{hardware/bom\_prices.csv} in the repository
 (\url{https://github.com/vertical-cloud-lab/powder-doser}) gives the source of
 each.
@@ -75,7 +76,7 @@ Bulk capacitors, 100~$\mu$F & 2 & 0.96 & Digi-Key P14413-ND \\
 \multicolumn{4}{l}{\emph{Shared (one per platform)}}\\
 Raspberry Pi Pico~W & 1 & 6.00 & Raspberry Pi \\
 Waveshare Pico-2CH-RS232 board (balance interface) & 1 & 6.99 & Waveshare 19979 \\
-Mean Well GST60A12-P1J 12~V/5~A supply, cord, and pigtail & 1 & 28.54 & Digi-Key \\
+Mean Well GST60A12-P1J 12~V/5~A supply, cord, and pigtail & 1 & 28.54 & Digi-Key, Adafruit \\
 Pololu D24V22F5 5~V buck regulator & 1 & 26.95 & Pololu \#2858 \\
 Headers and jumper wires (an example) & --- & 8.90 & Adafruit \#392, \#758 \\
 \midrule
@@ -438,8 +439,8 @@ CHRONECT XPR (Axel Semrau with METTLER TOLEDO)\cite{AxelSemrauChronect2026}
 CRYSTAL POWDERDOSE (Chemspeed)\cite{ChemspeedPowderdose2026}
  & Benchtop gravimetric dispenser into vials and well plates; up to 48 solids with its storage extension
  & Milligrams to 20~g
- & Tolerance as low as 1\%; balance resolution 10~$\mu$g
- & List price \$80,400 (Bruker web store).\cite{BrukerStore2027Powderdose} A Chemspeed gravimetric solid-dispensing unit for an existing platform: \$30,120 (2019)\cite{USAspendingGDUP2019}
+ & Tolerance as low as 1\%;\cite{BrukerStore2027Powderdose} balance resolution 10~$\mu$g
+ & List price \$80,400 for the base unit with seven 20~mL containers; the storage extension is \$51,800 more (Bruker web store).\cite{BrukerStore2027Powderdose} A Chemspeed gravimetric solid-dispensing unit for an existing platform: \$30,120 (2019)\cite{USAspendingGDUP2019}
  & Closed
  & Purchased \\ \addlinespace
 Powder Ranger (preprint, 2026)\cite{Zhang2026PowderRanger,MatterLab2026PowderRanger}
@@ -670,37 +671,42 @@ drawn at the axis floor. The dashed line is the controller's $\pm$5~mg stopping 
 
 Before each second-round set of doses, the balance was watched with nothing
 moving, and the run was to be held or postponed until the reading stayed within
-$\pm$5~mg over 180~s. Table~\ref{tbl:gate} gives the last check before each of the
-ten valid second-round runs. Four passed. Six went ahead without passing: CMC and
-sodium sulfate on the operator's instruction to record the drift rather than wait
-for it, and four more with 5--14~mg of drift over 180~s. The doses of all six
-stay in every count. Without the CMC and sodium sulfate runs, 21 of 36 valid
-doses of 1~g, 15 of 24 of 200~mg, and 11 of 24 of 50~mg passed (24 of 39, 18 of
-30, and 14 of 30 with them); without all six, 18 of 33, 5 of 12, and 5 of 12
-passed. The check could not see the noise that the doser's own motion caused
+a 5~mg band over 180~s: in the survey script, the 90th percentile of the
+reading's spread (maximum minus minimum) over 180~s windows had to be at most
+5~mg. Table~\ref{tbl:gate} gives the last check before each of the ten valid
+second-round runs. Four passed. Six went ahead without passing: CMC and sodium
+sulfate on the operator's instruction to record the drift rather than wait for
+it, and four more after checks that were also over the limit. The doses of all
+six stay in every count. Without the CMC and sodium sulfate runs, 21 of 36
+valid doses of 1~g, 15 of 24 of 200~mg, and 11 of 24 of 50~mg passed (24 of
+39, 18 of 30, and 14 of 30 with them); without all six, 18 of 33, 5 of 12, and
+5 of 12 passed. These counts include the first-round doses, which had no such
+check. The check could not see the noise that the doser's own motion caused
 (below).
 
 \begin{table}[htbp]
 \small
 \caption{The last stability check before each valid second-round dose run, with
-nothing moving. Drift is the end-to-end change of the reading; a rate in mg/min
-is converted to 180~s where the report gives only the rate. Sources: the run
-reports \texttt{docs/battery-runs/2026-09-*.md} and the survey files
-\texttt{docs/rig-checks/data/2026-09-*.csv}.}
+nothing moving. Spreads are the survey script's statistic, recomputed from the
+survey files (\texttt{docs/rig-checks/data/2026-09-*.csv}); where no file was
+kept, the check is quoted from the run report
+(\texttt{docs/battery-runs/2026-09-*.md}). The 15 September run used its own gate
+script, which asked for at most 6~mg end to end and 6~mg peak to peak over
+180~s, with no jump of 10~mg.}
 \label{tbl:gate}
 \begin{tabular}{@{}p{2.1cm}p{2.5cm}p{5.0cm}p{1.2cm}p{4.6cm}@{}}
 \toprule
 Run (UTC) & Powder & Check & Passed & Why the run went ahead \\
 \midrule
-3 Sep 21:40 & Salt & 8.8~mg over 180~s; the survey's verdict was a fail & No & Doses of 17--64~s, over which the drift would be 2.8--3.8~mg \\
-4 Sep 19:00 & White rice flour & 1.4~mg over 180~s & Yes & -- \\
-4 Sep 20:37 & Xanthan gum & Drift of $-$4.5~mg/min (about 14~mg over 180~s); no verdict recorded & No & Not recorded \\
-8 Sep 19:42 & CMC & Drift of $-$11.4~mg/min (about 34~mg over 180~s) & No & The operator's standing instruction to record drift as a limitation \\
-9 Sep 18:53 & Sodium alginate & 0.4--0.5~mg over 180~s & Yes & -- \\
-9 Sep 22:52 & Calcium lactate & 5.1--7.4~mg over 180~s in the last three checks of a 50~min hold & No & Short doses; the drift over a dose was bounded at about 2--8~mg \\
-10 Sep 13:39 & Sodium sulfate & 5.4--6.1~mg over 180~s & No & The operator's instruction to run the dose blocks before the balance was isolated, and record the drift \\
-10 Sep 19:44 & AlSi10Mg & $+$6~mg over 180~s ($+$2.0~mg/min) after a 70~min hold & No & Judged comparable to the sodium sulfate launch that morning \\
-10 Sep 21:29 & Silicon, $-$325 mesh & 2.1~mg over 180~s & Yes & -- \\
+3 Sep 21:40 & Salt & Spread over 180~s 8.8~mg (median), 11.0~mg (90th percentile) & No & The report put the error over its 17--64~s doses at 2.8--3.8~mg \\
+4 Sep 19:00 & White rice flour & 1.4~mg over 180~s (report) & Yes & -- \\
+4 Sep 20:37 & Xanthan gum & Spread over 180~s 13.5~mg (median), 14.8~mg (90th percentile); drift $-$4.5~mg/min & No & Not recorded \\
+8 Sep 19:42 & CMC & Drift of $-$11.4~mg/min (report) & No & The operator's standing instruction to record drift as a limitation \\
+9 Sep 18:53 & Sodium alginate & Spread over 180~s 0.4~mg & Yes & -- \\
+9 Sep 22:52 & Calcium lactate & 5.1--7.4~mg over 180~s in the last three checks of a 50~min hold (report) & No & Its doses were expected to be short, so that the drift would bias each by about 2--8~mg; afterwards the report bounded the bias of the longest (707~s) dose at under 20~mg, which changed no dose's outcome \\
+10 Sep 13:39 & Sodium sulfate & Spread over 180~s 5.4~mg (median), 6.1~mg (90th percentile); drift $-$1.6~mg/min & No & The operator's instruction to run the dose blocks before the balance was isolated, and record the drift \\
+10 Sep 19:44 & AlSi10Mg & Spread over 180~s 17.6~mg, after a 70~min hold; the report gave only the drift, $+$2.0~mg/min end to end & No & Judged comparable to the sodium sulfate launch that morning \\
+10 Sep 21:29 & Silicon, $-$325 mesh & Spread over 180~s 2.0~mg (90th percentile) & Yes & -- \\
 15 Sep 02:55 & Silicon, $-$110/+200 mesh & $-$0.8~mg end to end, 4.7~mg peak to peak & Yes & After four postponements \\
 \bottomrule
 \end{tabular}
@@ -722,13 +728,13 @@ reading of each dose, taken at rest, scattered by at most 0.4~mg, so the
 stability check made before each set of doses could not detect this noise. On
 the noisy runs, the first tap cycle of each dose, which lowers the tube to
 horizontal and fires two taps, shifted the reading by a median of 5--16~mg.
-Two bench tests on 15 September 2026, the day the second round ended, point to
-the doser's own motion (\texttt{data/balance-noise/}). In the first, with a
-powder-filled tube whose outlet was covered, single taps kicked the reading by
-$-$8.3~mg on average (standard deviation 10.7~mg) and tilt moves by up to 57~mg
-peak to peak. In the second, after a fix to the bench whose nature was not
-recorded and with an empty auger, no move changed the reading by as much as
-0.1~mg. The tests do not say which of the two changes removed the disturbance.
+Bench tests on 15 September 2026, the day the second round ended, point to the
+doser's own motion (\texttt{data/balance-noise/}). The first was halted by its
+5~g guard when powder reached the cup. In the second, with a powder-filled tube
+whose outlet was covered, single taps kicked the reading by $-$8.3~mg on average
+and tilt moves by up to 57~mg peak to peak. In the third, after a fix to the
+bench whose nature was not recorded and with an empty auger, no move changed the
+reading by more than one display count (0.1~mg). The tests do not say which of the two changes removed the disturbance.
 
 Table~\ref{tbl:noiseact} compares each small dose's margin to its acceptance
 limit with the noise of its own run. Of the 14 doses of 50~mg that finished
@@ -907,7 +913,7 @@ Powder & Trials & Doses & Ended in bulk & Ended in fine & Ended in tap & Trials 
 AlSi10Mg & 26 & 20 & 0 & 9 & 11 & Two priming trials while powder reached the outlet (one per launch), three as the tube ran dry, one balance overload \\
 Sodium sulfate & 23 & 23 & 23 & 0 & 0 & None; stopped at the beaker cap \\
 Calcium lactate & 18 & 18 & 0 & 12 & 6 & None; stopped at the beaker cap \\
-Barium chloride & 4 & 0 & -- & -- & -- & Nothing left the tube; the powder appeared to have caked \\
+Barium chloride & 4 & 0 & -- & -- & -- & Nothing left the tube \\
 Xanthan gum & 18 & 18 & 0 & 8 & 10 & None; stopped at the beaker cap \\
 NaCl & 27 & 24 & 0 & 14 & 10 & Three as the tube ran dry \\
 \bottomrule
@@ -936,10 +942,11 @@ unsieved powder partly clogged the tube on 30 September and blocked the outlet
 on 19--20 October. On 19--20 October a slow trickle of
 about 1~mg~s$^{-1}$, then 2.5 and 7.9~mg at 60$^\circ$ and 75$^\circ$ with faster
 rotation and tapping, gave way after about 13 reverse turns at 0$^\circ$; the tube
-then fed 50--70~mg per turn in either direction (in an A/B test, 50.45 and
-61.25~mg forward, 61.17 and 68.03~mg in reverse). Most of the 7.5~wt\% cup
+then fed 50--105~mg per turn in either direction: about 83~mg per turn in the
+reverse turns that followed, 50.45 and 61.25~mg forward and 61.17 and 68.03~mg in
+reverse in an A/B test, and about 105~mg per turn in a stepwise reverse dose. Most of the 7.5~wt\% cup
 (2.8192 of 3.0432~g) came from these hand-driven steps: 0.6689~g from the reverse
-turns, 0.6104~g from the A/B test, and 1.5399~g from a stepwise reverse dose. On
+turns, 0.6104~g from the A/B test, and 1.5399~g from the stepwise reverse dose. On
 20 October the flow in the 15~wt\% cup faded again. The first dose stalled; after
 reverse turns at 0$^\circ$ (0.3287~g), rocking, and forward turns at 25$^\circ$,
 the next fed 2.2496~g before it timed out, and the third stalled at 0.3901~g. A
@@ -948,12 +955,14 @@ single dose fed 1.10~g at about 25~mg~s$^{-1}$. The records are in \texttt{data/
 branches they were made on (\texttt{data/opt/PROVENANCE.md}), and
 \texttt{paper/v2/data/al4047/} holds the tables built from them.
 
-\paragraph{What rests on weighings and assumptions.} Three masses come from a team
-member's weighings that are recorded only in issue \#186: the empty 7.5~wt\% cup
-without its plug (32.5074~g), the empty 15~wt\% cup with its plug (37.2151~g),
-and the 15~wt\% cup with its plug and powder after the auger was cleared
-(42.5053~g, 21.8~mg less powder than the balance had counted). The 7.5~wt\% cup's
-plug was not weighed; its 4.995~g is computed from the plug's drawing, and each
+\paragraph{What rests on weighings and assumptions.} Four masses come from a team
+member's readings, which were posted in issue \#186 and copied into the trial
+records as the operator's values but are in no balance log: the empty 7.5~wt\%
+cup without its plug (32.5074~g), 10.3~mg of powder that leaked into that cup
+when the auger was fitted, the empty 15~wt\% cup with its plug (37.2151~g), and
+the 15~wt\% cup with its plug and powder after the auger was cleared (42.5053~g,
+21.8~mg less powder than the balance had counted). The 7.5~wt\% cup's
+plug was not weighed; its 4.995~g is computed from the plug's nominal dimensions, and each
 0.1~g of error in it moves that cup's target by 8.1~mg. The 15~wt\% cup's total
 counts as powder 76.5~mg that the re-zeroed balance read before the last dose,
 which the agent took to be powder that fell into the cup or funnel when the
@@ -995,7 +1004,7 @@ Table~\ref{tbl:comperror} applies Eq.~\ref{eq:comperror} to batches of 10, 100,
 and 500~g, the range planned for our alloy work. Batch size only decides which
 limit applies, so the dosing columns barely change with it. With uniform errors,
 each element of the equimolar blend, taken alone, stays within one atomic
-percent in 97\% of simulated blends, and all five at once in 85\%. The measured errors of accepted doses give a standard
+percent in 97\% of simulated blends, and all five at once in 84\%. The measured errors of accepted doses give a standard
 deviation of 0.40 atomic percent, and 0.08 atomic percent for the three
 research-relevant powders. The aluminium-rich blends we plan to make, such as
 Al-5Mn-2Cr-2Zr-0.5Ti, stay near 0.4 atomic percent even in the worst case. The

@@ -736,7 +736,7 @@ BEHAVIOUR = {  # observed behaviour, carried from main.tex Table 2 (#116, #157)
     "silicon-110-200": "Free-flowing",
     "sodium-sulfate": "Free-flowing; overshoots small targets",
     "calcium-lactate": "Free-flowing; largest tap increment",
-    "barium-chloride": "Stopped feeding in round 2; appeared caked in the tube",
+    "barium-chloride": "Stopped feeding in round 2: arched over the auger intake",
     "xanthan-gum": "Flows under rotation; can clog after bursts",
     "salt": "Free-flowing baseline (control)",
     "carboxymethyl-cellulose": "Slow; charges electrostatically",
@@ -831,7 +831,8 @@ def table_open_loop() -> None:
         r"screened run in which the tap was resolved, or else from the same run; for NaCl that is 12 August, "
         r"while its revolutions are from 21 August. A mean is resolved when it exceeds twice its standard "
         r"error, computed from the larger of the trials' own scatter and the run's balance noise at rest "
-        r"(protocol A); n.r.: not resolved. Taps in italics are not resolved; $^\dagger$fumed silica's only "
+        r"(protocol A); n.r.: not resolved. Taps in italics are not resolved; the $\pm$ printed is from the taps' own "
+        r"scatter, so an italic mean can exceed twice it when the run was noisy. $^\dagger$Fumed silica's only "
         r"run failed screening.}",
         r"  \label{tbl:v2openloop}",
         r"  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrr}",

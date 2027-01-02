@@ -12,7 +12,7 @@ per channel,"Bulk capacitor, 100 uF 25 V electrolytic",2,0.48,0.96,Digi-Key,P144
 shared,Raspberry Pi Pico W,1,6.00,6.00,Raspberry Pi,Pico W,2027-01-02,https://www.raspberrypi.com/products/raspberry-pi-pico/,"""available now for $6""; same wording on 2026-09-28 (archived)"
 shared,Waveshare Pico-2CH-RS232 board,1,6.99,6.99,Waveshare,19979,2027-01-02,https://www.waveshare.com/pico-2ch-rs232.htm,$6.99 also on 2026-06-26 (archived)
 shared,Mean Well GST60A12-P1J 12 V / 5 A supply,1,19.40,19.40,Digi-Key,1866-2149-ND,2027-01-02,https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712,
-shared,"Power cord, Qualtek 312007-01",1,7.14,7.14,Digi-Key,Qualtek 312007-01,2027-01-02,,
-shared,"Barrel-jack pigtail, Adafruit 368",1,2.00,2.00,Digi-Key,1528-1386-ND,2027-01-02,,$2.00 at Adafruit on 2026-09-16 (archived)
+shared,"Power cord, Qualtek 312007-01",1,7.14,7.14,Digi-Key,Qualtek 312007-01,2027-01-02,https://www.digikey.com/en/products/detail/qualtek/312007-01/183381,
+shared,"Barrel-jack pigtail, Adafruit 368",1,2.00,2.00,Adafruit,368,2027-01-02,https://www.adafruit.com/product/368,$2.00 also on 2026-09-16 (archived); Digi-Key resells it as 1528-1386-ND
 shared,Pololu D24V22F5 5 V buck regulator,1,26.95,26.95,Pololu,2858,2027-01-02,https://www.pololu.com/product/2858,$18.95 on 2026-09-18 and $26.95 from 2026-10-18 (archived)
 shared,Headers and jumper wires,1,8.90,8.90,Adafruit,392 and 758,2027-01-02,https://www.adafruit.com/product/392,"An example, not a record of what was used: headers #392 ($4.95) and jumper wires #758 ($3.95)"
