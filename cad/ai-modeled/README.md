@@ -67,7 +67,9 @@ git. They are attachments: one on a PR #7 comment (18 May 2026,
 - **What was left out of `auger-geared/`.** It holds the OpenSCAD files of PR
   #49 that the paper's parts need. Not copied: the short alternate auger, the
   unthreaded storage augers, the NEMA-11 assembly and mesh previews, and the
-  KCL conversions of the storage augers made on 19 Jun.
+  KCL conversions of the storage augers made on 19 Jun. One export is on `main`
+  elsewhere: the geared auger's STL, which SI Table S7 measures, is in
+  [`../auger-geared/`](../auger-geared/) at its branch path.
 - **Types 1 and 2.** The team reported that the agent's files had swapped
   outlet Types 1 and 2 (issue #48, 29 May; PR #49, 28 May). In the committed
   files copied here, `archimedes-auger-test-nozzleN.scad` sets
