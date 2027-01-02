@@ -610,6 +610,17 @@ figure on delivery per revolution and per tap, at all three tilts, and
 Fig.~\ref{fgr:v2revvar} plots the revolution-to-revolution variation against
 the mass per revolution.
 
+\paragraph{Splitting the variation.} The main text splits the sum of squares of
+$\log_{10}$ of the mass per revolution (protocol~C; 13 powders, three tilts, six
+revolutions each) into powder, tilt, their interaction, and scatter between
+revolutions. A logarithm needs a positive mass, so the split uses the 196 of the
+234 revolutions that delivered more than 0.05~mg: 70\% powder, 20\% tilt, 4\%
+interaction, and 6\% scatter. Keeping all 234, with readings below 0.1~mg set to
+0.1~mg, gives 83, 6, 3, and 8\%. Keeping only the ten powders that conveyed a
+measurable amount (179 revolutions above 0.05~mg) gives 65, 26, 5, and 4\%. The
+powder has the largest share in every version; the share of tilt ranges from 6 to
+26\%.
+
 \begin{table}[htbp]
 \small
   \caption{Open-loop delivery for every powder (protocols C and E, round 1, one
@@ -673,6 +684,46 @@ moving (protocol~A), in date order. Runs whose eight changes were all zero are
 drawn at the axis floor. The dashed line is the controller's $\pm$5~mg stopping band.}
 \label{fgr:bench}
 \end{figure}
+
+\subsection*{Stability check before second-round runs}
+
+Before each second-round set of doses, the balance was watched with nothing
+moving, and the run was to be held or postponed until the reading stayed within
+$\pm$5~mg over 180~s. Table~\ref{tbl:gate} gives the last check before each of the
+ten valid second-round runs. Four passed. Six went ahead without passing: CMC and
+sodium sulfate on the operator's instruction to record the drift rather than wait
+for it, and four more with 5--14~mg of drift over 180~s. The doses of all six
+stay in every count. Without the CMC and sodium sulfate runs, 21 of 36 valid
+doses of 1~g, 15 of 24 of 200~mg, and 11 of 24 of 50~mg passed (24 of 39, 18 of
+30, and 14 of 30 with them); without all six, 18 of 33, 5 of 12, and 5 of 12
+passed. The check could not see the noise that the doser's own motion caused
+(below).
+
+\begin{table}[htbp]
+\small
+\caption{The last stability check before each valid second-round dose run, with
+nothing moving. Drift is the end-to-end change of the reading; a rate in mg/min
+is converted to 180~s where the report gives only the rate. Sources: the run
+reports \texttt{docs/battery-runs/2026-09-*.md} and the survey files
+\texttt{docs/rig-checks/data/2026-09-*.csv}.}
+\label{tbl:gate}
+\begin{tabular}{@{}p{2.1cm}p{2.5cm}p{5.0cm}p{1.2cm}p{4.6cm}@{}}
+\toprule
+Run (UTC) & Powder & Check & Passed & Why the run went ahead \\
+\midrule
+3 Sep 21:40 & Salt & 8.8~mg over 180~s; the survey's verdict was a fail & No & Doses of 17--64~s, over which the drift would be 2.8--3.8~mg \\
+4 Sep 19:00 & White rice flour & 1.4~mg over 180~s & Yes & -- \\
+4 Sep 20:37 & Xanthan gum & Drift of $-$4.5~mg/min (about 14~mg over 180~s); no verdict recorded & No & Not recorded \\
+8 Sep 19:42 & CMC & Drift of $-$11.4~mg/min (about 34~mg over 180~s) & No & The operator's standing instruction to record drift as a limitation \\
+9 Sep 18:53 & Sodium alginate & 0.4--0.5~mg over 180~s & Yes & -- \\
+9 Sep 22:52 & Calcium lactate & 5.1--7.4~mg over 180~s in the last three checks of a 50~min hold & No & Short doses; the drift over a dose was bounded at about 2--8~mg \\
+10 Sep 13:39 & Sodium sulfate & 5.4--6.1~mg over 180~s & No & The operator's instruction to run the dose blocks before the balance was isolated, and record the drift \\
+10 Sep 19:44 & AlSi10Mg & $+$6~mg over 180~s ($+$2.0~mg/min) after a 70~min hold & No & Judged comparable to the sodium sulfate launch that morning \\
+10 Sep 21:29 & Silicon, $-$325 mesh & 2.1~mg over 180~s & Yes & -- \\
+15 Sep 02:55 & Silicon, $-$110/+200 mesh & $-$0.8~mg end to end, 4.7~mg peak to peak & Yes & After four postponements \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection*{Noise after actuation}
 
