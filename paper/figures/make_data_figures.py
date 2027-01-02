@@ -144,6 +144,25 @@ def resolved(mean: float, se: float) -> bool:
     return np.isfinite(mean) and mean > 0 and se > 0 and mean > 2 * se
 
 
+def run_noise_mg(run_id: str) -> float:
+    """Balance noise of a run at rest: the standard deviation (mg) of the changes
+    over its eight protocol-A trials, with nothing moving."""
+    base = TRIALS[(TRIALS.run_id == run_id) & (TRIALS.block == "A")]
+    return float(base.delta_g.std() * 1000) if len(base) > 1 else np.nan
+
+
+def resolved_in_run(mean: float, sd: float, n: int, run_id: str) -> bool:
+    """The paper's one rule for a resolved mean (issue #239, A8): the mean must
+    exceed twice its standard error, taking the standard deviation as the larger
+    of the trials' own scatter and the run's balance noise at rest (protocol A).
+    A tap mean smaller than the balance's scatter at rest cannot be told apart
+    from the balance wandering, however tight the taps themselves are."""
+    noise = run_noise_mg(run_id)
+    spread = max(sd, noise) if np.isfinite(noise) else sd
+    return (np.isfinite(mean) and mean > 0 and n > 1 and spread > 0
+            and mean > 2 * spread / np.sqrt(n))
+
+
 def colour(pid: str) -> str:
     return RESEARCH if TRACK[pid] == "research" else SURROGATE
 
@@ -324,8 +343,10 @@ def best_tap(pid: str, tilt: float = 45.0):
     """Resolved mass per solenoid tap for a powder (protocol E).
 
     Searches every QC-valid run and keeps the newest one where the tap mean
-    clears twice its standard error; a tap increment smaller than its own
-    error bar is the bench moving, not the solenoid.
+    is resolved by the paper's rule (resolved_in_run: more than twice its
+    standard error, with the spread taken as the larger of the taps' own
+    scatter and the run's balance noise at rest); a tap increment smaller
+    than that is the bench moving, not the solenoid.
     """
     best = None
     for rid in RUNS[RUNS.qc_valid & (RUNS.powder_id == pid)].run_id:
@@ -335,7 +356,9 @@ def best_tap(pid: str, tilt: float = 45.0):
             continue
         mg = float(row.mean_g.iloc[0]) * 1000
         se = float(row.sem_g.iloc[0] or 0) * 1000
-        if pid != "fumed-silica" and resolved(mg, se):
+        sd = float(row.std_g.iloc[0] or 0) * 1000
+        n = int(row.n.iloc[0])
+        if pid != "fumed-silica" and resolved_in_run(mg, sd, n, rid):
             if best is None or rid > best[0]:
                 best = (rid, mg, se)
     return best
