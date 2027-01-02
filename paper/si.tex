@@ -134,7 +134,7 @@ numbers to Fig.~\ref{fgr:exploded}):
 
 \begin{enumerate}
 \item \textbf{Print} the parts in Table~\ref{tbl:parts} in PLA (0.2~mm layers,
-four perimeters, 25\% infill) with a nozzle of 0.4~mm or smaller, in the
+25\% infill) with a nozzle of 0.4~mm or smaller, in the
 orientations of Table~\ref{tbl:print}. Most parts need support material. Print the
 auger upright, with its threaded end up.
 \item \textbf{Base} (steps 1--5): screw the baseplate to a flat board or bench
@@ -370,7 +370,7 @@ screw and carries two haptic (vibration) motors, over a well plate on a
 Sartorius weigh cell, and a simple mass-feedback algorithm ends each dose. Of
 the nine powders it was tried on, seven dosed (sodium bicarbonate, caffeine,
 leucine, starch, coumarin, thymol, and phenylbutazone), and citric acid and
-sand jammed the screw. At targets of 50--500~mg the mean dose was within 3~mg
+sand jammed the screw. At targets of 50--500~mg the mean dose was within 3.2~mg
 of the target for six of the seven powders; coumarin's was 24, 4, and 11~mg off
 at 100, 300, and 500~mg. With starch, the haptic motors made the difference
 between almost no flow and steady dosing. Doses of sodium bicarbonate took a
@@ -437,7 +437,7 @@ CRYSTAL POWDERDOSE (Chemspeed)\cite{ChemspeedPowderdose2026}
 Powder Ranger (preprint, 2026)\cite{Zhang2026PowderRanger,MatterLab2026PowderRanger}
  & Dosing head with a double-helix screw and two haptic motors, carried by a CNC gantry over a well plate on a weigh cell; mass feedback; 21-vial plates in under 25~min each
  & Tested at 50--500~mg (seven powders); sodium bicarbonate timed from 20~mg (13~s) to 1~g (62~s)
- & Mean dose within 3~mg of the target for six of seven powders; coumarin 4--24~mg off
+ & Mean dose within 3.2~mg of the target for six of seven powders; coumarin 4--24~mg off
  & CA\$7,657.53 in all, of which CA\$6,741 is the weigh cell and CA\$86.83 the dosing head; CA\$1,500 or less estimated with a cheaper balance
  & Open (MIT); design files and code on GitHub
  & Printed dosing head on a purchased CNC gantry and weigh cell \\ \addlinespace
@@ -445,9 +445,9 @@ This work
  & Rotating printed auger that is also the reservoir, tilted by two servos and tapped by a solenoid, on an analytical balance; one auger per powder, swapped by hand
  & Tested at 50~mg to 2~g, and at 8~g for atomizer charges; designed for tens of milligrams to grams
  & 1~g within $\pm$5\% on 7 of 13 powders; 2~g of AlSi10Mg: all 20 completed doses within $\pm$5\%, 11 within $\pm$1~mg
- & Under \$200, excluding the balance and the circuit board (Table~\ref{tbl:bom})
+ & Under \$200 for the quantities used, fasteners pro rata, excluding the balance and the circuit board (Table~\ref{tbl:bom})
  & Open (CERN-OHL-P-2.0, MIT); editable parts; a new auger printed for each powder
- & Printing under 24~h; assembly time not recorded \\
+ & Print and assembly times not recorded \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -657,8 +657,9 @@ Revolution-to-revolution coefficient of variation against mass per revolution at
 \section{Bench noise}
 \label{sec:bench}
 
-Protocol~A takes eight balance readings with nothing moving at the start of
-every first-round run. Their spread sets the smallest change that run can resolve
+Protocol~A makes eight checks with nothing moving at the start of every
+first-round run, each the change between two balance readings. The spread of
+these eight changes sets the smallest change that run can resolve
 (Fig.~\ref{fgr:bench}). It was 0.0~mg on every run up to 12 August 2026; from
 20 August it ranged from 0.0 to 88~mg and exceeded 30~mg on four of the eight runs. Runs are compared against their own
 noise floor throughout the main text.
@@ -667,9 +668,9 @@ noise floor throughout the main text.
 \centering
 \includegraphics[width=0.95\textwidth]{figures/figS2_bench}
 \caption{Balance noise floor for every first-round run: the spread (maximum
-minus minimum) of eight readings taken with nothing moving (protocol~A), in
-date order. Runs whose eight readings were identical are drawn at the axis
-floor. The dashed line is the controller's $\pm$5~mg stopping band.}
+minus minimum) of the eight changes in the balance reading measured with nothing
+moving (protocol~A), in date order. Runs whose eight changes were all zero are
+drawn at the axis floor. The dashed line is the controller's $\pm$5~mg stopping band.}
 \label{fgr:bench}
 \end{figure}
 
@@ -726,9 +727,10 @@ and one times the noise of a limit. Markers as in Fig.~\ref*{M-fgr:v2closedloop}
 
 Table~\ref{tbl:operator} lists every task a person did in the test campaign,
 when it is needed, how often it happened, and what could automate it. Nobody
-acted between doses. Every run was started unattended, so the firmware's 137
-requests to empty the cup continued at once, and each dose was weighed from its
-own tare with earlier powder left in the cup. The human work fell between runs
+acted between doses. Every run was started unattended, so the firmware's
+requests to empty the cup, before all 137 doses and before 57 protocol~C tilts,
+continued at once, and each dose was weighed from its own tare with earlier
+powder left in the cup. The human work fell between runs
 (filling, mounting, and positioning an auger, and emptying the cup) and on
 faults, most of which involved the balance or its surroundings. Each powder had
 its own printed auger, labelled by hand and stored filled, with the cap on and
@@ -759,8 +761,10 @@ whole $\pm$5~mg acceptance band, so a dose could step right over it. On the slow
 powders the last step added at most 9~mg, and doses stopped near the lower edge
 of the band. In 19 of the 60 valid 50 and 200~mg doses, the controller began
 with a brief continuous spin that delivered up to 103~mg. Its bulk phase started
-whenever the tared reading sat a fraction of a milligram below zero, because the
-threshold for that phase equalled the target. Per-dose phase times and final
+whenever the tared reading sat below zero, because the threshold for that phase
+equalled the target; the reading was a fraction of a milligram below zero in 18
+of the 19 cases, and $-$20.7~mg in one calcium lactate dose whose tare had not
+taken. Per-dose phase times and final
 increments are in \texttt{paper/figures/data/dose\_phase\_summary.csv}.
 
 \begin{figure}[htbp]
@@ -807,7 +811,7 @@ The repeated doses of the main text (18--20 November 2026) ran up to 27
 closed-loop trials (24 completed doses) per powder, unattended, on a script that wrapped the
 microcontroller's own three-phase controller. A team member chose the settings
 in the repository's pull-request thread, and an AI agent wrote the script,
-ran it on the doser over the network, and logged the balance at about 9--10
+ran it on the doser over the network, and logged the balance at about 9
 readings per second, one CSV file per trial.
 
 \paragraph{Procedure.} Bulk: auger at 80~rpm with one 60~ms solenoid tap every
@@ -826,15 +830,15 @@ and what scales with it (the tilt bands, the stall margins, and the beaker cap)
 changed between powders.
 
 \paragraph{Development on salt.} Before the settings were frozen, 17 trials on
-salt changed them step by step. With a tube filled to the brim, the salt plugged
-at 60--40$^\circ$ and the auger turned without delivering. Bulk angles of
-50--30$^\circ$, and then a newly printed tube, fed very little. Adding the summer
-tap rate to the bulk phase got the salt moving, and raising the bulk speed from
-55 to 80~rpm on the original, partly emptied tube gave the frozen settings. The
-same tube then delivered 24 doses of 1~g in a row before it ran dry. Comparing
-these runs with summer runs at the same angles and speeds, the settings meant the
-same thing in both; the salt in the tube (how full, how packed, and how caked it
-was) had changed.
+salt changed them step by step. With a tube filled to the brim, the salt
+stalled at 60--40$^\circ$: one of four trials delivered 0.56~g, and the others
+nothing. Bulk angles of
+50--30$^\circ$, and then a newly printed tube, fed very little. The frozen
+settings came from adding the summer tap rate to the bulk phase and raising the
+bulk speed from 55 to 80~rpm, with the original tube refitted (it may also have
+been refilled; no refill was logged). The same tube then delivered 24 doses of
+1~g in a row before it ran dry. These runs cannot separate the effects of the
+taps, the speed, and the refitted tube.
 
 \paragraph{Results.} Table~\ref{tbl:steppedsupp} lists the trials that did not
 reach their target and the phase in which the completed doses ended. Powder
@@ -864,7 +868,7 @@ Powder & Trials & Doses & Ended in bulk & Ended in fine & Ended in tap & Trials 
 AlSi10Mg & 26 & 20 & 0 & 9 & 11 & Two priming trials while powder reached the outlet (one per launch), three as the tube ran dry, one balance overload \\
 Sodium sulfate & 23 & 23 & 23 & 0 & 0 & None; stopped at the beaker cap \\
 Calcium lactate & 18 & 18 & 0 & 12 & 6 & None; stopped at the beaker cap \\
-Barium chloride & 4 & 0 & -- & -- & -- & Nothing left the tube in about 113 revolutions; the powder had caked \\
+Barium chloride & 4 & 0 & -- & -- & -- & Nothing left the tube; the powder appeared to have caked \\
 Xanthan gum & 18 & 18 & 0 & 8 & 10 & None; stopped at the beaker cap \\
 NaCl & 27 & 24 & 0 & 14 & 10 & Three as the tube ran dry \\
 \bottomrule
@@ -970,8 +974,8 @@ atomic percent.
 Table~\ref{tbl:comperror} applies Eq.~\ref{eq:comperror} to batches of 10, 100,
 and 500~g, the range planned for our alloy work. Batch size only decides which
 limit applies, so the dosing columns barely change with it. With uniform errors,
-each element of the equimolar blend stays within one atomic percent in 97\% of
-simulated blends. The measured errors of accepted doses give a standard
+each element of the equimolar blend, taken alone, stays within one atomic
+percent in 97\% of simulated blends, and all five at once in 85\%. The measured errors of accepted doses give a standard
 deviation of 0.40 atomic percent, and 0.08 atomic percent for the three
 research-relevant powders. The aluminium-rich blends we plan to make, such as
 Al-5Mn-2Cr-2Zr-0.5Ti, stay near 0.4 atomic percent even in the worst case. The
