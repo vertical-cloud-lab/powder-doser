@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Tidy closed-loop dose tables for the issue #116 powder battery, rounds 1 + 2.
 
-Everything is read straight out of git (``git show REF:path``), so the local
-working tree is never touched.  The default REF is the newest #116 branch,
-``origin/claude/issue-116-20260915-1622``: it carries all 37 run directories
-under ``data/battery/`` (the union over every ``claude/issue-116-*`` branch) and
-the newest version of every file in them (checked 2026-09-25).
+The run records are read from ``data/battery/`` in this repository (only the
+run directories, named ``<UTC start>_<powder>``); nothing there is written.
+They were copied from the newest #116 branch,
+``origin/claude/issue-116-20260915-1622``, which carries all 37 run directories
+(the union over every ``claude/issue-116-*`` branch) and the newest version of
+every file in them (checked 2026-09-25).  Every file this script reads is
+byte-identical on that branch and in ``data/battery/`` (blob hashes compared
+2027-01-02; only some PNG plots differ).  ``--ref REF`` reads the same paths
+out of git instead (``git show REF:path``).
 
 Outputs (in --out, default the directory of this script):
 
@@ -47,9 +51,14 @@ Conventions (read these before using the numbers)
   hood; moved in 08-11, moved "back into the fume hood" 08-19; students' compressed
   air / sink use), new_fume_hood (relocated 2026-09-03 before 20:38Z).
 
+* first_commit is the commit that first added each run document (short hash and
+  date), from the FIRST_COMMIT table below, so no git is needed.  In a git
+  checkout the script also compares the table with ``git log --all`` and
+  reports any difference; the table is what goes into runs_all.csv.
+
 Usage::
 
-    python build_round2.py [--repo PATH] [--ref REF] [--out DIR] [--copy-raw]
+    python build_closed_loop_doses.py [--repo PATH] [--ref REF] [--out DIR] [--copy-raw]
 """
 
 from __future__ import annotations
@@ -64,8 +73,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-DEFAULT_REPO = "/home/runner/work/powder-doser/powder-doser"
-DEFAULT_REF = "origin/claude/issue-116-20260915-1622"
+DEFAULT_REPO = str(Path(__file__).resolve().parents[3])   # this repository
+# None reads data/battery/ in the working tree.  A git ref (for example the campaign
+# branch the files were copied from, origin/claude/issue-116-20260915-1622) reads
+# the same paths out of git.
+DEFAULT_REF = None
+RUN_DIR = re.compile(r"^\d{8}T\d{6}Z_")    # run directories; skips e.g. speed-analysis/
 
 FW_GEAR = 44.0 / 20.0      # folded into main_three_phase.Stepper.steps_per_rev
 CAD_GEAR = 48.0 / 16.0     # cad/auger-geared/stepper-pinion.scad + auger-core.scad
@@ -111,6 +124,49 @@ R2_PROVENANCE = {
     "20260915T025556Z_silicon-110-200": ("5673425201;5673671255",
                                          "claude/issue-116-20260915-0219@356d45b+105f0eb"),
     "20260915T164228Z_salt-demo": ("5683919348", "claude/issue-116-20260915-1622@2522858"),
+}
+
+# Commit (short hash, date) that first added each run's run_*.json, or its
+# preflight.json if it has no run document: ``git log --all --diff-filter=A`` in the
+# full repository with every branch fetched.  All 37 checked again on 2027-01-02.
+FIRST_COMMIT = {
+    "20260804T204316Z_brown-rice-flour":                  "48cdc7b 2026-08-04",
+    "20260804T211422Z_white-rice-flour":                  "6000fe2 2026-08-04",
+    "20260804T224937Z_brown-rice-flour":                  "533f581 2026-08-04",
+    "20260805T145725Z_sodium-alginate":                   "ab1f5ed 2026-08-05",
+    "20260805T185305Z_brown-rice-flour":                  "b4945d3 2026-08-05",
+    "20260805T200002Z_calcium-lactate":                   "8f700c1 2026-08-05",
+    "20260805T211216Z_carboxymethyl-cellulose_preflight": "3aed5b6 2026-08-05",
+    "20260805T215252Z_carboxymethyl-cellulose":           "1dde795 2026-08-05",
+    "20260806T140254Z_xanthan-gum":                       "3f48ff0 2026-08-06",
+    "20260806T145120Z_salt":                              "464dfd5 2026-08-06",
+    "20260811T183043Z_alsi10mg":                          "bd74176 2026-08-11",
+    "20260812T215154Z_salt":                              "ada4db7 2026-08-12",
+    "20260820T175631Z_salt":                              "b4ef8b8 2026-08-20",
+    "20260820T192224Z_sodium-sulfate":                    "2890bbf 2026-08-20",
+    "20260820T214823Z_silicon-110-200":                   "585207b 2026-08-20",
+    "20260821T151337Z_alsi10mg":                          "d9c99bd 2026-08-21",
+    "20260821T161838Z_silicon-325":                       "266b07b 2026-08-21",
+    "20260821T170712Z_barium-chloride":                   "c5fdbdc 2026-08-21",
+    "20260821T182705Z_fumed-silica":                      "542e023 2026-08-21",
+    "20260821T192031Z_salt":                              "eb29aca 2026-08-21",
+    "20260903T163527Z_salt":                              "b7d38a1 2026-09-03",
+    "20260903T170437Z_salt":                              "3d48d2c 2026-09-03",
+    "20260903T214049Z_salt":                              "81bbe75 2026-09-03",
+    "20260904T001821Z_salt":                              "0604674 2026-09-04",
+    "20260904T190011Z_white-rice-flour":                  "f3a34de 2026-09-04",
+    "20260904T203727Z_xanthan-gum":                       "e50a70f 2026-09-04",
+    "20260908T172730Z_carboxymethyl-cellulose":           "8ffc72e 2026-09-08",
+    "20260908T194201Z_carboxymethyl-cellulose":           "fb39d5d 2026-09-08",
+    "20260909T185352Z_sodium-alginate":                   "2ef5775 2026-09-09",
+    "20260909T225206Z_calcium-lactate":                   "2668e55 2026-09-09",
+    "20260910T133932Z_sodium-sulfate":                    "927fb87 2026-09-10",
+    "20260910T170858Z_barium-chloride":                   "642c35a 2026-09-10",
+    "20260910T194447Z_alsi10mg":                          "60b5a38 2026-09-10",
+    "20260910T212920Z_silicon-325":                       "d256752 2026-09-10",
+    "20260910T231950Z_silicon-110-200_preflight":         "b37b3d9 2026-09-10",
+    "20260915T025556Z_silicon-110-200":                   "356d45b 2026-09-15",
+    "20260915T164228Z_salt-demo":                         "2522858 2026-09-15",
 }
 
 # Run-level caveats that are true of the data but live only in comments/notes.
@@ -231,11 +287,43 @@ def git(repo: str, *args: str, binary: bool = False):
 
 
 def ls_dirs(repo, ref, path):
-    return [l for l in git(repo, "ls-tree", "-d", "--name-only", f"{ref}:{path}").splitlines() if l]
+    """Run directories under ``path``: in the working tree, or at git ``ref``."""
+    if not ref:
+        names = sorted(p.name for p in (Path(repo) / path).iterdir() if p.is_dir())
+    else:
+        names = git(repo, "ls-tree", "-d", "--name-only", f"{ref}:{path}").splitlines()
+    return [l for l in names if l and RUN_DIR.match(l)]
 
 
 def ls_files(repo, ref, path):
+    if not ref:
+        return sorted(p.name for p in (Path(repo) / path).iterdir())
     return [l for l in git(repo, "ls-tree", "--name-only", f"{ref}:{path}").splitlines() if l]
+
+
+def read(repo, ref, path, binary=False):
+    """One file, from the working tree or from git ``ref`` (same bytes either way)."""
+    if not ref:
+        data = (Path(repo) / path).read_bytes()
+        return data if binary else data.decode("utf-8", "replace")
+    return git(repo, "show", f"{ref}:{path}", binary=binary)
+
+
+def crosscheck_first_commits(repo, paths):
+    """Compare FIRST_COMMIT with ``git log --all`` if ``repo`` is a git checkout.
+
+    Only reports: a clone without every branch fetched finds later commits.
+    """
+    if not (Path(repo) / ".git").exists():
+        return
+    try:
+        differ = [(d, FIRST_COMMIT.get(d, ""), got) for d, p in paths
+                  if (got := first_commit(repo, p)) != FIRST_COMMIT.get(d, "")]
+    except (OSError, subprocess.CalledProcessError) as e:
+        print(f"first_commit: git cross-check skipped ({type(e).__name__})")
+        return
+    print(f"first_commit: {len(paths) - len(differ)} of {len(paths)} agree with git log --all"
+          + (f"; differ (run, table, git): {differ[:5]}" if differ else ""))
 
 
 def first_commit(repo, path):
@@ -328,17 +416,18 @@ def parse_raw_serial(text: str):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--repo", default=DEFAULT_REPO)
-    ap.add_argument("--ref", default=DEFAULT_REF)
+    ap.add_argument("--ref", default=DEFAULT_REF,
+                    help="read data/battery/ from this git ref (default: the working tree)")
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent))
     ap.add_argument("--copy-raw", action="store_true",
                     help="copy every round-2 run directory into OUT/raw/")
     ap.add_argument("--no-provenance", action="store_true",
-                    help="skip the (slow) per-run first-commit lookup")
+                    help="leave first_commit empty and skip its git cross-check")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    run_rows, dose_rows = [], []
+    run_rows, dose_rows, prov_paths = [], [], []
     for d in ls_dirs(a.repo, a.ref, "data/battery"):
         base = f"data/battery/{d}"
         files = ls_files(a.repo, a.ref, base)
@@ -347,16 +436,17 @@ def main():
             for fn in files:
                 dst = out / "raw" / d / fn
                 dst.parent.mkdir(parents=True, exist_ok=True)
-                dst.write_bytes(git(a.repo, "show", f"{a.ref}:{base}/{fn}", binary=True))
+                dst.write_bytes(read(a.repo, a.ref, f"{base}/{fn}", binary=True))
         rjson = [f for f in files if f.startswith("run_") and f.endswith(".json")]
         comment_ids, commit_note = R2_PROVENANCE.get(d, ("", ""))
         if not rjson:
-            pf = json.loads(git(a.repo, "show", f"{a.ref}:{base}/preflight.json")) \
+            pf = json.loads(read(a.repo, a.ref, f"{base}/preflight.json")) \
                 if "preflight.json" in files else {}
             outcome = pf.get("outcome", "")          # round-1 layout (nested)
             if isinstance(pf.get("preflight"), dict):
                 pf = dict(pf["preflight"], outcome=outcome)
             ts = d[:4] + "-" + d[4:6] + "-" + d[6:8] + "T" + d[9:11] + ":" + d[11:13] + ":" + d[13:15] + "Z"
+            prov_paths.append((d, f"{base}/preflight.json"))
             run_rows.append(dict(
                 run_id=d, round=rnd, kind="preflight-only", started_utc=ts, started_local="",
                 elapsed_s="", powder_id=d.split("_", 1)[1].replace("_preflight", ""),
@@ -372,10 +462,11 @@ def main():
                 read_path="", location=location_for(ts), n_doses=0, env_shock_events="",
                 env_retries="", env_unsettled_brackets="", caveat=RUN_CAVEATS.get(d, ""),
                 issue116_comments=comment_ids, commit=commit_note,
-                first_commit="" if a.no_provenance else first_commit(a.repo, f"{base}/preflight.json"),
+                first_commit="" if a.no_provenance else FIRST_COMMIT.get(d, ""),
                 data_dir=base))
             continue
-        doc = json.loads(git(a.repo, "show", f"{a.ref}:{base}/{rjson[0]}"))
+        doc = json.loads(read(a.repo, a.ref, f"{base}/{rjson[0]}"))
+        prov_paths.append((d, f"{base}/{rjson[0]}"))
         params = doc.get("parameters") or {}
         qc = doc.get("qc") or {}
         pre = doc.get("preflight") or {}
@@ -402,13 +493,13 @@ def main():
             env_shock_events=params.get("env.shock_events", ""), env_retries=params.get("env.retries", ""),
             env_unsettled_brackets=params.get("env.unsettled_brackets", ""),
             caveat=RUN_CAVEATS.get(d, ""), issue116_comments=comment_ids, commit=commit_note,
-            first_commit="" if a.no_provenance else first_commit(a.repo, f"{base}/{rjson[0]}"),
+            first_commit="" if a.no_provenance else FIRST_COMMIT.get(d, ""),
             data_dir=base))
 
         raw = [f for f in files if f.startswith("raw_serial_") and f.endswith(".log")]
         details, partial = ([], None)
         if raw:
-            details, partial = parse_raw_serial(git(a.repo, "show", f"{a.ref}:{base}/{raw[0]}"))
+            details, partial = parse_raw_serial(read(a.repo, a.ref, f"{base}/{raw[0]}"))
         by_key = {(x["block"], x["n"]): x for x in details}
         doses = list(doc.get("doses") or [])
         for rec in RECONSTRUCTED_DOSES:
@@ -435,16 +526,23 @@ def main():
         row["note"] = c["note"]
         dose_rows.append(row)
 
-    write_csv(out / "runs_all.csv", run_rows)
-    write_csv(out / "doses_all.csv", dose_rows)
+    # Everything is computed before the first file is written, so a failure
+    # cannot leave a mix of new and old tables behind.
     s1 = summarise(dose_rows, ("powder_id", "target_mg"))
     s2 = summarise(dose_rows, ("powder_id", "target_mg", "round"))
-    write_csv(out / "dose_summary_by_powder_target.csv", s1)
-    write_csv(out / "dose_summary_by_powder_target_round.csv", s2)
     inv = [dict(zip(("date_local_MDT", "powder", "protocols", "run_id", "location", "outcome",
                      "reason", "key_results", "issue116_comments"), r)) for r in ROUND2_SESSIONS]
+    write_csv(out / "runs_all.csv", run_rows)
+    write_csv(out / "doses_all.csv", dose_rows)
+    write_csv(out / "dose_summary_by_powder_target.csv", s1)
+    write_csv(out / "dose_summary_by_powder_target_round.csv", s2)
     write_csv(out / "round2_inventory.csv", inv)
     crosscheck_round1(a.repo, dose_rows)
+    if not a.no_provenance:
+        unknown = [d for d, _ in prov_paths if d not in FIRST_COMMIT]
+        if unknown:
+            print(f"first_commit: no FIRST_COMMIT entry for {unknown} (left empty)")
+        crosscheck_first_commits(a.repo, prov_paths)
 
 
 def make_dose_row(run_id, rnd, doc, x, block, seq, det, read_path, location, is_demo, qc):

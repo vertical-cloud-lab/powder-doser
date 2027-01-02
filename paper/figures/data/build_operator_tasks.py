@@ -12,9 +12,9 @@ clearing faults.  This script counts each task from the record and writes
 
 Two kinds of source are used.
 
-* Run logs, read straight out of git (``git show REF:path``), so the working
-  tree is never touched.  The default REF is the newest issue #116 branch,
-  which holds all 37 run directories listed in runs_all.csv.  From each raw
+* Run logs, read from data/battery/ in the repository: the 37 run directories
+  listed in runs_all.csv, byte-identical to the newest issue #116 branch they
+  were copied from (``--ref REF`` reads them out of git instead).  From each raw
   serial log the script counts every operator PROMPT line by type, the dose
   tares the firmware checked, refused protocol tares, and doses that read
   powder already in the cup.  Three runs have no raw serial log (the
@@ -49,8 +49,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_REPO = str(HERE.parents[2])
-DEFAULT_REF = "origin/claude/issue-116-20260915-1622"
+DEFAULT_REF = None        # None: data/battery/ in the working tree; or a git ref
+CAMPAIGN_REF = "origin/claude/issue-116-20260915-1622"   # holds the run notes linked below
 BATTERY = "data/battery"
+RUN_DIR = re.compile(r"^\d{8}T\d{6}Z_")    # run directories; skips e.g. speed-analysis/
 GH = "https://github.com/vertical-cloud-lab/powder-doser"
 
 
@@ -62,7 +64,7 @@ def c(issue: int, comment: int) -> str:
 
 def note(name: str) -> str:
     """Link to a run-notes file on the campaign branch."""
-    return f"{GH}/blob/{DEFAULT_REF.split('/', 1)[1]}/docs/battery-runs/{name}"
+    return f"{GH}/blob/{CAMPAIGN_REF.split('/', 1)[1]}/docs/battery-runs/{name}"
 
 
 # Operator prompts printed by hardware/test-module/firmware/powder_battery.py,
@@ -263,9 +265,21 @@ def git(repo: str, *args: str) -> str:
     return out.stdout.decode("utf-8", "replace")
 
 
-def ls(repo: str, ref: str, path: str, dirs: bool = False) -> list[str]:
-    args = ["ls-tree"] + (["-d"] if dirs else []) + ["--name-only", f"{ref}:{path}"]
-    return [line for line in git(repo, *args).splitlines() if line]
+def ls(repo: str, ref: str | None, path: str, dirs: bool = False) -> list[str]:
+    """Names in ``path`` (run directories only, with ``dirs``): working tree or git ``ref``."""
+    if not ref:
+        names = sorted(p.name for p in (Path(repo) / path).iterdir() if p.is_dir() or not dirs)
+    else:
+        args = ["ls-tree"] + (["-d"] if dirs else []) + ["--name-only", f"{ref}:{path}"]
+        names = git(repo, *args).splitlines()
+    return [line for line in names if line and (not dirs or RUN_DIR.match(line))]
+
+
+def show(repo: str, ref: str | None, path: str) -> str:
+    """One file, from the working tree or from git ``ref`` (same bytes either way)."""
+    if not ref:
+        return (Path(repo) / path).read_bytes().decode("utf-8", "replace")
+    return git(repo, "show", f"{ref}:{path}")
 
 
 def scan_log(text: str) -> collections.Counter:
@@ -365,11 +379,11 @@ def collect(repo: str, ref: str) -> dict:
         raw = [f for f in files if f.startswith("raw_serial_")]
         doc = [f for f in files if f.startswith("run_") and f.endswith(".json")]
         if raw:
-            runs[d] = scan_log(git(repo, "show", f"{ref}:{BATTERY}/{d}/{raw[0]}"))
+            runs[d] = scan_log(show(repo, ref, f"{BATTERY}/{d}/{raw[0]}"))
             if doc:
-                check_rebuild(d, runs[d], json.loads(git(repo, "show", f"{ref}:{BATTERY}/{d}/{doc[0]}")))
+                check_rebuild(d, runs[d], json.loads(show(repo, ref, f"{BATTERY}/{d}/{doc[0]}")))
         elif doc:
-            runs[d] = rebuild_from_doc(json.loads(git(repo, "show", f"{ref}:{BATTERY}/{d}/{doc[0]}")))
+            runs[d] = rebuild_from_doc(json.loads(show(repo, ref, f"{BATTERY}/{d}/{doc[0]}")))
         else:
             runs[d] = collections.Counter(feed_check_only=1)
     return runs
@@ -674,7 +688,8 @@ def write_tex(table: list[dict], k: dict) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--repo", default=DEFAULT_REPO)
-    ap.add_argument("--ref", default=DEFAULT_REF)
+    ap.add_argument("--ref", default=DEFAULT_REF,
+                    help="read the run logs from this git ref (default: the working tree)")
     ap.add_argument("--events", action="store_true", help="also print every curated event")
     a = ap.parse_args()
 
@@ -682,7 +697,7 @@ def main() -> None:
         inventory = list(csv.DictReader(fh))
     runs = collect(a.repo, a.ref)
     if {r["run_id"] for r in inventory} != set(runs):
-        raise SystemExit("run directories on the branch and runs_all.csv disagree")
+        raise SystemExit("run directories in data/battery and runs_all.csv disagree")
     k = count_everything(runs, inventory)
     # Table S13 (dose_accounting) counts every attempt in doses_all.csv, including the
     # 1 Sep demonstration doses of issue #148, whose logs stayed on the Pi (#240 review).
@@ -696,8 +711,8 @@ def main() -> None:
         raise SystemExit("the attempts outside the recorded runs are not the 1 Sep 2 g demonstrations")
     k["attempts"], k["outside"] = len(attempts), len(outside)
     table = rows(k)
+    write_tex(table, k)               # before the CSV, so a failure leaves both as they were
     write_csv(table)
-    write_tex(table, k)
 
     print(f"{k['runs']} runs, {k['logs']} raw logs + {k['runs_with_prompts'] - k['logs']} rebuilt, "
           f"{k['doses']} closed-loop doses")
