@@ -143,7 +143,7 @@ TABLES_MD = [  # (heading, markdown file, note)
      "Mass per auger revolution: protocol C mean at 22.5° (Fig. 6a). Closed-loop columns: valid "
      "doses within the acceptance limit (±10% at 50 mg, ±5% at 200 mg and 1 g) out of the number "
      "run (Fig. 7); a dash means not run. Silicon grades by sieve size: −325 mesh passes a 44 µm "
-     "sieve; −110/+200 mesh lies between about 75 and 150 µm."),
+     "sieve; −110/+200 mesh lies between about 75 and 140 µm."),
     ("Table 2 Test protocols", "table_protocols.md", "Carried from the draft (`main.tex`)."),
     ("Table 3 Closed-loop doses by target", "table_closed_loop.md",
      "Protocols G and H, both rounds. Times are given here rather than as a figure panel; SI "

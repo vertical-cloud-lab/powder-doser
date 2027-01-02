@@ -37,42 +37,49 @@ engineers and modelled by AI agents}
 \label{sec:bom}
 
 Table~\ref{tbl:bom} lists the electronics and purchased parts for one channel, plus the items a platform
-needs only once whatever its number of channels, and Table~\ref{tbl:mechbom} lists every mechanical part and fastener. Prices are single-unit US
-dollars as of September 2026 and should be checked at order time; vendor links
-are kept in \texttt{hardware/} in the repository
-(\url{https://github.com/vertical-cloud-lab/powder-doser}).
+needs only once whatever its number of channels, and Table~\ref{tbl:mechbom} lists every mechanical part and fastener. Prices are US
+dollars read from the vendors' pages on 2 January 2027 (the stepper's from an
+archived page of May 2026) and should be checked at order time;
+\texttt{hardware/bom\_prices.csv} in the repository
+(\url{https://github.com/vertical-cloud-lab/powder-doser}) gives the source of
+each.
 
 \begin{table}[h]
 \centering
 \small
-\caption{Bill of materials. Printed parts are excluded (about 260~g of PLA per
-channel, under \$10), as are the custom circuit board, which can be replaced by a
-breadboard, and the analytical balance (A\&D HR-100A, 0.1~mg readability),
-which most laboratories already own.}
+\caption{Bill of materials, priced for the quantities used: each price is for
+the quantity listed, and the fasteners are counted pro rata from McMaster-Carr's
+pack prices (catalog read 2 October 2026). Bought in the smallest packs, the
+fasteners cost \$112.98 and the platform \$281.08. Printed parts are excluded
+(about 260~g of PLA per channel, about \$4--5 at \$15--18 per kg), as are the
+custom circuit board, which can be replaced by a breadboard, and the analytical
+balance (A\&D HR-100A, 0.1~mg readability), which most laboratories already
+own.}
 \label{tbl:bom}
-\begin{tabular}{p{7.0cm}cp{1.4cm}p{4.0cm}}
+\begin{tabular}{p{7.0cm}cp{1.6cm}p{4.0cm}}
 \toprule
 Part & Qty & Price (USD) & Source \\
 \midrule
 \multicolumn{4}{l}{\emph{Per channel}}\\
-NEMA-11 bipolar stepper, 0.67~A, 10~N$\cdot$cm (11HS18-0674S) & 1 & 14 & StepperOnline \\
-Pololu Tic T500 stepper controller & 1 & 33 & Pololu \#3135 \\
-Pololu 33~V shunt regulator (clamps stepper back-voltage) & 1 & 15 & Pololu \#3776 \\
-12~V push--pull solenoid, JF-0530B type (tapping) & 1 & 7.50 & Adafruit \#412 \\
+NEMA-11 bipolar stepper, 0.67~A, 10~N$\cdot$cm (11HS18-0674S) & 1 & 10.44 & StepperOnline \\
+Pololu Tic T500 stepper controller & 1 & 32.95 & Pololu \#3135 \\
+Pololu 33~V shunt regulator (clamps stepper back-voltage) & 1 & 11.49 & Pololu \#3776 \\
+12~V push--pull solenoid (tapping) & 1 & 7.50 & Adafruit \#412 \\
 DRV8871 H-bridge breakout (solenoid driver) & 1 & 7.50 & Adafruit \#3190 \\
 ERM coin vibration motor, 10~mm & 1 & 1.95 & Adafruit \#1201 \\
 DRV2605L haptic driver breakout (I$^2$C) & 1 & 7.95 & Adafruit \#2305 \\
-MG996R-class metal-gear servo (tilt) & 2 & 24 & generic \\
-Fasteners (M3), bulk capacitors & --- & 5 & generic \\
+MG996R-class metal-gear servo (tilt) & 2 & 9.98 (2 $\times$ 4.99) & Waveshare 15299 \\
+Fasteners of Table~\ref{tbl:mechbom}, pro rata & 52 & 8.19 & McMaster-Carr \\
+Bulk capacitors, 100~$\mu$F & 2 & 0.96 & Digi-Key P14413-ND \\
 \midrule
 \multicolumn{4}{l}{\emph{Shared (one per platform)}}\\
-Raspberry Pi Pico~W & 1 & 6 & Raspberry Pi \\
-Waveshare Pico-2CH-RS232 board (balance interface) & 1 & 9 & Waveshare 19979 \\
-Mean Well GST60A12-P1J 12~V/5~A supply, cord, and pigtail & 1 & 26 & Digi-Key \\
-Pololu D24V22F5 5~V buck regulator & 1 & 19 & Pololu \#2858 \\
-Headers and wiring & --- & 10 & generic \\
+Raspberry Pi Pico~W & 1 & 6.00 & Raspberry Pi \\
+Waveshare Pico-2CH-RS232 board (balance interface) & 1 & 6.99 & Waveshare 19979 \\
+Mean Well GST60A12-P1J 12~V/5~A supply, cord, and pigtail & 1 & 28.54 & Digi-Key \\
+Pololu D24V22F5 5~V buck regulator & 1 & 26.95 & Pololu \#2858 \\
+Headers and jumper wires (an example) & --- & 8.90 & Adafruit \#392, \#758 \\
 \midrule
-\multicolumn{2}{l}{\textbf{Total, single-channel platform}} & \textbf{$\approx$185} & \\
+\multicolumn{2}{l}{\textbf{Total, single-channel platform}} & \textbf{176.29} & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -343,9 +350,9 @@ it is one workable order rather than a record of how the test rig was built.}
 
 Table~\ref{tbl:compare} sets the doser beside three commercial gravimetric
 dosers, using only what their makers publish, and beside the open-source Powder
-Ranger. None of the three makers
-publishes a price, so the price column gives what US federal buyers paid, from
-their purchase records.
+Ranger. METTLER TOLEDO and Axel Semrau publish no price, so the price column
+gives what US federal buyers paid, from their purchase records, and for the
+CRYSTAL POWDERDOSE also its list price in the Bruker web store.
 Those prices include the system's own balance; the doser's excludes it.
 
 Open designs for dispensing solids are fewer. Jiang \textit{et al.} built an
@@ -402,9 +409,10 @@ each powder its own parts, in its case the whole auger.
 \setlength{\tabcolsep}{3pt}
 \caption{The doser beside three commercial gravimetric dosers and the
 open-source Powder Ranger. Specifications of the commercial dosers are as each
-maker publishes them (read 29 December 2026); ``not stated'' means the maker
-gives no figure. Prices are US federal purchases from USAspending.gov award
-records, with the year of purchase. The Powder Ranger row is from its
+maker publishes them (read 29 December 2026 and 2 January 2027); ``not stated''
+means the maker gives no figure. Prices are US federal purchases from
+USAspending.gov award records, with the year of purchase, and the CRYSTAL
+POWDERDOSE's list price in the Bruker web store (read 2 January 2027). The Powder Ranger row is from its
 preprint and its repository; its prices are in Canadian dollars and include
 its weigh cell.}
 \label{tbl:compare}
@@ -414,7 +422,7 @@ its weigh cell.}
 System & Mechanism and capacity & Dose range & Stated accuracy & Price & Adaptability & Build or set-up \\
 \midrule
 XPR Automatic Balance, formerly Quantos (METTLER TOLEDO)\cite{MettlerQuantos2026}
- & Dosing head on an analytical balance; one head per substance; up to 30 containers in one run
+ & Dosing head on an analytical balance; one head per substance; up to 30 containers in one run with the optional sample changer
  & From 4~mg (minimum weight as the United States Pharmacopeia defines it); balance capacity up to 320~g
  & Not stated (readability 2~$\mu$g)
  & No published price. Paid: \$52,442 (2009),\cite{USAspendingQuantos2009} \$72,900 (2012),\cite{USAspendingQB52012} \$43,665 (2014),\cite{USAspendingFDADosing2014} \$78,255 (2021)\cite{USAspendingXPR2021}
@@ -422,16 +430,16 @@ XPR Automatic Balance, formerly Quantos (METTLER TOLEDO)\cite{MettlerQuantos2026
  & Purchased \\ \addlinespace
 CHRONECT XPR (Axel Semrau with METTLER TOLEDO)\cite{AxelSemrauChronect2026}
  & Six-axis robot carries XPR dosing heads to the balance; up to 32 powders into up to 288 vessels
- & ``Lower milligram range''; no figures
- & Not stated
+ & 1~mg to several grams (its specifications sheet)
+ & Not stated (readability 10~$\mu$g; minimum weight 0.7~mg at 1\% tolerance)
  & No published price; no purchase record found
  & Closed
  & Purchased \\ \addlinespace
 CRYSTAL POWDERDOSE (Chemspeed)\cite{ChemspeedPowderdose2026}
  & Benchtop gravimetric dispenser into vials and well plates; up to 48 solids with its storage extension
  & Milligrams to 20~g
- & Not stated (balance resolution 10~$\mu$g)
- & No published price. A Chemspeed gravimetric solid-dispensing unit for an existing platform: \$30,120 (2019)\cite{USAspendingGDUP2019}
+ & Tolerance as low as 1\%; balance resolution 10~$\mu$g
+ & List price \$80,400 (Bruker web store).\cite{BrukerStore2027Powderdose} A Chemspeed gravimetric solid-dispensing unit for an existing platform: \$30,120 (2019)\cite{USAspendingGDUP2019}
  & Closed
  & Purchased \\ \addlinespace
 Powder Ranger (preprint, 2026)\cite{Zhang2026PowderRanger,MatterLab2026PowderRanger}
@@ -1014,8 +1022,8 @@ is known to within the balance uncertainty. For a 10~g batch, this is 0.002
 atomic percent at 0.1~mg and 0.08 atomic percent at 5~mg. A dose that misses its
 target can then be corrected, by re-targeting later feedstocks to the recorded
 masses or topping up earlier ones. Feedstock chemistry adds an error of similar
-size: supplier ranges for the silicon and AlSi10Mg powders put the 100~g
-Al-24Si blend anywhere from 23.6 to 24.8~wt\% Si. Processing can add far more,
+size: the suppliers' ranges (silicon 98--99.5\% pure, and 9--11~wt\% Si in the
+AlSi10Mg) put the 100~g Al-24Si blend anywhere from 23.6 to 24.8~wt\% Si. Processing can add far more,
 and directed energy deposition from elemental powders has shifted compositions
 by 5--10 atomic percent.\cite{Moorehead2020Throughput,Chen2020Elemental} The
 dosing limits are therefore suited to screening compositions. They do not by

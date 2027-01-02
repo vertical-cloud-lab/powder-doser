@@ -779,7 +779,7 @@ def table_powders() -> None:
         r"(Fig.~\ref{fgr:v2openloop}a). Closed-loop columns: valid doses that finished within the "
         r"acceptance limit ($\pm$10\% at 50~mg, $\pm$5\% at 200~mg and 1~g) out of the valid doses "
         r"(Fig.~\ref{fgr:v2closedloop}); a dash means no valid dose. The silicon grades are named by sieve size: "
-        r"$-$325 mesh passes a 44~$\mu$m sieve, and $-$110/+200 mesh lies between about 75 and 150~$\mu$m.}",
+        r"$-$325 mesh passes a 44~$\mu$m sieve, and $-$110/+200 mesh lies between about 75 and 140~$\mu$m.}",
         r"  \label{tbl:v2powders}",
         r"  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrccc p{5.4cm}}",
         r"    \hline",

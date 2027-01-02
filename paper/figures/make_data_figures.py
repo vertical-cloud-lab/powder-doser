@@ -463,7 +463,8 @@ def fig4_knobs() -> None:
 def figS2_bench() -> None:
     """Protocol A spread for every round-1 run, in date order.
 
-    Protocol A takes eight readings with nothing moving; their spread (max -
+    Protocol A makes eight checks with nothing moving, each the change between
+    two readings; their spread (max -
     min) is the floor every other number in that run is read against.
     """
     rows = []
@@ -489,7 +490,7 @@ def figS2_bench() -> None:
                        fontsize=5.4)
     ax.set_yscale("log")
     ax.set_ylim(0.2, 200)
-    ax.set_ylabel("Spread of eight readings, nothing moving (mg)")
+    ax.set_ylabel("Spread of eight changes, nothing moving (mg)")
     ax.grid(axis="y", alpha=0.8)
     ax.legend(handles=[Line2D([], [], marker="s", ls="", ms=4, color=SURROGATE,
                               label="Food-safe surrogate"),
