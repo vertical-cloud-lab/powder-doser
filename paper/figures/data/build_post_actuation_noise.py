@@ -29,9 +29,13 @@ actuation.  In the tap phase the tube is horizontal and each cycle is two 60 ms
 solenoid taps, so real powder adds at most a few mg per cycle and the cup can
 never lose mass.  The post-actuation noise of a run is
 
-    noise_mg = 1.4826 x median(|D - median(D)|)     over all tap-phase cycles
+    noise_mg = 1.4826 x median(|D - median(D)|)     over the tap-phase cycles
+                                                     after the first of each dose
 
-i.e. the robust standard deviation of the per-cycle change.  The median
+i.e. the robust standard deviation of the change between consecutive
+tap-phase readings.  The first tap cycle of each dose is left out because its
+change runs from the last fine-phase reading and includes lowering the tube
+from 22.5 deg to horizontal (its median is reported separately).  The median
 absolute deviation ignores the occasional real slug of powder, and on quiet
 runs the statistic is an upper bound because it also contains the
 tap-to-tap variation in delivered mass.  It is computed on changes between
@@ -268,9 +272,10 @@ def build(repo: str, ref: str):
         x1 = c[(c.phase == "tap") & c.first_of_phase].change_mg if len(c) else []
         row["tap_first_cycle_n"] = len(x1)
         row["tap_first_cycle_median_mg"] = float(np.median(x1)) if len(x1) else np.nan
-        # noise source
-        if row["tap_n"] >= MIN_N:
-            src, val, n = "tap phase", row["tap_robust_sd_mg"], row["tap_n"]
+        # noise source: consecutive tap-phase readings only, so each dose's first
+        # tap cycle (which also lowers the tube to horizontal) is left out
+        if len(xt) >= MIN_N:
+            src, val, n = "tap phase", row["tap_robust_sd_excl_tilt_step_mg"], len(xt)
         elif (row["fine_n"] >= MIN_N and row["tap_n"] == 0
               and abs(row["fine_median_mg"]) <= 2 * READABILITY_MG):
             src, val, n = "fine phase, nothing delivered", row["fine_robust_sd_mg"], row["fine_n"]
@@ -382,7 +387,8 @@ def write_table(per_dose: pd.DataFrame, per_run: pd.DataFrame, path: Path) -> No
         r"\caption{Pass/fail calls of the valid 50 and 200~mg doses compared with the "
         r"balance noise after actuation in their own runs (Fig.~\ref{fgr:noiseact}). "
         r"The margin is the acceptance limit minus the absolute dose error, and the noise is "
-        r"the robust standard deviation of the change between consecutive tap-phase readings. "
+        r"the robust standard deviation of the change between consecutive tap-phase readings "
+        r"(each dose's first tap cycle, which also lowers the tube, left out). "
         r"A call is robust when the margin exceeds twice the noise, marginal when it lies "
         r"between one and two times the noise, and not resolvable otherwise. All these doses "
         r"are from the second round, in the new fume hood, with bracketed readings. Per-dose "

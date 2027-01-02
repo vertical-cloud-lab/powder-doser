@@ -730,17 +730,24 @@ Run (UTC) & Powder & Check & Passed & Why the run went ahead \\
 The controller acts on readings taken 1.5~s after it moves, so we also measured
 the noise of those readings (Fig.~\ref{fgr:noiseact}a). For each run, we took
 the robust standard deviation (1.4826 times the median absolute deviation) of
-the change between consecutive tap-phase readings. Tapping adds only a few
+the change between consecutive tap-phase readings, leaving out the first tap
+cycle of each dose, which also lowers the tube to horizontal. Tapping adds only a few
 milligrams per cycle and the cup cannot lose mass, so on the noisier runs this
 scatter is balance noise. On quiet runs it is an upper bound, because it also
 contains the powder that each tap delivered. The noise after actuation was at
-most 0.9~mg in all six first-round runs with a tap phase, but 5--19~mg in five
+most 1.0~mg in all six first-round runs with a tap phase, but 5--17~mg in five
 of the ten second-round runs with small doses. On those same runs, the first
 reading of each dose, taken at rest, scattered by at most 0.4~mg, so the
 stability check made before each set of doses could not detect this noise. On
-the noisy runs, lowering the tube to horizontal alone shifted the reading by a
-median of 5--16~mg, which suggests that the doser's own motion disturbed the
-balance.
+the noisy runs, the first tap cycle of each dose, which lowers the tube to
+horizontal and fires two taps, shifted the reading by a median of 5--16~mg.
+Two bench tests on 15 September 2026, the day the second round ended, point to
+the doser's own motion (\texttt{data/balance-noise/}). In the first, with a
+powder-filled tube whose outlet was covered, single taps kicked the reading by
+$-$8.3~mg on average (standard deviation 10.7~mg) and tilt moves by up to 57~mg
+peak to peak. In the second, after a fix to the bench whose nature was not
+recorded and with an empty auger, no move changed the reading by as much as
+0.1~mg. The tests do not say which of the two changes removed the disturbance.
 
 Table~\ref{tbl:noiseact} compares each small dose's margin to its acceptance
 limit with the noise of its own run. Of the 14 doses of 50~mg that finished
@@ -760,7 +767,7 @@ bracketed readings, so this comparison cannot be split by round or location.
 (a) Filled markers: noise after actuation for every run with a closed-loop tap
 phase, the robust standard deviation of the change between consecutive
 tap-phase readings, each taken 1.5~s after two solenoid taps with the tube
-horizontal. Open markers apply the same statistic at rest, to the first reading
+horizontal (each dose's first tap cycle, which also lowers the tube, left out). Open markers apply the same statistic at rest, to the first reading
 of each dose minus its tare reading. Fine silicon and barium chloride never
 reached the tap phase, so their values come from fine-phase steps that
 delivered nothing. Values below 0.1~mg are drawn at 0.1~mg, and \dag\ marks runs
