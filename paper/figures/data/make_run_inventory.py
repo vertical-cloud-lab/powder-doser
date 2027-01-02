@@ -32,7 +32,7 @@ SCREENING = {
     "environment-stress-test": "excluded: deliberate bench stress test",
     "doser-scale-unreadable": "excluded: balance could not be read",
     "outlet-misaligned": "excluded: outlet misaligned",
-    "arching-no-feed": "excluded: powder caked in the tube",
+    "arching-no-feed": "excluded: powder arched over the intake",
     "aborted-before-battery": "aborted before testing",
     "dose-gate stand-down (no battery run)": "postponed: failed the stability check",
     "demo": "demonstration only",

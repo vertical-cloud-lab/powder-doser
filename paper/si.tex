@@ -671,17 +671,19 @@ drawn at the axis floor. The dashed line is the controller's $\pm$5~mg stopping 
 
 Before each second-round set of doses, the balance was watched with nothing
 moving, and the run was to be held or postponed until the reading stayed within
-a 5~mg band over 180~s: in the survey script, the 90th percentile of the
-reading's spread (maximum minus minimum) over 180~s windows had to be at most
-5~mg. Table~\ref{tbl:gate} gives the last check before each of the ten valid
+a 5~mg band over 180~s: the survey script's notes call closed-loop doses safe
+only when the 90th percentile of the reading's spread (maximum minus minimum)
+over 180~s windows is within 5~mg. Table~\ref{tbl:gate} gives the last check before each of the ten valid
 second-round runs. Four passed. Six went ahead without passing: CMC and sodium
 sulfate on the operator's instruction to record the drift rather than wait for
 it, and four more after checks that were also over the limit. The doses of all
 six stay in every count. Without the CMC and sodium sulfate runs, 21 of 36
 valid doses of 1~g, 15 of 24 of 200~mg, and 11 of 24 of 50~mg passed (24 of
 39, 18 of 30, and 14 of 30 with them); without all six, 18 of 33, 5 of 12, and
-5 of 12 passed. These counts include the first-round doses, which had no such
-check. The check could not see the noise that the doser's own motion caused
+5 of 12 passed. These counts include the first-round doses. In that round the
+same check held back the 1~g doses of sodium sulfate, coarse silicon and
+AlSi10Mg on 20--21 August (14.5--21~mg over 180~s), and fine silicon's 1~g doses
+followed a check that passed (2.0~mg, 21 August). The check could not see the noise that the doser's own motion caused
 (below).
 
 \begin{table}[!tb]
@@ -703,7 +705,7 @@ Run (UTC) & Powder & Check & Passed & Why the run went ahead \\
 4 Sep 20:37 & Xanthan gum & Spread over 180~s 13.5~mg (median), 14.8~mg (90th percentile); drift $-$4.5~mg/min & No & Not recorded \\
 8 Sep 19:42 & CMC & Drift of $-$11.4~mg/min (report) & No & The operator's standing instruction to record drift as a limitation \\
 9 Sep 18:53 & Sodium alginate & Spread over 180~s 0.4~mg & Yes & -- \\
-9 Sep 22:52 & Calcium lactate & 5.1--7.4~mg over 180~s in the last three checks of a 50~min hold (report) & No & Its doses were expected to be short, so that the drift would bias each by about 2--8~mg; afterwards the report bounded the bias of the longest (707~s) dose at under 20~mg, which changed no dose's outcome \\
+9 Sep 22:52 & Calcium lactate & 5.1--7.4~mg over 180~s in the last three checks of a 50~min hold (report) & No & Its doses were expected to be short, so that the drift would bias each by about 2--8~mg; afterwards the report bounded the bias of its 707~s dose at under 20~mg \\
 10 Sep 13:39 & Sodium sulfate & Spread over 180~s 5.4~mg (median), 6.1~mg (90th percentile); drift $-$1.6~mg/min & No & The operator's instruction to run the dose blocks before the balance was isolated, and record the drift \\
 10 Sep 19:44 & AlSi10Mg & Spread over 180~s 17.6~mg, after a 70~min hold; the report gave only the drift, $+$2.0~mg/min end to end & No & Judged comparable to the sodium sulfate launch that morning \\
 10 Sep 21:29 & Silicon, $-$325 mesh & Spread over 180~s 2.0~mg (90th percentile) & Yes & -- \\
@@ -729,12 +731,13 @@ stability check made before each set of doses could not detect this noise. On
 the noisy runs, the first tap cycle of each dose, which lowers the tube to
 horizontal and fires two taps, shifted the reading by a median of 5--16~mg.
 Bench tests on 15 September 2026, the day the second round ended, point to the
-doser's own motion (\texttt{data/balance-noise/}). The first was halted by its
-5~g guard when powder reached the cup. In the second, with a powder-filled tube
+doser's own motion (\texttt{data/balance-noise/}). The first, meant to run with a blocked
+auger, was halted by its 5~g guard after the auger had delivered about 5~g. In the second, with a powder-filled tube
 whose outlet was covered, single taps kicked the reading by $-$8.3~mg on average
-and tilt moves by up to 57~mg peak to peak. In the third, after a fix to the
-bench whose nature was not recorded and with an empty auger, no move changed the
-reading by more than one display count (0.1~mg). The tests do not say which of the two changes removed the disturbance.
+and tilt moves by up to 57~mg peak to peak. In the third, after the balance had been
+moved out of the fume hood and fixed (issue \#157), and with an empty auger, no
+move shifted the reading by more than 0.1~mg either way (0.2~mg peak to peak).
+The tests do not say which change removed the disturbance.
 
 Table~\ref{tbl:noiseact} compares each small dose's margin to its acceptance
 limit with the noise of its own run. Of the 14 doses of 50~mg that finished
@@ -942,9 +945,10 @@ unsieved powder partly clogged the tube on 30 September and blocked the outlet
 on 19--20 October. On 19--20 October a slow trickle of
 about 1~mg~s$^{-1}$, then 2.5 and 7.9~mg at 60$^\circ$ and 75$^\circ$ with faster
 rotation and tapping, gave way after about 13 reverse turns at 0$^\circ$; the tube
-then fed 50--105~mg per turn in either direction: about 83~mg per turn in the
-reverse turns that followed, 50.45 and 61.25~mg forward and 61.17 and 68.03~mg in
-reverse in an A/B test, and about 105~mg per turn in a stepwise reverse dose. Most of the 7.5~wt\% cup
+then fed 50--61~mg per turn forward and 61--105~mg in reverse, mostly in half
+turns: about 83~mg per turn in the reverse turns that followed, about 50 and
+61~mg forward and 61 and 68~mg in reverse in an A/B test, and about 105~mg per
+turn in a stepwise reverse dose. Most of the 7.5~wt\% cup
 (2.8192 of 3.0432~g) came from these hand-driven steps: 0.6689~g from the reverse
 turns, 0.6104~g from the A/B test, and 1.5399~g from the stepwise reverse dose. On
 20 October the flow in the 15~wt\% cup faded again. The first dose stalled; after

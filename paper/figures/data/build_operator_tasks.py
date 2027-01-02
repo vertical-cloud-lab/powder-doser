@@ -204,7 +204,7 @@ EVENTS = [
      c(116, 5195877808)),
     ("2026-09-15", "fault_feed", "blocked auger removed", "blocked test auger (PR #131) removed and the "
      "silicon auger refitted", c(116, 5673668067)),
-    ("2026-09-10", "fault_feed", "caked, not cleared", "barium chloride caked after 3 weeks in its auger; "
+    ("2026-09-10", "fault_feed", "caked, not cleared", "barium chloride arched over the intake after 3 weeks in its auger; "
      "all nine doses stalled; re-run still owed", c(116, 5622273948)),
     # fault: mechanism
     ("2026-08-11", "fault_mech", "servo", "tilt servos seized; plate stayed at 0 deg; run excluded",
@@ -551,8 +551,9 @@ def rows(k: dict) -> list[dict]:
             when="On a fault",
             task="Clear a feed fault",
             how=("Brown rice flour was moved into a second auger (5 Aug), and a blocked test auger "
-                 "fitted for other work was removed (15 Sep). Barium chloride caked after 3 weeks in "
-                 "its auger and was not cleared (10 Sep; run excluded)."),
+                 "fitted for other work was removed (15 Sep). Barium chloride stopped feeding after 3 "
+                 "weeks in its auger, arched over the intake, and was not cleared (10 Sep; run "
+                 "excluded)."),
             auto="Tapping before dosing; sealed, dry storage",
             counts=(f"cleared={g(k, 'fault_feed:second auger') + g(k, 'fault_feed:blocked auger removed')}; "
                     f"not cleared={g(k, 'fault_feed:caked, not cleared')}"),

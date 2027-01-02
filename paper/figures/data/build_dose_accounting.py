@@ -83,7 +83,7 @@ FASTEST_SEVEN = ["alsi10mg", "silicon-110-200", "sodium-sulfate", "calcium-lacta
 RUN_REASON = {
     "doser-scale-unreadable": "balance could not be read",
     "outlet-misaligned": "outlet misaligned",
-    "arching-no-feed": "powder caked in the tube",
+    "arching-no-feed": "powder arched over the intake",
     "no-tilt-servo-fault": "tilt servo failed",
     "no-conveyance-auger-suspect": "nothing delivered, auger suspected",
 }
