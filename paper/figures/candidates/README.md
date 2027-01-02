@@ -17,14 +17,14 @@ from the round-1 uniform battery in issue #116. **Nothing here is wired into
 
 ```bash
 # 1. distil the raw run artifacts into tidy CSVs (only needed if runs are added)
-python build_dataset.py /path/to/data/battery      # from a claude/issue-116-* branch
+python build_dataset.py ../../../data/battery      # takes the round-1 runs (protocols A-E) only
 
 # 2. render every candidate
 python make_candidate_figures.py                   # -> out/*.png
 ```
 
-The tidy CSVs in `data/` are committed (272 kB) so step 2 works from this branch
-alone; the raw per-run tree is ~37 MB and lives on the run branches. Their
+The tidy CSVs in `data/` are committed (272 kB) so step 2 works without the raw
+per-run tree (~37 MB), which is in `data/battery/` at the repository root. Their
 `tilt_deg` column keeps the recorded settings (0/45/90); `make_candidate_figures.py`
 maps them to the physical tube angles (0/22.5/45°, its `PHYS` table) at plot time.
 
