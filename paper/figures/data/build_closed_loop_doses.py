@@ -489,7 +489,7 @@ def main():
             preflight_mg_per_rev_fw=pre.get("mg_per_rev", ""),
             preflight_per_rev_mg=";".join(str(x) for x in per_rev),
             preflight_tilt_deg=pre.get("tilt_deg", ""), preflight_rpm=pre.get("rpm", ""),
-            read_path=read_path, location=location_for(ts), n_doses=len(doc.get("doses") or []),
+            read_path=read_path, location=location_for(ts), n_doses=len(with_reconstructed(d, doc)),
             env_shock_events=params.get("env.shock_events", ""), env_retries=params.get("env.retries", ""),
             env_unsettled_brackets=params.get("env.unsettled_brackets", ""),
             caveat=RUN_CAVEATS.get(d, ""), issue116_comments=comment_ids, commit=commit_note,
@@ -501,10 +501,7 @@ def main():
         if raw:
             details, partial = parse_raw_serial(read(a.repo, a.ref, f"{base}/{raw[0]}"))
         by_key = {(x["block"], x["n"]): x for x in details}
-        doses = list(doc.get("doses") or [])
-        for rec in RECONSTRUCTED_DOSES:
-            if rec["run_id"] == d and not any((x.get("block") or "G") == rec["block"] and x.get("n") == rec["n"] for x in doses):
-                doses.append(dict(rec, _reconstructed=True))
+        doses = with_reconstructed(d, doc)
         for seq, x in enumerate(doses):
             block = x.get("block") or "G"
             det = by_key.get((block, x.get("n")))
@@ -543,6 +540,17 @@ def main():
         if unknown:
             print(f"first_commit: no FIRST_COMMIT entry for {unknown} (left empty)")
         crosscheck_first_commits(a.repo, prov_paths)
+
+
+def with_reconstructed(run_id: str, doc: dict) -> list:
+    """The run's doses from its JSON, plus any dose rebuilt from notes (#239: the
+    run inventory counts these too, e.g. calcium lactate 9 Sep has six doses)."""
+    doses = list(doc.get("doses") or [])
+    for rec in RECONSTRUCTED_DOSES:
+        if rec["run_id"] == run_id and not any(
+                (x.get("block") or "G") == rec["block"] and x.get("n") == rec["n"] for x in doses):
+            doses.append(dict(rec, _reconstructed=True))
+    return doses
 
 
 def make_dose_row(run_id, rnd, doc, x, block, seq, det, read_path, location, is_demo, qc):
